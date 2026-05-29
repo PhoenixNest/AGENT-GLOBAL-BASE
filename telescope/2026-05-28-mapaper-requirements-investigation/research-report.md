@@ -347,36 +347,9 @@ The recommended Stage 1 strategy is **B as the universal floor + A overlaid for 
 
 **The seven required surfaces (panel, random, search, history, filter, save, plus the always-visible map background) all behave naturally as overlays on a single map canvas.** None require a true full-screen page navigation; all are best modeled as transient bottom sheets, modal scrims, or floating action affordances over a persistent map surface.
 
-**Recommended IA (CDO-validated; Stage 1 will produce the IDS prototype):**
+**Recommended IA — Line Art Reference (Stage 0 · CDO: Yuki Tanaka-Chen · 2026-05-29):**
 
-```
-┌────────────────────────────────────────────────────────────┐
-│                                                            │
-│        FULL-SCREEN MAPBOX 3D LANDMARK CANVAS               │
-│        (lightPreset bound to device clock)                 │
-│                                                            │
-│  ┌──┐  Top-left corner: minimal "now" pill (city + time)   │
-│  └──┘                                                      │
-│                                                            │
-│                                                            │
-│                                                            │
-│                                  ┌────┐ FAB stack:         │
-│                                  │ ⤴  │  Save & Set        │
-│                                  ├────┤                    │
-│                                  │ ⟲  │  Random            │
-│                                  ├────┤                    │
-│                                  │ ⌕  │  Search            │
-│                                  ├────┤                    │
-│                                  │ ⏱  │  History           │
-│                                  └────┘                    │
-│                                                            │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │ Filter strip (horizontal scroll) — bottom edge       │  │
-│  └──────────────────────────────────────────────────────┘  │
-│                                                            │
-│         Swipe-up sheet: country-categorised landmark panel │
-└────────────────────────────────────────────────────────────┘
-```
+The UI line art samples for R5 have been extracted into a dedicated companion document: **[`ui-line-art.md`](./ui-line-art.md)**. That document contains the Overall Reference (six-state IA map) and four alternative design direction samples (A–D: Vertical FAB Stack, Speed-Dial FAB, Bottom Control Bar, Minimal Chrome / Gesture-First). The CDO will use those samples as input for the Stage 2 IDS deliverable.
 
 **Compose primitives to be used (technology pre-discussion only — Stage 3 ADR territory):**
 
@@ -921,13 +894,14 @@ See `qa-document.md` for the full list with options, recommendations, and stakeh
 
 ## Version History
 
-| Version | Date       | Author                              | Changes                                                                                              |
-| ------- | ---------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-05-28 | Dr. Elias Vance + multi-agent panel | Initial research report completed. Stage 0 deliverable for MAPAPER; awaiting CEO + Party A approval. |
+| Version | Date       | Author                                            | Changes                                                                                                                                                                                                                                    |
+| ------- | ---------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1.0     | 2026-05-28 | Dr. Elias Vance + multi-agent panel               | Initial research report completed. Stage 0 deliverable for MAPAPER; awaiting CEO + Party A approval.                                                                                                                                       |
+| 1.1     | 2026-05-29 | CDO (Yuki Tanaka-Chen) · multi-agent design panel | Finding 5 line art expanded per client feedback: added Overall Reference (six-state IA map) and four alternative design samples (A–D) covering Vertical FAB Stack, Speed-Dial FAB, Bottom Control Bar, and Minimal Chrome / Gesture-First. |
 
 ---
 
 **Template Version:** 1.0
-**Last Updated:** 2026-05-28
+**Last Updated:** 2026-05-29
 **Maintained By:** Core Component 00 Laboratory
 **Authority:** `AGENTS.md` § 6. Core Component 00
