@@ -6,7 +6,7 @@
 | **Status**       | Authoritative                                                                                                                       |
 | **Owners**       | CTO Dr. Kenji Nakamura + VP Platform David Okonkwo                                                                                  |
 | **Sourced From** | Per-project `progress.md` instances (Layer 1) + per-project `checkpoints/*.json` files (Layer 3).                                   |
-| **Refresh**      | Daily during active execution windows; weekly during steady-state. Auto-refresh sections marked. Last hand-refresh: **2026-04-21**. |
+| **Refresh**      | Daily during active execution windows; weekly during steady-state. Auto-refresh sections marked. Last hand-refresh: **2026-05-29**. |
 | **Effective**    | 2026-04-21 — open for cross-project read; no project may bypass this dashboard once it enters Stage 1+ (PRD authored).              |
 
 ---
@@ -41,11 +41,11 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 > **Scope:** projects that have entered **Stage 1 (Requirements → PRD + SRD)** or beyond on either the company 10-stage pipeline or the studio 10-stage pipeline. Stage 0 (Discovery / Problem Validation) projects appear here once the first PRD draft exists; pure pre-PRD ideation does not.
 
-| Project ID | Project Name | Pipeline | Stage | Stage Entry Date | Days In Stage | Owner | P0/P1 Open | Risk |
-| :--------- | :----------- | :------- | :---- | :--------------- | :------------ | :---- | :--------- | :--- |
-| _(none)_   | —            | —        | —     | —                | —             | —     | —          | —    |
+| Project ID   | Project Name                                           | Pipeline         | Stage | Stage Entry Date | Days In Stage | Owner                    | P0/P1 Open | Risk |
+| :----------- | :----------------------------------------------------- | :--------------- | :---- | :--------------- | :------------ | :----------------------- | :--------- | :--- |
+| MAPAPER-001  | MAPAPER — Android 3D-Landmark Wallpaper (Mapbox Std)  | Mobile (Android) | 1     | 2026-05-29       | 0             | CPO + CSO                | 0 / 0      | 🟢   |
 
-**Baseline note.** No product projects are in flight today. The first product project entering Stage 1 will populate this table; until then, this section reads honestly as empty.
+**Baseline note.** MAPAPER-001 is the first product project in flight. Stage 1 entry: 2026-05-29. Deliverables: PRD (CPO) + SRD (CSO) + SOW exhibit (CLO). See `company/project/mapaper/README.md` for full index.
 
 **When this section becomes non-empty:**
 
@@ -61,9 +61,9 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 > Operational P0/P1 defects from active product projects (per `progress.md` Layer 1) roll up here.
 
-| Project ID | P0 Open | P1 Open | Oldest Open Defect | DRI | Notes                                                  |
-| :--------- | :------ | :------ | :----------------- | :-- | :----------------------------------------------------- |
-| _(none)_   | 0       | 0       | —                  | —   | No active projects. Empty by design until §3 has rows. |
+| Project ID  | P0 Open | P1 Open | Oldest Open Defect | DRI                    | Notes                                            |
+| :---------- | :------ | :------ | :----------------- | :--------------------- | :----------------------------------------------- |
+| MAPAPER-001 | 0       | 0       | —                  | CTO Dr. Kenji Nakamura | Stage 1 — no defects tracked until Stage 6+      |
 
 **Burn-down rule (when the table has rows):** P0 defects open more than **5 business days** trigger automatic CTO + relevant VP escalation. P1 defects open more than **10 business days** trigger CTO notification. Neither rule is overridable; both are non-negotiable pipeline constraints.
 
@@ -73,9 +73,9 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 > Per-project pipeline cycle time once §3 has rows.
 
-| Project ID | Stage 1 Entry | Stage 5 Entry | Stage 10 Entry | Total Cycle (days) | Per-Stage Median | Notes                              |
-| :--------- | :------------ | :------------ | :------------- | :----------------- | :--------------- | :--------------------------------- |
-| _(none)_   | —             | —             | —              | —                  | —                | Empty by design until §3 has rows. |
+| Project ID  | Stage 1 Entry | Stage 5 Entry | Stage 10 Entry | Total Cycle (days) | Per-Stage Median | Notes                                         |
+| :---------- | :------------ | :------------ | :------------- | :----------------- | :--------------- | :-------------------------------------------- |
+| MAPAPER-001 | 2026-05-29    | —             | —              | —                  | —                | First project; will seed baseline on completion |
 
 **Calibration:** once a project completes its first full cycle, the per-stage median seeds a baseline against which subsequent projects are compared. A per-stage median > 1.5× the baseline triggers a CTO review of stage execution.
 
