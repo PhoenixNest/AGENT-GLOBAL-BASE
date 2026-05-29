@@ -5,7 +5,7 @@
 **Version:** v1
 **Author:** CSO Dr. Sarah Chen
 **Date:** 2026-05-29
-**Status:** Under Review
+**Status:** Approved (pending CEO Stage 1 gate)
 **Paired Artifact:** PRD v1 (`stage-1-requirements/PRD.md`)
 
 > **Stage 0 Source:** Security pre-screen findings are in
@@ -231,12 +231,12 @@ authentication, or server-side user data.
 
 ## 13. Telemetry Disclosure
 
-| Control          | Detail                                                                                                                      |
-| :--------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| Mapbox telemetry | Enabled by default per Mapbox SDK; discloses usage telemetry to Mapbox (Q-TEL-1)                                            |
-| Opt-out toggle   | Settings screen: "Mapbox Telemetry" toggle — default on — wires to `MapboxTelemetry.disableTelemetryCollection()` on change |
-| Privacy policy   | CLO drafts disclosure naming Mapbox as third-party data processor; Party A signs — Stage 1 deliverable                      |
-| Stage 10 gate    | Release readiness item: verify toggle behaviour and privacy policy disclosure                                               |
+| Control          | Detail                                                                                                                                                                                                                                                                                                                                                                                                 |
+| :--------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mapbox telemetry | Enabled by default per Mapbox SDK; discloses usage telemetry to Mapbox (Q-TEL-1)                                                                                                                                                                                                                                                                                                                       |
+| Opt-out toggle   | Settings screen: "Mapbox Telemetry" toggle — default on — wires to the Mapbox SDK telemetry-disable API on change. **⚠️ CTO-09:** `MapboxTelemetry.disableTelemetryCollection()` is the pre-v11 API name; Android Lead must verify the correct v11.22.0 method name against the Mapbox Maps SDK for Android CHANGELOG before Stage 3 lock. SR-015 must be updated with the confirmed method signature. |
+| Privacy policy   | CLO drafts disclosure naming Mapbox as third-party data processor; Party A signs — Stage 1 deliverable                                                                                                                                                                                                                                                                                                 |
+| Stage 10 gate    | Release readiness item: verify toggle behaviour and privacy policy disclosure                                                                                                                                                                                                                                                                                                                          |
 
 ---
 
@@ -333,9 +333,10 @@ entry points (per Mapbox's published keep rules).
 
 ### SR-009 — DataStore Scope: Non-PII Only
 
-DataStore shall store only non-PII data: landmark history IDs, wallpaper history IDs, filter
-preferences, wallpaper-target preference, onboarding state, telemetry opt-out flag, random-window
-state. No user-identifying data shall be written to DataStore.
+DataStore shall store only non-PII data: combined landmark-view and wallpaper-save history (200-entry
+combined total, FIFO-evicted — see PRD NFR-DATA-01), filter preferences, wallpaper-target preference,
+onboarding state, telemetry opt-out flag, random-window state. No user-identifying data shall be
+written to DataStore. (CIO-003: history cap is 200 combined entries, not two separate 200-entry lists.)
 
 - **Verification:** Stage 6 code review — CSO reviews DataStore schema against this list;
   Stage 7 SAST scan for PII-like field names.
@@ -389,9 +390,12 @@ at v1.0.
 
 ### SR-015 — Mapbox Telemetry Opt-Out Toggle
 
-The Settings screen shall include a "Mapbox Telemetry" toggle (default: on). The toggle shall
-call `MapboxTelemetry.disableTelemetryCollection()` when set to off. User preference shall persist
-in DataStore.
+The Settings screen shall include a "Mapbox Telemetry" toggle (default: on). The toggle shall call
+the Mapbox SDK telemetry-disable API when set to off. User preference shall persist in DataStore.
+
+> **⚠️ CTO-09 — API name verification required:** `MapboxTelemetry.disableTelemetryCollection()`
+> is the pre-v11 API name. Android Lead must verify the correct v11.22.0 method name against the
+> Mapbox Maps SDK for Android v11.22.0 CHANGELOG and update this requirement before Stage 3 lock.
 
 - **Verification:** Stage 7 — automated test toggles off, restarts app, verifies preference
   persists and SDK telemetry is disabled.

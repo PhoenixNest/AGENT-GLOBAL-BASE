@@ -70,6 +70,27 @@ The following are **not** deliverables under this SOW and are excluded unless a 
 - Content moderation, user-reporting, or trust-and-safety infrastructure
 - Any platform other than Google Play
 
+#### 2.3 Post-Delivery Warranty (CIO-004)
+
+Following the completion of Stage 10 (Release Readiness) and delivery of the Google Play submission
+package, the Company warrants that the delivered software will function materially in accordance with
+the agreed PRD and SRD for a period of **30 calendar days** from the date of the Stage 10 sign-off
+("Warranty Period").
+
+During the Warranty Period:
+
+- The Company will investigate and remediate any defect that constitutes a **P0 or P1** issue (per
+  the pipeline defect severity system) at no additional charge.
+- Remediation of P2 and P3 defects during the Warranty Period is subject to mutual agreement and
+  may be scoped as a separate engagement.
+- Defects arising from Party A's changes to the Mapbox account configuration, token rotation
+  errors, or modifications to the delivered codebase by Party A or its agents are excluded from
+  warranty coverage.
+
+This warranty does not cover: (a) Mapbox platform changes (landmark model updates, style changes,
+or API deprecations by Mapbox); (b) Android OS updates that alter app behaviour; (c) Google Play
+policy changes; or (d) features or functionality outside the PRD scope.
+
 ---
 
 ### 3. Mapbox Commercial Terms
