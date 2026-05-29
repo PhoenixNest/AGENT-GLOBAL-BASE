@@ -1,0 +1,52 @@
+# MAPAPER — Project Index
+
+| Field              | Value                                                           |
+| :----------------- | :-------------------------------------------------------------- |
+| **Project ID**     | MAPAPER-001                                                     |
+| **Project Name**   | MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)   |
+| **Package**        | `io.dev.mapaper`                                                |
+| **Client**         | Party A (Client #2)                                             |
+| **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)       |
+| **Branch**         | `company/dev/mapaper`                                           |
+| **Stage 1 Entry**  | 2026-05-29                                                      |
+| **Current Stage**  | Stage 1 — Requirements → PRD + SRD                              |
+| **Stage Owner**    | CPO Marcus Tran-Yoshida (PRD) · CSO Dr. Sarah Chen (SRD)        |
+| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`      |
+
+---
+
+## Stage Deliverables
+
+| Stage | Deliverable                        | Path                                          | Status      |
+| :---- | :--------------------------------- | :-------------------------------------------- | :---------- |
+| 0     | Research Report                    | `telescope/…/research-report.md`              | ✅ Complete |
+| 0     | Q&A Document (22 Q resolved)       | `telescope/…/qa-document.md`                  | ✅ Complete |
+| 0     | landmarks.json (350 entries, DRAFT)| `telescope/…/landmarks/landmarks.json`        | ✅ DRAFT    |
+| 1     | PRD                                | `stage-1-requirements/PRD.md`                 | 🔄 Draft    |
+| 1     | SRD                                | `stage-1-requirements/SRD.md`                 | 🔄 Draft    |
+| 1     | SOW + Mapbox Attribution Checklist | `stage-1-requirements/SOW-attribution.md`     | 🆕 Not Started |
+
+---
+
+## Agent Worktree Branches (Stage 1)
+
+| Branch                    | Agent                                | Deliverable            |
+| :------------------------ | :----------------------------------- | :--------------------- |
+| `agent/cpo/stage1-prd`    | CPO Marcus Tran-Yoshida              | PRD                    |
+| `agent/cso/stage1-srd`    | CSO Dr. Sarah Chen                   | SRD                    |
+| `agent/clo/stage1-sow`    | CLO Dr. Victoria Svensson-Park       | SOW + Attribution      |
+
+---
+
+## Key References
+
+- **Stage 0 package:** `telescope/2026-05-28-mapaper-requirements-investigation/README.md`
+- **Pipeline rules:** `company/pipeline/mobile-development/pipeline.md`
+- **PRD template:** `company/pipeline/mobile-development/templates/stage-1-requirements/PRD.md`
+- **SRD template:** `company/pipeline/mobile-development/templates/stage-1-requirements/SRD.md`
+- **Personnel roster:** `company/library/overview/personnel.md`
+
+---
+
+**Maintained By:** CTO Dr. Kenji Nakamura · CPO Marcus Tran-Yoshida
+**Authority:** `AGENTS.md` § 4.4 · `company/pipeline/mobile-development/pipeline.md`
