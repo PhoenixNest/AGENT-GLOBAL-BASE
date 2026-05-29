@@ -130,7 +130,7 @@ Not applicable — Android-only project (Party A confirmed, Q-MIN-1).
 **Decision: Not required at v1.0.**
 
 MAPAPER makes no custom network API calls. All network traffic is managed internally by the Mapbox
-Maps SDK for Android (`v11.22.0`), which manages its own TLS connections to Mapbox tile servers.
+Maps SDK for Android (`v11.24.3`), which manages its own TLS connections to Mapbox tile servers.
 Implementing application-level certificate pinning over an SDK-managed connection layer would be
 architecturally incorrect (the app does not own the SSL socket) and provides no meaningful security
 benefit beyond the existing HTTPS enforcement.
@@ -175,7 +175,7 @@ documented).
 
 | Requirement             | Detail                                                                                                                           |
 | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| Third-party SDK vetting | Mapbox Maps SDK `v11.22.0` — CIO vendor pre-screen complete at Stage 0 (Finding 8c); pinned with `strictly` constraint in Gradle |
+| Third-party SDK vetting | Mapbox Maps SDK `v11.24.3` — CIO vendor pre-screen complete at Stage 0 (Finding 8c); pinned with `strictly` constraint in Gradle |
 | Dependency scanning     | Gradle dependency-check plugin + Dependabot integrated in CI at Stage 5; fail on critical/high CVE                               |
 | SBOM                    | CycloneDX format generated per release build at Stage 10; gates release readiness checklist item                                 |
 | SBOM gate               | Automated build fail on critical/high CVE; weekly manual medium/low review by Security Engineer Li Wei Chen                      |
@@ -234,7 +234,7 @@ authentication, or server-side user data.
 | Control          | Detail                                                                                                                                                                                                                                                                                                                                                                                                 |
 | :--------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Mapbox telemetry | Enabled by default per Mapbox SDK; discloses usage telemetry to Mapbox (Q-TEL-1)                                                                                                                                                                                                                                                                                                                       |
-| Opt-out toggle   | Settings screen: "Mapbox Telemetry" toggle — default on — wires to the Mapbox SDK telemetry-disable API on change. **⚠️ CTO-09:** `MapboxTelemetry.disableTelemetryCollection()` is the pre-v11 API name; Android Lead must verify the correct v11.22.0 method name against the Mapbox Maps SDK for Android CHANGELOG before Stage 3 lock. SR-015 must be updated with the confirmed method signature. |
+| Opt-out toggle   | Settings screen: "Mapbox Telemetry" toggle — default on — wires to the Mapbox SDK telemetry-disable API on change. **⚠️ CTO-09:** `MapboxTelemetry.disableTelemetryCollection()` is the pre-v11 API name; Android Lead must verify the correct v11.24.3 method name against the Mapbox Maps SDK for Android CHANGELOG before Stage 3 lock. SR-015 must be updated with the confirmed method signature. |
 | Privacy policy   | CLO drafts disclosure naming Mapbox as third-party data processor; Party A signs — Stage 1 deliverable                                                                                                                                                                                                                                                                                                 |
 | Stage 10 gate    | Release readiness item: verify toggle behaviour and privacy policy disclosure                                                                                                                                                                                                                                                                                                                          |
 
@@ -394,8 +394,8 @@ The Settings screen shall include a "Mapbox Telemetry" toggle (default: on). The
 the Mapbox SDK telemetry-disable API when set to off. User preference shall persist in DataStore.
 
 > **⚠️ CTO-09 — API name verification required:** `MapboxTelemetry.disableTelemetryCollection()`
-> is the pre-v11 API name. Android Lead must verify the correct v11.22.0 method name against the
-> Mapbox Maps SDK for Android v11.22.0 CHANGELOG and update this requirement before Stage 3 lock.
+> is the pre-v11 API name. Android Lead must verify the correct v11.24.3 method name against the
+> Mapbox Maps SDK for Android v11.24.3 CHANGELOG and update this requirement before Stage 3 lock.
 
 - **Verification:** Stage 7 — automated test toggles off, restarts app, verifies preference
   persists and SDK telemetry is disabled.

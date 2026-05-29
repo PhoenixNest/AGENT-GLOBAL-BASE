@@ -1,7 +1,7 @@
 # MAPAPER — Requirements Investigation (Index)
 
 > **Investigation ID:** `2026-05-28-mapaper-requirements-investigation`
-> **Project:** MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard) · Party A (Client #2) · package `io.dev.mapaper`
+> **Project:** MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard) · Party A (Client #1) · package `io.dev.mapaper`
 > **Owner:** Dr. Elias Vance (CC-00 Laboratory Director)
 > **Pipeline stage:** Stage 0 (Problem Validation) → Stage 1 hand-off
 > **Authority:** `AGENTS.md` § 6 (CC-00 Lab) · `telescope/README.md`

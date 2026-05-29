@@ -7,7 +7,7 @@
 | Field                | Value                                                                                                                                                                                                                                                                                                                         |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Investigation ID** | `2026-05-28-mapaper-requirements-investigation`                                                                                                                                                                                                                                                                               |
-| **Project Name**     | MAPAPER (Party A — Client #2)                                                                                                                                                                                                                                                                                                 |
+| **Project Name**     | MAPAPER (Party A — Client #1)                                                                                                                                                                                                                                                                                                 |
 | **Package Name**     | `io.dev.mapaper`                                                                                                                                                                                                                                                                                                              |
 | **Branch**           | `company/dev/mapaper`                                                                                                                                                                                                                                                                                                         |
 | **Date Started**     | 2026-05-28                                                                                                                                                                                                                                                                                                                    |
@@ -449,22 +449,28 @@ Phone wallpapers are not always portrait — modern Android wallpapers often ren
 
 The R6 brief specifies project name **`MAPAPER`** and package name **`io.dev.mapaper`**. Recommended Stage 1 pinning (subject to Stage 3 ADR confirmation):
 
-| Setting                     | Recommended Value                          | Rationale                                                      |
-| --------------------------- | ------------------------------------------ | -------------------------------------------------------------- |
-| `applicationId`             | `io.dev.mapaper`                           | Per Party A specification                                      |
-| `namespace`                 | `io.dev.mapaper`                           | Match `applicationId`                                          |
-| Project / Studio name       | `MAPAPER`                                  | Per Party A specification                                      |
-| `compileSdk`                | 35 (Android 15)                            | Latest stable; required by latest AndroidX libraries           |
-| `targetSdk`                 | 35                                         | Google Play 12-month target-SDK rule                           |
-| `minSdk`                    | **33 (Android 13)** _strongly recommended_ | Enables AGSL primary path; >65% device coverage as of mid-2026 |
-| Kotlin                      | 2.0.x with K2 compiler                     | Required by current Compose Compiler plugin                    |
-| Compose BOM                 | Latest stable                              | Single coordinated upgrade unit                                |
-| AGP                         | 8.7+                                       | Pairs with Kotlin 2.0 + JDK 17                                 |
-| Gradle wrapper              | 8.10+                                      | Pairs with AGP 8.7+                                            |
-| JDK toolchain               | 17                                         | AGP 8.7 baseline                                               |
-| Mapbox Maps SDK for Android | `com.mapbox.maps:android:11.22.0`          | Latest GA release (2026-04-16)                                 |
-| Mapbox Compose extension    | `com.mapbox.maps:android-compose:11.22.0`  | Required for `MapboxMap`/`MapboxStandardStyle` composables     |
-| Hilt                        | Latest stable                              | DI per `kofi-asante-mensah` android-implementation skill       |
+> **⚠️ Version Amendment (2026-05-30):** Mapbox Maps SDK for Android v11.22.0 was the latest GA
+> release on the research date (2026-04-16). v11.24.3 is now the current GA release per the official
+> Mapbox documentation. The Mapbox SDK rows in the table below have been updated to v11.24.3.
+> References to v11.22.0 elsewhere in this report (Executive Summary, Finding 1, session log) are
+> accurate research-date facts and are preserved as-is.
+
+| Setting                     | Recommended Value                          | Rationale                                                                     |
+| --------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| `applicationId`             | `io.dev.mapaper`                           | Per Party A specification                                                     |
+| `namespace`                 | `io.dev.mapaper`                           | Match `applicationId`                                                         |
+| Project / Studio name       | `MAPAPER`                                  | Per Party A specification                                                     |
+| `compileSdk`                | 35 (Android 15)                            | Latest stable; required by latest AndroidX libraries                          |
+| `targetSdk`                 | 35                                         | Google Play 12-month target-SDK rule                                          |
+| `minSdk`                    | **33 (Android 13)** _strongly recommended_ | Enables AGSL primary path; >65% device coverage as of mid-2026                |
+| Kotlin                      | 2.0.x with K2 compiler                     | Required by current Compose Compiler plugin                                   |
+| Compose BOM                 | Latest stable                              | Single coordinated upgrade unit                                               |
+| AGP                         | 8.7+                                       | Pairs with Kotlin 2.0 + JDK 17                                                |
+| Gradle wrapper              | 8.10+                                      | Pairs with AGP 8.7+                                                           |
+| JDK toolchain               | 17                                         | AGP 8.7 baseline                                                              |
+| Mapbox Maps SDK for Android | `com.mapbox.maps:android:11.24.3`          | Latest GA release (updated 2026-05-30; v11.22.0 was current at research date) |
+| Mapbox Compose extension    | `com.mapbox.maps:android-compose:11.24.3`  | Required for `MapboxMap`/`MapboxStandardStyle` composables                    |
+| Hilt                        | Latest stable                              | DI per `kofi-asante-mensah` android-implementation skill                      |
 
 The exact pinned versions are a Stage 3 (TSD/ADR) decision and require the CTO's and CIO's technical-selection deliverables.
 
@@ -507,7 +513,7 @@ The OWASP MASVS pre-screen is **provisionally green** — MAPAPER as briefed has
 | Concern                                                             | Pre-Stage-3 Reading                                                                                                                     |
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Mapbox vs. alternatives (Google Maps, MapLibre, ArcGIS, Apple Maps) | Brief is unambiguous — Mapbox Standard is a hard requirement. Alternative-evaluation is **not** in Stage 0 scope per Party A's R1.      |
-| Mapbox v11 line stability                                           | v11.0.0 was the v11 GA in 2024; v11.22.0 (current) reflects 22 minor versions of incremental refinement — stability posture is healthy. |
+| Mapbox v11 line stability                                           | v11.0.0 was the v11 GA in 2024; v11.24.3 (current) reflects 24 minor versions of incremental refinement — stability posture is healthy. |
 | Mapbox lock-in risk                                                 | High by design — every Stage-3 ADR will hard-couple to Mapbox. Stage 3 must explicitly accept this lock-in (CIO authors the rationale). |
 | Mapbox roadmap risk                                                 | Mapbox publishes monthly cadence and a public CHANGELOG; CIO recommends quarterly version-evaluation as part of Stage 11 Live Ops.      |
 
@@ -584,7 +590,7 @@ The R4 "real-time filter rendering" requirement is where the Android-version bas
 2. **Token leakage.** The Mapbox Access Token, even with URL restrictions, can be extracted from a decompiled APK. Mitigation: Mapbox supports temporary scoped tokens; CSO Stage 1 SRD will require server-side token issuance if Party A wants stronger protection. Stage 0 reading: acceptable for an MVP without auth.
 3. **AGSL device variance.** AGSL is well-supported on Android 13+ but a small minority of devices (low-end Mediatek, some early Android-13 OEM skins) have flaky `RenderEffect` chain behaviour. Mitigation: Stage 7 device-farm testing on the lower decile of supported devices.
 4. **Wallpaper aspect-ratio mismatch.** Modern Android home-screen wallpapers may render at unexpected aspect ratios (parallax, foldables, lock-screen vs. always-on). Mitigation: capture at `getDesiredMinimumWidth/Height()` and respect those values.
-5. **Mapbox v11 line drift.** v11 has been GA since 2024; v12 is plausibly on the horizon. Mitigation: pin v11.22.0 with `strictly` constraint and CIO-led re-evaluation at Stage 11.
+5. **Mapbox v11 line drift.** v11 has been GA since 2024; v12 is plausibly on the horizon. Mitigation: pin v11.24.3 with `strictly` constraint and CIO-led re-evaluation at Stage 11.
 6. **Estimated landmark counts in this report.** The country-grouped table in Finding 2 is an upper-bound estimate; **it must not be presented to Party A as authoritative until the Stage 1 spike replaces it**.
 
 ---

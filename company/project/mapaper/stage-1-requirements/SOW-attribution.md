@@ -20,12 +20,12 @@
 | :-------------------------- | :------------------------------------------------------------------------ |
 | **Project Name**            | MAPAPER                                                                   |
 | **Application Package**     | `io.dev.mapaper`                                                          |
-| **Client**                  | Party A (Client #2) — identity held in Party A's secure channel           |
+| **Client**                  | Party A (Client #1) — identity held in Party A's secure channel           |
 | **Contracted Developer**    | PhoenixNest (the Company) — owner of this workspace                       |
 | **Platform**                | Android only (`minSdk = 33` · `targetSdk = 35`) — iOS excluded by Party A |
 | **App Category**            | Personalization / Wallpaper                                               |
 | **Monetization at v1.0**    | Free — no in-app purchases, no advertising, no subscriptions              |
-| **Primary Third-Party SDK** | Mapbox Maps SDK for Android v11.22.0 (Party A's account and token)        |
+| **Primary Third-Party SDK** | Mapbox Maps SDK for Android v11.24.3 (Party A's account and token)        |
 | **Effective Date**          | 2026-05-29                                                                |
 
 This SOW governs the engagement between Party A and the Company for the design, development, testing, and delivery of the MAPAPER Android application through the Company's thirteen-stage mobile development pipeline (Stages 0–11). Stage 0 (Problem Validation) is complete as of 2026-05-28. This SOW covers Stages 1–10 (Requirements through Release Readiness).

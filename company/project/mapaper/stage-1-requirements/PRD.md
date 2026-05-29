@@ -165,8 +165,8 @@ _Tablets (screen width > 600dp): out of scope at v1.0 — see §11. (CTO-02)_
 | **Gradle Wrapper**           | 8.10+                                           |
 | **JDK Toolchain**            | 17 (AGP 8.7 baseline)                           |
 | **Compose BOM**              | Latest stable (single coordinated upgrade unit) |
-| **Mapbox Maps SDK**          | `com.mapbox.maps:android:11.22.0`               |
-| **Mapbox Compose Extension** | `com.mapbox.maps:android-compose:11.22.0`       |
+| **Mapbox Maps SDK**          | `com.mapbox.maps:android:11.24.3`               |
+| **Mapbox Compose Extension** | `com.mapbox.maps:android-compose:11.24.3`       |
 | **Hilt**                     | Latest stable                                   |
 
 _Exact version pins are CTO + CIO authority at Stage 3 TSD/ADR. Values above are Stage 1 baselines from Stage 0 Finding 7. (CTO-07 / CIO-001)_
@@ -355,8 +355,8 @@ If Party A funds analytics at v1.1+, the following events are the priority instr
 
 | Dependency                                     | Source                   | Status                                                                                                                           |
 | :--------------------------------------------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| Mapbox Maps SDK for Android `v11.22.0`         | Mapbox (Party A account) | ✅ Available                                                                                                                     |
-| Mapbox Compose extension `v11.22.0`            | Mapbox (Party A account) | ✅ Available                                                                                                                     |
+| Mapbox Maps SDK for Android `v11.24.3`         | Mapbox (Party A account) | ✅ Available                                                                                                                     |
+| Mapbox Compose extension `v11.24.3`            | Mapbox (Party A account) | ✅ Available                                                                                                                     |
 | Party A dev Mapbox Access Token                | Party A (out-of-band)    | ✅ Provided (rotate per Q-LM-1 note)                                                                                             |
 | `landmarks.json` DRAFT (350 entries)           | Stage 0 deliverable      | ✅ DRAFT — promote post spikes                                                                                                   |
 | Spike Q-LM-1 (mapboxIconId population)         | Android Lead             | 🟢 Ready to Start                                                                                                                |

@@ -7,7 +7,7 @@
 | Field                | Value                                                                                          |
 | -------------------- | ---------------------------------------------------------------------------------------------- |
 | **Investigation ID** | `2026-05-28-mapaper-requirements-investigation`                                                |
-| **Project Name**     | MAPAPER (Party A — Client #2)                                                                  |
+| **Project Name**     | MAPAPER (Party A — Client #1)                                                                  |
 | **Requirement**      | R5 — Single-Activity, immersive flat-minimalist UI/UX                                          |
 | **Date Authored**    | 2026-05-29                                                                                     |
 | **Author**           | CDO (Yuki Tanaka-Chen) · multi-agent design panel                                              |

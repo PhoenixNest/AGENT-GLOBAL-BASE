@@ -5,7 +5,7 @@
 | **Project ID**     | MAPAPER-001                                                         |
 | **Project Name**   | MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)       |
 | **Package**        | `io.dev.mapaper`                                                    |
-| **Client**         | Party A (Client #2)                                                 |
+| **Client**         | Party A (Client #1)                                                 |
 | **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)           |
 | **Branch**         | `company/dev/mapaper`                                               |
 | **Stage 1 Entry**  | 2026-05-29                                                          |
@@ -17,16 +17,16 @@
 
 ## Stage Deliverables
 
-| Stage | Deliverable                         | Path                                      | Status                                      |
-| :---- | :---------------------------------- | :---------------------------------------- | :------------------------------------------ |
-| 0     | Research Report                     | `telescope/…/research-report.md`          | ✅ Complete                                 |
-| 0     | Q&A Document (22 Q resolved)        | `telescope/…/qa-document.md`              | ✅ Complete                                 |
-| 0     | landmarks.json (350 entries, DRAFT) | `telescope/…/landmarks/landmarks.json`    | ✅ DRAFT (spikes pending)                   |
-| 1     | PRD v1                              | `stage-1-requirements/PRD.md`             | ✅ Approved — pending CEO Stage 1 gate      |
-| 1     | SRD v1                              | `stage-1-requirements/SRD.md`             | ✅ Approved — pending CEO Stage 1 gate      |
-| 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md` | ✅ Under Review — pending Party A + CEO sig |
-| 1     | CTO Stage 1 Review                  | `stage-1-requirements/REVIEW-CTO.md`      | ✅ APPROVED WITH REVISIONS — applied        |
-| 1     | CIO Stage 1 Review                  | `stage-1-requirements/REVIEW-CIO.md`      | ✅ APPROVED WITH REVISIONS — applied        |
+| Stage | Deliverable                         | Path                                         | Status                                      |
+| :---- | :---------------------------------- | :------------------------------------------- | :------------------------------------------ |
+| 0     | Research Report                     | `telescope/…/research-report.md`             | ✅ Complete                                 |
+| 0     | Q&A Document (22 Q resolved)        | `telescope/…/qa-document.md`                 | ✅ Complete                                 |
+| 0     | landmarks.json (350 entries, DRAFT) | `telescope/…/landmarks/landmarks.json`       | ✅ DRAFT (spikes pending)                   |
+| 1     | PRD v1                              | `stage-1-requirements/PRD.md`                | ✅ Approved — pending CEO Stage 1 gate      |
+| 1     | SRD v1                              | `stage-1-requirements/SRD.md`                | ✅ Approved — pending CEO Stage 1 gate      |
+| 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md`    | ✅ Under Review — pending Party A + CEO sig |
+| 1     | CTO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CTO.md` | ✅ APPROVED WITH REVISIONS — applied        |
+| 1     | CIO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CIO.md` | ✅ APPROVED WITH REVISIONS — applied        |
 
 ---
 
