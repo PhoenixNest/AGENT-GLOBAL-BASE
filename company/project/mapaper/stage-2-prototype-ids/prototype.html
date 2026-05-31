@@ -1,1169 +1,1895 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAPAPER — Stage 2 Web Prototype</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAPAPER — Stage 2 Web Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: #111111;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background: #111111;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
 
-    /* ── Phone shell ── */
-    .phone-frame {
-      width: 390px;
-      height: 844px;
-      background: #0A0A0C;
-      border-radius: 40px;
-      overflow: hidden;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,0.08),
-        0 20px 60px rgba(0,0,0,0.8),
-        0 40px 100px rgba(0,0,0,0.4);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
+      /* ── Phone shell ── */
+      .phone-frame {
+        width: 390px;
+        height: 844px;
+        background: #0a0a0c;
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          0 20px 60px rgba(0, 0, 0, 0.8),
+          0 40px 100px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
 
-    .proto-bar {
-      height: 32px;
-      background: #141416;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: #636366;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
+      .proto-bar {
+        height: 32px;
+        background: #141416;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: #636366;
+        letter-spacing: 0.5px;
+        flex-shrink: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
 
-    .phone-content {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-    }
+      .phone-content {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
 
-    /* ── Screen base ── */
-    .screen, #main-app {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
+      /* ── Screen base ── */
+      .screen,
+      #main-app {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
 
-    .screen.active, #main-app.active {
-      opacity: 1;
-      pointer-events: all;
-    }
+      .screen.active,
+      #main-app.active {
+        opacity: 1;
+        pointer-events: all;
+      }
 
-    /* ── Progress dots ── */
-    .progress-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 0;
-    }
+      /* ── Progress dots ── */
+      .progress-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 0;
+      }
 
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.18);
-      transition: all 0.3s ease;
-    }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.18);
+        transition: all 0.3s ease;
+      }
 
-    .dot.active {
-      width: 20px;
-      border-radius: 4px;
-      background: #FF6B35;
-    }
+      .dot.active {
+        width: 20px;
+        border-radius: 4px;
+        background: #ff6b35;
+      }
 
-    /* ── Shared buttons ── */
-    .btn-primary {
-      width: 100%;
-      padding: 16px;
-      background: #FF6B35;
-      color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      border: none;
-      border-radius: 28px;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-      flex-shrink: 0;
-    }
-    .btn-primary:hover:not(:disabled) { opacity: 0.9; }
-    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
-    .btn-primary:disabled { opacity: 0.35; cursor: default; }
+      /* ── Shared buttons ── */
+      .btn-primary {
+        width: 100%;
+        padding: 16px;
+        background: #ff6b35;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 28px;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.1s;
+        flex-shrink: 0;
+      }
+      .btn-primary:hover:not(:disabled) {
+        opacity: 0.9;
+      }
+      .btn-primary:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      .btn-primary:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
 
-    .btn-back {
-      background: none; border: none;
-      color: #AEAEB2; font-family: 'Inter', sans-serif;
-      font-size: 14px; cursor: pointer; padding: 4px 0;
-    }
-    .btn-back:hover { color: #F2F2F7; }
+      .btn-back {
+        background: none;
+        border: none;
+        color: #aeaeb2;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 4px 0;
+      }
+      .btn-back:hover {
+        color: #f2f2f7;
+      }
 
-    /* ═══════════════════════════════════════════
+      /* ═══════════════════════════════════════════
        SCREEN 1 — Developer Token Input
     ═══════════════════════════════════════════ */
-    #s1 { background: #0A0A0C; }
+      #s1 {
+        background: #0a0a0c;
+      }
 
-    .s1-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 28px;
-    }
+      .s1-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 28px;
+      }
 
-    .s1-logo {
-      font-size: 38px;
-      font-weight: 800;
-      color: #FF6B35;
-      letter-spacing: 5px;
-      text-align: center;
-      margin-bottom: 6px;
-    }
+      .s1-logo {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ff6b35;
+        letter-spacing: 5px;
+        text-align: center;
+        margin-bottom: 6px;
+      }
 
-    .s1-tagline {
-      font-size: 11px;
-      color: #636366;
-      text-align: center;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 52px;
-    }
+      .s1-tagline {
+        font-size: 11px;
+        color: #636366;
+        text-align: center;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 52px;
+      }
 
-    .s1-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #636366;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
+      .s1-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #636366;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
 
-    .s1-input {
-      width: 100%;
-      background: #141416;
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: 'Inter', monospace;
-      font-size: 13px;
-      color: #F2F2F7;
-      outline: none;
-      transition: border-color 0.2s ease;
-      margin-bottom: 6px;
-    }
-    .s1-input:focus { border-color: rgba(255,107,53,0.5); }
-    .s1-input::placeholder { color: #636366; }
+      .s1-input {
+        width: 100%;
+        background: #141416;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-family: "Inter", monospace;
+        font-size: 13px;
+        color: #f2f2f7;
+        outline: none;
+        transition: border-color 0.2s ease;
+        margin-bottom: 6px;
+      }
+      .s1-input:focus {
+        border-color: rgba(255, 107, 53, 0.5);
+      }
+      .s1-input::placeholder {
+        color: #636366;
+      }
 
-    .s1-footnote {
-      font-size: 11px;
-      color: #636366;
-      text-align: center;
-      line-height: 1.6;
-      margin: 12px 0 0;
-    }
+      .s1-footnote {
+        font-size: 11px;
+        color: #636366;
+        text-align: center;
+        line-height: 1.6;
+        margin: 12px 0 0;
+      }
 
-    .s1-footnote strong { color: #AEAEB2; }
+      .s1-footnote strong {
+        color: #aeaeb2;
+      }
 
-    .s1-footer { padding: 0 28px 32px; }
+      .s1-footer {
+        padding: 0 28px 32px;
+      }
 
-    /* ═══════════════════════════════════════════
+      /* ═══════════════════════════════════════════
        SCREEN 2 — Welcome
     ═══════════════════════════════════════════ */
-    #s2 { position: relative; }
+      #s2 {
+        position: relative;
+      }
 
-    .s2-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse at 50% 80%, #1a0f00 0%, #0a0a0c 60%),
-        linear-gradient(180deg, #0a0a0c 0%, #1c0e00 100%);
-    }
+      .s2-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 50% 80%, #1a0f00 0%, #0a0a0c 60%),
+          linear-gradient(180deg, #0a0a0c 0%, #1c0e00 100%);
+      }
 
-    .s2-grid {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
+      .s2-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
 
-    .s2-content {
-      position: relative; z-index: 1;
-      display: flex; flex-direction: column; height: 100%;
-      padding: 16px 28px 40px;
-    }
+      .s2-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 16px 28px 40px;
+      }
 
-    .s2-nav { display: flex; justify-content: space-between; align-items: center; }
+      .s2-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
 
-    .s2-middle {
-      flex: 1;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-    }
+      .s2-middle {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
 
-    .s2-icon {
-      width: 72px; height: 72px;
-      background: rgba(255,107,53,0.12);
-      border-radius: 22px;
-      border: 1px solid rgba(255,107,53,0.25);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 32px;
-      margin-bottom: 28px;
-      box-shadow: 0 0 40px rgba(255,107,53,0.18);
-    }
+      .s2-icon {
+        width: 72px;
+        height: 72px;
+        background: rgba(255, 107, 53, 0.12);
+        border-radius: 22px;
+        border: 1px solid rgba(255, 107, 53, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 28px;
+        box-shadow: 0 0 40px rgba(255, 107, 53, 0.18);
+      }
 
-    .s2-headline {
-      font-size: 48px; font-weight: 800;
-      color: #FF6B35; letter-spacing: 5px;
-      text-align: center; margin-bottom: 14px;
-    }
+      .s2-headline {
+        font-size: 48px;
+        font-weight: 800;
+        color: #ff6b35;
+        letter-spacing: 5px;
+        text-align: center;
+        margin-bottom: 14px;
+      }
 
-    .s2-sub {
-      font-size: 18px; color: #AEAEB2;
-      text-align: center; letter-spacing: 0.5px;
-    }
+      .s2-sub {
+        font-size: 18px;
+        color: #aeaeb2;
+        text-align: center;
+        letter-spacing: 0.5px;
+      }
 
-    .shimmer-row { display: flex; gap: 7px; margin-top: 36px; }
+      .shimmer-row {
+        display: flex;
+        gap: 7px;
+        margin-top: 36px;
+      }
 
-    .shimmer-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: rgba(255,107,53,0.4);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    .shimmer-dot:nth-child(2) { animation-delay: 0.25s; }
-    .shimmer-dot:nth-child(3) { animation-delay: 0.5s; }
-    .shimmer-dot:nth-child(4) { animation-delay: 0.75s; }
-    .shimmer-dot:nth-child(5) { animation-delay: 1.0s; }
+      .shimmer-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(255, 107, 53, 0.4);
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .shimmer-dot:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      .shimmer-dot:nth-child(3) {
+        animation-delay: 0.5s;
+      }
+      .shimmer-dot:nth-child(4) {
+        animation-delay: 0.75s;
+      }
+      .shimmer-dot:nth-child(5) {
+        animation-delay: 1s;
+      }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 0.15; transform: scale(1); }
-      50%       { opacity: 1;    transform: scale(1.6); }
-    }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.15;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.6);
+        }
+      }
 
-    /* ═══════════════════════════════════════════
+      /* ═══════════════════════════════════════════
        SCREEN 3 — Permissions
     ═══════════════════════════════════════════ */
-    #s3 { background: #0A0A0C; }
+      #s3 {
+        background: #0a0a0c;
+      }
 
-    .s3-body {
-      display: flex; flex-direction: column; height: 100%;
-      padding: 16px 24px 32px;
-    }
+      .s3-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 16px 24px 32px;
+      }
 
-    .s3-nav { display: flex; align-items: center; margin-bottom: 4px; }
-    .s3-nav-spacer { flex: 1; }
+      .s3-nav {
+        display: flex;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .s3-nav-spacer {
+        flex: 1;
+      }
 
-    .s3-title {
-      font-size: 24px; font-weight: 700; color: #F2F2F7;
-      text-align: center; line-height: 1.3;
-      margin: 20px 0 6px;
-    }
+      .s3-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #f2f2f7;
+        text-align: center;
+        line-height: 1.3;
+        margin: 20px 0 6px;
+      }
 
-    .s3-hint {
-      font-size: 11px; color: #636366;
-      text-align: center; margin-bottom: 28px;
-    }
+      .s3-hint {
+        font-size: 11px;
+        color: #636366;
+        text-align: center;
+        margin-bottom: 28px;
+      }
 
-    .perm-card {
-      background: #141416;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 10px;
-      display: flex; align-items: center; gap: 14px;
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .perm-card.granted {
-      border-color: rgba(255,107,53,0.35);
-      background: rgba(255,107,53,0.04);
-    }
+      .perm-card {
+        background: #141416;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        padding: 18px 16px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition:
+          border-color 0.3s,
+          background 0.3s;
+      }
+      .perm-card.granted {
+        border-color: rgba(255, 107, 53, 0.35);
+        background: rgba(255, 107, 53, 0.04);
+      }
 
-    .perm-icon { font-size: 28px; flex-shrink: 0; }
-    .perm-info { flex: 1; }
-    .perm-name { font-size: 15px; font-weight: 600; color: #F2F2F7; margin-bottom: 3px; }
-    .perm-desc { font-size: 12px; color: #AEAEB2; line-height: 1.4; }
+      .perm-icon {
+        font-size: 28px;
+        flex-shrink: 0;
+      }
+      .perm-info {
+        flex: 1;
+      }
+      .perm-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #f2f2f7;
+        margin-bottom: 3px;
+      }
+      .perm-desc {
+        font-size: 12px;
+        color: #aeaeb2;
+        line-height: 1.4;
+      }
 
-    .perm-btn {
-      background: none;
-      border: 1px solid rgba(255,107,53,0.45);
-      color: #FF6B35;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px; font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.2s;
-    }
-    .perm-btn:hover { background: rgba(255,107,53,0.08); }
-    .perm-btn.granted {
-      border-color: #FF6B35;
-      background: rgba(255,107,53,0.12);
-    }
-    .perm-btn:disabled { cursor: default; }
+      .perm-btn {
+        background: none;
+        border: 1px solid rgba(255, 107, 53, 0.45);
+        color: #ff6b35;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .perm-btn:hover {
+        background: rgba(255, 107, 53, 0.08);
+      }
+      .perm-btn.granted {
+        border-color: #ff6b35;
+        background: rgba(255, 107, 53, 0.12);
+      }
+      .perm-btn:disabled {
+        cursor: default;
+      }
 
-    .s3-spacer { flex: 1; }
+      .s3-spacer {
+        flex: 1;
+      }
 
-    .btn-skip {
-      background: none; border: none;
-      color: #636366; font-family: 'Inter', sans-serif;
-      font-size: 13px; cursor: pointer; text-align: center;
-      padding: 12px; text-decoration: underline; margin-top: 8px;
-    }
-    .btn-skip:hover { color: #AEAEB2; }
+      .btn-skip {
+        background: none;
+        border: none;
+        color: #636366;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        cursor: pointer;
+        text-align: center;
+        padding: 12px;
+        text-decoration: underline;
+        margin-top: 8px;
+      }
+      .btn-skip:hover {
+        color: #aeaeb2;
+      }
 
-    /* ═══════════════════════════════════════════
+      /* ═══════════════════════════════════════════
        SCREEN 4 — Pick a Hero
     ═══════════════════════════════════════════ */
-    #s4 { background: #0A0A0C; }
+      #s4 {
+        background: #0a0a0c;
+      }
 
-    .s4-body {
-      display: flex; flex-direction: column; height: 100%;
-      padding: 16px 18px 28px;
-    }
+      .s4-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 16px 18px 28px;
+      }
 
-    .s4-nav { display: flex; align-items: center; margin-bottom: 4px; }
+      .s4-nav {
+        display: flex;
+        align-items: center;
+        margin-bottom: 4px;
+      }
 
-    .s4-title {
-      font-size: 22px; font-weight: 700; color: #F2F2F7;
-      text-align: center; margin: 16px 0 4px;
-    }
-    .s4-subtitle { font-size: 13px; color: #AEAEB2; text-align: center; margin-bottom: 16px; }
+      .s4-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #f2f2f7;
+        text-align: center;
+        margin: 16px 0 4px;
+      }
+      .s4-subtitle {
+        font-size: 13px;
+        color: #aeaeb2;
+        text-align: center;
+        margin-bottom: 16px;
+      }
 
-    .landmark-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      flex: 1;
-    }
+      .landmark-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        flex: 1;
+      }
 
-    .lm-tile {
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      border: 2px solid transparent;
-      transition: border-color 0.2s, transform 0.2s;
-      aspect-ratio: 1;
-    }
-    .lm-tile:hover { transform: scale(1.02); }
-    .lm-tile.selected { border-color: #FF6B35; transform: scale(1.04); }
+      .lm-tile {
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        border: 2px solid transparent;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        aspect-ratio: 1;
+      }
+      .lm-tile:hover {
+        transform: scale(1.02);
+      }
+      .lm-tile.selected {
+        border-color: #ff6b35;
+        transform: scale(1.04);
+      }
 
-    .lm-bg { position: absolute; inset: 0; }
-    .lm-fade {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.82) 100%);
-    }
-    .lm-star { position: absolute; top: 6px; right: 7px; font-size: 10px; }
-    .lm-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 7px 8px; }
-    .lm-name { font-size: 10px; font-weight: 700; color: #F2F2F7; line-height: 1.2; }
-    .lm-city { font-size: 9px; color: #AEAEB2; margin-top: 1px; }
+      .lm-bg {
+        position: absolute;
+        inset: 0;
+      }
+      .lm-fade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 35%,
+          rgba(0, 0, 0, 0.82) 100%
+        );
+      }
+      .lm-star {
+        position: absolute;
+        top: 6px;
+        right: 7px;
+        font-size: 10px;
+      }
+      .lm-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 7px 8px;
+      }
+      .lm-name {
+        font-size: 10px;
+        font-weight: 700;
+        color: #f2f2f7;
+        line-height: 1.2;
+      }
+      .lm-city {
+        font-size: 9px;
+        color: #aeaeb2;
+        margin-top: 1px;
+      }
 
-    /* ═══════════════════════════════════════════
+      /* ═══════════════════════════════════════════
        MAIN APP
     ═══════════════════════════════════════════ */
-    #main-app { position: absolute; inset: 0; }
+      #main-app {
+        position: absolute;
+        inset: 0;
+      }
 
-    .map-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse at 28% 62%, rgba(30,18,0,0.65) 0%, transparent 48%),
-        radial-gradient(ellipse at 72% 38%, rgba(0,22,44,0.45) 0%, transparent 48%),
-        linear-gradient(180deg, #0d1117 0%, #0a0e1a 42%, #0e0a00 100%);
-      overflow: hidden;
-      cursor: pointer;
-      transition: filter 0.4s ease;
-    }
+      .map-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 28% 62%,
+            rgba(30, 18, 0, 0.65) 0%,
+            transparent 48%
+          ),
+          radial-gradient(
+            ellipse at 72% 38%,
+            rgba(0, 22, 44, 0.45) 0%,
+            transparent 48%
+          ),
+          linear-gradient(180deg, #0d1117 0%, #0a0e1a 42%, #0e0a00 100%);
+        overflow: hidden;
+        cursor: pointer;
+        transition: filter 0.4s ease;
+      }
 
-    .map-grid {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        repeating-linear-gradient(16deg,  rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 64px),
-        repeating-linear-gradient(106deg, rgba(255,255,255,0.016) 0px, rgba(255,255,255,0.016) 1px, transparent 1px, transparent 80px);
-    }
+      .map-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          repeating-linear-gradient(
+            16deg,
+            rgba(255, 255, 255, 0.022) 0px,
+            rgba(255, 255, 255, 0.022) 1px,
+            transparent 1px,
+            transparent 64px
+          ),
+          repeating-linear-gradient(
+            106deg,
+            rgba(255, 255, 255, 0.016) 0px,
+            rgba(255, 255, 255, 0.016) 1px,
+            transparent 1px,
+            transparent 80px
+          );
+      }
 
-    .map-buildings { position: absolute; inset: 0; pointer-events: none; }
+      .map-buildings {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
 
-    .bldg {
-      position: absolute;
-      background: rgba(16,24,36,0.82);
-      border: 1px solid rgba(255,255,255,0.035);
-      border-radius: 2px;
-    }
+      .bldg {
+        position: absolute;
+        background: rgba(16, 24, 36, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.035);
+        border-radius: 2px;
+      }
 
-    .vignette-ov {
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at center, transparent 38%, rgba(0,0,0,0.72) 100%);
-      pointer-events: none; z-index: 2;
-      opacity: 0; transition: opacity 0.35s;
-    }
-    .vignette-ov.on { opacity: 1; }
+      .vignette-ov {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 38%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .vignette-ov.on {
+        opacity: 1;
+      }
 
-    .tiltshift-top, .tiltshift-bot {
-      position: absolute; left: 0; right: 0;
-      height: 28%; pointer-events: none; z-index: 2;
-      opacity: 0; transition: opacity 0.35s;
-    }
-    .tiltshift-top { top: 0; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 100%); }
-    .tiltshift-bot { bottom: 0; background: linear-gradient(0deg, rgba(0,0,0,0.45) 0%, transparent 100%); }
-    .tiltshift-top.on, .tiltshift-bot.on { opacity: 1; }
+      .tiltshift-top,
+      .tiltshift-bot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 28%;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .tiltshift-top {
+        top: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.45) 0%,
+          transparent 100%
+        );
+      }
+      .tiltshift-bot {
+        bottom: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.45) 0%,
+          transparent 100%
+        );
+      }
+      .tiltshift-top.on,
+      .tiltshift-bot.on {
+        opacity: 1;
+      }
 
-    .swipe-pill {
-      position: absolute; bottom: 14px;
-      left: 50%; transform: translateX(-50%);
-      width: 40px; height: 4px;
-      background: rgba(255,255,255,0.28);
-      border-radius: 2px;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
+      .swipe-pill {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.28);
+        border-radius: 2px;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
 
-    .attr-chip {
-      position: absolute; bottom: 7px; right: 12px;
-      font-size: 11px;
-      color: rgba(255,255,255,0.40);
-      pointer-events: none; z-index: 10;
-      transition: color 0.3s;
-    }
-    .attr-chip.on { color: rgba(255,255,255,1.0); }
+      .attr-chip {
+        position: absolute;
+        bottom: 7px;
+        right: 12px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        pointer-events: none;
+        z-index: 10;
+        transition: color 0.3s;
+      }
+      .attr-chip.on {
+        color: rgba(255, 255, 255, 1);
+      }
 
-    .lm-overlay {
-      position: absolute; top: 16px; left: 16px;
-      z-index: 5; pointer-events: none;
-    }
-    .lm-overlay-name {
-      font-size: 18px; font-weight: 700; color: #F2F2F7;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
-      line-height: 1.2;
-    }
-    .lm-overlay-loc {
-      font-size: 13px; color: #AEAEB2;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
-      margin-top: 2px;
-    }
+      .lm-overlay {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .lm-overlay-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #f2f2f7;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+        line-height: 1.2;
+      }
+      .lm-overlay-loc {
+        font-size: 13px;
+        color: #aeaeb2;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+        margin-top: 2px;
+      }
 
-    .revealed {
-      position: absolute; inset: 0;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 20;
-    }
-    .revealed.on { opacity: 1; pointer-events: all; }
+      .revealed {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 20;
+      }
+      .revealed.on {
+        opacity: 1;
+        pointer-events: all;
+      }
 
-    .fab-stack {
-      position: absolute; right: 16px;
-      top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 8px;
-    }
+      .fab-stack {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
 
-    .fab {
-      width: 56px; height: 56px;
-      border-radius: 28px;
-      background: rgba(10,10,12,0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.12);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-    }
-    .fab:hover { transform: scale(1.06); }
-    .fab:active { transform: scale(0.94); }
-    .fab.primary {
-      background: #FF6B35;
-      border-color: rgba(255,107,53,0.5);
-      box-shadow: 0 4px 24px rgba(255,107,53,0.42);
-    }
+      .fab {
+        width: 56px;
+        height: 56px;
+        border-radius: 28px;
+        background: rgba(10, 10, 12, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.2s;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      }
+      .fab:hover {
+        transform: scale(1.06);
+      }
+      .fab:active {
+        transform: scale(0.94);
+      }
+      .fab.primary {
+        background: #ff6b35;
+        border-color: rgba(255, 107, 53, 0.5);
+        box-shadow: 0 4px 24px rgba(255, 107, 53, 0.42);
+      }
 
-    .filter-wrap {
-      position: absolute; bottom: 28px; left: 0; right: 0;
-    }
-    .filter-strip {
-      display: flex; gap: 8px;
-      padding: 8px 16px;
-      overflow-x: auto; scrollbar-width: none;
-    }
-    .filter-strip::-webkit-scrollbar { display: none; }
+      .filter-wrap {
+        position: absolute;
+        bottom: 28px;
+        left: 0;
+        right: 0;
+      }
+      .filter-strip {
+        display: flex;
+        gap: 8px;
+        padding: 8px 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .filter-strip::-webkit-scrollbar {
+        display: none;
+      }
 
-    .fchip {
-      flex-shrink: 0; min-width: 70px; height: 36px;
-      background: rgba(10,10,12,0.72);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.11);
-      border-radius: 18px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 500; color: #F2F2F7;
-      cursor: pointer; padding: 0 14px; white-space: nowrap;
-      transition: border-color 0.2s, background 0.2s, color 0.2s;
-    }
-    .fchip:hover { border-color: rgba(255,255,255,0.24); }
-    .fchip.active-warm {
-      border-color: #FF6B35;
-      background: rgba(255,107,53,0.15);
-      color: #FF6B35;
-    }
-    .fchip.active-cool {
-      border-color: #4A90D9;
-      background: rgba(74,144,217,0.15);
-      color: #4A90D9;
-    }
+      .fchip {
+        flex-shrink: 0;
+        min-width: 70px;
+        height: 36px;
+        background: rgba(10, 10, 12, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 500;
+        color: #f2f2f7;
+        cursor: pointer;
+        padding: 0 14px;
+        white-space: nowrap;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          color 0.2s;
+      }
+      .fchip:hover {
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+      .fchip.active-warm {
+        border-color: #ff6b35;
+        background: rgba(255, 107, 53, 0.15);
+        color: #ff6b35;
+      }
+      .fchip.active-cool {
+        border-color: #4a90d9;
+        background: rgba(74, 144, 217, 0.15);
+        color: #4a90d9;
+      }
 
-    /* ═══════════════════════════════════════════
+      /* ═══════════════════════════════════════════
        SETTINGS PANEL
     ═══════════════════════════════════════════ */
-    .backdrop {
-      position: absolute; inset: 0;
-      background: rgba(0,0,0,0.52); z-index: 30;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.3s;
-    }
-    .backdrop.on { opacity: 1; pointer-events: all; }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.52);
+        z-index: 30;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .backdrop.on {
+        opacity: 1;
+        pointer-events: all;
+      }
 
-    .settings-panel {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: #0A0A0C;
-      border-radius: 24px 24px 0 0;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding: 12px 26px 40px;
-      z-index: 31;
-      transform: translateY(100%);
-      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
-    }
-    .settings-panel.on { transform: translateY(0); }
+      .settings-panel {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #0a0a0c;
+        border-radius: 24px 24px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 12px 26px 40px;
+        z-index: 31;
+        transform: translateY(100%);
+        transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      .settings-panel.on {
+        transform: translateY(0);
+      }
 
-    .panel-handle {
-      width: 40px; height: 4px;
-      background: rgba(255,255,255,0.28);
-      border-radius: 2px; margin: 0 auto 22px;
-    }
+      .panel-handle {
+        width: 40px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.28);
+        border-radius: 2px;
+        margin: 0 auto 22px;
+      }
 
-    .panel-title { font-size: 20px; font-weight: 700; color: #F2F2F7; margin-bottom: 26px; }
+      .panel-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #f2f2f7;
+        margin-bottom: 26px;
+      }
 
-    .sp-section { margin-bottom: 24px; }
-    .sp-label {
-      font-size: 11px; font-weight: 600; color: #636366;
-      letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px;
-    }
+      .sp-section {
+        margin-bottom: 24px;
+      }
+      .sp-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #636366;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
 
-    .token-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #141416; border-radius: 12px; padding: 13px 15px;
-    }
-    .token-masked { font-size: 13px; color: #AEAEB2; font-family: monospace; }
+      .token-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #141416;
+        border-radius: 12px;
+        padding: 13px 15px;
+      }
+      .token-masked {
+        font-size: 13px;
+        color: #aeaeb2;
+        font-family: monospace;
+      }
 
-    .btn-sm {
-      background: none;
-      border: 1px solid rgba(255,255,255,0.14);
-      color: #AEAEB2; font-family: 'Inter', sans-serif;
-      font-size: 13px; font-weight: 500;
-      padding: 7px 14px; border-radius: 8px; cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-sm:hover { border-color: rgba(255,255,255,0.28); color: #F2F2F7; }
+      .btn-sm {
+        background: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #aeaeb2;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 7px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-sm:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #f2f2f7;
+      }
 
-    .token-edit {
-      display: none; gap: 8px; margin-top: 8px;
-    }
-    .token-edit.on { display: flex; }
-    .token-edit-input {
-      flex: 1; background: #141416;
-      border: 1px solid rgba(255,107,53,0.4);
-      border-radius: 8px; padding: 10px 12px;
-      font-family: monospace; font-size: 12px; color: #F2F2F7; outline: none;
-    }
-    .token-save {
-      background: #FF6B35; color: white; border: none;
-      border-radius: 8px; padding: 10px 16px;
-      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
+      .token-edit {
+        display: none;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .token-edit.on {
+        display: flex;
+      }
+      .token-edit-input {
+        flex: 1;
+        background: #141416;
+        border: 1px solid rgba(255, 107, 53, 0.4);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-family: monospace;
+        font-size: 12px;
+        color: #f2f2f7;
+        outline: none;
+      }
+      .token-save {
+        background: #ff6b35;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
 
-    .radio-group { display: flex; flex-direction: column; gap: 8px; }
-    .radio-opt {
-      display: flex; align-items: center; gap: 12px;
-      background: #141416; border-radius: 12px;
-      padding: 13px 15px; cursor: pointer;
-      border: 2px solid transparent;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .radio-opt.on { border-color: rgba(255,107,53,0.38); background: rgba(255,107,53,0.04); }
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .radio-opt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #141416;
+        border-radius: 12px;
+        padding: 13px 15px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .radio-opt.on {
+        border-color: rgba(255, 107, 53, 0.38);
+        background: rgba(255, 107, 53, 0.04);
+      }
 
-    .radio-ring {
-      width: 20px; height: 20px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.18);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: border-color 0.2s;
-    }
-    .radio-opt.on .radio-ring { border-color: #FF6B35; }
-    .radio-dot-inner {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #FF6B35; opacity: 0; transition: opacity 0.2s;
-    }
-    .radio-opt.on .radio-dot-inner { opacity: 1; }
-    .radio-lbl { font-size: 14px; color: #F2F2F7; }
+      .radio-ring {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: border-color 0.2s;
+      }
+      .radio-opt.on .radio-ring {
+        border-color: #ff6b35;
+      }
+      .radio-dot-inner {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff6b35;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .radio-opt.on .radio-dot-inner {
+        opacity: 1;
+      }
+      .radio-lbl {
+        font-size: 14px;
+        color: #f2f2f7;
+      }
 
-    .btn-danger {
-      width: 100%; padding: 13px;
-      background: rgba(255,59,48,0.09);
-      border: 1px solid rgba(255,59,48,0.22);
-      color: #FF3B30; font-family: 'Inter', sans-serif;
-      font-size: 14px; font-weight: 500;
-      border-radius: 12px; cursor: pointer; transition: all 0.2s;
-    }
-    .btn-danger:hover { background: rgba(255,59,48,0.16); }
+      .btn-danger {
+        width: 100%;
+        padding: 13px;
+        background: rgba(255, 59, 48, 0.09);
+        border: 1px solid rgba(255, 59, 48, 0.22);
+        color: #ff3b30;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-danger:hover {
+        background: rgba(255, 59, 48, 0.16);
+      }
 
-    .toast {
-      position: absolute; bottom: 90px;
-      left: 50%; transform: translateX(-50%);
-      background: rgba(10,10,12,0.92);
-      border: 1px solid rgba(255,255,255,0.11);
-      border-radius: 24px; padding: 11px 22px;
-      font-size: 13px; color: #F2F2F7;
-      opacity: 0; transition: opacity 0.3s;
-      pointer-events: none; white-space: nowrap;
-      backdrop-filter: blur(14px);
-      z-index: 50;
-    }
-    .toast.on { opacity: 1; }
+      .toast {
+        position: absolute;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(10, 10, 12, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 24px;
+        padding: 11px 22px;
+        font-size: 13px;
+        color: #f2f2f7;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        white-space: nowrap;
+        backdrop-filter: blur(14px);
+        z-index: 50;
+      }
+      .toast.on {
+        opacity: 1;
+      }
 
-    @media (max-width: 430px) {
-      body { padding: 0; align-items: flex-start; background: #0A0A0C; }
-      .phone-frame { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
-    }
-  </style>
-</head>
-<body>
-<div class="phone-frame">
-  <div class="proto-bar">MAPAPER — Stage 2 Prototype</div>
-  <div class="phone-content">
-
-    <!-- ══ SCREEN 1 — Developer Token ══ -->
-    <div class="screen active" id="s1">
-      <div class="s1-body">
-        <div class="s1-logo">MAPAPER</div>
-        <div class="s1-tagline">3D Landmark Wallpapers</div>
-        <div class="s1-label">Mapbox Public Access Token</div>
-        <input class="s1-input" id="tok-input" type="text"
-               placeholder="pk.eyJ1..." autocomplete="off" spellcheck="false"
-               onkeydown="if(event.key==='Enter')submitToken()">
-        <div class="s1-footnote">
-          🔒 <strong>Stored only in your browser.</strong><br>
-          Never transmitted to any server in this prototype.
-        </div>
-      </div>
-      <div class="s1-footer">
-        <div class="progress-dots">
-          <div class="dot active"></div><div class="dot"></div>
-          <div class="dot"></div><div class="dot"></div>
-        </div>
-        <button class="btn-primary" id="tok-btn" disabled onclick="submitToken()">
-          Start Exploring →
-        </button>
-      </div>
-    </div>
-
-    <!-- ══ SCREEN 2 — Welcome ══ -->
-    <div class="screen" id="s2">
-      <div class="s2-bg"></div>
-      <div class="s2-grid"></div>
-      <div class="s2-content">
-        <div class="s2-nav">
-          <button class="btn-back" onclick="nav(1)">← Back</button>
-          <div class="progress-dots" style="flex:1;margin:0;">
-            <div class="dot"></div><div class="dot active"></div>
-            <div class="dot"></div><div class="dot"></div>
-          </div>
-          <div style="width:48px"></div>
-        </div>
-        <div class="s2-middle">
-          <div class="s2-icon">🗺️</div>
-          <div class="s2-headline">MAPAPER</div>
-          <div class="s2-sub">Your world. Your wall.</div>
-          <div class="shimmer-row">
-            <div class="shimmer-dot"></div><div class="shimmer-dot"></div>
-            <div class="shimmer-dot"></div><div class="shimmer-dot"></div>
-            <div class="shimmer-dot"></div>
-          </div>
-        </div>
-        <button class="btn-primary" onclick="nav(3)">Get Started →</button>
-      </div>
-    </div>
-
-    <!-- ══ SCREEN 3 — Permissions ══ -->
-    <div class="screen" id="s3">
-      <div class="s3-body">
-        <div class="s3-nav">
-          <button class="btn-back" onclick="nav(2)">← Back</button>
-          <div class="s3-nav-spacer"></div>
-          <div class="progress-dots" style="margin:0;">
-            <div class="dot"></div><div class="dot"></div>
-            <div class="dot active"></div><div class="dot"></div>
-          </div>
-          <div class="s3-nav-spacer"></div>
-        </div>
-        <div class="s3-title">A few things<br>before we begin</div>
-        <div class="s3-hint">(Prototype — click Allow to simulate granting permissions)</div>
-
-        <div class="perm-card" id="pc-loc">
-          <div class="perm-icon">📍</div>
-          <div class="perm-info">
-            <div class="perm-name">Nearby Landmarks</div>
-            <div class="perm-desc">Find landmarks near your current location</div>
-          </div>
-          <button class="perm-btn" id="pb-loc" onclick="grantPerm('loc')">Allow</button>
-        </div>
-
-        <div class="perm-card" id="pc-wp">
-          <div class="perm-icon">🖼️</div>
-          <div class="perm-info">
-            <div class="perm-name">Set Wallpaper</div>
-            <div class="perm-desc">Apply your chosen scene to your home or lock screen</div>
-          </div>
-          <button class="perm-btn" id="pb-wp" onclick="grantPerm('wp')">Allow</button>
-        </div>
-
-        <div class="s3-spacer"></div>
-        <button class="btn-primary" id="perm-cont" disabled onclick="nav(4)">Continue →</button>
-        <button class="btn-skip" onclick="skipPerms()">Skip for now</button>
-      </div>
-    </div>
-
-    <!-- ══ SCREEN 4 — Pick a Hero ══ -->
-    <div class="screen" id="s4">
-      <div class="s4-body">
-        <div class="s4-nav">
-          <button class="btn-back" onclick="nav(3)">← Back</button>
-          <div style="flex:1;display:flex;justify-content:center;">
-            <div class="progress-dots" style="margin:0;">
-              <div class="dot"></div><div class="dot"></div>
-              <div class="dot"></div><div class="dot active"></div>
+      @media (max-width: 430px) {
+        body {
+          padding: 0;
+          align-items: flex-start;
+          background: #0a0a0c;
+        }
+        .phone-frame {
+          width: 100vw;
+          height: 100vh;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone-frame">
+      <div class="proto-bar">MAPAPER — Stage 2 Prototype</div>
+      <div class="phone-content">
+        <!-- ══ SCREEN 1 — Developer Token ══ -->
+        <div class="screen active" id="s1">
+          <div class="s1-body">
+            <div class="s1-logo">MAPAPER</div>
+            <div class="s1-tagline">3D Landmark Wallpapers</div>
+            <div class="s1-label">Mapbox Public Access Token</div>
+            <input
+              class="s1-input"
+              id="tok-input"
+              type="text"
+              placeholder="pk.eyJ1..."
+              autocomplete="off"
+              spellcheck="false"
+              onkeydown="if (event.key === 'Enter') submitToken();"
+            />
+            <div class="s1-footnote">
+              🔒 <strong>Stored only in your browser.</strong><br />
+              Never transmitted to any server in this prototype.
             </div>
           </div>
-          <div style="width:48px"></div>
+          <div class="s1-footer">
+            <div class="progress-dots">
+              <div class="dot active"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+            <button
+              class="btn-primary"
+              id="tok-btn"
+              disabled
+              onclick="submitToken()"
+            >
+              Start Exploring →
+            </button>
+          </div>
         </div>
-        <div class="s4-title">Choose your first landmark</div>
-        <div class="s4-subtitle">You can change this anytime</div>
-        <div class="landmark-grid" id="lm-grid"></div>
-        <button class="btn-primary" id="lm-cta" disabled onclick="startApp()" style="margin-top:14px;">
-          Select a landmark to begin
-        </button>
+
+        <!-- ══ SCREEN 2 — Welcome ══ -->
+        <div class="screen" id="s2">
+          <div class="s2-bg"></div>
+          <div class="s2-grid"></div>
+          <div class="s2-content">
+            <div class="s2-nav">
+              <button class="btn-back" onclick="nav(1)">← Back</button>
+              <div class="progress-dots" style="flex: 1; margin: 0">
+                <div class="dot"></div>
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+              <div style="width: 48px"></div>
+            </div>
+            <div class="s2-middle">
+              <div class="s2-icon">🗺️</div>
+              <div class="s2-headline">MAPAPER</div>
+              <div class="s2-sub">Your world. Your wall.</div>
+              <div class="shimmer-row">
+                <div class="shimmer-dot"></div>
+                <div class="shimmer-dot"></div>
+                <div class="shimmer-dot"></div>
+                <div class="shimmer-dot"></div>
+                <div class="shimmer-dot"></div>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="nav(3)">Get Started →</button>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN 3 — Permissions ══ -->
+        <div class="screen" id="s3">
+          <div class="s3-body">
+            <div class="s3-nav">
+              <button class="btn-back" onclick="nav(2)">← Back</button>
+              <div class="s3-nav-spacer"></div>
+              <div class="progress-dots" style="margin: 0">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot active"></div>
+                <div class="dot"></div>
+              </div>
+              <div class="s3-nav-spacer"></div>
+            </div>
+            <div class="s3-title">A few things<br />before we begin</div>
+            <div class="s3-hint">
+              (Prototype — click Allow to simulate granting permissions)
+            </div>
+
+            <div class="perm-card" id="pc-loc">
+              <div class="perm-icon">📍</div>
+              <div class="perm-info">
+                <div class="perm-name">Nearby Landmarks</div>
+                <div class="perm-desc">
+                  Find landmarks near your current location
+                </div>
+              </div>
+              <button class="perm-btn" id="pb-loc" onclick="grantPerm('loc')">
+                Allow
+              </button>
+            </div>
+
+            <div class="perm-card" id="pc-wp">
+              <div class="perm-icon">🖼️</div>
+              <div class="perm-info">
+                <div class="perm-name">Set Wallpaper</div>
+                <div class="perm-desc">
+                  Apply your chosen scene to your home or lock screen
+                </div>
+              </div>
+              <button class="perm-btn" id="pb-wp" onclick="grantPerm('wp')">
+                Allow
+              </button>
+            </div>
+
+            <div class="s3-spacer"></div>
+            <button
+              class="btn-primary"
+              id="perm-cont"
+              disabled
+              onclick="nav(4)"
+            >
+              Continue →
+            </button>
+            <button class="btn-skip" onclick="skipPerms()">Skip for now</button>
+          </div>
+        </div>
+
+        <!-- ══ SCREEN 4 — Pick a Hero ══ -->
+        <div class="screen" id="s4">
+          <div class="s4-body">
+            <div class="s4-nav">
+              <button class="btn-back" onclick="nav(3)">← Back</button>
+              <div style="flex: 1; display: flex; justify-content: center">
+                <div class="progress-dots" style="margin: 0">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot active"></div>
+                </div>
+              </div>
+              <div style="width: 48px"></div>
+            </div>
+            <div class="s4-title">Choose your first landmark</div>
+            <div class="s4-subtitle">You can change this anytime</div>
+            <div class="landmark-grid" id="lm-grid"></div>
+            <button
+              class="btn-primary"
+              id="lm-cta"
+              disabled
+              onclick="startApp()"
+              style="margin-top: 14px"
+            >
+              Select a landmark to begin
+            </button>
+          </div>
+        </div>
+
+        <!-- ══ MAIN APP ══ -->
+        <div id="main-app">
+          <div class="map-bg" id="map-bg" onclick="handleMapTap(event)">
+            <div class="map-grid"></div>
+            <div class="map-buildings" id="map-bldgs"></div>
+            <div class="vignette-ov" id="vig-ov"></div>
+            <div class="tiltshift-top" id="ts-top"></div>
+            <div class="tiltshift-bot" id="ts-bot"></div>
+          </div>
+
+          <div class="lm-overlay">
+            <div class="lm-overlay-name" id="lm-name-disp">—</div>
+            <div class="lm-overlay-loc" id="lm-loc-disp">—</div>
+          </div>
+
+          <div class="attr-chip" id="attr">© Mapbox</div>
+          <div class="swipe-pill" id="swipe-pill"></div>
+
+          <div class="revealed" id="revealed">
+            <div class="fab-stack">
+              <div
+                class="fab"
+                onclick="openSettings()"
+                aria-label="Settings"
+                role="button"
+                tabindex="0"
+              >
+                ⚙️
+              </div>
+              <div
+                class="fab"
+                onclick="fabTap('History')"
+                aria-label="History"
+                role="button"
+                tabindex="0"
+              >
+                🕐
+              </div>
+              <div
+                class="fab"
+                onclick="fabTap('Search')"
+                aria-label="Search"
+                role="button"
+                tabindex="0"
+              >
+                🔍
+              </div>
+              <div
+                class="fab primary"
+                onclick="setWallpaper()"
+                aria-label="Set Wallpaper"
+                role="button"
+                tabindex="0"
+              >
+                🖼️
+              </div>
+            </div>
+            <div class="filter-wrap" onclick="stopBubble(event)">
+              <div class="filter-strip" id="fstrip"></div>
+            </div>
+          </div>
+
+          <div class="backdrop" id="backdrop" onclick="closeSettings()"></div>
+          <div class="settings-panel" id="spanel">
+            <div class="panel-handle"></div>
+            <div class="panel-title">Settings</div>
+
+            <div class="sp-section">
+              <div class="sp-label">Mapbox Token</div>
+              <div class="token-row">
+                <div class="token-masked" id="tok-masked">pk.••••••••</div>
+                <button class="btn-sm" onclick="showTokEdit()">Update</button>
+              </div>
+              <div class="token-edit" id="tok-edit">
+                <input
+                  class="token-edit-input"
+                  id="tok-edit-input"
+                  type="text"
+                  placeholder="pk.eyJ1..."
+                />
+                <button class="token-save" onclick="saveTok()">Save</button>
+              </div>
+            </div>
+
+            <div class="sp-section">
+              <div class="sp-label">Wallpaper Target</div>
+              <div class="radio-group">
+                <div class="radio-opt" id="r-lock" onclick="setTarget('lock')">
+                  <div class="radio-ring">
+                    <div class="radio-dot-inner"></div>
+                  </div>
+                  <div class="radio-lbl">Lock Screen</div>
+                </div>
+                <div class="radio-opt" id="r-home" onclick="setTarget('home')">
+                  <div class="radio-ring">
+                    <div class="radio-dot-inner"></div>
+                  </div>
+                  <div class="radio-lbl">Home Screen</div>
+                </div>
+                <div
+                  class="radio-opt on"
+                  id="r-both"
+                  onclick="setTarget('both')"
+                >
+                  <div class="radio-ring">
+                    <div class="radio-dot-inner"></div>
+                  </div>
+                  <div class="radio-lbl">Both</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sp-section">
+              <div class="sp-label">History</div>
+              <button class="btn-danger" onclick="clearHistory()">
+                Clear Viewing History
+              </button>
+            </div>
+
+            <button class="btn-primary" onclick="closeSettings()">Done</button>
+          </div>
+
+          <div class="toast" id="toast"></div>
+        </div>
       </div>
     </div>
 
-    <!-- ══ MAIN APP ══ -->
-    <div id="main-app">
-      <div class="map-bg" id="map-bg" onclick="handleMapTap(event)">
-        <div class="map-grid"></div>
-        <div class="map-buildings" id="map-bldgs"></div>
-        <div class="vignette-ov" id="vig-ov"></div>
-        <div class="tiltshift-top" id="ts-top"></div>
-        <div class="tiltshift-bot" id="ts-bot"></div>
-      </div>
+    <script>
+      const SK = {
+        token: "mapaper_token",
+        done: "mapaper_onboarding_completed",
+        landmark: "mapaper_last_landmark",
+        filter: "mapaper_filter_selection",
+        target: "mapaper_wallpaper_target",
+        history: "mapaper_history",
+        random: "mapaper_random_window",
+      };
 
-      <div class="lm-overlay">
-        <div class="lm-overlay-name" id="lm-name-disp">—</div>
-        <div class="lm-overlay-loc"  id="lm-loc-disp">—</div>
-      </div>
+      const LANDMARKS = [
+        {
+          slug: "eiffel",
+          name: "Eiffel Tower",
+          city: "Paris",
+          country: "France",
+          star: false,
+          grad: "linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)",
+        },
+        {
+          slug: "frauenk",
+          name: "Frauenkirche",
+          city: "Munich",
+          country: "Germany",
+          star: true,
+          grad: "linear-gradient(135deg,#2d1b00,#4a2f00,#1a0f00)",
+        },
+        {
+          slug: "tokyo",
+          name: "Tokyo Tower",
+          city: "Tokyo",
+          country: "Japan",
+          star: true,
+          grad: "linear-gradient(135deg,#1a0a0a,#3d0000,#1a1a1a)",
+        },
+        {
+          slug: "liberty",
+          name: "Statue of Liberty",
+          city: "New York",
+          country: "USA",
+          star: true,
+          grad: "linear-gradient(135deg,#001a2e,#003366,#001a0f)",
+        },
+        {
+          slug: "opera",
+          name: "Sydney Opera House",
+          city: "Sydney",
+          country: "Australia",
+          star: false,
+          grad: "linear-gradient(135deg,#001a2e,#0033aa,#001a3d)",
+        },
+        {
+          slug: "sagrada",
+          name: "Sagrada Família",
+          city: "Barcelona",
+          country: "Spain",
+          star: false,
+          grad: "linear-gradient(135deg,#2e1a00,#663300,#1a0e00)",
+        },
+        {
+          slug: "bigben",
+          name: "Big Ben",
+          city: "London",
+          country: "UK",
+          star: false,
+          grad: "linear-gradient(135deg,#0a0f1a,#1a2535,#0f1a2e)",
+        },
+        {
+          slug: "colosseum",
+          name: "Colosseum",
+          city: "Rome",
+          country: "Italy",
+          star: false,
+          grad: "linear-gradient(135deg,#1a0e00,#3d2200,#1a1400)",
+        },
+        {
+          slug: "burj",
+          name: "Burj Khalifa",
+          city: "Dubai",
+          country: "UAE",
+          star: false,
+          grad: "linear-gradient(135deg,#001a1a,#003333,#1a1a00)",
+        },
+      ];
 
-      <div class="attr-chip" id="attr">© Mapbox</div>
-      <div class="swipe-pill" id="swipe-pill"></div>
+      const FILTERS = [
+        { name: "Original", css: "none", grp: "neutral" },
+        {
+          name: "Warm",
+          css: "sepia(0.18) saturate(1.14) hue-rotate(-8deg) brightness(1.02)",
+          grp: "warm",
+        },
+        {
+          name: "Cinematic",
+          css: "contrast(1.12) saturate(0.88) brightness(0.94)",
+          grp: "warm",
+        },
+        {
+          name: "Faded",
+          css: "brightness(1.08) contrast(0.88) saturate(0.82)",
+          grp: "warm",
+        },
+        {
+          name: "Cross-Process",
+          css: "hue-rotate(12deg) saturate(1.20) contrast(1.08)",
+          grp: "warm",
+        },
+        { name: "Vivid", css: "saturate(1.40) contrast(1.05)", grp: "neutral" },
+        {
+          name: "Drama",
+          css: "contrast(1.25) saturate(0.90) brightness(0.96)",
+          grp: "warm",
+        },
+        { name: "Sepia", css: "sepia(0.55) contrast(1.05)", grp: "warm" },
+        {
+          name: "Bleach Bypass",
+          css: "saturate(0.40) contrast(1.30) brightness(0.95)",
+          grp: "cool",
+        },
+        {
+          name: "Tilt-Shift",
+          css: "none",
+          special: "tiltshift",
+          grp: "neutral",
+        },
+        { name: "Vignette", css: "none", special: "vignette", grp: "neutral" },
+        { name: "Mono", css: "grayscale(1.0) contrast(1.05)", grp: "cool" },
+        {
+          name: "Noir",
+          css: "grayscale(1.0) contrast(1.30) brightness(0.88)",
+          grp: "cool",
+        },
+        {
+          name: "Cool",
+          css: "hue-rotate(15deg) saturate(0.85) brightness(1.03)",
+          grp: "cool",
+        },
+      ];
 
-      <div class="revealed" id="revealed">
-        <div class="fab-stack">
-          <div class="fab" onclick="openSettings()" aria-label="Settings" role="button" tabindex="0">⚙️</div>
-          <div class="fab" onclick="fabTap('History')"  aria-label="History"      role="button" tabindex="0">🕐</div>
-          <div class="fab" onclick="fabTap('Search')"   aria-label="Search"       role="button" tabindex="0">🔍</div>
-          <div class="fab primary" onclick="setWallpaper()" aria-label="Set Wallpaper" role="button" tabindex="0">🖼️</div>
-        </div>
-        <div class="filter-wrap" onclick="stopBubble(event)">
-          <div class="filter-strip" id="fstrip"></div>
-        </div>
-      </div>
+      let selLandmark = null;
+      let selFilter = "Original";
+      let revealed = false;
+      let hideTimer = null;
+      let permLoc = false;
+      let permWp = false;
+      let toastTimer = null;
 
-      <div class="backdrop" id="backdrop" onclick="closeSettings()"></div>
-      <div class="settings-panel" id="spanel">
-        <div class="panel-handle"></div>
-        <div class="panel-title">Settings</div>
+      document.addEventListener("DOMContentLoaded", () => {
+        buildGrid();
+        buildStrip();
+        buildBuildings();
 
-        <div class="sp-section">
-          <div class="sp-label">Mapbox Token</div>
-          <div class="token-row">
-            <div class="token-masked" id="tok-masked">pk.••••••••</div>
-            <button class="btn-sm" onclick="showTokEdit()">Update</button>
-          </div>
-          <div class="token-edit" id="tok-edit">
-            <input class="token-edit-input" id="tok-edit-input" type="text" placeholder="pk.eyJ1...">
-            <button class="token-save" onclick="saveTok()">Save</button>
-          </div>
-        </div>
+        const ti = document.getElementById("tok-input");
+        ti.addEventListener("input", () => {
+          document.getElementById("tok-btn").disabled = ti.value.length < 10;
+        });
+        const saved = ls(SK.token);
+        if (saved) {
+          ti.value = saved;
+          document.getElementById("tok-btn").disabled = false;
+        }
 
-        <div class="sp-section">
-          <div class="sp-label">Wallpaper Target</div>
-          <div class="radio-group">
-            <div class="radio-opt" id="r-lock" onclick="setTarget('lock')">
-              <div class="radio-ring"><div class="radio-dot-inner"></div></div>
-              <div class="radio-lbl">Lock Screen</div>
-            </div>
-            <div class="radio-opt" id="r-home" onclick="setTarget('home')">
-              <div class="radio-ring"><div class="radio-dot-inner"></div></div>
-              <div class="radio-lbl">Home Screen</div>
-            </div>
-            <div class="radio-opt on" id="r-both" onclick="setTarget('both')">
-              <div class="radio-ring"><div class="radio-dot-inner"></div></div>
-              <div class="radio-lbl">Both</div>
-            </div>
-          </div>
-        </div>
+        if (ls(SK.done) === "true") {
+          const slug = ls(SK.landmark);
+          selLandmark = LANDMARKS.find((l) => l.slug === slug) || LANDMARKS[0];
+          selFilter = ls(SK.filter) || "Original";
+          setTarget(ls(SK.target) || "both");
+          enterApp();
+        } else {
+          showScreen("s1");
+        }
+      });
 
-        <div class="sp-section">
-          <div class="sp-label">History</div>
-          <button class="btn-danger" onclick="clearHistory()">Clear Viewing History</button>
-        </div>
+      function showScreen(id) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("main-app").classList.remove("active");
+        const el = document.getElementById(id);
+        if (el) el.classList.add("active");
+      }
 
-        <button class="btn-primary" onclick="closeSettings()">Done</button>
-      </div>
+      function nav(n) {
+        showScreen("s" + n);
+      }
 
-      <div class="toast" id="toast"></div>
-    </div>
+      function submitToken() {
+        const v = document.getElementById("tok-input").value.trim();
+        if (v.length < 10) return;
+        lss(SK.token, v);
+        refreshMasked(v);
+        nav(2);
+      }
 
-  </div>
-</div>
+      function refreshMasked(t) {
+        const m =
+          t && t.length > 10
+            ? t.slice(0, 6) + "••••••" + t.slice(-4)
+            : "••••••••••••";
+        document.getElementById("tok-masked").textContent = m;
+      }
 
-<script>
-const SK = {
-  token:    'mapaper_token',
-  done:     'mapaper_onboarding_completed',
-  landmark: 'mapaper_last_landmark',
-  filter:   'mapaper_filter_selection',
-  target:   'mapaper_wallpaper_target',
-  history:  'mapaper_history',
-  random:   'mapaper_random_window',
-};
+      function grantPerm(type) {
+        if (type === "loc") {
+          permLoc = true;
+          document.getElementById("pc-loc").classList.add("granted");
+          const b = document.getElementById("pb-loc");
+          b.textContent = "✓ Allowed";
+          b.classList.add("granted");
+          b.disabled = true;
+        } else {
+          permWp = true;
+          document.getElementById("pc-wp").classList.add("granted");
+          const b = document.getElementById("pb-wp");
+          b.textContent = "✓ Allowed";
+          b.classList.add("granted");
+          b.disabled = true;
+        }
+        if (permLoc && permWp)
+          document.getElementById("perm-cont").disabled = false;
+      }
 
-const LANDMARKS = [
-  { slug:'eiffel',     name:'Eiffel Tower',       city:'Paris',     country:'France',    star:false, grad:'linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)' },
-  { slug:'frauenk',   name:'Frauenkirche',        city:'Munich',    country:'Germany',   star:true,  grad:'linear-gradient(135deg,#2d1b00,#4a2f00,#1a0f00)' },
-  { slug:'tokyo',     name:'Tokyo Tower',          city:'Tokyo',     country:'Japan',     star:true,  grad:'linear-gradient(135deg,#1a0a0a,#3d0000,#1a1a1a)' },
-  { slug:'liberty',   name:'Statue of Liberty',   city:'New York',  country:'USA',       star:true,  grad:'linear-gradient(135deg,#001a2e,#003366,#001a0f)' },
-  { slug:'opera',     name:'Sydney Opera House',  city:'Sydney',    country:'Australia', star:false, grad:'linear-gradient(135deg,#001a2e,#0033aa,#001a3d)' },
-  { slug:'sagrada',   name:'Sagrada Família',     city:'Barcelona', country:'Spain',     star:false, grad:'linear-gradient(135deg,#2e1a00,#663300,#1a0e00)' },
-  { slug:'bigben',    name:'Big Ben',             city:'London',    country:'UK',        star:false, grad:'linear-gradient(135deg,#0a0f1a,#1a2535,#0f1a2e)' },
-  { slug:'colosseum', name:'Colosseum',           city:'Rome',      country:'Italy',     star:false, grad:'linear-gradient(135deg,#1a0e00,#3d2200,#1a1400)' },
-  { slug:'burj',      name:'Burj Khalifa',        city:'Dubai',     country:'UAE',       star:false, grad:'linear-gradient(135deg,#001a1a,#003333,#1a1a00)' },
-];
+      function skipPerms() {
+        grantPerm("loc");
+        grantPerm("wp");
+        nav(4);
+      }
 
-const FILTERS = [
-  { name:'Original',      css:'none',                                                          grp:'neutral' },
-  { name:'Warm',          css:'sepia(0.18) saturate(1.14) hue-rotate(-8deg) brightness(1.02)', grp:'warm'    },
-  { name:'Cinematic',     css:'contrast(1.12) saturate(0.88) brightness(0.94)',                grp:'warm'    },
-  { name:'Faded',         css:'brightness(1.08) contrast(0.88) saturate(0.82)',                grp:'warm'    },
-  { name:'Cross-Process', css:'hue-rotate(12deg) saturate(1.20) contrast(1.08)',               grp:'warm'    },
-  { name:'Vivid',         css:'saturate(1.40) contrast(1.05)',                                  grp:'neutral' },
-  { name:'Drama',         css:'contrast(1.25) saturate(0.90) brightness(0.96)',                grp:'warm'    },
-  { name:'Sepia',         css:'sepia(0.55) contrast(1.05)',                                     grp:'warm'    },
-  { name:'Bleach Bypass', css:'saturate(0.40) contrast(1.30) brightness(0.95)',                grp:'cool'    },
-  { name:'Tilt-Shift',    css:'none', special:'tiltshift',                                     grp:'neutral' },
-  { name:'Vignette',      css:'none', special:'vignette',                                      grp:'neutral' },
-  { name:'Mono',          css:'grayscale(1.0) contrast(1.05)',                                  grp:'cool'    },
-  { name:'Noir',          css:'grayscale(1.0) contrast(1.30) brightness(0.88)',                grp:'cool'    },
-  { name:'Cool',          css:'hue-rotate(15deg) saturate(0.85) brightness(1.03)',             grp:'cool'    },
-];
+      function buildGrid() {
+        const g = document.getElementById("lm-grid");
+        LANDMARKS.forEach((lm) => {
+          const t = document.createElement("div");
+          t.className = "lm-tile";
+          t.dataset.slug = lm.slug;
+          t.setAttribute("role", "button");
+          t.setAttribute("tabindex", "0");
+          t.setAttribute("aria-label", lm.name + ", " + lm.city);
+          t.innerHTML =
+            '<div class="lm-bg" style="background:' +
+            lm.grad +
+            '"></div>' +
+            '<div class="lm-fade"></div>' +
+            (lm.star ? '<div class="lm-star">⭐</div>' : "") +
+            '<div class="lm-info"><div class="lm-name">' +
+            lm.name +
+            "</div>" +
+            '<div class="lm-city">' +
+            lm.city +
+            ", " +
+            lm.country +
+            "</div></div>";
+          t.addEventListener("click", () => pickLandmark(lm));
+          t.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") pickLandmark(lm);
+          });
+          g.appendChild(t);
+        });
+      }
 
-let selLandmark = null;
-let selFilter   = 'Original';
-let revealed    = false;
-let hideTimer   = null;
-let permLoc     = false;
-let permWp      = false;
-let toastTimer  = null;
+      function pickLandmark(lm) {
+        selLandmark = lm;
+        document
+          .querySelectorAll(".lm-tile")
+          .forEach((t) => t.classList.remove("selected"));
+        document
+          .querySelector('.lm-tile[data-slug="' + lm.slug + '"]')
+          .classList.add("selected");
+        const btn = document.getElementById("lm-cta");
+        btn.disabled = false;
+        btn.textContent = "Explore " + lm.name + " →";
+      }
 
-document.addEventListener('DOMContentLoaded', () => {
-  buildGrid(); buildStrip(); buildBuildings();
+      function startApp() {
+        if (!selLandmark) return;
+        lss(SK.landmark, selLandmark.slug);
+        lss(SK.done, "true");
+        enterApp();
+      }
 
-  const ti = document.getElementById('tok-input');
-  ti.addEventListener('input', () => {
-    document.getElementById('tok-btn').disabled = ti.value.length < 10;
-  });
-  const saved = ls(SK.token);
-  if (saved) { ti.value = saved; document.getElementById('tok-btn').disabled = false; }
+      function enterApp() {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("main-app").classList.add("active");
+        updateLmDisplay();
+        applyFilter(selFilter);
+        updateStrip();
+        refreshMasked(ls(SK.token) || "");
+      }
 
-  if (ls(SK.done) === 'true') {
-    const slug = ls(SK.landmark);
-    selLandmark = LANDMARKS.find(l => l.slug === slug) || LANDMARKS[0];
-    selFilter   = ls(SK.filter) || 'Original';
-    setTarget(ls(SK.target) || 'both');
-    enterApp();
-  } else {
-    showScreen('s1');
-  }
-});
+      function updateLmDisplay() {
+        if (!selLandmark) return;
+        document.getElementById("lm-name-disp").textContent = selLandmark.name;
+        document.getElementById("lm-loc-disp").textContent =
+          selLandmark.city + ", " + selLandmark.country;
+      }
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('main-app').classList.remove('active');
-  const el = document.getElementById(id);
-  if (el) el.classList.add('active');
-}
+      function handleMapTap(e) {
+        if (!revealed) revealControls();
+      }
+      function stopBubble(e) {
+        e.stopPropagation();
+      }
 
-function nav(n) { showScreen('s' + n); }
+      function revealControls() {
+        revealed = true;
+        document.getElementById("revealed").classList.add("on");
+        document.getElementById("swipe-pill").style.opacity = "0";
+        document.getElementById("attr").classList.add("on");
+        armHide();
+      }
 
-function submitToken() {
-  const v = document.getElementById('tok-input').value.trim();
-  if (v.length < 10) return;
-  lss(SK.token, v); refreshMasked(v); nav(2);
-}
+      function hideControls() {
+        revealed = false;
+        document.getElementById("revealed").classList.remove("on");
+        document.getElementById("swipe-pill").style.opacity = "1";
+        document.getElementById("attr").classList.remove("on");
+        clearTimeout(hideTimer);
+      }
 
-function refreshMasked(t) {
-  const m = t && t.length > 10 ? t.slice(0,6) + '••••••' + t.slice(-4) : '••••••••••••';
-  document.getElementById('tok-masked').textContent = m;
-}
+      function armHide() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hideControls, 4000);
+      }
 
-function grantPerm(type) {
-  if (type === 'loc') {
-    permLoc = true;
-    document.getElementById('pc-loc').classList.add('granted');
-    const b = document.getElementById('pb-loc');
-    b.textContent = '✓ Allowed'; b.classList.add('granted'); b.disabled = true;
-  } else {
-    permWp = true;
-    document.getElementById('pc-wp').classList.add('granted');
-    const b = document.getElementById('pb-wp');
-    b.textContent = '✓ Allowed'; b.classList.add('granted'); b.disabled = true;
-  }
-  if (permLoc && permWp) document.getElementById('perm-cont').disabled = false;
-}
+      function resetHide() {
+        if (revealed) armHide();
+      }
 
-function skipPerms() { grantPerm('loc'); grantPerm('wp'); nav(4); }
+      function fabTap(label) {
+        resetHide();
+        showToast(label + " — coming in Stage 5 development");
+      }
 
-function buildGrid() {
-  const g = document.getElementById('lm-grid');
-  LANDMARKS.forEach(lm => {
-    const t = document.createElement('div');
-    t.className = 'lm-tile'; t.dataset.slug = lm.slug;
-    t.setAttribute('role','button'); t.setAttribute('tabindex','0');
-    t.setAttribute('aria-label', lm.name + ', ' + lm.city);
-    t.innerHTML =
-      '<div class="lm-bg" style="background:' + lm.grad + '"></div>' +
-      '<div class="lm-fade"></div>' +
-      (lm.star ? '<div class="lm-star">⭐</div>' : '') +
-      '<div class="lm-info"><div class="lm-name">' + lm.name + '</div>' +
-      '<div class="lm-city">' + lm.city + ', ' + lm.country + '</div></div>';
-    t.addEventListener('click', () => pickLandmark(lm));
-    t.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ')pickLandmark(lm); });
-    g.appendChild(t);
-  });
-}
+      function setWallpaper() {
+        resetHide();
+        const t = ls(SK.target) || "both";
+        const labels = {
+          lock: "Lock Screen",
+          home: "Home Screen",
+          both: "Lock & Home Screen",
+        };
+        showToast(
+          "Setting " + (labels[t] || "wallpaper") + "… (prototype simulation)",
+        );
+        const h = JSON.parse(ls(SK.history) || "[]");
+        if (selLandmark && !h.includes(selLandmark.slug)) {
+          h.unshift(selLandmark.slug);
+          lss(SK.history, JSON.stringify(h.slice(0, 20)));
+        }
+      }
 
-function pickLandmark(lm) {
-  selLandmark = lm;
-  document.querySelectorAll('.lm-tile').forEach(t => t.classList.remove('selected'));
-  document.querySelector('.lm-tile[data-slug="' + lm.slug + '"]').classList.add('selected');
-  const btn = document.getElementById('lm-cta');
-  btn.disabled = false;
-  btn.textContent = 'Explore ' + lm.name + ' →';
-}
+      function buildStrip() {
+        const strip = document.getElementById("fstrip");
+        FILTERS.forEach((f) => {
+          const c = document.createElement("div");
+          c.className = "fchip";
+          c.dataset.fn = f.name;
+          c.textContent = f.name;
+          c.setAttribute("role", "button");
+          c.setAttribute("tabindex", "0");
+          c.setAttribute("aria-label", f.name + " filter");
+          c.addEventListener("click", (e) => {
+            e.stopPropagation();
+            applyFilter(f.name);
+            resetHide();
+          });
+          c.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              applyFilter(f.name);
+              resetHide();
+            }
+          });
+          strip.appendChild(c);
+        });
+      }
 
-function startApp() {
-  if (!selLandmark) return;
-  lss(SK.landmark, selLandmark.slug);
-  lss(SK.done, 'true');
-  enterApp();
-}
+      function applyFilter(name) {
+        selFilter = name;
+        lss(SK.filter, name);
+        const f = FILTERS.find((x) => x.name === name);
+        const bg = document.getElementById("map-bg");
+        document.getElementById("vig-ov").classList.remove("on");
+        document.getElementById("ts-top").classList.remove("on");
+        document.getElementById("ts-bot").classList.remove("on");
+        if (f) {
+          if (f.special === "vignette") {
+            bg.style.filter = "none";
+            document.getElementById("vig-ov").classList.add("on");
+          } else if (f.special === "tiltshift") {
+            bg.style.filter = "none";
+            document.getElementById("ts-top").classList.add("on");
+            document.getElementById("ts-bot").classList.add("on");
+          } else {
+            bg.style.filter = f.css;
+          }
+        }
+        updateStrip();
+      }
 
-function enterApp() {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('main-app').classList.add('active');
-  updateLmDisplay(); applyFilter(selFilter); updateStrip();
-  refreshMasked(ls(SK.token) || '');
-}
+      function updateStrip() {
+        document.querySelectorAll(".fchip").forEach((c) => {
+          c.classList.remove("active-warm", "active-cool");
+          if (c.dataset.fn === selFilter) {
+            const f = FILTERS.find((x) => x.name === selFilter);
+            c.classList.add(
+              f && f.grp === "cool" ? "active-cool" : "active-warm",
+            );
+          }
+        });
+      }
 
-function updateLmDisplay() {
-  if (!selLandmark) return;
-  document.getElementById('lm-name-disp').textContent = selLandmark.name;
-  document.getElementById('lm-loc-disp').textContent  = selLandmark.city + ', ' + selLandmark.country;
-}
+      function buildBuildings() {
+        const data = [
+          [12, 18, 44, 28],
+          [68, 14, 58, 38],
+          [138, 22, 36, 48],
+          [196, 9, 54, 33],
+          [268, 28, 38, 24],
+          [318, 7, 48, 43],
+          [28, 78, 68, 18],
+          [118, 88, 44, 28],
+          [176, 68, 78, 38],
+          [268, 83, 52, 24],
+          [8, 148, 54, 33],
+          [84, 156, 38, 48],
+          [148, 143, 62, 28],
+          [232, 153, 44, 38],
+          [298, 138, 68, 28],
+          [18, 218, 38, 58],
+          [72, 236, 54, 34],
+          [148, 208, 68, 44],
+          [238, 223, 48, 48],
+          [308, 228, 58, 28],
+          [38, 308, 62, 38],
+          [118, 298, 48, 54],
+          [188, 313, 72, 28],
+          [282, 303, 44, 44],
+          [8, 378, 78, 24],
+          [108, 368, 54, 38],
+          [182, 383, 58, 34],
+          [262, 373, 68, 28],
+          [28, 448, 44, 54],
+          [92, 458, 78, 28],
+          [192, 443, 54, 44],
+          [268, 453, 62, 38],
+          [14, 528, 68, 34],
+          [98, 543, 48, 48],
+          [168, 523, 72, 38],
+          [262, 533, 58, 28],
+        ];
+        const c = document.getElementById("map-bldgs");
+        data.forEach(([x, y, w, h]) => {
+          const d = document.createElement("div");
+          d.className = "bldg";
+          d.style.cssText =
+            "left:" +
+            x +
+            "px;top:" +
+            y +
+            "px;width:" +
+            w +
+            "px;height:" +
+            h +
+            "px";
+          c.appendChild(d);
+        });
+      }
 
-function handleMapTap(e) { if (!revealed) revealControls(); }
-function stopBubble(e) { e.stopPropagation(); }
+      function openSettings() {
+        clearTimeout(hideTimer);
+        document.getElementById("backdrop").classList.add("on");
+        document.getElementById("spanel").classList.add("on");
+        refreshMasked(ls(SK.token) || "");
+      }
 
-function revealControls() {
-  revealed = true;
-  document.getElementById('revealed').classList.add('on');
-  document.getElementById('swipe-pill').style.opacity = '0';
-  document.getElementById('attr').classList.add('on');
-  armHide();
-}
+      function closeSettings() {
+        document.getElementById("backdrop").classList.remove("on");
+        document.getElementById("spanel").classList.remove("on");
+        document.getElementById("tok-edit").classList.remove("on");
+        armHide();
+      }
 
-function hideControls() {
-  revealed = false;
-  document.getElementById('revealed').classList.remove('on');
-  document.getElementById('swipe-pill').style.opacity = '1';
-  document.getElementById('attr').classList.remove('on');
-  clearTimeout(hideTimer);
-}
+      function showTokEdit() {
+        document.getElementById("tok-edit").classList.add("on");
+      }
 
-function armHide() {
-  clearTimeout(hideTimer);
-  hideTimer = setTimeout(hideControls, 4000);
-}
+      function saveTok() {
+        const v = document.getElementById("tok-edit-input").value.trim();
+        if (v.length >= 10) {
+          lss(SK.token, v);
+          refreshMasked(v);
+          document.getElementById("tok-edit").classList.remove("on");
+          document.getElementById("tok-edit-input").value = "";
+          showToast("Token updated");
+        }
+      }
 
-function resetHide() { if (revealed) armHide(); }
+      function setTarget(t) {
+        ["lock", "home", "both"].forEach((k) =>
+          document.getElementById("r-" + k).classList.toggle("on", k === t),
+        );
+        lss(SK.target, t);
+      }
 
-function fabTap(label) { resetHide(); showToast(label + ' — coming in Stage 5 development'); }
+      function clearHistory() {
+        lss(SK.history, "[]");
+        showToast("History cleared");
+        closeSettings();
+      }
 
-function setWallpaper() {
-  resetHide();
-  const t = ls(SK.target) || 'both';
-  const labels = { lock:'Lock Screen', home:'Home Screen', both:'Lock & Home Screen' };
-  showToast('Setting ' + (labels[t]||'wallpaper') + '… (prototype simulation)');
-  const h = JSON.parse(ls(SK.history) || '[]');
-  if (selLandmark && !h.includes(selLandmark.slug)) {
-    h.unshift(selLandmark.slug); lss(SK.history, JSON.stringify(h.slice(0,20)));
-  }
-}
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("on"), 2600);
+      }
 
-function buildStrip() {
-  const strip = document.getElementById('fstrip');
-  FILTERS.forEach(f => {
-    const c = document.createElement('div');
-    c.className = 'fchip'; c.dataset.fn = f.name; c.textContent = f.name;
-    c.setAttribute('role','button'); c.setAttribute('tabindex','0');
-    c.setAttribute('aria-label', f.name + ' filter');
-    c.addEventListener('click', e => { e.stopPropagation(); applyFilter(f.name); resetHide(); });
-    c.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ applyFilter(f.name); resetHide(); } });
-    strip.appendChild(c);
-  });
-}
+      function ls(k) {
+        try {
+          return localStorage.getItem(k);
+        } catch (e) {
+          return null;
+        }
+      }
+      function lss(k, v) {
+        try {
+          localStorage.setItem(k, v);
+        } catch (e) {}
+      }
 
-function applyFilter(name) {
-  selFilter = name; lss(SK.filter, name);
-  const f = FILTERS.find(x => x.name === name);
-  const bg = document.getElementById('map-bg');
-  document.getElementById('vig-ov').classList.remove('on');
-  document.getElementById('ts-top').classList.remove('on');
-  document.getElementById('ts-bot').classList.remove('on');
-  if (f) {
-    if (f.special === 'vignette') {
-      bg.style.filter = 'none';
-      document.getElementById('vig-ov').classList.add('on');
-    } else if (f.special === 'tiltshift') {
-      bg.style.filter = 'none';
-      document.getElementById('ts-top').classList.add('on');
-      document.getElementById('ts-bot').classList.add('on');
-    } else {
-      bg.style.filter = f.css;
-    }
-  }
-  updateStrip();
-}
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (document.getElementById("spanel").classList.contains("on"))
+            closeSettings();
+          else if (revealed) hideControls();
+        }
+      });
 
-function updateStrip() {
-  document.querySelectorAll('.fchip').forEach(c => {
-    c.classList.remove('active-warm','active-cool');
-    if (c.dataset.fn === selFilter) {
-      const f = FILTERS.find(x => x.name === selFilter);
-      c.classList.add(f && f.grp === 'cool' ? 'active-cool' : 'active-warm');
-    }
-  });
-}
-
-function buildBuildings() {
-  const data = [
-    [12,18,44,28],[68,14,58,38],[138,22,36,48],[196,9,54,33],[268,28,38,24],[318,7,48,43],
-    [28,78,68,18],[118,88,44,28],[176,68,78,38],[268,83,52,24],[8,148,54,33],[84,156,38,48],
-    [148,143,62,28],[232,153,44,38],[298,138,68,28],[18,218,38,58],[72,236,54,34],[148,208,68,44],
-    [238,223,48,48],[308,228,58,28],[38,308,62,38],[118,298,48,54],[188,313,72,28],[282,303,44,44],
-    [8,378,78,24],[108,368,54,38],[182,383,58,34],[262,373,68,28],[28,448,44,54],[92,458,78,28],
-    [192,443,54,44],[268,453,62,38],[14,528,68,34],[98,543,48,48],[168,523,72,38],[262,533,58,28],
-  ];
-  const c = document.getElementById('map-bldgs');
-  data.forEach(([x,y,w,h]) => {
-    const d = document.createElement('div');
-    d.className = 'bldg';
-    d.style.cssText = 'left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
-    c.appendChild(d);
-  });
-}
-
-function openSettings() {
-  clearTimeout(hideTimer);
-  document.getElementById('backdrop').classList.add('on');
-  document.getElementById('spanel').classList.add('on');
-  refreshMasked(ls(SK.token) || '');
-}
-
-function closeSettings() {
-  document.getElementById('backdrop').classList.remove('on');
-  document.getElementById('spanel').classList.remove('on');
-  document.getElementById('tok-edit').classList.remove('on');
-  armHide();
-}
-
-function showTokEdit() { document.getElementById('tok-edit').classList.add('on'); }
-
-function saveTok() {
-  const v = document.getElementById('tok-edit-input').value.trim();
-  if (v.length >= 10) {
-    lss(SK.token, v); refreshMasked(v);
-    document.getElementById('tok-edit').classList.remove('on');
-    document.getElementById('tok-edit-input').value = '';
-    showToast('Token updated');
-  }
-}
-
-function setTarget(t) {
-  ['lock','home','both'].forEach(k =>
-    document.getElementById('r-'+k).classList.toggle('on', k === t)
-  );
-  lss(SK.target, t);
-}
-
-function clearHistory() {
-  lss(SK.history, '[]');
-  showToast('History cleared');
-  closeSettings();
-}
-
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
-}
-
-function ls(k)     { try { return localStorage.getItem(k); }    catch(e){ return null; } }
-function lss(k, v) { try { localStorage.setItem(k, v); }         catch(e){} }
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (document.getElementById('spanel').classList.contains('on')) closeSettings();
-    else if (revealed) hideControls();
-  }
-});
-
-document.getElementById('revealed').addEventListener('click', function(e) {
-  if (e.target === this) hideControls();
-});
-</script>
-</body>
+      document
+        .getElementById("revealed")
+        .addEventListener("click", function (e) {
+          if (e.target === this) hideControls();
+        });
+    </script>
+  </body>
 </html>
