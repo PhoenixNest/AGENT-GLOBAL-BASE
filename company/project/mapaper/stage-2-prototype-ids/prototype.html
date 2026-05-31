@@ -9,6 +9,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.css"
+      rel="stylesheet"
+    />
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.js"></script>
     <style>
       *,
       *::before,
@@ -19,69 +24,57 @@
       }
 
       body {
-        font-family:
-          "Inter",
-          -apple-system,
-          sans-serif;
-        background: #111111;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-      }
-
-      /* ── Phone shell ── */
-      .phone-frame {
-        width: 390px;
-        height: 844px;
+        font-family: "Inter", -apple-system, sans-serif;
         background: #0a0a0c;
-        border-radius: 40px;
         overflow: hidden;
-        box-shadow:
-          0 0 0 1px rgba(255, 255, 255, 0.08),
-          0 20px 60px rgba(0, 0, 0, 0.8),
-          0 40px 100px rgba(0, 0, 0, 0.4);
-        display: flex;
-        flex-direction: column;
-        position: relative;
+        height: 100dvh;
       }
 
-      .proto-bar {
-        height: 32px;
-        background: #141416;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      /* ── Prototype indicator ── */
+      #proto-indicator {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        background: rgba(20, 20, 22, 0.9);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 5px 14px;
         font-size: 11px;
         color: #636366;
         letter-spacing: 0.5px;
-        flex-shrink: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      .phone-content {
-        flex: 1;
-        position: relative;
-        overflow: hidden;
+        pointer-events: none;
+        white-space: nowrap;
       }
 
       /* ── Screen base ── */
       .screen,
       #main-app {
-        position: absolute;
+        position: fixed;
         inset: 0;
         display: flex;
         flex-direction: column;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.3s ease;
+        background: #0a0a0c;
       }
 
       .screen.active,
       #main-app.active {
         opacity: 1;
         pointer-events: all;
+      }
+
+      /* ── Screen inner (card wrapper for Medium/Expanded) ── */
+      .screen-inner {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
       }
 
       /* ── Progress dots ── */
@@ -124,12 +117,15 @@
           transform 0.1s;
         flex-shrink: 0;
       }
+
       .btn-primary:hover:not(:disabled) {
         opacity: 0.9;
       }
+
       .btn-primary:active:not(:disabled) {
         transform: scale(0.98);
       }
+
       .btn-primary:disabled {
         opacity: 0.35;
         cursor: default;
@@ -144,17 +140,14 @@
         cursor: pointer;
         padding: 4px 0;
       }
+
       .btn-back:hover {
         color: #f2f2f7;
       }
 
       /* ═══════════════════════════════════════════
-       SCREEN 1 — Developer Token Input
-    ═══════════════════════════════════════════ */
-      #s1 {
-        background: #0a0a0c;
-      }
-
+         SCREEN 1 — Developer Token
+      ═══════════════════════════════════════════ */
       .s1-body {
         flex: 1;
         display: flex;
@@ -196,16 +189,18 @@
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 12px;
         padding: 14px 16px;
-        font-family: "Inter", monospace;
+        font-family: monospace;
         font-size: 13px;
         color: #f2f2f7;
         outline: none;
         transition: border-color 0.2s ease;
         margin-bottom: 6px;
       }
+
       .s1-input:focus {
         border-color: rgba(255, 107, 53, 0.5);
       }
+
       .s1-input::placeholder {
         color: #636366;
       }
@@ -227,10 +222,14 @@
       }
 
       /* ═══════════════════════════════════════════
-       SCREEN 2 — Welcome
-    ═══════════════════════════════════════════ */
-      #s2 {
+         SCREEN 2 — Welcome
+      ═══════════════════════════════════════════ */
+      .s2-inner {
         position: relative;
+        overflow: hidden;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
       }
 
       .s2-bg {
@@ -255,7 +254,7 @@
         z-index: 1;
         display: flex;
         flex-direction: column;
-        height: 100%;
+        flex: 1;
         padding: 16px 28px 40px;
       }
 
@@ -316,15 +315,19 @@
         background: rgba(255, 107, 53, 0.4);
         animation: pulse 2s ease-in-out infinite;
       }
+
       .shimmer-dot:nth-child(2) {
         animation-delay: 0.25s;
       }
+
       .shimmer-dot:nth-child(3) {
         animation-delay: 0.5s;
       }
+
       .shimmer-dot:nth-child(4) {
         animation-delay: 0.75s;
       }
+
       .shimmer-dot:nth-child(5) {
         animation-delay: 1s;
       }
@@ -335,6 +338,7 @@
           opacity: 0.15;
           transform: scale(1);
         }
+
         50% {
           opacity: 1;
           transform: scale(1.6);
@@ -342,16 +346,12 @@
       }
 
       /* ═══════════════════════════════════════════
-       SCREEN 3 — Permissions
-    ═══════════════════════════════════════════ */
-      #s3 {
-        background: #0a0a0c;
-      }
-
+         SCREEN 3 — Permissions
+      ═══════════════════════════════════════════ */
       .s3-body {
         display: flex;
         flex-direction: column;
-        height: 100%;
+        flex: 1;
         padding: 16px 24px 32px;
       }
 
@@ -360,6 +360,7 @@
         align-items: center;
         margin-bottom: 4px;
       }
+
       .s3-nav-spacer {
         flex: 1;
       }
@@ -393,6 +394,7 @@
           border-color 0.3s,
           background 0.3s;
       }
+
       .perm-card.granted {
         border-color: rgba(255, 107, 53, 0.35);
         background: rgba(255, 107, 53, 0.04);
@@ -402,15 +404,18 @@
         font-size: 28px;
         flex-shrink: 0;
       }
+
       .perm-info {
         flex: 1;
       }
+
       .perm-name {
         font-size: 15px;
         font-weight: 600;
         color: #f2f2f7;
         margin-bottom: 3px;
       }
+
       .perm-desc {
         font-size: 12px;
         color: #aeaeb2;
@@ -431,13 +436,16 @@
         flex-shrink: 0;
         transition: all 0.2s;
       }
+
       .perm-btn:hover {
         background: rgba(255, 107, 53, 0.08);
       }
+
       .perm-btn.granted {
         border-color: #ff6b35;
         background: rgba(255, 107, 53, 0.12);
       }
+
       .perm-btn:disabled {
         cursor: default;
       }
@@ -458,21 +466,18 @@
         text-decoration: underline;
         margin-top: 8px;
       }
+
       .btn-skip:hover {
         color: #aeaeb2;
       }
 
       /* ═══════════════════════════════════════════
-       SCREEN 4 — Pick a Hero
-    ═══════════════════════════════════════════ */
-      #s4 {
-        background: #0a0a0c;
-      }
-
+         SCREEN 4 — Pick a Hero
+      ═══════════════════════════════════════════ */
       .s4-body {
         display: flex;
         flex-direction: column;
-        height: 100%;
+        flex: 1;
         padding: 16px 18px 28px;
       }
 
@@ -489,6 +494,7 @@
         text-align: center;
         margin: 16px 0 4px;
       }
+
       .s4-subtitle {
         font-size: 13px;
         color: #aeaeb2;
@@ -514,9 +520,11 @@
           transform 0.2s;
         aspect-ratio: 1;
       }
+
       .lm-tile:hover {
         transform: scale(1.02);
       }
+
       .lm-tile.selected {
         border-color: #ff6b35;
         transform: scale(1.04);
@@ -526,21 +534,20 @@
         position: absolute;
         inset: 0;
       }
+
       .lm-fade {
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          180deg,
-          transparent 35%,
-          rgba(0, 0, 0, 0.82) 100%
-        );
+        background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82) 100%);
       }
+
       .lm-star {
         position: absolute;
         top: 6px;
         right: 7px;
         font-size: 10px;
       }
+
       .lm-info {
         position: absolute;
         bottom: 0;
@@ -548,12 +555,14 @@
         right: 0;
         padding: 7px 8px;
       }
+
       .lm-name {
         font-size: 10px;
         font-weight: 700;
         color: #f2f2f7;
         line-height: 1.2;
       }
+
       .lm-city {
         font-size: 9px;
         color: #aeaeb2;
@@ -561,80 +570,42 @@
       }
 
       /* ═══════════════════════════════════════════
-       MAIN APP
-    ═══════════════════════════════════════════ */
+         MAIN APP
+      ═══════════════════════════════════════════ */
       #main-app {
-        position: absolute;
-        inset: 0;
+        flex-direction: row;
+        background: #000;
       }
 
-      .map-bg {
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(
-            ellipse at 28% 62%,
-            rgba(30, 18, 0, 0.65) 0%,
-            transparent 48%
-          ),
-          radial-gradient(
-            ellipse at 72% 38%,
-            rgba(0, 22, 44, 0.45) 0%,
-            transparent 48%
-          ),
-          linear-gradient(180deg, #0d1117 0%, #0a0e1a 42%, #0e0a00 100%);
+      #map-wrapper {
+        flex: 1;
+        position: relative;
         overflow: hidden;
         cursor: pointer;
+      }
+
+      #map-canvas {
+        position: absolute;
+        inset: 0;
         transition: filter 0.4s ease;
       }
 
-      .map-grid {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background-image:
-          repeating-linear-gradient(
-            16deg,
-            rgba(255, 255, 255, 0.022) 0px,
-            rgba(255, 255, 255, 0.022) 1px,
-            transparent 1px,
-            transparent 64px
-          ),
-          repeating-linear-gradient(
-            106deg,
-            rgba(255, 255, 255, 0.016) 0px,
-            rgba(255, 255, 255, 0.016) 1px,
-            transparent 1px,
-            transparent 80px
-          );
-      }
-
-      .map-buildings {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-
-      .bldg {
-        position: absolute;
-        background: rgba(16, 24, 36, 0.82);
-        border: 1px solid rgba(255, 255, 255, 0.035);
-        border-radius: 2px;
+      /* Mapbox canvas fill fix */
+      #map-canvas .mapboxgl-canvas {
+        width: 100% !important;
+        height: 100% !important;
       }
 
       .vignette-ov {
         position: absolute;
         inset: 0;
-        background: radial-gradient(
-          ellipse at center,
-          transparent 38%,
-          rgba(0, 0, 0, 0.72) 100%
-        );
+        background: radial-gradient(ellipse at center, transparent 38%, rgba(0, 0, 0, 0.72) 100%);
         pointer-events: none;
         z-index: 2;
         opacity: 0;
         transition: opacity 0.35s;
       }
+
       .vignette-ov.on {
         opacity: 1;
       }
@@ -650,22 +621,17 @@
         opacity: 0;
         transition: opacity 0.35s;
       }
+
       .tiltshift-top {
         top: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(0, 0, 0, 0.45) 0%,
-          transparent 100%
-        );
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 100%);
       }
+
       .tiltshift-bot {
         bottom: 0;
-        background: linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.45) 0%,
-          transparent 100%
-        );
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0%, transparent 100%);
       }
+
       .tiltshift-top.on,
       .tiltshift-bot.on {
         opacity: 1;
@@ -682,6 +648,7 @@
         border-radius: 2px;
         pointer-events: none;
         transition: opacity 0.3s;
+        z-index: 5;
       }
 
       .attr-chip {
@@ -694,7 +661,8 @@
         z-index: 10;
         transition: color 0.3s;
       }
-      .attr-chip.on {
+
+      .attr-chip.full {
         color: rgba(255, 255, 255, 1);
       }
 
@@ -705,6 +673,7 @@
         z-index: 5;
         pointer-events: none;
       }
+
       .lm-overlay-name {
         font-size: 18px;
         font-weight: 700;
@@ -712,6 +681,7 @@
         text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
         line-height: 1.2;
       }
+
       .lm-overlay-loc {
         font-size: 13px;
         color: #aeaeb2;
@@ -719,6 +689,7 @@
         margin-top: 2px;
       }
 
+      /* Compact/Medium revealed overlay */
       .revealed {
         position: absolute;
         inset: 0;
@@ -727,6 +698,7 @@
         transition: opacity 0.3s ease;
         z-index: 20;
       }
+
       .revealed.on {
         opacity: 1;
         pointer-events: all;
@@ -760,12 +732,15 @@
           background 0.2s;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
       }
+
       .fab:hover {
         transform: scale(1.06);
       }
+
       .fab:active {
         transform: scale(0.94);
       }
+
       .fab.primary {
         background: #ff6b35;
         border-color: rgba(255, 107, 53, 0.5);
@@ -778,6 +753,7 @@
         left: 0;
         right: 0;
       }
+
       .filter-strip {
         display: flex;
         gap: 8px;
@@ -785,6 +761,7 @@
         overflow-x: auto;
         scrollbar-width: none;
       }
+
       .filter-strip::-webkit-scrollbar {
         display: none;
       }
@@ -812,14 +789,17 @@
           background 0.2s,
           color 0.2s;
       }
+
       .fchip:hover {
         border-color: rgba(255, 255, 255, 0.24);
       }
+
       .fchip.active-warm {
         border-color: #ff6b35;
         background: rgba(255, 107, 53, 0.15);
         color: #ff6b35;
       }
+
       .fchip.active-cool {
         border-color: #4a90d9;
         background: rgba(74, 144, 217, 0.15);
@@ -827,10 +807,170 @@
       }
 
       /* ═══════════════════════════════════════════
-       SETTINGS PANEL
-    ═══════════════════════════════════════════ */
+         SIDE PANEL — Expanded (≥840px), hidden by default
+      ═══════════════════════════════════════════ */
+      #side-panel {
+        display: none;
+        width: 280px;
+        flex-shrink: 0;
+        flex-direction: column;
+        background: rgba(10, 10, 12, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-left: 1px solid rgba(255, 255, 255, 0.07);
+        overflow-y: auto;
+        z-index: 10;
+      }
+
+      .sp-lm-section {
+        padding: 20px 16px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sp-lm-thumb {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: #141416;
+      }
+
+      .sp-lm-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .sp-lm-name-text {
+        font-size: 15px;
+        font-weight: 700;
+        color: #f2f2f7;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sp-lm-city-text {
+        font-size: 12px;
+        color: #aeaeb2;
+        margin-top: 2px;
+      }
+
+      .sp-divider {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .sp-section-label {
+        padding: 12px 16px 8px;
+        font-size: 10px;
+        font-weight: 600;
+        color: #636366;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+      }
+
+      .sp-actions {
+        padding: 0 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .sp-action {
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 14px;
+        cursor: pointer;
+        color: #f2f2f7;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background 0.2s;
+        text-align: left;
+      }
+
+      .sp-action:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .sp-action.primary {
+        background: rgba(255, 107, 53, 0.12);
+        border-color: rgba(255, 107, 53, 0.3);
+        color: #ff6b35;
+      }
+
+      .sp-action.primary:hover {
+        background: rgba(255, 107, 53, 0.2);
+      }
+
+      .sp-action-icon {
+        font-size: 18px;
+      }
+
+      .sp-filters-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        padding: 0 12px 16px;
+      }
+
+      .sp-fchip {
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 500;
+        color: #aeaeb2;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          color 0.2s;
+      }
+
+      .sp-fchip:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #f2f2f7;
+      }
+
+      .sp-fchip.active-warm {
+        border-color: #ff6b35;
+        background: rgba(255, 107, 53, 0.15);
+        color: #ff6b35;
+      }
+
+      .sp-fchip.active-cool {
+        border-color: #4a90d9;
+        background: rgba(74, 144, 217, 0.15);
+        color: #4a90d9;
+      }
+
+      .sp-attr {
+        margin-top: auto;
+        padding: 12px 16px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.9);
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      /* ═══════════════════════════════════════════
+         SETTINGS PANEL
+      ═══════════════════════════════════════════ */
       .backdrop {
-        position: absolute;
+        position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.52);
         z-index: 30;
@@ -838,13 +978,14 @@
         pointer-events: none;
         transition: opacity 0.3s;
       }
+
       .backdrop.on {
         opacity: 1;
         pointer-events: all;
       }
 
       .settings-panel {
-        position: absolute;
+        position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
@@ -856,6 +997,7 @@
         transform: translateY(100%);
         transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
       }
+
       .settings-panel.on {
         transform: translateY(0);
       }
@@ -878,6 +1020,7 @@
       .sp-section {
         margin-bottom: 24px;
       }
+
       .sp-label {
         font-size: 11px;
         font-weight: 600;
@@ -895,6 +1038,7 @@
         border-radius: 12px;
         padding: 13px 15px;
       }
+
       .token-masked {
         font-size: 13px;
         color: #aeaeb2;
@@ -913,6 +1057,7 @@
         cursor: pointer;
         transition: all 0.2s;
       }
+
       .btn-sm:hover {
         border-color: rgba(255, 255, 255, 0.28);
         color: #f2f2f7;
@@ -923,9 +1068,11 @@
         gap: 8px;
         margin-top: 8px;
       }
+
       .token-edit.on {
         display: flex;
       }
+
       .token-edit-input {
         flex: 1;
         background: #141416;
@@ -937,6 +1084,7 @@
         color: #f2f2f7;
         outline: none;
       }
+
       .token-save {
         background: #ff6b35;
         color: white;
@@ -954,6 +1102,7 @@
         flex-direction: column;
         gap: 8px;
       }
+
       .radio-opt {
         display: flex;
         align-items: center;
@@ -967,6 +1116,7 @@
           border-color 0.2s,
           background 0.2s;
       }
+
       .radio-opt.on {
         border-color: rgba(255, 107, 53, 0.38);
         background: rgba(255, 107, 53, 0.04);
@@ -983,9 +1133,11 @@
         flex-shrink: 0;
         transition: border-color 0.2s;
       }
+
       .radio-opt.on .radio-ring {
         border-color: #ff6b35;
       }
+
       .radio-dot-inner {
         width: 10px;
         height: 10px;
@@ -994,9 +1146,11 @@
         opacity: 0;
         transition: opacity 0.2s;
       }
+
       .radio-opt.on .radio-dot-inner {
         opacity: 1;
       }
+
       .radio-lbl {
         font-size: 14px;
         color: #f2f2f7;
@@ -1015,12 +1169,14 @@
         cursor: pointer;
         transition: all 0.2s;
       }
+
       .btn-danger:hover {
         background: rgba(255, 59, 48, 0.16);
       }
 
+      /* ── Toast ── */
       .toast {
-        position: absolute;
+        position: fixed;
         bottom: 90px;
         left: 50%;
         transform: translateX(-50%);
@@ -1037,311 +1193,406 @@
         backdrop-filter: blur(14px);
         z-index: 50;
       }
+
       .toast.on {
         opacity: 1;
       }
 
-      @media (max-width: 430px) {
-        body {
-          padding: 0;
-          align-items: flex-start;
+      /* ═══════════════════════════════════════════
+         MEDIUM — 600–839px (tablet portrait / large phone landscape)
+      ═══════════════════════════════════════════ */
+      @media (min-width: 600px) {
+        .screen {
+          background: #141416;
+          align-items: center;
+          justify-content: center;
+        }
+
+        /* S2 stays full-bleed — its own gradient fills it */
+        #s2 {
           background: #0a0a0c;
         }
-        .phone-frame {
-          width: 100vw;
-          height: 100vh;
-          border-radius: 0;
-          box-shadow: none;
+
+        .screen-inner {
+          width: 100%;
+          max-width: 520px;
+          background: #0a0a0c;
+          border-radius: 20px;
+          overflow: hidden;
+          flex: 0 1 auto;
+          max-height: 90dvh;
+          overflow-y: auto;
+        }
+
+        /* S2 inner is special — fills available space as a card */
+        .s2-inner {
+          width: 100%;
+          max-width: 520px;
+          border-radius: 20px;
+          overflow: hidden;
+          flex: 0 1 auto;
+          max-height: 90dvh;
+          min-height: 560px;
+        }
+
+        .fab {
+          width: 64px;
+          height: 64px;
+          border-radius: 32px;
+        }
+
+        .fab-stack {
+          right: 20px;
+        }
+      }
+
+      /* ═══════════════════════════════════════════
+         EXPANDED — ≥840px (tablet landscape / foldable / Chromebook)
+         Android Window Size Class: Expanded
+      ═══════════════════════════════════════════ */
+      @media (min-width: 840px) {
+        .screen {
+          background: #111;
+        }
+
+        .screen-inner {
+          max-width: 600px;
+          border-radius: 24px;
+        }
+
+        .s2-inner {
+          max-width: 600px;
+          border-radius: 24px;
+        }
+
+        /* Main app: Supporting Panel canonical layout */
+        #main-app {
+          flex-direction: row;
+        }
+
+        /* Hide floating controls — side panel takes over */
+        .revealed {
+          display: none !important;
+        }
+
+        .swipe-pill {
+          display: none;
+        }
+
+        .attr-chip {
+          display: none;
+        }
+
+        /* Show persistent side panel */
+        #side-panel {
+          display: flex;
+        }
+
+        /* Settings panel anchors to right side */
+        .settings-panel {
+          left: auto;
+          right: 0;
+          width: min(400px, 100vw);
+          border-radius: 24px 24px 0 0;
         }
       }
     </style>
   </head>
   <body>
-    <div class="phone-frame">
-      <div class="proto-bar">MAPAPER — Stage 2 Prototype</div>
-      <div class="phone-content">
-        <!-- ══ SCREEN 1 — Developer Token ══ -->
-        <div class="screen active" id="s1">
-          <div class="s1-body">
-            <div class="s1-logo">MAPAPER</div>
-            <div class="s1-tagline">3D Landmark Wallpapers</div>
-            <div class="s1-label">Mapbox Public Access Token</div>
-            <input
-              class="s1-input"
-              id="tok-input"
-              type="text"
-              placeholder="pk.eyJ1..."
-              autocomplete="off"
-              spellcheck="false"
-              onkeydown="if (event.key === 'Enter') submitToken();"
-            />
-            <div class="s1-footnote">
-              🔒 <strong>Stored only in your browser.</strong><br />
-              Never transmitted to any server in this prototype.
-            </div>
+    <div id="proto-indicator">MAPAPER — Stage 2 Prototype</div>
+
+    <!-- ══ SCREEN 1 — Developer Token ══ -->
+    <div class="screen active" id="s1">
+      <div class="screen-inner">
+        <div class="s1-body">
+          <div class="s1-logo">MAPAPER</div>
+          <div class="s1-tagline">3D Landmark Wallpapers</div>
+          <div class="s1-label">Mapbox Public Access Token</div>
+          <input
+            class="s1-input"
+            id="tok-input"
+            type="text"
+            placeholder="pk.eyJ1..."
+            autocomplete="off"
+            spellcheck="false"
+            onkeydown="if(event.key==='Enter')submitToken();"
+          />
+          <div class="s1-footnote">
+            🔒 <strong>Stored only in your browser.</strong><br />
+            Never transmitted to any server in this prototype.
           </div>
-          <div class="s1-footer">
-            <div class="progress-dots">
+        </div>
+        <div class="s1-footer">
+          <div class="progress-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <button class="btn-primary" id="tok-btn" disabled onclick="submitToken()">
+            Start Exploring →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 2 — Welcome ══ -->
+    <div class="screen" id="s2">
+      <div class="screen-inner s2-inner">
+        <div class="s2-bg"></div>
+        <div class="s2-grid"></div>
+        <div class="s2-content">
+          <div class="s2-nav">
+            <button class="btn-back" onclick="nav(1)">← Back</button>
+            <div class="progress-dots" style="flex: 1; margin: 0">
+              <div class="dot"></div>
               <div class="dot active"></div>
               <div class="dot"></div>
               <div class="dot"></div>
+            </div>
+            <div style="width: 48px"></div>
+          </div>
+          <div class="s2-middle">
+            <div class="s2-icon">🗺️</div>
+            <div class="s2-headline">MAPAPER</div>
+            <div class="s2-sub">Your world. Your wall.</div>
+            <div class="shimmer-row">
+              <div class="shimmer-dot"></div>
+              <div class="shimmer-dot"></div>
+              <div class="shimmer-dot"></div>
+              <div class="shimmer-dot"></div>
+              <div class="shimmer-dot"></div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="nav(3)">Get Started →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 3 — Permissions ══ -->
+    <div class="screen" id="s3">
+      <div class="screen-inner">
+        <div class="s3-body">
+          <div class="s3-nav">
+            <button class="btn-back" onclick="nav(2)">← Back</button>
+            <div class="s3-nav-spacer"></div>
+            <div class="progress-dots" style="margin: 0">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot active"></div>
               <div class="dot"></div>
             </div>
-            <button
-              class="btn-primary"
-              id="tok-btn"
-              disabled
-              onclick="submitToken()"
-            >
-              Start Exploring →
-            </button>
+            <div class="s3-nav-spacer"></div>
           </div>
-        </div>
-
-        <!-- ══ SCREEN 2 — Welcome ══ -->
-        <div class="screen" id="s2">
-          <div class="s2-bg"></div>
-          <div class="s2-grid"></div>
-          <div class="s2-content">
-            <div class="s2-nav">
-              <button class="btn-back" onclick="nav(1)">← Back</button>
-              <div class="progress-dots" style="flex: 1; margin: 0">
-                <div class="dot"></div>
-                <div class="dot active"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-              </div>
-              <div style="width: 48px"></div>
-            </div>
-            <div class="s2-middle">
-              <div class="s2-icon">🗺️</div>
-              <div class="s2-headline">MAPAPER</div>
-              <div class="s2-sub">Your world. Your wall.</div>
-              <div class="shimmer-row">
-                <div class="shimmer-dot"></div>
-                <div class="shimmer-dot"></div>
-                <div class="shimmer-dot"></div>
-                <div class="shimmer-dot"></div>
-                <div class="shimmer-dot"></div>
-              </div>
-            </div>
-            <button class="btn-primary" onclick="nav(3)">Get Started →</button>
+          <div class="s3-title">A few things<br />before we begin</div>
+          <div class="s3-hint">
+            (Prototype — click Allow to simulate granting permissions)
           </div>
+          <div class="perm-card" id="pc-loc">
+            <div class="perm-icon">📍</div>
+            <div class="perm-info">
+              <div class="perm-name">Nearby Landmarks</div>
+              <div class="perm-desc">Find landmarks near your current location</div>
+            </div>
+            <button class="perm-btn" id="pb-loc" onclick="grantPerm('loc')">Allow</button>
+          </div>
+          <div class="perm-card" id="pc-wp">
+            <div class="perm-icon">🖼️</div>
+            <div class="perm-info">
+              <div class="perm-name">Set Wallpaper</div>
+              <div class="perm-desc">Apply your chosen scene to your home or lock screen</div>
+            </div>
+            <button class="perm-btn" id="pb-wp" onclick="grantPerm('wp')">Allow</button>
+          </div>
+          <div class="s3-spacer"></div>
+          <button class="btn-primary" id="perm-cont" disabled onclick="nav(4)">
+            Continue →
+          </button>
+          <button class="btn-skip" onclick="skipPerms()">Skip for now</button>
         </div>
+      </div>
+    </div>
 
-        <!-- ══ SCREEN 3 — Permissions ══ -->
-        <div class="screen" id="s3">
-          <div class="s3-body">
-            <div class="s3-nav">
-              <button class="btn-back" onclick="nav(2)">← Back</button>
-              <div class="s3-nav-spacer"></div>
+    <!-- ══ SCREEN 4 — Pick a Hero ══ -->
+    <div class="screen" id="s4">
+      <div class="screen-inner">
+        <div class="s4-body">
+          <div class="s4-nav">
+            <button class="btn-back" onclick="nav(3)">← Back</button>
+            <div style="flex: 1; display: flex; justify-content: center">
               <div class="progress-dots" style="margin: 0">
                 <div class="dot"></div>
                 <div class="dot"></div>
-                <div class="dot active"></div>
                 <div class="dot"></div>
+                <div class="dot active"></div>
               </div>
-              <div class="s3-nav-spacer"></div>
             </div>
-            <div class="s3-title">A few things<br />before we begin</div>
-            <div class="s3-hint">
-              (Prototype — click Allow to simulate granting permissions)
-            </div>
-
-            <div class="perm-card" id="pc-loc">
-              <div class="perm-icon">📍</div>
-              <div class="perm-info">
-                <div class="perm-name">Nearby Landmarks</div>
-                <div class="perm-desc">
-                  Find landmarks near your current location
-                </div>
-              </div>
-              <button class="perm-btn" id="pb-loc" onclick="grantPerm('loc')">
-                Allow
-              </button>
-            </div>
-
-            <div class="perm-card" id="pc-wp">
-              <div class="perm-icon">🖼️</div>
-              <div class="perm-info">
-                <div class="perm-name">Set Wallpaper</div>
-                <div class="perm-desc">
-                  Apply your chosen scene to your home or lock screen
-                </div>
-              </div>
-              <button class="perm-btn" id="pb-wp" onclick="grantPerm('wp')">
-                Allow
-              </button>
-            </div>
-
-            <div class="s3-spacer"></div>
-            <button
-              class="btn-primary"
-              id="perm-cont"
-              disabled
-              onclick="nav(4)"
-            >
-              Continue →
-            </button>
-            <button class="btn-skip" onclick="skipPerms()">Skip for now</button>
+            <div style="width: 48px"></div>
           </div>
-        </div>
-
-        <!-- ══ SCREEN 4 — Pick a Hero ══ -->
-        <div class="screen" id="s4">
-          <div class="s4-body">
-            <div class="s4-nav">
-              <button class="btn-back" onclick="nav(3)">← Back</button>
-              <div style="flex: 1; display: flex; justify-content: center">
-                <div class="progress-dots" style="margin: 0">
-                  <div class="dot"></div>
-                  <div class="dot"></div>
-                  <div class="dot"></div>
-                  <div class="dot active"></div>
-                </div>
-              </div>
-              <div style="width: 48px"></div>
-            </div>
-            <div class="s4-title">Choose your first landmark</div>
-            <div class="s4-subtitle">You can change this anytime</div>
-            <div class="landmark-grid" id="lm-grid"></div>
-            <button
-              class="btn-primary"
-              id="lm-cta"
-              disabled
-              onclick="startApp()"
-              style="margin-top: 14px"
-            >
-              Select a landmark to begin
-            </button>
-          </div>
-        </div>
-
-        <!-- ══ MAIN APP ══ -->
-        <div id="main-app">
-          <div class="map-bg" id="map-bg" onclick="handleMapTap(event)">
-            <div class="map-grid"></div>
-            <div class="map-buildings" id="map-bldgs"></div>
-            <div class="vignette-ov" id="vig-ov"></div>
-            <div class="tiltshift-top" id="ts-top"></div>
-            <div class="tiltshift-bot" id="ts-bot"></div>
-          </div>
-
-          <div class="lm-overlay">
-            <div class="lm-overlay-name" id="lm-name-disp">—</div>
-            <div class="lm-overlay-loc" id="lm-loc-disp">—</div>
-          </div>
-
-          <div class="attr-chip" id="attr">© Mapbox</div>
-          <div class="swipe-pill" id="swipe-pill"></div>
-
-          <div class="revealed" id="revealed">
-            <div class="fab-stack">
-              <div
-                class="fab"
-                onclick="openSettings()"
-                aria-label="Settings"
-                role="button"
-                tabindex="0"
-              >
-                ⚙️
-              </div>
-              <div
-                class="fab"
-                onclick="fabTap('History')"
-                aria-label="History"
-                role="button"
-                tabindex="0"
-              >
-                🕐
-              </div>
-              <div
-                class="fab"
-                onclick="fabTap('Search')"
-                aria-label="Search"
-                role="button"
-                tabindex="0"
-              >
-                🔍
-              </div>
-              <div
-                class="fab primary"
-                onclick="setWallpaper()"
-                aria-label="Set Wallpaper"
-                role="button"
-                tabindex="0"
-              >
-                🖼️
-              </div>
-            </div>
-            <div class="filter-wrap" onclick="stopBubble(event)">
-              <div class="filter-strip" id="fstrip"></div>
-            </div>
-          </div>
-
-          <div class="backdrop" id="backdrop" onclick="closeSettings()"></div>
-          <div class="settings-panel" id="spanel">
-            <div class="panel-handle"></div>
-            <div class="panel-title">Settings</div>
-
-            <div class="sp-section">
-              <div class="sp-label">Mapbox Token</div>
-              <div class="token-row">
-                <div class="token-masked" id="tok-masked">pk.••••••••</div>
-                <button class="btn-sm" onclick="showTokEdit()">Update</button>
-              </div>
-              <div class="token-edit" id="tok-edit">
-                <input
-                  class="token-edit-input"
-                  id="tok-edit-input"
-                  type="text"
-                  placeholder="pk.eyJ1..."
-                />
-                <button class="token-save" onclick="saveTok()">Save</button>
-              </div>
-            </div>
-
-            <div class="sp-section">
-              <div class="sp-label">Wallpaper Target</div>
-              <div class="radio-group">
-                <div class="radio-opt" id="r-lock" onclick="setTarget('lock')">
-                  <div class="radio-ring">
-                    <div class="radio-dot-inner"></div>
-                  </div>
-                  <div class="radio-lbl">Lock Screen</div>
-                </div>
-                <div class="radio-opt" id="r-home" onclick="setTarget('home')">
-                  <div class="radio-ring">
-                    <div class="radio-dot-inner"></div>
-                  </div>
-                  <div class="radio-lbl">Home Screen</div>
-                </div>
-                <div
-                  class="radio-opt on"
-                  id="r-both"
-                  onclick="setTarget('both')"
-                >
-                  <div class="radio-ring">
-                    <div class="radio-dot-inner"></div>
-                  </div>
-                  <div class="radio-lbl">Both</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="sp-section">
-              <div class="sp-label">History</div>
-              <button class="btn-danger" onclick="clearHistory()">
-                Clear Viewing History
-              </button>
-            </div>
-
-            <button class="btn-primary" onclick="closeSettings()">Done</button>
-          </div>
-
-          <div class="toast" id="toast"></div>
+          <div class="s4-title">Choose your first landmark</div>
+          <div class="s4-subtitle">You can change this anytime</div>
+          <div class="landmark-grid" id="lm-grid"></div>
+          <button
+            class="btn-primary"
+            id="lm-cta"
+            disabled
+            onclick="startApp()"
+            style="margin-top: 14px"
+          >
+            Select a landmark to begin
+          </button>
         </div>
       </div>
+    </div>
+
+    <!-- ══ MAIN APP ══ -->
+    <div id="main-app">
+      <!-- Map area: fills left side (or full width in Compact/Medium) -->
+      <div id="map-wrapper" onclick="handleMapTap(event)">
+        <div id="map-canvas"></div>
+
+        <!-- Overlay effects -->
+        <div class="vignette-ov" id="vig-ov"></div>
+        <div class="tiltshift-top" id="ts-top"></div>
+        <div class="tiltshift-bot" id="ts-bot"></div>
+
+        <!-- Landmark name overlay (top-left, always visible) -->
+        <div class="lm-overlay">
+          <div class="lm-overlay-name" id="lm-name-disp">—</div>
+          <div class="lm-overlay-loc" id="lm-loc-disp">—</div>
+        </div>
+
+        <!-- Idle-state chrome -->
+        <div class="attr-chip" id="attr">© Mapbox</div>
+        <div class="swipe-pill" id="swipe-pill"></div>
+
+        <!-- Revealed controls (Compact/Medium only) -->
+        <div class="revealed" id="revealed">
+          <div class="fab-stack">
+            <div
+              class="fab"
+              onclick="openSettings()"
+              aria-label="Settings"
+              role="button"
+              tabindex="0"
+            >
+              ⚙️
+            </div>
+            <div
+              class="fab"
+              onclick="fabTap('History')"
+              aria-label="History"
+              role="button"
+              tabindex="0"
+            >
+              🕐
+            </div>
+            <div
+              class="fab"
+              onclick="fabTap('Search')"
+              aria-label="Search"
+              role="button"
+              tabindex="0"
+            >
+              🔍
+            </div>
+            <div
+              class="fab primary"
+              onclick="setWallpaper()"
+              aria-label="Set Wallpaper"
+              role="button"
+              tabindex="0"
+            >
+              🖼️
+            </div>
+          </div>
+          <div class="filter-wrap" onclick="stopBubble(event)">
+            <div class="filter-strip" id="fstrip"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent side panel (Expanded only) -->
+      <div id="side-panel">
+        <div class="sp-lm-section">
+          <div class="sp-lm-thumb" id="sp-lm-thumb"></div>
+          <div class="sp-lm-info">
+            <div class="sp-lm-name-text" id="sp-lm-name-e">—</div>
+            <div class="sp-lm-city-text" id="sp-lm-city-e">—</div>
+          </div>
+        </div>
+        <hr class="sp-divider" />
+        <div class="sp-section-label">Actions</div>
+        <div class="sp-actions">
+          <button class="sp-action primary" onclick="setWallpaper()">
+            <span class="sp-action-icon">🖼️</span> Set Wallpaper
+          </button>
+          <button class="sp-action" onclick="fabTap('Search')">
+            <span class="sp-action-icon">🔍</span> Search Landmarks
+          </button>
+          <button class="sp-action" onclick="fabTap('History')">
+            <span class="sp-action-icon">🕐</span> History
+          </button>
+          <button class="sp-action" onclick="openSettings()">
+            <span class="sp-action-icon">⚙️</span> Settings
+          </button>
+        </div>
+        <hr class="sp-divider" />
+        <div class="sp-section-label">Filter</div>
+        <div class="sp-filters-grid" id="sp-fstrip"></div>
+        <div class="sp-attr">© Mapbox</div>
+      </div>
+
+      <!-- Settings sheet (shared across all breakpoints) -->
+      <div class="backdrop" id="backdrop" onclick="closeSettings()"></div>
+      <div class="settings-panel" id="spanel">
+        <div class="panel-handle"></div>
+        <div class="panel-title">Settings</div>
+
+        <div class="sp-section">
+          <div class="sp-label">Mapbox Token</div>
+          <div class="token-row">
+            <div class="token-masked" id="tok-masked">pk.••••••••</div>
+            <button class="btn-sm" onclick="showTokEdit()">Update</button>
+          </div>
+          <div class="token-edit" id="tok-edit">
+            <input
+              class="token-edit-input"
+              id="tok-edit-input"
+              type="text"
+              placeholder="pk.eyJ1..."
+            />
+            <button class="token-save" onclick="saveTok()">Save</button>
+          </div>
+        </div>
+
+        <div class="sp-section">
+          <div class="sp-label">Wallpaper Target</div>
+          <div class="radio-group">
+            <div class="radio-opt" id="r-lock" onclick="setTarget('lock')">
+              <div class="radio-ring"><div class="radio-dot-inner"></div></div>
+              <div class="radio-lbl">Lock Screen</div>
+            </div>
+            <div class="radio-opt" id="r-home" onclick="setTarget('home')">
+              <div class="radio-ring"><div class="radio-dot-inner"></div></div>
+              <div class="radio-lbl">Home Screen</div>
+            </div>
+            <div class="radio-opt on" id="r-both" onclick="setTarget('both')">
+              <div class="radio-ring"><div class="radio-dot-inner"></div></div>
+              <div class="radio-lbl">Both</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-section">
+          <div class="sp-label">History</div>
+          <button class="btn-danger" onclick="clearHistory()">Clear Viewing History</button>
+        </div>
+
+        <button class="btn-primary" onclick="closeSettings()">Done</button>
+      </div>
+
+      <div class="toast" id="toast"></div>
     </div>
 
     <script>
@@ -1363,6 +1614,11 @@
           country: "France",
           star: false,
           grad: "linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)",
+          lat: 48.8584,
+          lng: 2.2945,
+          zoom: 17.2,
+          pitch: 68,
+          bearing: 312,
         },
         {
           slug: "frauenk",
@@ -1371,6 +1627,11 @@
           country: "Germany",
           star: true,
           grad: "linear-gradient(135deg,#2d1b00,#4a2f00,#1a0f00)",
+          lat: 48.1375,
+          lng: 11.574,
+          zoom: 17.2,
+          pitch: 65,
+          bearing: 210,
         },
         {
           slug: "tokyo",
@@ -1379,6 +1640,11 @@
           country: "Japan",
           star: true,
           grad: "linear-gradient(135deg,#1a0a0a,#3d0000,#1a1a1a)",
+          lat: 35.6586,
+          lng: 139.7454,
+          zoom: 16.8,
+          pitch: 62,
+          bearing: 45,
         },
         {
           slug: "liberty",
@@ -1387,6 +1653,11 @@
           country: "USA",
           star: true,
           grad: "linear-gradient(135deg,#001a2e,#003366,#001a0f)",
+          lat: 40.6892,
+          lng: -74.0445,
+          zoom: 16.5,
+          pitch: 55,
+          bearing: 0,
         },
         {
           slug: "opera",
@@ -1395,6 +1666,11 @@
           country: "Australia",
           star: false,
           grad: "linear-gradient(135deg,#001a2e,#0033aa,#001a3d)",
+          lat: -33.8568,
+          lng: 151.2153,
+          zoom: 16.5,
+          pitch: 55,
+          bearing: 180,
         },
         {
           slug: "sagrada",
@@ -1403,6 +1679,11 @@
           country: "Spain",
           star: false,
           grad: "linear-gradient(135deg,#2e1a00,#663300,#1a0e00)",
+          lat: 41.4036,
+          lng: 2.1744,
+          zoom: 17.0,
+          pitch: 65,
+          bearing: 45,
         },
         {
           slug: "bigben",
@@ -1411,6 +1692,11 @@
           country: "UK",
           star: false,
           grad: "linear-gradient(135deg,#0a0f1a,#1a2535,#0f1a2e)",
+          lat: 51.5007,
+          lng: -0.1246,
+          zoom: 17.0,
+          pitch: 60,
+          bearing: 270,
         },
         {
           slug: "colosseum",
@@ -1419,6 +1705,11 @@
           country: "Italy",
           star: false,
           grad: "linear-gradient(135deg,#1a0e00,#3d2200,#1a1400)",
+          lat: 41.8902,
+          lng: 12.4922,
+          zoom: 17.0,
+          pitch: 65,
+          bearing: 90,
         },
         {
           slug: "burj",
@@ -1427,6 +1718,11 @@
           country: "UAE",
           star: false,
           grad: "linear-gradient(135deg,#001a1a,#003333,#1a1a00)",
+          lat: 25.1972,
+          lng: 55.2744,
+          zoom: 16.5,
+          pitch: 70,
+          bearing: 0,
         },
       ];
 
@@ -1449,32 +1745,27 @@
         },
         {
           name: "Cross-Process",
-          css: "hue-rotate(12deg) saturate(1.20) contrast(1.08)",
+          css: "hue-rotate(12deg) saturate(1.2) contrast(1.08)",
           grp: "warm",
         },
-        { name: "Vivid", css: "saturate(1.40) contrast(1.05)", grp: "neutral" },
+        { name: "Vivid", css: "saturate(1.4) contrast(1.05)", grp: "neutral" },
         {
           name: "Drama",
-          css: "contrast(1.25) saturate(0.90) brightness(0.96)",
+          css: "contrast(1.25) saturate(0.9) brightness(0.96)",
           grp: "warm",
         },
         { name: "Sepia", css: "sepia(0.55) contrast(1.05)", grp: "warm" },
         {
           name: "Bleach Bypass",
-          css: "saturate(0.40) contrast(1.30) brightness(0.95)",
+          css: "saturate(0.4) contrast(1.3) brightness(0.95)",
           grp: "cool",
         },
-        {
-          name: "Tilt-Shift",
-          css: "none",
-          special: "tiltshift",
-          grp: "neutral",
-        },
+        { name: "Tilt-Shift", css: "none", special: "tiltshift", grp: "neutral" },
         { name: "Vignette", css: "none", special: "vignette", grp: "neutral" },
-        { name: "Mono", css: "grayscale(1.0) contrast(1.05)", grp: "cool" },
+        { name: "Mono", css: "grayscale(1) contrast(1.05)", grp: "cool" },
         {
           name: "Noir",
-          css: "grayscale(1.0) contrast(1.30) brightness(0.88)",
+          css: "grayscale(1) contrast(1.3) brightness(0.88)",
           grp: "cool",
         },
         {
@@ -1492,10 +1783,14 @@
       let permWp = false;
       let toastTimer = null;
 
+      function isExpanded() {
+        return window.innerWidth >= 840;
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         buildGrid();
-        buildStrip();
-        buildBuildings();
+        buildStrip("fstrip", false);
+        buildStrip("sp-fstrip", true);
 
         const ti = document.getElementById("tok-input");
         ti.addEventListener("input", () => {
@@ -1518,10 +1813,13 @@
         }
       });
 
+      window.addEventListener("resize", () => {
+        if (window._map) window._map.resize();
+        if (isExpanded() && revealed) hideControls();
+      });
+
       function showScreen(id) {
-        document
-          .querySelectorAll(".screen")
-          .forEach((s) => s.classList.remove("active"));
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
         document.getElementById("main-app").classList.remove("active");
         const el = document.getElementById(id);
         if (el) el.classList.add("active");
@@ -1541,9 +1839,7 @@
 
       function refreshMasked(t) {
         const m =
-          t && t.length > 10
-            ? t.slice(0, 6) + "••••••" + t.slice(-4)
-            : "••••••••••••";
+          t && t.length > 10 ? t.slice(0, 6) + "••••••" + t.slice(-4) : "••••••••••••";
         document.getElementById("tok-masked").textContent = m;
       }
 
@@ -1563,8 +1859,7 @@
           b.classList.add("granted");
           b.disabled = true;
         }
-        if (permLoc && permWp)
-          document.getElementById("perm-cont").disabled = false;
+        if (permLoc && permWp) document.getElementById("perm-cont").disabled = false;
       }
 
       function skipPerms() {
@@ -1606,9 +1901,7 @@
 
       function pickLandmark(lm) {
         selLandmark = lm;
-        document
-          .querySelectorAll(".lm-tile")
-          .forEach((t) => t.classList.remove("selected"));
+        document.querySelectorAll(".lm-tile").forEach((t) => t.classList.remove("selected"));
         document
           .querySelector('.lm-tile[data-slug="' + lm.slug + '"]')
           .classList.add("selected");
@@ -1625,14 +1918,59 @@
       }
 
       function enterApp() {
-        document
-          .querySelectorAll(".screen")
-          .forEach((s) => s.classList.remove("active"));
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
         document.getElementById("main-app").classList.add("active");
         updateLmDisplay();
         applyFilter(selFilter);
-        updateStrip();
+        updateAllStrips();
         refreshMasked(ls(SK.token) || "");
+
+        const token = ls(SK.token);
+        if (token && !window._map) {
+          initMap(token, selLandmark ? selLandmark.slug : LANDMARKS[0].slug);
+        } else if (window._map && selLandmark) {
+          flyToLandmark(selLandmark.slug);
+          setTimeout(() => window._map.resize(), 100);
+        }
+      }
+
+      function initMap(token, slug) {
+        mapboxgl.accessToken = token;
+        const lm = LANDMARKS.find((l) => l.slug === slug) || LANDMARKS[0];
+        try {
+          window._map = new mapboxgl.Map({
+            container: "map-canvas",
+            style: "mapbox://styles/mapbox/standard",
+            center: [lm.lng, lm.lat],
+            zoom: lm.zoom,
+            pitch: lm.pitch,
+            bearing: lm.bearing,
+            antialias: true,
+            attributionControl: false,
+          });
+          window._map.on("load", () => {
+            window._map.setConfig({ lightPreset: "dusk" });
+          });
+          window._map.on("error", (e) => {
+            showToast("Map error — check your Mapbox token");
+            console.warn("Mapbox:", e.error?.message || e);
+          });
+        } catch (err) {
+          showToast("Could not initialise map — check token");
+        }
+      }
+
+      function flyToLandmark(slug) {
+        const lm = LANDMARKS.find((l) => l.slug === slug);
+        if (!lm || !window._map) return;
+        window._map.flyTo({
+          center: [lm.lng, lm.lat],
+          zoom: lm.zoom,
+          pitch: lm.pitch,
+          bearing: lm.bearing,
+          duration: 2800,
+          essential: true,
+        });
       }
 
       function updateLmDisplay() {
@@ -1640,20 +1978,28 @@
         document.getElementById("lm-name-disp").textContent = selLandmark.name;
         document.getElementById("lm-loc-disp").textContent =
           selLandmark.city + ", " + selLandmark.country;
+        document.getElementById("sp-lm-name-e").textContent = selLandmark.name;
+        document.getElementById("sp-lm-city-e").textContent =
+          selLandmark.city + ", " + selLandmark.country;
+        const thumb = document.getElementById("sp-lm-thumb");
+        if (thumb) thumb.style.background = selLandmark.grad;
       }
 
-      function handleMapTap(e) {
+      function handleMapTap() {
+        if (isExpanded()) return;
         if (!revealed) revealControls();
       }
+
       function stopBubble(e) {
         e.stopPropagation();
       }
 
       function revealControls() {
+        if (isExpanded()) return;
         revealed = true;
         document.getElementById("revealed").classList.add("on");
         document.getElementById("swipe-pill").style.opacity = "0";
-        document.getElementById("attr").classList.add("on");
+        document.getElementById("attr").classList.add("full");
         armHide();
       }
 
@@ -1661,7 +2007,7 @@
         revealed = false;
         document.getElementById("revealed").classList.remove("on");
         document.getElementById("swipe-pill").style.opacity = "1";
-        document.getElementById("attr").classList.remove("on");
+        document.getElementById("attr").classList.remove("full");
         clearTimeout(hideTimer);
       }
 
@@ -1682,14 +2028,8 @@
       function setWallpaper() {
         resetHide();
         const t = ls(SK.target) || "both";
-        const labels = {
-          lock: "Lock Screen",
-          home: "Home Screen",
-          both: "Lock & Home Screen",
-        };
-        showToast(
-          "Setting " + (labels[t] || "wallpaper") + "… (prototype simulation)",
-        );
+        const labels = { lock: "Lock Screen", home: "Home Screen", both: "Lock & Home Screen" };
+        showToast("Setting " + (labels[t] || "wallpaper") + "… (prototype simulation)");
         const h = JSON.parse(ls(SK.history) || "[]");
         if (selLandmark && !h.includes(selLandmark.slug)) {
           h.unshift(selLandmark.slug);
@@ -1697,11 +2037,12 @@
         }
       }
 
-      function buildStrip() {
-        const strip = document.getElementById("fstrip");
+      function buildStrip(containerId, isGrid) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
         FILTERS.forEach((f) => {
           const c = document.createElement("div");
-          c.className = "fchip";
+          c.className = isGrid ? "sp-fchip" : "fchip";
           c.dataset.fn = f.name;
           c.textContent = f.name;
           c.setAttribute("role", "button");
@@ -1718,7 +2059,7 @@
               resetHide();
             }
           });
-          strip.appendChild(c);
+          container.appendChild(c);
         });
       }
 
@@ -1726,91 +2067,32 @@
         selFilter = name;
         lss(SK.filter, name);
         const f = FILTERS.find((x) => x.name === name);
-        const bg = document.getElementById("map-bg");
+        const mapEl = document.getElementById("map-canvas");
         document.getElementById("vig-ov").classList.remove("on");
         document.getElementById("ts-top").classList.remove("on");
         document.getElementById("ts-bot").classList.remove("on");
         if (f) {
           if (f.special === "vignette") {
-            bg.style.filter = "none";
+            if (mapEl) mapEl.style.filter = "none";
             document.getElementById("vig-ov").classList.add("on");
           } else if (f.special === "tiltshift") {
-            bg.style.filter = "none";
+            if (mapEl) mapEl.style.filter = "none";
             document.getElementById("ts-top").classList.add("on");
             document.getElementById("ts-bot").classList.add("on");
           } else {
-            bg.style.filter = f.css;
+            if (mapEl) mapEl.style.filter = f.css;
           }
         }
-        updateStrip();
+        updateAllStrips();
       }
 
-      function updateStrip() {
-        document.querySelectorAll(".fchip").forEach((c) => {
+      function updateAllStrips() {
+        document.querySelectorAll(".fchip, .sp-fchip").forEach((c) => {
           c.classList.remove("active-warm", "active-cool");
           if (c.dataset.fn === selFilter) {
             const f = FILTERS.find((x) => x.name === selFilter);
-            c.classList.add(
-              f && f.grp === "cool" ? "active-cool" : "active-warm",
-            );
+            c.classList.add(f && f.grp === "cool" ? "active-cool" : "active-warm");
           }
-        });
-      }
-
-      function buildBuildings() {
-        const data = [
-          [12, 18, 44, 28],
-          [68, 14, 58, 38],
-          [138, 22, 36, 48],
-          [196, 9, 54, 33],
-          [268, 28, 38, 24],
-          [318, 7, 48, 43],
-          [28, 78, 68, 18],
-          [118, 88, 44, 28],
-          [176, 68, 78, 38],
-          [268, 83, 52, 24],
-          [8, 148, 54, 33],
-          [84, 156, 38, 48],
-          [148, 143, 62, 28],
-          [232, 153, 44, 38],
-          [298, 138, 68, 28],
-          [18, 218, 38, 58],
-          [72, 236, 54, 34],
-          [148, 208, 68, 44],
-          [238, 223, 48, 48],
-          [308, 228, 58, 28],
-          [38, 308, 62, 38],
-          [118, 298, 48, 54],
-          [188, 313, 72, 28],
-          [282, 303, 44, 44],
-          [8, 378, 78, 24],
-          [108, 368, 54, 38],
-          [182, 383, 58, 34],
-          [262, 373, 68, 28],
-          [28, 448, 44, 54],
-          [92, 458, 78, 28],
-          [192, 443, 54, 44],
-          [268, 453, 62, 38],
-          [14, 528, 68, 34],
-          [98, 543, 48, 48],
-          [168, 523, 72, 38],
-          [262, 533, 58, 28],
-        ];
-        const c = document.getElementById("map-bldgs");
-        data.forEach(([x, y, w, h]) => {
-          const d = document.createElement("div");
-          d.className = "bldg";
-          d.style.cssText =
-            "left:" +
-            x +
-            "px;top:" +
-            y +
-            "px;width:" +
-            w +
-            "px;height:" +
-            h +
-            "px";
-          c.appendChild(d);
         });
       }
 
@@ -1825,7 +2107,7 @@
         document.getElementById("backdrop").classList.remove("on");
         document.getElementById("spanel").classList.remove("on");
         document.getElementById("tok-edit").classList.remove("on");
-        armHide();
+        if (!isExpanded()) armHide();
       }
 
       function showTokEdit() {
@@ -1839,7 +2121,12 @@
           refreshMasked(v);
           document.getElementById("tok-edit").classList.remove("on");
           document.getElementById("tok-edit-input").value = "";
-          showToast("Token updated");
+          showToast("Token updated — reloading map…");
+          if (window._map) {
+            window._map.remove();
+            window._map = null;
+          }
+          initMap(v, selLandmark ? selLandmark.slug : LANDMARKS[0].slug);
         }
       }
 
@@ -1871,6 +2158,7 @@
           return null;
         }
       }
+
       function lss(k, v) {
         try {
           localStorage.setItem(k, v);
@@ -1879,17 +2167,14 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (document.getElementById("spanel").classList.contains("on"))
-            closeSettings();
+          if (document.getElementById("spanel").classList.contains("on")) closeSettings();
           else if (revealed) hideControls();
         }
       });
 
-      document
-        .getElementById("revealed")
-        .addEventListener("click", function (e) {
-          if (e.target === this) hideControls();
-        });
+      document.getElementById("revealed").addEventListener("click", function (e) {
+        if (e.target === this) hideControls();
+      });
     </script>
   </body>
 </html>
