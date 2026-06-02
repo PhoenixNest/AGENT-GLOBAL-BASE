@@ -2,12 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MAPAPER — Stage 2 Web Prototype (MD3)</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>MAPAPER — Stage 2 Prototype (Cartographic Luxe)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..900&family=Roboto+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Roboto+Flex:opsz,wght@8..144,100..900&family=Roboto+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link
@@ -16,6 +19,12 @@
     />
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.js"></script>
     <style>
+      /* ═══════════════════════════════════════════════════
+         MAPAPER — Cartographic Luxe Design System v2.0
+         CDO: Yuki Tanaka-Chen  |  Stage 2 Redesign
+         Design Language: Atlas warmth · Coordinate precision
+         ═══════════════════════════════════════════════════ */
+
       /* ── Reset ── */
       *,
       *::before,
@@ -24,152 +33,94 @@
         margin: 0;
         padding: 0;
       }
+      button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+      }
+      input {
+        font: inherit;
+      }
 
-      /* ── MD3 Token System ── */
+      /* ── Design Tokens ── */
       :root {
-        --md-primary: #a8c7fa;
-        --md-on-primary: #003063;
-        --md-primary-container: #00468b;
-        --md-on-primary-container: #d6e3ff;
-        --md-secondary: #bec6dc;
-        --md-on-secondary: #283141;
-        --md-secondary-container: #3e4759;
-        --md-on-secondary-container: #dae2f9;
-        --md-tertiary: #ddbcff;
-        --md-on-tertiary: #3c0066;
-        --md-tertiary-container: #570092;
-        --md-on-tertiary-container: #f3dbff;
-        --md-error: #ffb4ab;
-        --md-on-error: #690005;
-        --md-error-container: #93000a;
-        --md-on-error-container: #ffdad6;
-        --md-background: #111318;
-        --md-on-background: #e2e2e9;
-        --md-surface: #111318;
-        --md-surface-dim: #111318;
-        --md-surface-bright: #37393f;
-        --md-surface-container-lowest: #0c0e13;
-        --md-surface-container-low: #191c20;
-        --md-surface-container: #1d2024;
-        --md-surface-container-high: #282a2f;
-        --md-surface-container-highest: #33353a;
-        --md-on-surface: #e2e2e9;
-        --md-on-surface-variant: #c4c6d0;
-        --md-outline: #8e9099;
-        --md-outline-variant: #44474f;
-        --md-scrim: rgba(0, 0, 0, 0.32);
-        --md-shadow: rgba(0, 0, 0, 0.4);
+        /* Primary — Amber Bronze (map pin, warmth, premium) */
+        --mp-primary: #e8a74b;
+        --mp-on-primary: #1a0900;
+        --mp-primary-container: #3d2500;
+        --mp-primary-dim: rgba(232, 167, 75, 0.18);
+        --mp-primary-border: rgba(232, 167, 75, 0.35);
 
-        --md-shape-xs: 4px;
-        --md-shape-sm: 8px;
-        --md-shape-md: 12px;
-        --md-shape-lg: 16px;
-        --md-shape-xl: 28px;
-        --md-shape-full: 9999px;
+        /* Surfaces — deep charcoal, warm-tinted */
+        --mp-bg: #0b0b0d;
+        --mp-s1: #131316;
+        --mp-s2: #1b1b1f;
+        --mp-s3: #222227;
+        --mp-s4: #2c2c32;
 
-        --md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-        --md-easing-decelerate: cubic-bezier(0, 0, 0, 1);
-        --md-easing-accelerate: cubic-bezier(0.3, 0, 1, 1);
-        --md-duration-short4: 200ms;
-        --md-duration-medium2: 300ms;
-        --md-duration-medium4: 400ms;
-        --md-duration-long2: 500ms;
-      }
+        /* Content — warm off-white, like aged paper */
+        --mp-c1: #eae8e3;
+        --mp-c2: #9a9893;
+        --mp-c3: #5c5a58;
 
-      /* ── MD3 Type Scale ── */
-      .md-display-large {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 57px;
-        line-height: 64px;
-        letter-spacing: -0.25px;
-        font-weight: 400;
-      }
-      .md-display-medium {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 45px;
-        line-height: 52px;
-        letter-spacing: 0;
-        font-weight: 400;
-      }
-      .md-headline-large {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 32px;
-        line-height: 40px;
-        font-weight: 400;
-      }
-      .md-headline-medium {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 28px;
-        line-height: 36px;
-        font-weight: 400;
-      }
-      .md-title-large {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 22px;
-        line-height: 28px;
-        font-weight: 500;
-      }
-      .md-title-medium {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 16px;
-        line-height: 24px;
-        letter-spacing: 0.15px;
-        font-weight: 500;
-      }
-      .md-body-large {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 16px;
-        line-height: 24px;
-        letter-spacing: 0.5px;
-        font-weight: 400;
-      }
-      .md-body-medium {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 14px;
-        line-height: 20px;
-        letter-spacing: 0.25px;
-        font-weight: 400;
-      }
-      .md-label-large {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 14px;
-        line-height: 20px;
-        letter-spacing: 0.1px;
-        font-weight: 500;
-      }
-      .md-label-medium {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 12px;
-        line-height: 16px;
-        letter-spacing: 0.5px;
-        font-weight: 500;
-      }
-      .md-label-small {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 11px;
-        line-height: 16px;
-        letter-spacing: 0.5px;
-        font-weight: 500;
-      }
+        /* Secondary — Cartographic blue (water, distance) */
+        --mp-blue: #7eb8d4;
+        --mp-blue-dim: rgba(126, 184, 212, 0.15);
 
-      /* ── Dynamic Color Transition ── */
-      .color-transition {
-        transition:
-          background-color var(--md-duration-medium4) var(--md-easing-standard),
-          color var(--md-duration-medium4) var(--md-easing-standard),
-          border-color var(--md-duration-medium4) var(--md-easing-standard);
+        /* Tertiary — Terrain green */
+        --mp-green: #8fb876;
+
+        /* Borders */
+        --mp-border: rgba(234, 232, 227, 0.1);
+        --mp-border-2: rgba(234, 232, 227, 0.2);
+
+        /* Glass surfaces */
+        --mp-glass: rgba(11, 11, 13, 0.88);
+        --mp-glass-warm: rgba(19, 13, 6, 0.9);
+
+        /* MD3-compliant shapes — expressive scale */
+        --r-xs: 4px;
+        --r-sm: 8px;
+        --r-md: 16px;
+        --r-lg: 24px;
+        --r-xl: 28px;
+        --r-2xl: 40px;
+        --r-full: 9999px;
+
+        /* Motion — MD3 standard easing */
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+        --ease-decel: cubic-bezier(0, 0, 0, 1);
+        --ease-accel: cubic-bezier(0.3, 0, 1, 1);
+        --t-fast: 150ms;
+        --t-mid: 280ms;
+        --t-slow: 420ms;
+        --t-xslow: 600ms;
+
+        /* Type scale */
+        --fs-display: clamp(36px, 10vw, 52px);
+        --fs-hero: 28px;
+        --fs-title: 22px;
+        --fs-landmark: 20px;
+        --fs-body: 16px;
+        --fs-label: 14px;
+        --fs-caption: 12px;
+        --fs-mono: 13px;
+        --fs-mono-sm: 11px;
       }
 
       /* ── Base ── */
       body {
         font-family: "Roboto Flex", sans-serif;
-        background: var(--md-background);
+        background: var(--mp-bg);
+        color: var(--mp-c1);
         overflow: hidden;
         height: 100dvh;
-        color: var(--md-on-surface);
+        -webkit-font-smoothing: antialiased;
       }
 
-      /* ── Screens ── */
+      /* ── Screen system ── */
       .screen,
       #main-app {
         position: fixed;
@@ -178,8 +129,9 @@
         flex-direction: column;
         opacity: 0;
         pointer-events: none;
-        transition: opacity var(--md-duration-medium2) var(--md-easing-standard);
-        background: var(--md-background);
+        transition: opacity var(--t-mid) var(--ease);
+        background: var(--mp-bg);
+        overflow: hidden;
       }
       .screen.active,
       #main-app.active {
@@ -187,2076 +139,3759 @@
         pointer-events: all;
       }
 
-      /* ────────────────────────────────────────
+      /* ════════════════════════════════════════
          SCREEN 0 — Token Entry
-      ──────────────────────────────────────── */
+         Stark, centered. Amber on near-black.
+         ════════════════════════════════════════ */
       #screen-0 {
-        display: flex;
-        align-items: center;
         justify-content: center;
+        align-items: center;
       }
       #screen-0.active {
         display: flex;
       }
 
-      .onboarding-center {
+      .s0-inner {
+        width: 100%;
+        max-width: 400px;
+        padding: 48px 28px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        padding: 40px 32px;
-        width: 100%;
-        max-width: 440px;
-        gap: 20px;
+        gap: 32px;
         text-align: center;
       }
 
-      .brand-wordmark {
+      .s0-logo-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .wordmark {
         font-family: "Roboto Flex", sans-serif;
-        font-size: 48px;
-        font-weight: 800;
-        letter-spacing: 8px;
-        color: var(--md-primary);
+        font-size: 44px;
+        font-weight: 900;
+        letter-spacing: 12px;
+        color: var(--mp-primary);
         text-transform: uppercase;
+        line-height: 1;
       }
 
-      .brand-tagline {
-        color: var(--md-on-surface);
+      .wordmark-coords {
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-c3);
+        letter-spacing: 1px;
       }
 
-      .brand-desc {
-        color: var(--md-on-surface-variant);
-        font-size: 14px;
-        line-height: 20px;
-        letter-spacing: 0.25px;
+      .s0-headline {
+        font-size: var(--fs-hero);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--mp-c1);
       }
 
-      .md3-text-field {
-        position: relative;
+      .token-field {
         width: 100%;
+        position: relative;
         text-align: left;
       }
 
-      .md3-field-label {
+      .token-field-label {
         display: block;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.5px;
-        color: var(--md-primary);
-        margin-bottom: 6px;
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--mp-primary);
+        margin-bottom: 8px;
       }
 
-      .md3-field-input {
-        width: 100%;
-        background: transparent;
-        border: 1px solid var(--md-outline);
-        border-radius: var(--md-shape-xs);
-        padding: 16px;
-        font-family: "Roboto Mono", monospace;
-        font-size: 13px;
-        color: var(--md-on-surface);
-        outline: none;
-        transition:
-          border-color var(--md-duration-short4) var(--md-easing-standard),
-          border-width var(--md-duration-short4) var(--md-easing-standard);
+      .token-field-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--mp-border-2);
+        border-radius: var(--r-sm);
+        background: var(--mp-s2);
+        transition: border-color var(--t-fast) var(--ease);
       }
-
-      .md3-field-input:focus {
-        border-color: var(--md-primary);
+      .token-field-wrap:focus-within {
+        border-color: var(--mp-primary);
         border-width: 2px;
-        padding: 15px;
       }
 
-      .md3-field-hint {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 12px;
-        color: var(--md-on-surface-variant);
-        margin-top: 6px;
-        letter-spacing: 0.4px;
-      }
-
-      .md3-filled-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: var(--md-primary);
-        color: var(--md-on-primary);
-        border: none;
-        border-radius: var(--md-shape-full);
-        height: 40px;
-        padding: 0 24px;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 14px;
-        font-weight: 500;
-        letter-spacing: 0.1px;
-        cursor: pointer;
-        transition:
-          background-color var(--md-duration-short4) var(--md-easing-standard),
-          box-shadow var(--md-duration-short4) var(--md-easing-standard),
-          transform var(--md-duration-short4) var(--md-easing-standard);
-        width: 100%;
-      }
-
-      .md3-filled-button:hover {
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-        filter: brightness(1.08);
-      }
-
-      .md3-filled-button:active {
-        transform: scale(0.98);
-      }
-
-      .md3-text-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      .token-input {
+        flex: 1;
         background: transparent;
-        color: var(--md-primary);
         border: none;
-        border-radius: var(--md-shape-full);
-        height: 40px;
-        padding: 0 12px;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 14px;
-        font-weight: 500;
-        letter-spacing: 0.1px;
-        cursor: pointer;
+        padding: 14px 16px;
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono);
+        color: var(--mp-c1);
+        outline: none;
+        min-width: 0;
+      }
+      .token-input::placeholder {
+        color: var(--mp-c3);
+      }
+
+      .token-eye {
+        padding: 14px 14px;
+        color: var(--mp-c2);
+        font-size: 18px;
+        flex-shrink: 0;
+        transition: color var(--t-fast) var(--ease);
+      }
+      .token-eye:hover {
+        color: var(--mp-primary);
+      }
+
+      .token-hint {
+        margin-top: 6px;
+        font-size: var(--fs-caption);
+        color: var(--mp-c3);
+        line-height: 1.5;
+      }
+
+      .btn-primary {
         width: 100%;
-        transition: background-color var(--md-duration-short4)
-          var(--md-easing-standard);
+        height: 52px;
+        border-radius: var(--r-full);
+        background: var(--mp-primary);
+        color: var(--mp-on-primary);
+        font-family: "Roboto Flex", sans-serif;
+        font-size: var(--fs-label);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition:
+          opacity var(--t-fast) var(--ease),
+          transform var(--t-fast) var(--ease),
+          background var(--t-fast) var(--ease);
+        cursor: pointer;
+      }
+      .btn-primary:disabled {
+        opacity: 0.32;
+        cursor: default;
+      }
+      .btn-primary:not(:disabled):active {
+        transform: scale(0.97);
       }
 
-      .md3-text-button:hover {
-        background: rgba(168, 199, 250, 0.08);
+      .btn-ghost {
+        font-size: var(--fs-caption);
+        color: var(--mp-c3);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 8px 16px;
+        transition: color var(--t-fast) var(--ease);
+      }
+      .btn-ghost:hover {
+        color: var(--mp-primary);
       }
 
-      /* ────────────────────────────────────────
-         SCREEN 1 — Loading
-      ──────────────────────────────────────── */
+      /* ════════════════════════════════════════
+         SCREEN 1 — Welcome Splash
+         Full-bleed gradient hero. Cinematic.
+         ════════════════════════════════════════ */
       #screen-1 {
-        align-items: center;
-        justify-content: center;
-        gap: 24px;
+        justify-content: flex-end;
       }
       #screen-1.active {
         display: flex;
       }
 
-      .md3-circular-progress {
-        width: 48px;
-        height: 48px;
-        border: 4px solid var(--md-outline-variant);
-        border-top-color: var(--md-primary);
-        border-radius: 50%;
-        animation: md3-spin 0.8s linear infinite;
-      }
-
-      @keyframes md3-spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      /* ────────────────────────────────────────
-         MAIN APP
-      ──────────────────────────────────────── */
-      #main-app {
-        position: fixed;
-        inset: 0;
-      }
-
-      /* Map — full bleed */
-      #map-canvas {
+      .s1-hero {
         position: absolute;
         inset: 0;
-        transition: filter var(--md-duration-medium2) var(--md-easing-standard);
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 60% 30%,
+            rgba(232, 167, 75, 0.22) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 100% 80% at 20% 70%,
+            rgba(126, 184, 212, 0.15) 0%,
+            transparent 55%
+          ),
+          linear-gradient(170deg, #1a1208 0%, #0b0b0d 45%, #0d0f14 100%);
       }
 
-      /* ── Proto Indicator ── */
-      #proto-indicator {
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        z-index: 9999;
-        background: var(--md-surface-container-high);
-        border: 1px solid var(--md-outline-variant);
-        border-radius: var(--md-shape-full);
-        padding: 6px 12px 6px 8px;
+      /* Subtle cartographic grid overlay */
+      .s1-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image:
+          linear-gradient(var(--mp-c1) 1px, transparent 1px),
+          linear-gradient(90deg, var(--mp-c1) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+      }
+
+      .s1-wordmark {
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
         display: flex;
+        flex-direction: column;
         align-items: center;
         gap: 6px;
-        pointer-events: none;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.5px;
-        color: var(--md-on-surface-variant);
+        z-index: 5;
       }
 
-      #proto-indicator svg {
-        width: 14px;
-        height: 14px;
-        flex-shrink: 0;
-      }
-
-      /* ── Innovation 2: Cinematic Landmark Name Overlay ── */
-      #landmark-overlay {
-        position: fixed;
-        bottom: 208px; /* above filter-carousel (80px) + bottom-sheet (88px) + 40px gap */
-        left: 24px;
-        right: 24px;
-        z-index: 100;
-        pointer-events: none;
-        transform: translateY(20px);
-        opacity: 0;
-        transition:
-          opacity var(--md-duration-long2) var(--md-easing-decelerate),
-          transform var(--md-duration-long2) var(--md-easing-decelerate);
-      }
-
-      #landmark-overlay.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      #landmark-overlay-name {
-        color: white;
-        text-shadow:
-          0 2px 16px rgba(0, 0, 0, 0.6),
-          0 1px 4px rgba(0, 0, 0, 0.8);
-        line-height: 1.1;
-        font-size: clamp(28px, 6vw, 45px);
-      }
-
-      #landmark-overlay-sub {
-        color: rgba(255, 255, 255, 0.82);
-        margin-top: 6px;
-        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
-      }
-
-      /* ── FAB Rail ── */
-      #fab-rail {
-        position: fixed;
-        right: 16px;
-        bottom: 196px; /* above collapsed sheet (88px) + filter carousel (~80px) + 28px */
+      .s1-bottom {
+        position: relative;
+        z-index: 2;
+        padding: 0 28px 56px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        z-index: 300;
-        align-items: center;
-      }
-
-      .md3-fab {
-        width: 56px;
-        height: 56px;
-        border-radius: var(--md-shape-lg);
-        border: none;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow:
-          0 3px 8px var(--md-shadow),
-          0 1px 3px rgba(0, 0, 0, 0.3);
-        transition:
-          box-shadow var(--md-duration-short4) var(--md-easing-standard),
-          background-color var(--md-duration-medium4) var(--md-easing-standard),
-          transform var(--md-duration-short4) var(--md-easing-standard);
-      }
-
-      .md3-fab:hover {
-        transform: scale(1.05);
-        box-shadow: 0 6px 16px var(--md-shadow);
-      }
-      .md3-fab:active {
-        transform: scale(0.97);
-      }
-
-      .md3-fab svg {
-        width: 24px;
-        height: 24px;
-      }
-
-      .md3-fab-primary {
-        background: var(--md-primary-container);
-        color: var(--md-on-primary-container);
-      }
-
-      .md3-fab-surface {
-        background: var(--md-surface-container-highest);
-        color: var(--md-on-surface);
-        width: 40px;
-        height: 40px;
-        border-radius: var(--md-shape-md);
-      }
-
-      .md3-fab-surface svg {
-        width: 20px;
-        height: 20px;
-      }
-
-      /* ── Innovation 3: Filter Carousel ── */
-      #filter-carousel {
-        position: fixed;
-        bottom: 88px;
-        left: 0;
-        right: 0;
-        z-index: 150;
-        display: flex;
-        gap: 0;
-        padding: 10px 12px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        background: var(--md-surface-container);
-        border-top: 1px solid var(--md-outline-variant);
-        align-items: flex-start;
-      }
-
-      #filter-carousel::-webkit-scrollbar {
-        display: none;
-      }
-
-      .filter-card {
-        flex-shrink: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-        cursor: pointer;
-        padding: 6px 4px;
-        border-radius: var(--md-shape-md);
-        transition: background-color var(--md-duration-short4)
-          var(--md-easing-standard);
-        min-width: 68px;
-      }
-
-      .filter-card:hover {
-        background: rgba(255, 255, 255, 0.08);
-      }
-      .filter-card.active {
-        background: rgba(168, 199, 250, 0.14);
-      }
-
-      .filter-thumb-wrap {
-        width: 52px;
-        height: 52px;
-        border-radius: var(--md-shape-sm);
-        overflow: hidden;
-        border: 2px solid transparent;
-        transition: border-color var(--md-duration-short4)
-          var(--md-easing-standard);
-        position: relative;
-        background: var(--md-surface-container-high);
-      }
-
-      .filter-card.active .filter-thumb-wrap {
-        border-color: var(--md-primary);
-      }
-
-      .filter-thumb-preview {
-        width: 52px;
-        height: 52px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .filter-thumb-bg {
-        position: absolute;
-        inset: 0;
+        gap: 20px;
         background: linear-gradient(
-          160deg,
-          #1a2a4a 0%,
-          #2d4a6a 35%,
-          #1a3a2a 65%,
-          #3a2a1a 100%
+          to top,
+          var(--mp-bg) 0%,
+          rgba(11, 11, 13, 0.85) 60%,
+          transparent 100%
         );
+        padding-top: 80px;
       }
 
-      .filter-thumb-city {
+      .s1-tagline {
+        font-size: clamp(28px, 8vw, 40px);
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--mp-c1);
+        letter-spacing: -0.5px;
+      }
+
+      .s1-tagline em {
+        font-style: normal;
+        color: var(--mp-primary);
+      }
+
+      .s1-sub {
+        font-size: var(--fs-label);
+        color: var(--mp-c2);
+        line-height: 1.6;
+      }
+
+      .skip-top {
         position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        top: 52px;
+        right: 24px;
+        z-index: 10;
+        font-size: var(--fs-caption);
+        color: var(--mp-c2);
+        padding: 8px 12px;
+        border-radius: var(--r-full);
+        background: rgba(11, 11, 13, 0.6);
+        transition: color var(--t-fast) var(--ease);
+      }
+      .skip-top:hover {
+        color: var(--mp-c1);
       }
 
-      .filter-label {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 10px;
-        line-height: 12px;
-        letter-spacing: 0.4px;
-        color: var(--md-on-surface-variant);
-        text-align: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 68px;
-        font-weight: 500;
-      }
-
-      .filter-card.active .filter-label {
-        color: var(--md-primary);
-      }
-
-      /* ── Bottom Sheet ── */
-      #bottom-sheet {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 200;
-        background: var(--md-surface-container-high);
-        border-radius: var(--md-shape-xl) var(--md-shape-xl) 0 0;
-        height: 88px;
-        transition: height var(--md-duration-medium4) var(--md-easing-standard);
-        overflow: hidden;
-      }
-
-      #bottom-sheet.expanded {
-        height: 65vh;
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: var(--md-outline-variant) transparent;
-      }
-
-      #sheet-handle-wrap {
-        display: flex;
+      /* ════════════════════════════════════════
+         SCREEN 2 — Feature Highlights
+         Bold icons · three value props
+         ════════════════════════════════════════ */
+      #screen-2 {
         justify-content: center;
-        padding-top: 12px;
-        cursor: pointer;
-        flex-shrink: 0;
+        overflow-y: auto;
+      }
+      #screen-2.active {
+        display: flex;
       }
 
-      #sheet-handle-bar {
-        width: 36px;
-        height: 4px;
-        background: var(--md-outline-variant);
-        border-radius: var(--md-shape-full);
-      }
-
-      #sheet-collapsed-view {
-        padding: 8px 20px 12px;
-        cursor: pointer;
+      .s2-inner {
+        width: 100%;
+        max-width: 440px;
+        padding: 64px 28px 48px;
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 40px;
+        margin: auto;
       }
 
-      #bottom-sheet.expanded #sheet-collapsed-view {
-        display: none;
-      }
-
-      #sheet-expanded-view {
-        display: none;
-        padding: 4px 16px 32px;
-      }
-
-      #bottom-sheet.expanded #sheet-expanded-view {
-        display: block;
-      }
-
-      #sheet-expand-hint {
-        color: var(--md-on-surface-variant);
+      .s2-header {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .s2-eyebrow {
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--mp-primary);
+      }
+
+      .s2-title {
+        font-size: clamp(26px, 7vw, 36px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.3px;
+      }
+
+      .features-list {
+        display: flex;
+        flex-direction: column;
         gap: 4px;
       }
 
-      .sheet-section-label {
-        color: var(--md-on-surface-variant);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: 10px;
-        margin: 12px 0 8px;
-      }
-
-      /* Featured row */
-      #featured-landmarks-row {
+      .feature-item {
         display: flex;
-        gap: 10px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        padding: 4px 0 8px;
-      }
-      #featured-landmarks-row::-webkit-scrollbar {
-        display: none;
+        gap: 20px;
+        align-items: flex-start;
+        padding: 20px 20px;
+        border-radius: var(--r-lg);
+        background: var(--mp-s2);
+        border: 1px solid var(--mp-border);
+        transition: background var(--t-fast) var(--ease);
       }
 
-      .landmark-featured-card {
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--r-md);
+        background: var(--mp-primary-dim);
+        border: 1px solid var(--mp-primary-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
         flex-shrink: 0;
-        width: 136px;
-        background: var(--md-surface-container-highest);
-        border-radius: var(--md-shape-md);
-        overflow: hidden;
-        cursor: pointer;
-        transition:
-          transform var(--md-duration-short4) var(--md-easing-standard),
-          box-shadow var(--md-duration-short4) var(--md-easing-standard),
-          outline-color var(--md-duration-short4) var(--md-easing-standard);
-        outline: 2px solid transparent;
       }
 
-      .landmark-featured-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      .feature-copy {
+        flex: 1;
       }
 
-      .landmark-featured-card.active {
-        outline-color: var(--md-primary);
+      .feature-title {
+        font-size: var(--fs-label);
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--mp-c1);
       }
 
-      .landmark-featured-thumb {
-        width: 136px;
-        height: 76px;
-        position: relative;
-        overflow: hidden;
+      .feature-desc {
+        font-size: var(--fs-caption);
+        color: var(--mp-c2);
+        line-height: 1.55;
       }
 
-      .landmark-featured-gradient {
-        position: absolute;
-        inset: 0;
+      /* ════════════════════════════════════════
+         SCREEN 3 — Pick a Landmark
+         3×3 gradient card grid · cinematic
+         ════════════════════════════════════════ */
+      #screen-3 {
+        overflow-y: auto;
+        padding-bottom: 24px;
+      }
+      #screen-3.active {
+        display: flex;
       }
 
-      .landmark-featured-info {
-        padding: 8px 10px;
+      .s3-header {
+        padding: 52px 24px 20px;
+        flex-shrink: 0;
       }
 
-      .landmark-featured-name {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--md-on-surface);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .s3-title {
+        font-size: clamp(24px, 6vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        margin-bottom: 6px;
       }
 
-      .landmark-featured-sub {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 10px;
-        color: var(--md-on-surface-variant);
-        margin-top: 2px;
+      .s3-subtitle {
+        font-size: var(--fs-label);
+        color: var(--mp-c2);
       }
 
-      /* All landmarks grid */
-      #all-landmarks-grid {
+      .landmark-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-top: 4px;
+        gap: 10px;
+        padding: 0 16px;
       }
 
-      .landmark-grid-card {
-        background: var(--md-surface-container-highest);
-        border-radius: var(--md-shape-sm);
+      .lm-card {
+        aspect-ratio: 3/4;
+        border-radius: var(--r-lg);
         overflow: hidden;
+        position: relative;
         cursor: pointer;
-        aspect-ratio: 1;
-        position: relative;
+        border: 2px solid transparent;
         transition:
-          opacity var(--md-duration-short4) var(--md-easing-standard),
-          outline-color var(--md-duration-short4) var(--md-easing-standard);
-        outline: 2px solid transparent;
+          border-color var(--t-fast) var(--ease),
+          transform var(--t-fast) var(--ease);
+      }
+      .lm-card.selected {
+        border-color: var(--mp-primary);
+        transform: scale(0.96);
+      }
+      .lm-card:active {
+        transform: scale(0.94);
       }
 
-      .landmark-grid-card:hover {
-        opacity: 0.85;
-      }
-      .landmark-grid-card.active {
-        outline-color: var(--md-primary);
-      }
-
-      .landmark-grid-thumb {
-        width: 100%;
-        height: 68%;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .landmark-grid-gradient {
+      .lm-card-bg {
         position: absolute;
         inset: 0;
       }
 
-      .landmark-grid-label {
-        padding: 4px 6px;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 10px;
-        font-weight: 500;
-        color: var(--md-on-surface);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .lm-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.2) 50%,
+          transparent 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 10px 10px;
+        gap: 2px;
       }
 
-      /* ── Wallpaper Dialog ── */
-      #modal-scrim {
+      .lm-card-name {
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: #fff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .lm-card-city {
+        font-family: "Roboto Mono", monospace;
+        font-size: 9px;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .lm-card-check {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--mp-primary);
+        color: var(--mp-on-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        opacity: 0;
+        transform: scale(0.5);
+        transition:
+          opacity var(--t-fast) var(--ease),
+          transform var(--t-fast) var(--ease-decel);
+      }
+      .lm-card.selected .lm-card-check {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .s3-footer {
+        padding: 20px 16px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .attribution-small {
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-c3);
+        text-align: center;
+        letter-spacing: 0.5px;
+      }
+
+      /* ════════════════════════════════════════
+         MAIN APP
+         ════════════════════════════════════════ */
+      #main-app {
+        background: #0b0b0d;
         position: fixed;
         inset: 0;
-        z-index: 499;
-        background: var(--md-scrim);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity var(--md-duration-medium2) var(--md-easing-standard);
       }
-
-      #modal-scrim.open {
+      #main-app.active {
         opacity: 1;
         pointer-events: all;
       }
 
-      .md3-modal-sheet {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 500;
-        background: var(--md-surface-container-low);
-        border-radius: var(--md-shape-xl) var(--md-shape-xl) 0 0;
-        padding: 12px 24px 40px;
-        transform: translateY(100%);
-        transition: transform var(--md-duration-medium4)
-          var(--md-easing-decelerate);
-        max-width: 560px;
-        margin: 0 auto;
+      /* ── Map Canvas ── */
+      #map-canvas {
+        position: absolute;
+        inset: 0;
+        /* Fallback gradient when no Mapbox token */
+        background:
+          radial-gradient(
+            ellipse 70% 50% at 50% 60%,
+            rgba(50, 40, 20, 0.7) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 100% 80% at 30% 80%,
+            rgba(20, 35, 50, 0.6) 0%,
+            transparent 50%
+          ),
+          linear-gradient(160deg, #1a1510 0%, #0d0d0f 40%, #0b0e14 100%);
+        transition:
+          background var(--t-xslow) var(--ease),
+          filter var(--t-mid) var(--ease);
+      }
+      #map-canvas.preset-dawn {
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 70% 40%,
+            rgba(255, 160, 80, 0.25) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 20% 60%,
+            rgba(100, 60, 30, 0.3) 0%,
+            transparent 50%
+          ),
+          linear-gradient(150deg, #1e1208 0%, #0f0c09 50%, #0b0b0d 100%);
+      }
+      #map-canvas.preset-day {
+        background:
+          radial-gradient(
+            ellipse 100% 60% at 50% 0%,
+            rgba(200, 180, 120, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 70% 70% at 60% 50%,
+            rgba(140, 120, 70, 0.2) 0%,
+            transparent 55%
+          ),
+          linear-gradient(180deg, #1a160d 0%, #12100a 50%, #0b0b0d 100%);
+      }
+      #map-canvas.preset-dusk {
+        background:
+          radial-gradient(
+            ellipse 70% 50% at 80% 30%,
+            rgba(232, 120, 40, 0.3) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 80% 60% at 20% 70%,
+            rgba(60, 40, 80, 0.3) 0%,
+            transparent 50%
+          ),
+          linear-gradient(150deg, #1c1005 0%, #0f0a09 45%, #0c0b0d 100%);
+      }
+      #map-canvas.preset-night {
+        background:
+          radial-gradient(
+            ellipse 100% 70% at 50% 50%,
+            rgba(20, 30, 70, 0.5) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 70% 30%,
+            rgba(40, 50, 100, 0.3) 0%,
+            transparent 45%
+          ),
+          linear-gradient(160deg, #090b12 0%, #0a0b0d 50%, #080809 100%);
+      }
+      /* Filter overlays */
+      #main-app.filter-warm #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(200, 120, 30, 0.15);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      #main-app.filter-cinematic #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 60, 80, 0.2),
+          rgba(200, 80, 0, 0.18)
+        );
+        pointer-events: none;
+      }
+      #main-app.filter-cool #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(30, 80, 160, 0.18);
+        pointer-events: none;
+      }
+      /* filter-mono: grayscale applied directly to canvas (not ::after) */
+      #main-app.filter-mono #map-canvas {
+        filter: grayscale(1);
+      }
+      #main-app.filter-sepia #map-canvas {
+        filter: sepia(0.55);
+      }
+      #main-app.filter-sepia #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(160, 100, 30, 0.15);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      /* filter-vivid: saturation applied directly to canvas (not ::after) */
+      #main-app.filter-vivid #map-canvas {
+        filter: saturate(1.6) contrast(1.15);
+      }
+      /* X-Process: high saturation + hue shift + subtle yellow-green cast */
+      #main-app.filter-crossprocess #map-canvas {
+        filter: saturate(2) contrast(1.15) hue-rotate(15deg);
+      }
+      #main-app.filter-crossprocess #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 220, 0, 0.08);
+        mix-blend-mode: color-dodge;
+        pointer-events: none;
+      }
+      /* Faded: low saturation, soft matte */
+      #main-app.filter-faded #map-canvas {
+        filter: saturate(0.35) contrast(0.82) brightness(1.1);
+      }
+      #main-app.filter-faded #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(200, 190, 180, 0.12);
+        pointer-events: none;
+      }
+      /* Drama: high contrast, crushed blacks */
+      #main-app.filter-drama #map-canvas {
+        filter: contrast(1.5) saturate(0.8) brightness(0.82);
+      }
+      #main-app.filter-drama #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 20, 0.22);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      /* Noir: deep B&W, high contrast */
+      #main-app.filter-noir #map-canvas {
+        filter: grayscale(1) contrast(1.8) brightness(0.72);
+      }
+      /* Bleach: silver retention look — partial desat, lifted contrast */
+      #main-app.filter-bleach #map-canvas {
+        filter: saturate(0.45) contrast(1.4) brightness(1.08);
+      }
+      #main-app.filter-bleach #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(235, 235, 225, 0.12);
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+      /* Tilt-Shift: focus band simulation — dark top + bottom bars */
+      #main-app.filter-tiltshift #map-canvas {
+        filter: saturate(1.2) contrast(1.1);
+      }
+      #main-app.filter-tiltshift #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.5) 0%,
+          transparent 28%,
+          transparent 72%,
+          rgba(0, 0, 0, 0.5) 100%
+        );
+        pointer-events: none;
+      }
+      /* Vignette: dark edges, bright centre */
+      #main-app.filter-vignette #map-canvas::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 38%,
+          rgba(0, 0, 0, 0.68) 100%
+        );
+        pointer-events: none;
       }
 
-      .md3-modal-sheet.open {
+      /* Subtle cartographic grid on map canvas */
+      #map-canvas::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(234, 232, 227, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(234, 232, 227, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+        pointer-events: none;
+        transition: opacity var(--t-mid) var(--ease);
+      }
+      .revealed #map-canvas::before {
+        opacity: 0;
+      }
+
+      /* ── Status bar ── */
+      .status-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .status-time {
+        font-family: "Roboto Mono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mp-c1);
+      }
+      .status-icons {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .status-icon {
+        width: 16px;
+        height: 10px;
+        border-radius: 2px;
+        background: var(--mp-c2);
+        opacity: 0.7;
+      }
+      .status-icon.battery {
+        width: 22px;
+        height: 11px;
+        border-radius: 3px;
+        border: 1.5px solid var(--mp-c2);
+        background: transparent;
+        position: relative;
+      }
+      .status-icon.battery::after {
+        content: "";
+        position: absolute;
+        right: -5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 6px;
+        background: var(--mp-c2);
+        border-radius: 0 2px 2px 0;
+      }
+      .status-icon.battery::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        bottom: 2px;
+        width: 65%;
+        background: var(--mp-c2);
+        border-radius: 1px;
+      }
+
+      /* ── Idle touch target (whole canvas) ── */
+      #canvas-tap {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        cursor: pointer;
+      }
+
+      /* ── Attribution chip ── */
+      .attribution-chip {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: 30;
+        margin: 0 0 12px 16px;
+        padding: 4px 10px;
+        border-radius: var(--r-xs);
+        background: var(--mp-glass);
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-c1);
+        opacity: 0.4;
+        pointer-events: all;
+        cursor: pointer;
+        transition: opacity var(--t-mid) var(--ease);
+        letter-spacing: 0.3px;
+        /* Position above dock/filter when revealed */
+      }
+      .revealed .attribution-chip {
+        opacity: 1;
+      }
+
+      /* ════════════════════════════════════════
+         LANDMARK NAMEPLATE
+         Revealed: bold landmark name + coords
+         Idle: shrinks to compact "now" pill
+         ════════════════════════════════════════ */
+      .nameplate {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 25;
+        padding: 52px 20px 0;
+        pointer-events: none;
+        transition: opacity var(--t-mid) var(--ease);
+      }
+
+      /* Compact "now" pill (idle state) */
+      .now-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: var(--r-full);
+        background: var(--mp-glass);
+        border: 1px solid var(--mp-border);
+        transition: opacity var(--t-mid) var(--ease);
+      }
+      .now-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--mp-primary);
+        flex-shrink: 0;
+      }
+      .now-text {
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        color: var(--mp-c1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+      }
+      .now-preset {
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      /* In idle state: pill at 60% opacity */
+      #main-app:not(.revealed) .now-pill {
+        opacity: 0.6;
+      }
+      /* In revealed state: pill hidden, full nameplate shown */
+      #main-app.revealed .now-pill {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Full nameplate (revealed state) */
+      .full-nameplate {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity var(--t-mid) var(--ease),
+          transform var(--t-mid) var(--ease-decel);
+        pointer-events: none;
+        padding-top: 4px;
+      }
+      #main-app.revealed .full-nameplate {
+        opacity: 1;
         transform: translateY(0);
       }
 
-      .md3-modal-handle {
-        width: 36px;
-        height: 4px;
-        background: var(--md-outline-variant);
-        border-radius: var(--md-shape-full);
-        margin: 0 auto 20px;
+      .nameplate-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(30px, 8vw, 44px);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: 0;
+        color: var(--mp-c1);
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+        margin-bottom: 6px;
       }
 
-      .modal-title {
-        margin-bottom: 20px;
-        color: var(--md-on-surface);
-      }
-
-      .wallpaper-target-options {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        margin-bottom: 24px;
-      }
-
-      .md3-radio-option {
+      .nameplate-meta {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 12px 0;
-        cursor: pointer;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 14px;
-        color: var(--md-on-surface);
-        border-bottom: 1px solid var(--md-outline-variant);
+        flex-wrap: wrap;
       }
 
-      .md3-radio-option:last-child {
-        border-bottom: none;
-      }
-
-      .md3-radio-option input[type="radio"] {
-        width: 20px;
-        height: 20px;
-        accent-color: var(--md-primary);
-        cursor: pointer;
-      }
-
-      #cancel-save-btn {
-        margin-top: 8px;
-      }
-
-      /* ── Toast ── */
-      #toast {
-        position: fixed;
-        bottom: 200px;
-        left: 50%;
-        z-index: 9000;
-        background: var(--md-surface-container-highest);
-        color: var(--md-on-surface);
-        border-radius: var(--md-shape-xs);
-        padding: 12px 20px;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 14px;
+      .nameplate-city {
+        font-size: var(--fs-label);
         font-weight: 500;
-        letter-spacing: 0.1px;
-        white-space: nowrap;
-        opacity: 0;
-        transform: translateX(-50%) translateY(8px);
-        transition:
-          opacity var(--md-duration-medium2) var(--md-easing-standard),
-          transform var(--md-duration-medium2) var(--md-easing-standard);
+        color: var(--mp-c2);
+      }
+
+      .nameplate-coords {
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-primary);
+        opacity: 0.75;
+        letter-spacing: 0.5px;
+      }
+
+      .nameplate-preset-badge {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: var(--r-full);
+        background: var(--mp-primary-dim);
+        border: 1px solid var(--mp-primary-border);
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-primary);
+        font-family: "Roboto Mono", monospace;
+      }
+
+      /* Cinematic name reveal animation */
+      @keyframes nameplateReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(24px);
+          filter: blur(6px);
+        }
+        60% {
+          opacity: 1;
+          transform: translateY(-2px);
+          filter: blur(0);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+      .nameplate-name.animating {
+        animation: nameplateReveal var(--t-slow) var(--ease-decel) forwards;
+      }
+
+      /* ════════════════════════════════════════
+         BOTTOM CHROME WRAPPER
+         Unified bottom panel — guaranteed order:
+         Browse Landmarks → Filter Reel → Action Dock
+         Fixes stacking on all screen sizes.
+         ════════════════════════════════════════ */
+      .bottom-chrome {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 24px;
+        padding-top: 40px;
         pointer-events: none;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-        min-width: 200px;
+        /* Dock shadow only — fades to transparent before the filter reel.
+           Browse landmarks and filter chips float over the map unmasked. */
+        background: linear-gradient(
+          to top,
+          rgba(11, 11, 13, 0.52) 0%,
+          rgba(11, 11, 13, 0.18) 22%,
+          transparent 46%
+        );
+        opacity: 0;
+        transition: opacity var(--t-mid) var(--ease);
+      }
+      .revealed .bottom-chrome {
+        opacity: 1;
+      }
+
+      /* ════════════════════════════════════════
+         FILTER REEL
+         Horizontal scroll · color-dot indicators
+         ════════════════════════════════════════ */
+      .filter-reel {
+        width: 100%;
+        height: 56px;
+        flex-shrink: 0;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition:
+          opacity var(--t-mid) var(--ease),
+          transform var(--t-mid) var(--ease-decel);
+      }
+      .revealed .filter-reel {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
+      }
+
+      .filter-reel-track {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        background: none;
+      }
+      .filter-reel-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Edge fades removed — no masking on filter chips */
+
+      .filter-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: var(--r-full);
+        background: var(--mp-s3);
+        border: 1.5px solid var(--mp-border);
+        color: var(--mp-c2);
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+          background var(--t-fast) var(--ease),
+          border-color var(--t-fast) var(--ease),
+          color var(--t-fast) var(--ease);
+      }
+      .filter-chip:active {
+        transform: scale(0.95);
+      }
+
+      .filter-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .filter-chip.active {
+        background: var(--mp-primary-dim);
+        border-color: var(--mp-primary);
+        color: var(--mp-primary);
+      }
+      .filter-chip.active-cool {
+        background: var(--mp-blue-dim);
+        border-color: var(--mp-blue);
+        color: var(--mp-blue);
+      }
+
+      /* ════════════════════════════════════════
+         ACTION DOCK
+         Horizontal floating pill · 5 actions
+         ════════════════════════════════════════ */
+      .action-dock {
+        opacity: 0;
+        transform: translateY(24px);
+        pointer-events: none;
+        transition:
+          opacity var(--t-mid) var(--ease),
+          transform var(--t-mid) var(--ease-decel);
+      }
+      .revealed .action-dock {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
+      }
+
+      .dock-inner {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 8px;
+        border-radius: var(--r-full);
+        background: var(--mp-s3);
+        border: 1px solid var(--mp-border-2);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(16px);
+      }
+
+      .dock-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 56px;
+        height: 56px;
+        border-radius: var(--r-full);
+        transition:
+          background var(--t-fast) var(--ease),
+          transform var(--t-fast) var(--ease);
+      }
+      .dock-btn:hover {
+        background: rgba(234, 232, 227, 0.08);
+      }
+      .dock-btn:active {
+        transform: scale(0.9);
+        background: rgba(234, 232, 227, 0.12);
+      }
+
+      .dock-btn.primary {
+        background: var(--mp-primary);
+        width: 64px;
+        height: 64px;
+      }
+      .dock-btn.primary:hover {
+        background: #f0b55c;
+      }
+      .dock-btn.primary .dock-icon {
+        color: var(--mp-on-primary);
+        font-size: 22px;
+      }
+      .dock-btn.primary .dock-label {
+        color: var(--mp-on-primary);
+      }
+
+      .dock-icon {
+        font-size: 20px;
+        line-height: 1;
+        color: var(--mp-c1);
+      }
+
+      .dock-label {
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--mp-c3);
+      }
+
+      .dock-divider {
+        width: 1px;
+        height: 32px;
+        background: var(--mp-border);
+        margin: 0 4px;
+        flex-shrink: 0;
+      }
+
+      /* ════════════════════════════════════════
+         SCRIM + SHEET BASE
+         ════════════════════════════════════════ */
+      .sheet-scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0);
+        z-index: 50;
+        pointer-events: none;
+        transition: background var(--t-mid) var(--ease);
+      }
+      .sheet-scrim.active {
+        background: rgba(0, 0, 0, 0.55);
+        pointer-events: all;
+      }
+
+      .bottom-sheet {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 55;
+        border-radius: var(--r-xl) var(--r-xl) 0 0;
+        background: var(--mp-s2);
+        border-top: 1px solid var(--mp-border);
+        transform: translateY(100%);
+        transition: transform var(--t-slow) var(--ease-decel);
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5);
+      }
+      .bottom-sheet.open {
+        transform: translateY(0);
+      }
+      /* Search panel opens expanded so results are always browsable */
+      #search-panel {
+        min-height: 65vh;
+      }
+
+      .sheet-handle-bar {
+        display: flex;
+        justify-content: center;
+        padding: 10px 0 4px;
+        flex-shrink: 0;
+      }
+      .sheet-handle {
+        width: 36px;
+        height: 4px;
+        border-radius: var(--r-full);
+        background: var(--mp-border-2);
+      }
+
+      .sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 20px 12px;
+        flex-shrink: 0;
+      }
+
+      .sheet-title {
+        font-size: var(--fs-title);
+        font-weight: 800;
+        color: var(--mp-c1);
+        letter-spacing: -0.3px;
+      }
+
+      .sheet-close {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--r-full);
+        background: var(--mp-s3);
+        border: 1px solid var(--mp-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: var(--mp-c2);
+        cursor: pointer;
+        transition: background var(--t-fast) var(--ease);
+      }
+      .sheet-close:hover {
+        background: var(--mp-s4);
+      }
+
+      .sheet-body {
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-width: thin;
+        scrollbar-color: var(--mp-border) transparent;
+      }
+
+      /* ════════════════════════════════════════
+         LANDMARK PANEL
+         ════════════════════════════════════════ */
+      .panel-tabs {
+        display: flex;
+        border-bottom: 1px solid var(--mp-border);
+        padding: 0 20px;
+        gap: 0;
+        flex-shrink: 0;
+      }
+
+      .panel-tab {
+        padding: 10px 16px;
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--mp-c3);
+        border-bottom: 2px solid transparent;
+        transition:
+          color var(--t-fast) var(--ease),
+          border-color var(--t-fast) var(--ease);
+        cursor: pointer;
+      }
+      .panel-tab.active {
+        color: var(--mp-primary);
+        border-bottom-color: var(--mp-primary);
+      }
+
+      .section-header {
+        padding: 16px 20px 8px;
+        font-size: var(--fs-caption);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--mp-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-header::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--mp-primary-border);
+      }
+
+      .landmark-row {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        gap: 14px;
+        cursor: pointer;
+        transition: background var(--t-fast) var(--ease);
+        border-bottom: 1px solid var(--mp-border);
+      }
+      .landmark-row:hover {
+        background: var(--mp-s3);
+      }
+      .landmark-row:active {
+        background: var(--mp-s4);
+      }
+
+      .landmark-row-swatch {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-sm);
+        flex-shrink: 0;
+      }
+
+      .landmark-row-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .landmark-row-name {
+        font-size: var(--fs-label);
+        font-weight: 700;
+        color: var(--mp-c1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .landmark-row-city {
+        font-size: var(--fs-caption);
+        color: var(--mp-c2);
+        margin-top: 2px;
+      }
+
+      .landmark-row-badge {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--mp-primary);
+        background: var(--mp-primary-dim);
+        border: 1px solid var(--mp-primary-border);
+        border-radius: var(--r-full);
+        padding: 2px 8px;
+        flex-shrink: 0;
+      }
+
+      .landmark-row-chevron {
+        color: var(--mp-c3);
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+
+      .country-header {
+        padding: 8px 20px 4px;
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        color: var(--mp-c2);
+        background: var(--mp-s1);
+        letter-spacing: 0.5px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-bottom: 1px solid var(--mp-border);
+      }
+
+      /* ════════════════════════════════════════
+         SEARCH PANEL
+         ════════════════════════════════════════ */
+      .search-field-wrap {
+        padding: 0 20px 12px;
+        flex-shrink: 0;
+      }
+
+      .search-field {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: var(--r-lg);
+        background: var(--mp-s3);
+        border: 1.5px solid var(--mp-border);
+        transition: border-color var(--t-fast) var(--ease);
+      }
+      .search-field:focus-within {
+        border-color: var(--mp-primary);
+      }
+
+      .search-icon {
+        font-size: 18px;
+        color: var(--mp-c2);
+        flex-shrink: 0;
+      }
+
+      .search-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-size: var(--fs-body);
+        color: var(--mp-c1);
+      }
+      .search-input::placeholder {
+        color: var(--mp-c3);
+      }
+
+      .search-results-header {
+        padding: 8px 20px 4px;
+        font-size: var(--fs-caption);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--mp-c3);
+      }
+
+      .empty-state {
+        padding: 48px 20px;
+        text-align: center;
+        color: var(--mp-c3);
+        font-size: var(--fs-label);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .empty-state-icon {
+        font-size: 40px;
+        opacity: 0.4;
+      }
+
+      /* ════════════════════════════════════════
+         HISTORY PANEL
+         ════════════════════════════════════════ */
+      .history-row {
+        display: flex;
+        align-items: center;
+        padding: 14px 20px;
+        gap: 14px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--mp-border);
+        transition: background var(--t-fast) var(--ease);
+      }
+      .history-row:hover {
+        background: var(--mp-s3);
+      }
+
+      .history-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-sm);
+        background: var(--mp-s3);
+        border: 1px solid var(--mp-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .history-info {
+        flex: 1;
+      }
+
+      .history-name {
+        font-size: var(--fs-label);
+        font-weight: 700;
+        color: var(--mp-c1);
+      }
+
+      .history-meta {
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-c2);
+        margin-top: 3px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .history-time {
+        font-size: var(--fs-caption);
+        color: var(--mp-c3);
+        flex-shrink: 0;
+      }
+
+      /* ════════════════════════════════════════
+         SAVE PANEL
+         ════════════════════════════════════════ */
+      .save-preview {
+        margin: 0 20px 16px;
+        aspect-ratio: 9/16;
+        max-height: 280px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        position: relative;
+        background: var(--mp-s3);
+        border: 1px solid var(--mp-border);
+      }
+
+      .save-preview-canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .save-preview-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 12px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        font-size: var(--fs-caption);
+        color: var(--mp-c2);
+        font-family: "Roboto Mono", monospace;
+      }
+
+      .save-target-section {
+        padding: 0 20px 16px;
+      }
+
+      .save-target-label {
+        font-size: var(--fs-caption);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--mp-c3);
+        margin-bottom: 10px;
+      }
+
+      .save-target-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .save-radio {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: var(--r-md);
+        border: 1.5px solid var(--mp-border);
+        cursor: pointer;
+        transition:
+          border-color var(--t-fast) var(--ease),
+          background var(--t-fast) var(--ease);
+      }
+      .save-radio.selected {
+        border-color: var(--mp-primary);
+        background: var(--mp-primary-dim);
+      }
+
+      .radio-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid var(--mp-border-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: border-color var(--t-fast) var(--ease);
+      }
+      .save-radio.selected .radio-dot {
+        border-color: var(--mp-primary);
+      }
+      .radio-dot::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--mp-primary);
+        opacity: 0;
+        transition: opacity var(--t-fast) var(--ease);
+      }
+      .save-radio.selected .radio-dot::after {
+        opacity: 1;
+      }
+
+      .radio-label {
+        font-size: var(--fs-label);
+        color: var(--mp-c1);
+        flex: 1;
+      }
+      .radio-rec {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--mp-primary);
+        background: var(--mp-primary-dim);
+        border: 1px solid var(--mp-primary-border);
+        border-radius: var(--r-full);
+        padding: 2px 8px;
+      }
+
+      .save-actions {
+        padding: 8px 20px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        height: 48px;
+        border-radius: var(--r-full);
+        background: transparent;
+        border: 1.5px solid var(--mp-border-2);
+        color: var(--mp-c1);
+        font-size: var(--fs-label);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition:
+          border-color var(--t-fast) var(--ease),
+          background var(--t-fast) var(--ease);
+        cursor: pointer;
+      }
+      .btn-secondary:hover {
+        border-color: var(--mp-primary);
+        color: var(--mp-primary);
+      }
+
+      /* ════════════════════════════════════════
+         SETTINGS PANEL
+         ════════════════════════════════════════ */
+      .settings-section-header {
+        padding: 14px 20px 4px;
+        font-size: var(--fs-caption);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--mp-primary);
+      }
+
+      /* Manual light preset selector — shown when auto is disabled */
+      .settings-preset-row {
+        display: none;
+        gap: 5px;
+        padding: 8px 0 4px;
+        flex-wrap: wrap;
+      }
+      .settings-preset-row.visible {
+        display: flex;
+      }
+      .preset-btn {
+        flex: 1;
+        min-width: 56px;
+        padding: 9px 4px;
+        border-radius: var(--r-md);
+        background: var(--mp-s3);
+        border: 1px solid var(--mp-border);
+        font-size: var(--fs-caption);
+        font-weight: 500;
+        color: var(--mp-c2);
+        text-align: center;
+        cursor: pointer;
+        transition:
+          background var(--t-fast) var(--ease),
+          border-color var(--t-fast) var(--ease),
+          color var(--t-fast) var(--ease);
+      }
+      .preset-btn.active {
+        background: var(--mp-primary-container);
+        border-color: var(--mp-primary-border);
+        color: var(--mp-primary);
+        font-weight: 700;
+      }
+      .preset-btn:active {
+        transform: scale(0.96);
+      }
+      .settings-section {
+        padding: 8px 20px 16px;
+      }
+
+      .settings-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--mp-border);
+        gap: 16px;
+      }
+
+      .settings-row-info {
+        flex: 1;
+      }
+
+      .settings-row-title {
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--mp-c1);
+        margin-bottom: 3px;
+      }
+
+      .settings-row-desc {
+        font-size: var(--fs-caption);
+        color: var(--mp-c2);
+        line-height: 1.5;
+      }
+
+      .settings-link {
+        font-size: var(--fs-caption);
+        color: var(--mp-primary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 14px 0;
+        display: block;
+      }
+
+      /* MD3 Toggle */
+      .md3-toggle {
+        width: 52px;
+        height: 32px;
+        border-radius: var(--r-full);
+        background: var(--mp-s4);
+        border: 2px solid var(--mp-border-2);
+        position: relative;
+        cursor: pointer;
+        transition:
+          background var(--t-fast) var(--ease),
+          border-color var(--t-fast) var(--ease);
+        flex-shrink: 0;
+      }
+      .md3-toggle.on {
+        background: var(--mp-primary);
+        border-color: var(--mp-primary);
+      }
+      .md3-toggle::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--mp-c3);
+        transition:
+          transform var(--t-fast) var(--ease),
+          background var(--t-fast) var(--ease);
+      }
+      .md3-toggle.on::after {
+        transform: translateX(20px);
+        background: var(--mp-on-primary);
+      }
+
+      .settings-version {
+        padding: 12px 20px 32px;
+        font-family: "Roboto Mono", monospace;
+        font-size: var(--fs-mono-sm);
+        color: var(--mp-c3);
         text-align: center;
       }
 
-      #toast.show {
+      /* ════════════════════════════════════════
+         TOAST NOTIFICATION
+         ════════════════════════════════════════ */
+      .toast {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        z-index: 99;
+        background: var(--mp-s3);
+        border: 1px solid var(--mp-border-2);
+        border-radius: var(--r-full);
+        padding: 12px 24px;
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--mp-c1);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity var(--t-mid) var(--ease),
+          transform var(--t-mid) var(--ease-decel);
+        white-space: nowrap;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+      .toast.visible {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
       }
 
-      /* ── Side Panel (Expanded ≥840px) ── */
-      #side-panel {
-        display: none;
-        width: 320px;
-        min-height: 100dvh;
-        background: var(--md-surface-container-low);
-        border-left: 1px solid var(--md-outline-variant);
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: var(--md-outline-variant) transparent;
-        flex-direction: column;
-        flex-shrink: 0;
-        position: relative;
-        z-index: 10;
-      }
-
-      .panel-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 20px 20px 16px;
-        border-bottom: 1px solid var(--md-outline-variant);
-        position: sticky;
-        top: 0;
-        background: var(--md-surface-container-low);
-        z-index: 5;
-      }
-
-      .panel-wordmark {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 18px;
-        font-weight: 800;
-        letter-spacing: 3px;
-        color: var(--md-primary);
-        text-transform: uppercase;
-      }
-
-      .md3-icon-button {
-        background: transparent;
-        border: none;
-        color: var(--md-on-surface-variant);
-        width: 40px;
-        height: 40px;
-        border-radius: var(--md-shape-full);
-        cursor: pointer;
-        font-size: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color var(--md-duration-short4)
-          var(--md-easing-standard);
-      }
-      .md3-icon-button:hover {
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .panel-section {
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--md-outline-variant);
-      }
-
-      .panel-section-bottom {
-        border-bottom: none;
-        padding-bottom: 32px;
-      }
-
-      .panel-section-label {
-        color: var(--md-on-surface-variant);
-        margin-bottom: 10px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: 10px;
-        font-weight: 600;
-        font-family: "Roboto Flex", sans-serif;
-      }
-
-      #panel-landmark-name {
-        color: var(--md-on-surface);
-        margin-bottom: 4px;
-      }
-
-      #panel-landmark-sub {
-        color: var(--md-on-surface-variant);
-      }
-
-      #panel-filter-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
-      }
-
-      .panel-filter-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        cursor: pointer;
-        padding: 4px 2px;
-        border-radius: var(--md-shape-sm);
-        transition: background var(--md-duration-short4)
-          var(--md-easing-standard);
-      }
-
-      .panel-filter-card:hover {
-        background: rgba(255, 255, 255, 0.06);
-      }
-      .panel-filter-card.active {
-        background: rgba(168, 199, 250, 0.14);
-      }
-
-      .panel-filter-thumb {
-        width: 44px;
-        height: 44px;
-        border-radius: var(--md-shape-xs);
-        border: 2px solid transparent;
-        overflow: hidden;
-        position: relative;
-        transition: border-color var(--md-duration-short4)
-          var(--md-easing-standard);
-      }
-
-      .panel-filter-card.active .panel-filter-thumb {
-        border-color: var(--md-primary);
-      }
-
-      .panel-filter-bg {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          160deg,
-          #1a2a4a 0%,
-          #2d4a6a 60%,
-          #1a3a2a 100%
-        );
-      }
-
-      .panel-filter-label {
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 9px;
-        font-weight: 500;
-        color: var(--md-on-surface-variant);
-        text-align: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 58px;
-        letter-spacing: 0.3px;
-      }
-
-      .panel-filter-card.active .panel-filter-label {
-        color: var(--md-primary);
-      }
-
-      #panel-landmark-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-
-      .panel-landmark-card {
-        background: var(--md-surface-container);
-        border-radius: var(--md-shape-sm);
-        overflow: hidden;
-        cursor: pointer;
-        transition:
-          outline-color var(--md-duration-short4) var(--md-easing-standard),
-          opacity var(--md-duration-short4) var(--md-easing-standard);
-        outline: 2px solid transparent;
-      }
-
-      .panel-landmark-card:hover {
-        opacity: 0.85;
-      }
-      .panel-landmark-card.active {
-        outline-color: var(--md-primary);
-      }
-
-      .panel-landmark-thumb {
-        height: 56px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .panel-landmark-gradient {
-        position: absolute;
-        inset: 0;
-      }
-
-      .panel-landmark-label {
-        padding: 5px 7px;
-        font-family: "Roboto Flex", sans-serif;
-        font-size: 10px;
-        font-weight: 500;
-        color: var(--md-on-surface);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .panel-target-options {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 16px;
-        flex-wrap: wrap;
-      }
-
-      .panel-target-options .md3-radio-option {
-        padding: 8px 0;
-        border-bottom: none;
-        font-size: 13px;
-        flex: 1;
-        min-width: 80px;
-      }
-
-      #panel-save-btn {
+      /* ════════════════════════════════════════
+         PANEL PEEK STRIP
+         Shows in revealed state, above filter reel
+         ════════════════════════════════════════ */
+      .panel-peek {
         width: 100%;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition:
+          opacity var(--t-mid) var(--ease),
+          transform var(--t-mid) var(--ease-decel);
+      }
+      .revealed .panel-peek {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
       }
 
-      /* ────────────────────────────────────────
-         ADAPTIVE LAYOUT — Window Size Classes
-      ──────────────────────────────────────── */
+      .peek-pill {
+        margin: 0 auto;
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px 8px 12px;
+        border-radius: var(--r-full);
+        background: var(--mp-glass);
+        border: 1px solid var(--mp-border);
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: background var(--t-fast) var(--ease);
+      }
+      .peek-pill:hover {
+        background: var(--mp-s3);
+      }
 
-      /* Compact (<600px): default — floating chrome */
+      .peek-pill-icon {
+        font-size: 16px;
+      }
+      .peek-pill-text {
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        color: var(--mp-c1);
+      }
+      .peek-pill-caret {
+        font-size: 12px;
+        color: var(--mp-c3);
+      }
 
-      /* Medium (600–839px): same floating chrome, slightly roomier */
+      /* ═══════════════════════════════════════════════════════
+         RESPONSIVE — Tablet, Foldable, Large-Screen Adaptation
+         sw600dp → tablet portrait / small foldable unfolded
+         sw840dp → large tablet / foldable wide mode
+         ═══════════════════════════════════════════════════════ */
+
+      /* Landscape / compact height — compress bottom chrome */
+      @media (max-height: 520px) {
+        .bottom-chrome {
+          gap: 4px;
+          padding-top: 40px;
+          padding-bottom: 12px;
+        }
+        .dock-btn {
+          width: 48px;
+          height: 48px;
+        }
+        .dock-btn.primary {
+          width: 54px;
+          height: 54px;
+        }
+        .dock-label {
+          display: none;
+        }
+        .nameplate-name {
+          font-size: clamp(22px, 7vw, 32px);
+        }
+      }
+
+      /* Tablet portrait / small foldable unfolded (600dp+) */
       @media (min-width: 600px) {
-        .onboarding-center {
-          max-width: 520px;
+        :root {
+          --fs-display: clamp(44px, 9vw, 60px);
         }
-        #landmark-overlay-name {
-          font-size: 45px;
+        .bottom-chrome {
+          padding-bottom: 32px;
+          padding-top: 96px;
+          gap: 10px;
+        }
+        .filter-reel {
+          max-width: 560px;
+        }
+        .dock-inner {
+          gap: 8px;
+          padding: 10px 12px;
+        }
+        .dock-btn {
+          width: 64px;
+          height: 64px;
+        }
+        .dock-btn.primary {
+          width: 72px;
+          height: 72px;
+        }
+        .dock-icon {
+          font-size: 22px;
+        }
+        .dock-label {
+          font-size: 10px;
+        }
+        .nameplate-name {
+          font-size: clamp(38px, 7vw, 52px);
+        }
+        .s0-inner {
+          max-width: 480px;
         }
       }
 
-      /* Expanded (≥840px): Supporting Panel, hide floating chrome */
+      /* Large tablet / foldable unfolded (840dp+) — side panel layout */
       @media (min-width: 840px) {
-        #main-app {
-          display: flex !important;
-          flex-direction: row !important;
-          position: fixed;
-          inset: 0;
+        /* Right-side control panel: map stays full bleed */
+        .bottom-chrome {
+          left: auto;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          width: 340px;
+          flex-direction: column;
+          justify-content: flex-end;
+          align-items: stretch;
+          padding: 48px 24px 40px 20px;
+          gap: 14px;
+          background: linear-gradient(
+            to right,
+            transparent 0%,
+            rgba(11, 11, 13, 0.52) 22%,
+            rgba(11, 11, 13, 0.72) 100%
+          );
+        }
+        .panel-peek {
+          justify-content: flex-start;
+        }
+        /* Filter palette: 2-column grid in right panel */
+        .filter-reel {
+          height: auto;
+          max-height: 260px;
+          max-width: 100%;
+          flex-shrink: 0;
+        }
+        .filter-reel-track {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 5px;
+          overflow-y: auto;
+          overflow-x: hidden;
+          flex-direction: unset;
+          height: auto;
+          align-items: start;
+          padding: 2px 0 4px;
+          background: none;
+        }
+        .filter-chip {
+          width: 100%;
+          justify-content: flex-start;
+          padding: 7px 10px;
+          font-size: 11px;
+          border-radius: var(--r-md);
+          white-space: nowrap;
           overflow: hidden;
+          text-overflow: ellipsis;
         }
-
-        #map-canvas {
-          position: relative !important;
-          inset: auto !important;
-          flex: 1;
-          height: 100%;
-        }
-
-        #side-panel {
-          display: flex !important;
-        }
-
-        #fab-rail,
-        #bottom-sheet,
-        #filter-carousel,
-        #landmark-overlay {
-          display: none !important;
-        }
-
-        #screen-0 {
+        /* No reel edge fades in right panel */
+        /* Action dock: centered within right panel */
+        .action-dock {
           display: flex;
+          justify-content: center;
         }
-        .onboarding-center {
-          max-width: 480px;
+        /* Nameplate: constrained width to avoid right panel */
+        .nameplate {
+          right: 360px;
+        }
+        /* Attribution stays bottom-left, clear of right panel */
+        .attribution-chip {
+          bottom: 0;
+          left: 0;
+          margin: 0 0 12px 16px;
+          right: auto;
+        }
+        /* Onboarding: full-screen centred layouts (no panel during flow) */
+        #screen-1 .s1-bottom {
+          max-width: 560px;
+          padding-left: 72px;
+          padding-right: 72px;
+        }
+        #screen-2 .s2-inner {
+          max-width: 560px;
+        }
+        /* Landmark picker: 4-column grid on wide screens */
+        .landmark-grid {
+          grid-template-columns: repeat(4, 1fr);
+          width: min(960px, 100%);
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      /* Extra-large / desktop preview (1200dp+) */
+      @media (min-width: 1200px) {
+        .bottom-chrome {
+          width: 380px;
+        }
+        .nameplate {
+          right: 400px;
         }
       }
     </style>
   </head>
   <body>
-    <!-- ── Screen 0: Token Entry ── -->
+    <!-- ══════════════════════════════════
+         SCREEN 0 — Token Entry
+         ══════════════════════════════════ -->
     <div class="screen active" id="screen-0">
-      <div class="onboarding-center">
-        <div class="brand-wordmark">MAPAPER</div>
-        <div class="brand-tagline md-headline-large">Your World, Rendered.</div>
-        <p class="brand-desc">3D landmark wallpapers from real Mapbox data.</p>
-
-        <div class="md3-text-field">
-          <label for="token-input" class="md3-field-label"
-            >Mapbox Public Token</label
+      <div class="s0-inner">
+        <div class="s0-logo-area">
+          <div class="wordmark">MAPAPER</div>
+          <div class="wordmark-coords">48.8566° N, 2.3522° E</div>
+        </div>
+        <h1 class="s0-headline">Connect your map.</h1>
+        <div class="token-field">
+          <label class="token-field-label" for="token-input"
+            >Mapbox Access Token</label
           >
-          <input
-            type="text"
-            id="token-input"
-            class="md3-field-input"
-            placeholder="pk.eyJ…"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <div class="md3-field-hint">
-            Enter your public token to load the 3D map
+          <div class="token-field-wrap">
+            <input
+              class="token-input"
+              id="token-input"
+              type="password"
+              placeholder="pk.eyJ1IjoiZXhhbXBsZSIsI…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              class="token-eye"
+              id="token-eye"
+              aria-label="Toggle token visibility"
+            >
+              👁
+            </button>
+          </div>
+          <p class="token-hint">
+            Prototype-phase only — not stored in production.
+          </p>
+        </div>
+        <button class="btn-primary" id="btn-continue" disabled>Continue</button>
+        <button class="btn-ghost" id="btn-skip">Skip — use demo mode</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SCREEN 1 — Welcome Splash
+         ══════════════════════════════════ -->
+    <div class="screen" id="screen-1">
+      <div class="s1-hero"></div>
+      <div class="s1-grid"></div>
+      <button class="skip-top" id="s1-skip">Skip</button>
+      <div class="s1-wordmark">
+        <div class="wordmark">MAPAPER</div>
+        <div class="wordmark-coords" style="color: rgba(234, 232, 227, 0.4)">
+          350 · Landmarks · Worldwide
+        </div>
+      </div>
+      <div class="s1-bottom">
+        <h1 class="s1-tagline">
+          The world's cities,<br /><em>on your screen.</em>
+        </h1>
+        <p class="s1-sub">
+          Photorealistic 3D landmarks. Four time-of-day moods.<br />Fourteen
+          cinematic filters. One tap to set.
+        </p>
+        <button class="btn-primary" id="btn-get-started">Get Started</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SCREEN 2 — Features
+         ══════════════════════════════════ -->
+    <div class="screen" id="screen-2">
+      <button class="skip-top" id="s2-skip">Skip</button>
+      <div class="s2-inner">
+        <div class="s2-header">
+          <div class="s2-eyebrow">What you'll get</div>
+          <h2 class="s2-title">A new kind of wallpaper experience.</h2>
+        </div>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">🗺</div>
+            <div class="feature-copy">
+              <div class="feature-title">350 iconic landmarks</div>
+              <div class="feature-desc">
+                Hand-curated views of the world's greatest cities — each framed
+                at its most cinematic angle.
+              </div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌅</div>
+            <div class="feature-copy">
+              <div class="feature-title">Live time-of-day lighting</div>
+              <div class="feature-desc">
+                Dawn, day, dusk, or night — the scene adapts to your local time
+                automatically, every 60 seconds.
+              </div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎞</div>
+            <div class="feature-copy">
+              <div class="feature-title">14 cinematic filters</div>
+              <div class="feature-desc">
+                Studio-grade color filters from warm vintage to cool noir —
+                rendered in real-time via AGSL shaders.
+              </div>
+            </div>
           </div>
         </div>
-
-        <button id="explore-btn" class="md3-filled-button color-transition">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"
-            />
-          </svg>
-          Explore
+        <button class="btn-primary" id="btn-to-pick">
+          Choose Your First Landmark
         </button>
       </div>
     </div>
 
-    <!-- ── Screen 1: Loading ── -->
-    <div class="screen" id="screen-1">
-      <div class="md3-circular-progress"></div>
-      <div
-        class="md-title-medium"
-        style="color: var(--md-on-surface-variant); margin-top: 0"
-      >
-        Loading your world…
+    <!-- ══════════════════════════════════
+         SCREEN 3 — Pick a Landmark
+         ══════════════════════════════════ -->
+    <div class="screen" id="screen-3">
+      <div class="s3-header">
+        <h2 class="s3-title">Your first landmark.</h2>
+        <p class="s3-subtitle">Tap one to begin.</p>
+      </div>
+      <div class="landmark-grid" id="landmark-grid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="s3-footer">
+        <p class="attribution-small">© Mapbox · © OpenStreetMap</p>
+        <button class="btn-primary" id="btn-start-exploring" disabled>
+          Start Exploring →
+        </button>
       </div>
     </div>
 
-    <!-- ── Main App ── -->
+    <!-- ══════════════════════════════════
+         MAIN APP
+         ══════════════════════════════════ -->
     <div id="main-app">
-      <!-- Map container -->
+      <!-- Map canvas (Mapbox or gradient fallback) -->
       <div id="map-canvas"></div>
 
-      <!-- Prototype indicator -->
-      <div id="proto-indicator">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path
-            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
-          />
-        </svg>
-        Stage 2 Prototype
-      </div>
+      <!-- Canvas tap target (idle → revealed) -->
+      <div id="canvas-tap" aria-label="Tap to reveal controls"></div>
 
-      <!-- Innovation 2: Cinematic Landmark Overlay -->
-      <div id="landmark-overlay">
-        <div id="landmark-overlay-name" class="md-display-medium"></div>
-        <div id="landmark-overlay-sub" class="md-title-medium"></div>
-      </div>
-
-      <!-- FAB Rail (Compact + Medium) -->
-      <div id="fab-rail">
-        <button
-          id="fab-wallpaper"
-          class="md3-fab md3-fab-primary color-transition"
-          title="Save Wallpaper"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"
-            />
-          </svg>
-        </button>
-        <button
-          id="fab-random"
-          class="md3-fab md3-fab-surface color-transition"
-          title="Random Landmark"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path
-              d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"
-            />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Innovation 3: Filter Carousel -->
-      <div id="filter-carousel"></div>
-
-      <!-- Bottom Sheet -->
-      <div id="bottom-sheet">
-        <div id="sheet-handle-wrap">
-          <div id="sheet-handle-bar"></div>
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span class="status-time" id="status-time">9:41</span>
+        <div class="status-icons">
+          <div class="status-icon"></div>
+          <div class="status-icon"></div>
+          <div class="status-icon battery"></div>
         </div>
-        <div id="sheet-collapsed-view">
-          <div
-            id="sheet-landmark-name"
-            class="md-title-large color-transition"
-          ></div>
-          <div
-            id="sheet-landmark-sub"
-            class="md-body-medium"
-            style="color: var(--md-on-surface-variant)"
-          ></div>
-          <div id="sheet-expand-hint" class="md-label-medium">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              style="opacity: 0.6"
+      </div>
+
+      <!-- Nameplate (idle pill + revealed full) -->
+      <div class="nameplate">
+        <div class="now-pill">
+          <div class="now-dot"></div>
+          <span class="now-text" id="now-text">Frauenkirche, Munich</span>
+          <span class="now-preset" id="now-preset">🌅</span>
+        </div>
+        <div class="full-nameplate">
+          <div class="nameplate-name" id="nameplate-name">Frauenkirche</div>
+          <div class="nameplate-meta">
+            <span class="nameplate-city" id="nameplate-city"
+              >Munich, Germany</span
             >
-              <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-            </svg>
-            Browse landmarks
+            <span class="nameplate-coords" id="nameplate-coords"
+              >48.1372° N, 11.5730° E</span
+            >
+            <span class="nameplate-preset-badge">
+              <span id="nameplate-preset-icon">🌅</span>
+              <span id="nameplate-preset-label">DUSK</span>
+            </span>
           </div>
         </div>
-        <div id="sheet-expanded-view">
-          <div class="sheet-section-label md-label-large">Featured</div>
-          <div id="featured-landmarks-row"></div>
-          <div class="sheet-section-label md-label-large">All Landmarks</div>
-          <div id="all-landmarks-grid"></div>
-        </div>
       </div>
 
-      <!-- Wallpaper Dialog -->
-      <div id="modal-scrim"></div>
-      <div id="wallpaper-dialog" class="md3-modal-sheet">
-        <div class="md3-modal-handle"></div>
-        <div class="modal-title md-title-large">Save as Wallpaper</div>
-        <div class="wallpaper-target-options">
-          <label class="md3-radio-option">
-            <input type="radio" name="wt" value="home" />
-            <span>Home Screen</span>
-          </label>
-          <label class="md3-radio-option">
-            <input type="radio" name="wt" value="lock" />
-            <span>Lock Screen</span>
-          </label>
-          <label class="md3-radio-option">
-            <input type="radio" name="wt" value="both" checked />
-            <span>Both Screens</span>
-          </label>
-        </div>
-        <button
-          id="confirm-save-btn"
-          class="md3-filled-button color-transition"
-        >
-          Set as Wallpaper
-        </button>
-        <button id="cancel-save-btn" class="md3-text-button">Cancel</button>
-      </div>
-
-      <!-- Toast -->
-      <div id="toast"></div>
-
-      <!-- Side Panel (Expanded ≥840px) -->
-      <div id="side-panel">
-        <div class="panel-header">
-          <div class="panel-wordmark">MAPAPER</div>
-          <button
-            id="panel-reset-btn"
-            class="md3-icon-button"
-            title="Reset Token"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
-              />
-            </svg>
-          </button>
-        </div>
-
-        <div class="panel-section">
-          <div class="panel-section-label">Current Landmark</div>
-          <div
-            id="panel-landmark-name"
-            class="md-headline-medium color-transition"
-          ></div>
-          <div
-            id="panel-landmark-sub"
-            class="md-body-medium"
-            style="color: var(--md-on-surface-variant); margin-top: 4px"
-          ></div>
-        </div>
-
-        <div class="panel-section">
-          <div class="panel-section-label">Filters</div>
-          <div id="panel-filter-grid"></div>
-        </div>
-
-        <div class="panel-section">
-          <div class="panel-section-label">Browse Landmarks</div>
-          <div id="panel-landmark-grid"></div>
-        </div>
-
-        <div class="panel-section panel-section-bottom">
-          <div class="panel-section-label">Wallpaper Target</div>
-          <div class="panel-target-options">
-            <label class="md3-radio-option">
-              <input type="radio" name="panel-wt" value="home" />
-              Home
-            </label>
-            <label class="md3-radio-option">
-              <input type="radio" name="panel-wt" value="lock" />
-              Lock
-            </label>
-            <label class="md3-radio-option">
-              <input type="radio" name="panel-wt" value="both" checked />
-              Both
-            </label>
+      <!-- Bottom chrome — unified container guarantees order:
+           Browse Landmarks → Filter Reel → Action Dock -->
+      <div class="bottom-chrome" id="bottom-chrome">
+        <!-- 1. Panel peek pill -->
+        <div class="panel-peek">
+          <div class="peek-pill" id="peek-pill-btn">
+            <span class="peek-pill-icon">🗺</span>
+            <span class="peek-pill-text">Browse landmarks</span>
+            <span class="peek-pill-caret">▲</span>
           </div>
-          <button
-            id="panel-save-btn"
-            class="md3-filled-button color-transition"
-          >
-            Save Wallpaper
+        </div>
+
+        <!-- 2. Filter reel -->
+        <div class="filter-reel">
+          <div class="filter-reel-track" id="filter-track">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 3. Action dock -->
+        <div class="action-dock">
+          <div class="dock-inner">
+            <button
+              class="dock-btn"
+              id="dock-random"
+              aria-label="Random landmark"
+            >
+              <span class="dock-icon">⟳</span>
+              <span class="dock-label">Random</span>
+            </button>
+            <button
+              class="dock-btn"
+              id="dock-search"
+              aria-label="Search landmarks"
+            >
+              <span class="dock-icon">⌕</span>
+              <span class="dock-label">Search</span>
+            </button>
+            <button
+              class="dock-btn primary"
+              id="dock-save"
+              aria-label="Save and set wallpaper"
+            >
+              <span class="dock-icon">↑</span>
+              <span class="dock-label">Save</span>
+            </button>
+            <button
+              class="dock-btn"
+              id="dock-history"
+              aria-label="View history"
+            >
+              <span class="dock-icon">⏱</span>
+              <span class="dock-label">History</span>
+            </button>
+            <button class="dock-btn" id="dock-settings" aria-label="Settings">
+              <span class="dock-icon">⚙</span>
+              <span class="dock-label">Settings</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- /bottom-chrome -->
+
+      <!-- Attribution chip -->
+      <div class="attribution-chip" id="attribution-chip">
+        © Mapbox · © OpenStreetMap
+      </div>
+
+      <!-- Scrim -->
+      <div class="sheet-scrim" id="sheet-scrim"></div>
+
+      <!-- ── LANDMARK PANEL ── -->
+      <div class="bottom-sheet" id="landmark-panel">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Landmarks</span>
+          <button class="sheet-close" data-close="landmark-panel">✕</button>
+        </div>
+        <div class="panel-tabs">
+          <div class="panel-tab active" data-tab="landmarks">🗺 Landmarks</div>
+          <div class="panel-tab" data-tab="transport">✈ Transport</div>
+        </div>
+        <div class="sheet-body" id="landmark-panel-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ── SEARCH PANEL ── -->
+      <div class="bottom-sheet" id="search-panel">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Search</span>
+          <button class="sheet-close" data-close="search-panel">✕</button>
+        </div>
+        <div class="search-field-wrap">
+          <div class="search-field">
+            <span class="search-icon">⌕</span>
+            <input
+              class="search-input"
+              id="search-input"
+              type="search"
+              placeholder="Search 350 landmarks…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="sheet-body" id="search-body">
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <span>Start typing to search landmarks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HISTORY PANEL ── -->
+      <div class="bottom-sheet" id="history-panel">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title">History</span>
+          <button class="sheet-close" data-close="history-panel">✕</button>
+        </div>
+        <div class="sheet-body" id="history-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ── SAVE PANEL ── -->
+      <div class="bottom-sheet" id="save-panel">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Save as Wallpaper</span>
+          <button class="sheet-close" data-close="save-panel">✕</button>
+        </div>
+        <div class="save-preview">
+          <div
+            class="save-preview-canvas"
+            id="save-preview-canvas"
+            style="width: 100%; height: 100%; background: inherit"
+          ></div>
+          <div class="save-preview-label" id="save-preview-label">
+            Frauenkirche · Munich · dusk
+          </div>
+        </div>
+        <div class="save-target-section">
+          <div class="save-target-label">Set on</div>
+          <div class="save-target-options">
+            <div class="save-radio selected" data-target="both">
+              <div class="radio-dot"></div>
+              <span class="radio-label">Home + Lock Screen</span>
+              <span class="radio-rec">Recommended</span>
+            </div>
+            <div class="save-radio" data-target="home">
+              <div class="radio-dot"></div>
+              <span class="radio-label">Home Screen only</span>
+            </div>
+            <div class="save-radio" data-target="lock">
+              <div class="radio-dot"></div>
+              <span class="radio-label">Lock Screen only</span>
+            </div>
+          </div>
+        </div>
+        <div class="save-actions">
+          <button class="btn-primary" id="btn-set-wallpaper">
+            Set Wallpaper
           </button>
+          <button class="btn-secondary" id="btn-save-gallery">
+            Save to Gallery
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS PANEL ── -->
+      <div class="bottom-sheet" id="settings-panel">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Settings</span>
+          <button class="sheet-close" data-close="settings-panel">✕</button>
+        </div>
+        <div class="sheet-body">
+          <!-- Map Display settings -->
+          <div class="settings-section-header">Map Display</div>
+          <div class="settings-section">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Auto Light Preset</div>
+                <div class="settings-row-desc">
+                  Automatically switch dawn / day / dusk / night based on your
+                  local time.
+                </div>
+              </div>
+              <div
+                class="md3-toggle on"
+                id="auto-light-toggle"
+                role="switch"
+                aria-checked="true"
+              ></div>
+            </div>
+            <!-- Manual preset selector — visible only when auto is off -->
+            <div class="settings-preset-row" id="manual-preset-row">
+              <button class="preset-btn" data-preset="dawn">🌅 Dawn</button>
+              <button class="preset-btn" data-preset="day">☀️ Day</button>
+              <button class="preset-btn" data-preset="dusk">🌆 Dusk</button>
+              <button class="preset-btn" data-preset="night">🌙 Night</button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">3D Landmarks</div>
+                <div class="settings-row-desc">
+                  Show photorealistic 3D landmark models on the map.
+                </div>
+              </div>
+              <div
+                class="md3-toggle on"
+                id="landmarks3d-toggle"
+                role="switch"
+                aria-checked="true"
+              ></div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">3D Buildings</div>
+                <div class="settings-row-desc">
+                  Show 3D building extrusions and urban structures.
+                </div>
+              </div>
+              <div
+                class="md3-toggle on"
+                id="buildings3d-toggle"
+                role="switch"
+                aria-checked="true"
+              ></div>
+            </div>
+          </div>
+          <!-- Map Labels settings -->
+          <div class="settings-section-header">Map Labels</div>
+          <div class="settings-section">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Place Labels</div>
+                <div class="settings-row-desc">
+                  Show city and neighbourhood names on the map.
+                </div>
+              </div>
+              <div
+                class="md3-toggle"
+                id="placelabels-toggle"
+                role="switch"
+                aria-checked="false"
+              ></div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Road Labels</div>
+                <div class="settings-row-desc">
+                  Show street and road names on the map.
+                </div>
+              </div>
+              <div
+                class="md3-toggle"
+                id="roadlabels-toggle"
+                role="switch"
+                aria-checked="false"
+              ></div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">POI Labels</div>
+                <div class="settings-row-desc">
+                  Show restaurant, shop and venue names on the map.
+                </div>
+              </div>
+              <div
+                class="md3-toggle"
+                id="poilabels-toggle"
+                role="switch"
+                aria-checked="false"
+              ></div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Transit Labels</div>
+                <div class="settings-row-desc">
+                  Show metro, bus and transit stop names.
+                </div>
+              </div>
+              <div
+                class="md3-toggle"
+                id="transitlabels-toggle"
+                role="switch"
+                aria-checked="false"
+              ></div>
+            </div>
+          </div>
+          <!-- Privacy settings -->
+          <div class="settings-section-header">Privacy</div>
+          <div class="settings-section">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Mapbox Telemetry</div>
+                <div class="settings-row-desc">
+                  Allow Mapbox to collect anonymous usage data to improve map
+                  services.
+                </div>
+              </div>
+              <div
+                class="md3-toggle on"
+                id="telemetry-toggle"
+                role="switch"
+                aria-checked="true"
+              ></div>
+            </div>
+            <a class="settings-link" href="#" id="privacy-link"
+              >Mapbox Privacy Policy ↗</a
+            >
+          </div>
+          <div class="settings-version">MAPAPER v1.0.0 — Stage 2 Prototype</div>
+        </div>
+      </div>
+
+      <!-- ── ATTRIBUTION DETAIL PANEL ── -->
+      <div class="bottom-sheet" id="attribution-panel">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Map Attribution</span>
+          <button class="sheet-close" data-close="attribution-panel">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div class="settings-section">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">© Mapbox</div>
+                <div class="settings-row-desc">
+                  Map tiles, 3D landmarks, and routing powered by Mapbox.
+                </div>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">
+                  © OpenStreetMap contributors
+                </div>
+                <div class="settings-row-desc">
+                  Map data © OpenStreetMap contributors under ODbL license.
+                </div>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Landmark models</div>
+                <div class="settings-row-desc">
+                  3D landmark models © Mapbox.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <!-- /#main-app -->
 
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
     <script>
-      "use strict";
+      /* ═══════════════════════════════════════════════════
+         MAPAPER — Stage 2 Prototype JS
+         Cartographic Luxe Design System
+         ═══════════════════════════════════════════════════ */
 
-      /* ────────────────────────────────────────
-         DATA
-      ──────────────────────────────────────── */
-
-      const LANDMARKS = {
-        "eiffel-tower": {
-          lat: 48.8584,
-          lng: 2.2945,
-          zoom: 17.2,
-          pitch: 68,
-          bearing: 312,
+      /* ── Landmark data ── */
+      const LANDMARKS = [
+        // Onboarding grid (9)
+        {
+          id: "eiffel",
           name: "Eiffel Tower",
           city: "Paris",
           country: "France",
-          accent: {
-            primary: "#8B9FE8",
-            container: "#1A2466",
-            onContainer: "#D6DBFF",
-          },
-        },
-        frauenkirche: {
-          lat: 48.1375,
-          lng: 11.574,
-          zoom: 17.2,
+          lat: 48.8584,
+          lng: 2.2945,
+          zoom: 17,
           pitch: 65,
           bearing: 210,
+          preset: "dusk",
+          grad: "linear-gradient(135deg,#2D1B4A,#8B3A5A,#E8A74B)",
+          coords: "48.8584°N 2.2945°E",
+          featured: false,
+        },
+        {
+          id: "frauenkirche",
           name: "Frauenkirche",
           city: "Munich",
           country: "Germany",
-          accent: {
-            primary: "#F4A261",
-            container: "#5C2A00",
-            onContainer: "#FFD5B1",
-          },
+          lat: 48.1372,
+          lng: 11.573,
+          zoom: 17,
+          pitch: 65,
+          bearing: 30,
+          preset: "dusk",
+          grad: "linear-gradient(135deg,#1A0E05,#5C3A10,#E8A74B)",
+          coords: "48.1372°N 11.5730°E",
           featured: true,
         },
-        "tokyo-tower": {
-          lat: 35.6586,
-          lng: 139.7454,
-          zoom: 16.8,
-          pitch: 62,
-          bearing: 45,
+        {
+          id: "tokyo",
           name: "Tokyo Tower",
           city: "Tokyo",
           country: "Japan",
-          accent: {
-            primary: "#F87171",
-            container: "#7F1D1D",
-            onContainer: "#FFD9D4",
-          },
+          lat: 35.6586,
+          lng: 139.7454,
+          zoom: 17,
+          pitch: 60,
+          bearing: 180,
+          preset: "night",
+          grad: "linear-gradient(135deg,#050B2A,#0A1F5C,#7EB8D4)",
+          coords: "35.6586°N 139.7454°E",
           featured: true,
         },
-        "statue-of-liberty": {
+        {
+          id: "liberty",
+          name: "Statue of Liberty",
+          city: "New York City",
+          country: "USA",
           lat: 40.6892,
           lng: -74.0445,
-          zoom: 16.5,
+          zoom: 16,
           pitch: 55,
-          bearing: 0,
-          name: "Statue of Liberty",
-          city: "New York",
-          country: "USA",
-          accent: {
-            primary: "#6EE7B7",
-            container: "#064E3B",
-            onContainer: "#D1FAE5",
-          },
+          bearing: 120,
+          preset: "day",
+          grad: "linear-gradient(135deg,#1A2A10,#3A6020,#8FB876)",
+          coords: "40.6892°N 74.0445°W",
           featured: true,
         },
-        "sydney-opera-house": {
-          lat: -33.8568,
-          lng: 151.2153,
-          zoom: 16.5,
-          pitch: 55,
-          bearing: 180,
+        {
+          id: "sydney",
           name: "Sydney Opera House",
           city: "Sydney",
           country: "Australia",
-          accent: {
-            primary: "#93C5FD",
-            container: "#1E3A5F",
-            onContainer: "#D6EEFF",
-          },
+          lat: -33.8568,
+          lng: 151.2153,
+          zoom: 17,
+          pitch: 60,
+          bearing: 90,
+          preset: "day",
+          grad: "linear-gradient(135deg,#0A2030,#1A5070,#7EB8D4)",
+          coords: "33.8568°S 151.2153°E",
+          featured: false,
         },
-        "sagrada-familia": {
-          lat: 41.4036,
-          lng: 2.1744,
-          zoom: 17.0,
-          pitch: 65,
-          bearing: 45,
+        {
+          id: "sagrada",
           name: "Sagrada Família",
           city: "Barcelona",
           country: "Spain",
-          accent: {
-            primary: "#FCD34D",
-            container: "#5C3A00",
-            onContainer: "#FFF3C4",
-          },
+          lat: 41.4036,
+          lng: 2.1744,
+          zoom: 17,
+          pitch: 70,
+          bearing: 60,
+          preset: "dusk",
+          grad: "linear-gradient(135deg,#2A0A05,#8B3010,#E87030)",
+          coords: "41.4036°N 2.1744°E",
+          featured: false,
         },
-        "big-ben": {
-          lat: 51.5007,
-          lng: -0.1246,
-          zoom: 17.0,
-          pitch: 60,
-          bearing: 270,
+        {
+          id: "bigben",
           name: "Big Ben",
           city: "London",
           country: "UK",
-          accent: {
-            primary: "#86EFAC",
-            container: "#0F3D25",
-            onContainer: "#DCFCE7",
-          },
+          lat: 51.5007,
+          lng: -0.1246,
+          zoom: 17,
+          pitch: 60,
+          bearing: 200,
+          preset: "dusk",
+          grad: "linear-gradient(135deg,#101520,#2A3A50,#8898B0)",
+          coords: "51.5007°N 0.1246°W",
+          featured: false,
         },
-        colosseum: {
-          lat: 41.8902,
-          lng: 12.4922,
-          zoom: 17.0,
-          pitch: 65,
-          bearing: 90,
+        {
+          id: "colosseum",
           name: "Colosseum",
           city: "Rome",
           country: "Italy",
-          accent: {
-            primary: "#FCA5A5",
-            container: "#5C1A1A",
-            onContainer: "#FFE5E5",
-          },
+          lat: 41.8902,
+          lng: 12.4922,
+          zoom: 17,
+          pitch: 65,
+          bearing: 300,
+          preset: "day",
+          grad: "linear-gradient(135deg,#2A1A05,#7A5020,#C88A40)",
+          coords: "41.8902°N 12.4922°E",
+          featured: false,
         },
-        "burj-khalifa": {
-          lat: 25.1972,
-          lng: 55.2744,
-          zoom: 16.5,
-          pitch: 70,
-          bearing: 0,
+        {
+          id: "burj",
           name: "Burj Khalifa",
           city: "Dubai",
           country: "UAE",
-          accent: {
-            primary: "#C4B5FD",
-            container: "#3B1F7A",
-            onContainer: "#EDE9FE",
-          },
+          lat: 25.1972,
+          lng: 55.2744,
+          zoom: 16,
+          pitch: 70,
+          bearing: 150,
+          preset: "night",
+          grad: "linear-gradient(135deg,#1A0805,#601A08,#E84010)",
+          coords: "25.1972°N 55.2744°E",
+          featured: false,
         },
-      };
-
-      const FILTERS = [
-        { id: "original", name: "Original", css: "none" },
+        // Additional landmarks for panel
         {
-          id: "warm",
-          name: "Warm",
-          css: "sepia(0.18) saturate(1.14) hue-rotate(-8deg) brightness(1.02)",
-        },
-        {
-          id: "cinematic",
-          name: "Cinematic",
-          css: "contrast(1.12) saturate(0.88) brightness(0.94)",
-        },
-        {
-          id: "faded",
-          name: "Faded",
-          css: "brightness(1.08) contrast(0.88) saturate(0.82)",
-        },
-        {
-          id: "cross-process",
-          name: "Cross-Process",
-          css: "hue-rotate(12deg) saturate(1.20) contrast(1.08)",
-        },
-        { id: "vivid", name: "Vivid", css: "saturate(1.40) contrast(1.05)" },
-        {
-          id: "drama",
-          name: "Drama",
-          css: "contrast(1.25) saturate(0.90) brightness(0.96)",
-        },
-        { id: "sepia", name: "Sepia", css: "sepia(0.55) contrast(1.05)" },
-        {
-          id: "bleach",
-          name: "Bleach Bypass",
-          css: "saturate(0.40) contrast(1.30) brightness(0.95)",
-        },
-        { id: "tilt-shift", name: "Tilt-Shift", css: "none" },
-        { id: "vignette", name: "Vignette", css: "none" },
-        { id: "mono", name: "Mono", css: "grayscale(1.0) contrast(1.05)" },
-        {
-          id: "noir",
-          name: "Noir",
-          css: "grayscale(1.0) contrast(1.30) brightness(0.88)",
+          id: "berlin_tv",
+          name: "Berlin TV Tower",
+          city: "Berlin",
+          country: "Germany",
+          lat: 52.5208,
+          lng: 13.4094,
+          zoom: 17,
+          pitch: 60,
+          bearing: 45,
+          preset: "dusk",
+          grad: "linear-gradient(135deg,#1A1020,#4A3060,#E8A74B)",
+          coords: "52.5208°N 13.4094°E",
+          featured: true,
         },
         {
-          id: "cool",
-          name: "Cool",
-          css: "hue-rotate(15deg) saturate(0.85) brightness(1.03)",
+          id: "sf_gg",
+          name: "Golden Gate Bridge",
+          city: "San Francisco",
+          country: "USA",
+          lat: 37.8199,
+          lng: -122.4783,
+          zoom: 15,
+          pitch: 55,
+          bearing: 280,
+          preset: "dusk",
+          grad: "linear-gradient(135deg,#1A1505,#603A10,#E87030)",
+          coords: "37.8199°N 122.4783°W",
+          featured: true,
+        },
+        {
+          id: "helsinki_c",
+          name: "Helsinki Cathedral",
+          city: "Helsinki",
+          country: "Finland",
+          lat: 60.17,
+          lng: 24.952,
+          zoom: 17,
+          pitch: 60,
+          bearing: 180,
+          preset: "day",
+          grad: "linear-gradient(135deg,#102030,#205080,#7EB8D4)",
+          coords: "60.1700°N 24.9520°E",
+          featured: true,
+        },
+        {
+          id: "las_vegas",
+          name: "The Strip",
+          city: "Las Vegas",
+          country: "USA",
+          lat: 36.1147,
+          lng: -115.1728,
+          zoom: 16,
+          pitch: 60,
+          bearing: 0,
+          preset: "night",
+          grad: "linear-gradient(135deg,#1A0A00,#5A2A00,#E8C860)",
+          coords: "36.1147°N 115.1728°W",
+          featured: true,
+        },
+        {
+          id: "taj",
+          name: "Taj Mahal",
+          city: "Agra",
+          country: "India",
+          lat: 27.1751,
+          lng: 78.0421,
+          zoom: 16,
+          pitch: 55,
+          bearing: 150,
+          preset: "dawn",
+          grad: "linear-gradient(135deg,#201005,#705030,#E8D0A0)",
+          coords: "27.1751°N 78.0421°E",
+          featured: false,
+        },
+        {
+          id: "petra",
+          name: "Treasury of Petra",
+          city: "Petra",
+          country: "Jordan",
+          lat: 30.3285,
+          lng: 35.4444,
+          zoom: 17,
+          pitch: 65,
+          bearing: 0,
+          preset: "day",
+          grad: "linear-gradient(135deg,#2A1505,#905030,#E89060)",
+          coords: "30.3285°N 35.4444°E",
+          featured: false,
+        },
+        {
+          id: "machu",
+          name: "Machu Picchu",
+          city: "Cusco",
+          country: "Peru",
+          lat: -13.1631,
+          lng: -72.545,
+          zoom: 15,
+          pitch: 55,
+          bearing: 120,
+          preset: "day",
+          grad: "linear-gradient(135deg,#051505,#205020,#60A040)",
+          coords: "13.1631°S 72.5450°W",
+          featured: false,
+        },
+        // Transport
+        {
+          id: "heathrow",
+          name: "Heathrow Airport",
+          city: "London",
+          country: "UK",
+          lat: 51.47,
+          lng: -0.4543,
+          zoom: 14,
+          pitch: 40,
+          bearing: 90,
+          preset: "day",
+          grad: "linear-gradient(135deg,#101520,#2A3A50,#8898B0)",
+          coords: "51.4700°N 0.4543°W",
+          featured: false,
+          type: "airport",
+        },
+        {
+          id: "changi",
+          name: "Changi Airport",
+          city: "Singapore",
+          country: "Singapore",
+          lat: 1.3644,
+          lng: 103.9915,
+          zoom: 14,
+          pitch: 40,
+          bearing: 0,
+          preset: "day",
+          grad: "linear-gradient(135deg,#0A1520,#205080,#7EB8D4)",
+          coords: "1.3644°N 103.9915°E",
+          featured: false,
+          type: "airport",
+        },
+        {
+          id: "shinjuku",
+          name: "Shinjuku Station",
+          city: "Tokyo",
+          country: "Japan",
+          lat: 35.6896,
+          lng: 139.7006,
+          zoom: 16,
+          pitch: 55,
+          bearing: 90,
+          preset: "night",
+          grad: "linear-gradient(135deg,#050B2A,#0A1F5C,#7EB8D4)",
+          coords: "35.6896°N 139.7006°E",
+          featured: false,
+          type: "station",
+        },
+        {
+          id: "gare_lyon",
+          name: "Gare de Lyon",
+          city: "Paris",
+          country: "France",
+          lat: 48.8446,
+          lng: 2.3735,
+          zoom: 17,
+          pitch: 55,
+          bearing: 200,
+          preset: "day",
+          grad: "linear-gradient(135deg,#2D1B4A,#8B3A5A,#E8A74B)",
+          coords: "48.8446°N 2.3735°E",
+          featured: false,
+          type: "station",
         },
       ];
 
-      /* ────────────────────────────────────────
-         STATE
-      ──────────────────────────────────────── */
+      const FILTERS = [
+        { id: "original", label: "Original", dot: "#9A9893", cool: false },
+        { id: "warm", label: "Warm", dot: "#E8A74B", cool: false },
+        {
+          id: "cinematic",
+          label: "Cinematic",
+          dot: "linear-gradient(135deg,#005C80,#E85000)",
+          cool: false,
+        },
+        { id: "crossprocess", label: "X-Process", dot: "#F5D060", cool: false },
+        { id: "faded", label: "Faded", dot: "#C8A0C0", cool: false },
+        { id: "vivid", label: "Vivid", dot: "#4040E8", cool: false },
+        { id: "drama", label: "Drama", dot: "#484840", cool: false },
+        { id: "mono", label: "Mono", dot: "#808078", cool: true },
+        { id: "noir", label: "Noir", dot: "#282820", cool: true },
+        { id: "sepia", label: "Sepia", dot: "#C09050", cool: false },
+        { id: "bleach", label: "Bleach", dot: "#C0C0B0", cool: false },
+        { id: "cool", label: "Cool", dot: "#60A0D0", cool: true },
+        {
+          id: "tiltshift",
+          label: "Tilt-Shift",
+          dot: "linear-gradient(to bottom,#303030,#C0C0C0,#303030)",
+          cool: false,
+        },
+        {
+          id: "vignette",
+          label: "Vignette",
+          dot: "radial-gradient(circle,#808070,#101010)",
+          cool: false,
+        },
+      ];
 
-      let map = null;
-      let currentLandmark = "frauenkirche";
-      let currentFilter = "original";
-      let toastTimer = null;
+      const PRESETS = {
+        dawn: { icon: "🌄", label: "DAWN", class: "preset-dawn" },
+        day: { icon: "☀️", label: "DAY", class: "preset-day" },
+        dusk: { icon: "🌅", label: "DUSK", class: "preset-dusk" },
+        night: { icon: "🌙", label: "NIGHT", class: "preset-night" },
+      };
 
-      /* ────────────────────────────────────────
-         SCREEN MANAGEMENT
-      ──────────────────────────────────────── */
+      /* ── State ── */
+      const state = {
+        screen: 0,
+        token: "",
+        demoMode: false,
+        selectedOnboardLandmark: null,
+        currentLandmark: LANDMARKS[1], // Frauenkirche default
+        activeFilter: "original",
+        activePreset: "dusk",
+        history: [],
+        randomWindow: [],
+        wallpaperTarget: "both",
+        telemetry: true,
+        // Map display config
+        autoLightPreset: true,
+        show3dLandmarks: true,
+        show3dObjects: true,
+        showPlaceLabels: false,
+        showRoadLabels: false,
+        showPoiLabels: false,
+        showTransitLabels: false,
+        isRevealed: false,
+        openSheet: null,
+        mapInstance: null,
+        autoHideTimer: null,
+        activeTab: "landmarks",
+      };
 
+      /* ── Storage helpers ── */
+      const store = (k, v) => {
+        try {
+          localStorage.setItem("mp_" + k, JSON.stringify(v));
+        } catch (e) {}
+      };
+      const load = (k, d) => {
+        try {
+          const v = localStorage.getItem("mp_" + k);
+          return v != null ? JSON.parse(v) : d;
+        } catch (e) {
+          return d;
+        }
+      };
+
+      /* ── DOM refs ── */
+      const $ = (id) => document.getElementById(id);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      /* ══════════════════════════════════════
+         SCREEN NAVIGATION
+         ══════════════════════════════════════ */
       function showScreen(id) {
-        document
-          .querySelectorAll(".screen")
-          .forEach((s) => s.classList.remove("active"));
-        document.getElementById("main-app").classList.remove("active");
-        const t = document.getElementById(id);
-        if (t) {
-          t.style.display = "";
-          t.classList.add("active");
+        $$(".screen").forEach((s) => s.classList.remove("active"));
+        $("main-app").classList.remove("active");
+        if (id === "main") {
+          $("main-app").classList.add("active");
+        } else {
+          $("screen-" + id).classList.add("active");
+        }
+        state.screen = id;
+      }
+
+      /* ══════════════════════════════════════
+         SCREEN 0 — TOKEN
+         ══════════════════════════════════════ */
+      const tokenInput = $("token-input");
+      const btnContinue = $("btn-continue");
+      const btnSkip = $("btn-skip");
+      const tokenEye = $("token-eye");
+
+      tokenInput.addEventListener("input", () => {
+        btnContinue.disabled = tokenInput.value.trim().length === 0;
+      });
+
+      tokenEye.addEventListener("click", () => {
+        tokenInput.type = tokenInput.type === "password" ? "text" : "password";
+      });
+
+      btnContinue.addEventListener("click", () => {
+        state.token = tokenInput.value.trim();
+        store("token", state.token);
+        showScreen(1);
+      });
+
+      btnSkip.addEventListener("click", () => {
+        state.token = "demo";
+        state.demoMode = true;
+        store("token", "demo");
+        showScreen(1);
+      });
+
+      /* ══════════════════════════════════════
+         SCREEN 1 — WELCOME
+         ══════════════════════════════════════ */
+      $("btn-get-started").addEventListener("click", () => showScreen(2));
+      $("s1-skip").addEventListener("click", () => {
+        buildOnboardingGrid();
+        showScreen(3);
+      });
+
+      /* ══════════════════════════════════════
+         SCREEN 2 — FEATURES
+         ══════════════════════════════════════ */
+      $("btn-to-pick").addEventListener("click", () => {
+        buildOnboardingGrid();
+        showScreen(3);
+      });
+      $("s2-skip").addEventListener("click", () => {
+        buildOnboardingGrid();
+        showScreen(3);
+      });
+
+      /* ══════════════════════════════════════
+         SCREEN 3 — PICK LANDMARK
+         ══════════════════════════════════════ */
+      function buildOnboardingGrid() {
+        const grid = $("landmark-grid");
+        if (grid.children.length > 0) return;
+        const nine = LANDMARKS.slice(0, 9);
+        nine.forEach((lm) => {
+          const card = document.createElement("div");
+          card.className = "lm-card";
+          card.dataset.id = lm.id;
+          card.innerHTML = `
+            <div class="lm-card-bg" style="background:${lm.grad}"></div>
+            <div class="lm-card-overlay">
+              <div class="lm-card-name">${lm.name}</div>
+              <div class="lm-card-city">${lm.city}</div>
+            </div>
+            <div class="lm-card-check">✓</div>
+          `;
+          card.addEventListener("click", () => {
+            $$(".lm-card").forEach((c) => c.classList.remove("selected"));
+            card.classList.add("selected");
+            state.selectedOnboardLandmark = lm;
+            $("btn-start-exploring").disabled = false;
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      $("btn-start-exploring").addEventListener("click", () => {
+        if (!state.selectedOnboardLandmark) return;
+        state.currentLandmark = state.selectedOnboardLandmark;
+        store("last_landmark", state.currentLandmark.id);
+        store("onboarding", true);
+        launchMainApp();
+      });
+
+      /* ══════════════════════════════════════
+         MAIN APP INIT
+         ══════════════════════════════════════ */
+      function launchMainApp() {
+        showScreen("main");
+        initMap();
+        initFilters();
+        initLandmarkPanel();
+        updateNameplate(state.currentLandmark, true);
+        updatePreset();
+        updateStatusTime();
+        setInterval(updateStatusTime, 30000);
+        setInterval(updatePreset, 60000);
+        // Start revealed so user sees controls first, then auto-hide
+        setRevealed(true);
+        scheduleAutoHide();
+      }
+
+      /* ── Mapbox init ── */
+      function initMap() {
+        const canvas = $("map-canvas");
+        if (state.token && state.token !== "demo") {
+          try {
+            mapboxgl.accessToken = state.token;
+            const map = new mapboxgl.Map({
+              container: canvas,
+              style: "mapbox://styles/mapbox/standard",
+              center: [state.currentLandmark.lng, state.currentLandmark.lat],
+              zoom: state.currentLandmark.zoom,
+              pitch: state.currentLandmark.pitch,
+              bearing: state.currentLandmark.bearing,
+              attributionControl: false,
+              logoPosition: "bottom-left",
+            });
+            map.on("load", () => {
+              map.setConfigProperty(
+                "basemap",
+                "lightPreset",
+                state.activePreset,
+              );
+              map.setConfigProperty(
+                "basemap",
+                "show3dLandmarks",
+                state.show3dLandmarks,
+              );
+              map.setConfigProperty(
+                "basemap",
+                "show3dObjects",
+                state.show3dObjects,
+              );
+              map.setConfigProperty(
+                "basemap",
+                "showPlaceLabels",
+                state.showPlaceLabels,
+              );
+              map.setConfigProperty(
+                "basemap",
+                "showRoadLabels",
+                state.showRoadLabels,
+              );
+              map.setConfigProperty(
+                "basemap",
+                "showPointOfInterestLabels",
+                state.showPoiLabels,
+              );
+              map.setConfigProperty(
+                "basemap",
+                "showTransitLabels",
+                state.showTransitLabels,
+              );
+            });
+            state.mapInstance = map;
+            canvas.style.background = "none";
+          } catch (e) {
+            applyCanvasPreset();
+          }
+        } else {
+          applyCanvasPreset();
         }
       }
 
-      function showMainApp() {
-        document
-          .querySelectorAll(".screen")
-          .forEach((s) => s.classList.remove("active"));
-        document.getElementById("main-app").classList.add("active");
-
-        const savedFilter =
-          localStorage.getItem("mapaper_filter_selection") || "original";
-        selectFilter(savedFilter, false);
-
-        const savedLandmark =
-          localStorage.getItem("mapaper_last_landmark") || "frauenkirche";
-        if (LANDMARKS[savedLandmark]) {
-          currentLandmark = savedLandmark;
-          applyLandmarkColor(LANDMARKS[savedLandmark]);
-          updateLandmarkUI(LANDMARKS[savedLandmark]);
-          setTimeout(() => showLandmarkOverlay(LANDMARKS[savedLandmark]), 700);
-        }
-
-        buildFilterCarousel();
-        buildPanelFilters();
-        buildLandmarkBrowser();
-        buildPanelLandmarks();
+      function applyCanvasPreset() {
+        const canvas = $("map-canvas");
+        canvas.className = "preset-" + state.activePreset;
       }
 
-      /* ────────────────────────────────────────
-         MAPBOX
-      ──────────────────────────────────────── */
-
-      function initMap(token) {
-        mapboxgl.accessToken = token;
-        const lm = LANDMARKS[currentLandmark];
-        map = new mapboxgl.Map({
-          container: "map-canvas",
-          style: "mapbox://styles/mapbox/standard",
-          center: [lm.lng, lm.lat],
-          zoom: lm.zoom,
-          pitch: lm.pitch,
-          bearing: lm.bearing,
-          antialias: true,
-        });
-        window._map = map;
-
-        map.on("load", () => {
-          map.setConfig({ lightPreset: "dusk" });
-          showMainApp();
-        });
-
-        map.on("error", (e) => {
-          showToast("Map error — verify your token");
-          showScreen("screen-0");
-        });
-      }
-
-      /* ────────────────────────────────────────
-         INNOVATION 1: Dynamic Color per Landmark
-      ──────────────────────────────────────── */
-
-      function applyLandmarkColor(lm) {
-        const r = document.documentElement;
-        r.style.setProperty("--md-primary", lm.accent.primary);
-        r.style.setProperty("--md-primary-container", lm.accent.container);
-        r.style.setProperty("--md-on-primary-container", lm.accent.onContainer);
-        r.style.setProperty("--md-on-primary", "#ffffff");
-      }
-
-      /* ────────────────────────────────────────
-         INNOVATION 2: Cinematic Overlay
-      ──────────────────────────────────────── */
-
-      function showLandmarkOverlay(lm) {
-        const overlay = document.getElementById("landmark-overlay");
-        document.getElementById("landmark-overlay-name").textContent = lm.name;
-        document.getElementById("landmark-overlay-sub").textContent =
-          lm.city + " · " + lm.country;
-        overlay.classList.remove("visible");
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => overlay.classList.add("visible")),
-        );
-      }
-
-      function hideLandmarkOverlay() {
-        document.getElementById("landmark-overlay").classList.remove("visible");
-      }
-
-      /* ────────────────────────────────────────
-         LANDMARK NAVIGATION
-      ──────────────────────────────────────── */
-
-      function navigateTo(landmarkId) {
-        const lm = LANDMARKS[landmarkId];
-        if (!lm) return;
-        currentLandmark = landmarkId;
-        localStorage.setItem("mapaper_last_landmark", landmarkId);
-
-        if (map) {
-          map.flyTo({
+      function flyToLandmark(lm) {
+        if (state.mapInstance) {
+          state.mapInstance.flyTo({
             center: [lm.lng, lm.lat],
             zoom: lm.zoom,
             pitch: lm.pitch,
             bearing: lm.bearing,
-            duration: 2800,
+            curve: 1.42,
+            speed: 0.8,
             essential: true,
           });
-        }
-
-        applyLandmarkColor(lm);
-        updateLandmarkUI(lm);
-        setSheetExpanded(false);
-        setTimeout(() => showLandmarkOverlay(lm), 200);
-
-        const hist = JSON.parse(
-          localStorage.getItem("mapaper_history") || "[]",
-        );
-        hist.unshift({ id: landmarkId, ts: new Date().toISOString() });
-        localStorage.setItem(
-          "mapaper_history",
-          JSON.stringify(hist.slice(0, 50)),
-        );
-      }
-
-      function updateLandmarkUI(lm) {
-        const n = document.getElementById("sheet-landmark-name");
-        const s = document.getElementById("sheet-landmark-sub");
-        if (n) n.textContent = lm.name;
-        if (s) s.textContent = lm.city + " · " + lm.country;
-
-        const pn = document.getElementById("panel-landmark-name");
-        const ps = document.getElementById("panel-landmark-sub");
-        if (pn) pn.textContent = lm.name;
-        if (ps) ps.textContent = lm.city + " · " + lm.country;
-
-        document.querySelectorAll("[data-landmark-id]").forEach((el) => {
-          el.classList.toggle(
-            "active",
-            el.dataset.landmarkId === currentLandmark,
-          );
-        });
-      }
-
-      /* ────────────────────────────────────────
-         FILTER
-      ──────────────────────────────────────── */
-
-      function selectFilter(filterId, persist) {
-        if (persist === undefined) persist = true;
-        currentFilter = filterId;
-        const f = FILTERS.find((x) => x.id === filterId);
-        if (!f) return;
-
-        const mapCanvas = document.getElementById("map-canvas");
-        if (mapCanvas) mapCanvas.style.filter = f.css !== "none" ? f.css : "";
-
-        if (persist) localStorage.setItem("mapaper_filter_selection", filterId);
-
-        document
-          .querySelectorAll(".filter-card, .panel-filter-card")
-          .forEach((c) => {
-            c.classList.toggle("active", c.dataset.filterId === filterId);
-          });
-      }
-
-      /* ────────────────────────────────────────
-         BOTTOM SHEET
-      ──────────────────────────────────────── */
-
-      function setSheetExpanded(expand) {
-        document
-          .getElementById("bottom-sheet")
-          .classList.toggle("expanded", expand);
-        const carousel = document.getElementById("filter-carousel");
-        if (carousel) carousel.style.display = expand ? "none" : "";
-        if (expand) {
-          hideLandmarkOverlay();
-        } else {
-          if (LANDMARKS[currentLandmark])
-            showLandmarkOverlay(LANDMARKS[currentLandmark]);
-        }
-      }
-
-      /* ────────────────────────────────────────
-         INNOVATION 3: Filter Carousel Builder
-      ──────────────────────────────────────── */
-
-      function getLandmarkGradient(lm) {
-        const c = lm.accent.container;
-        return (
-          "linear-gradient(160deg, " +
-          c +
-          "ee 0%, " +
-          c +
-          "88 55%, " +
-          c +
-          "33 100%)"
-        );
-      }
-
-      function makeCityBuildingsSVG(color) {
-        return (
-          '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;left:0;width:100%;height:100%">' +
-          '<rect x="2" y="28" width="8" height="24" fill="' +
-          color +
-          '" opacity="0.35"/>' +
-          '<rect x="12" y="20" width="6" height="32" fill="' +
-          color +
-          '" opacity="0.4"/>' +
-          '<rect x="20" y="30" width="9" height="22" fill="' +
-          color +
-          '" opacity="0.3"/>' +
-          '<rect x="31" y="22" width="8" height="30" fill="' +
-          color +
-          '" opacity="0.4"/>' +
-          '<rect x="41" y="26" width="9" height="26" fill="' +
-          color +
-          '" opacity="0.35"/>' +
-          '<rect x="6" y="38" width="5" height="14" fill="' +
-          color +
-          '" opacity="0.25"/>' +
-          "</svg>"
-        );
-      }
-
-      function buildFilterCarousel() {
-        const carousel = document.getElementById("filter-carousel");
-        if (!carousel) return;
-        carousel.innerHTML = "";
-
-        FILTERS.forEach((f) => {
-          const card = document.createElement("div");
-          card.className =
-            "filter-card color-transition" +
-            (f.id === currentFilter ? " active" : "");
-          card.dataset.filterId = f.id;
-
-          const thumbWrap = document.createElement("div");
-          thumbWrap.className = "filter-thumb-wrap";
-
-          const preview = document.createElement("div");
-          preview.className = "filter-thumb-preview";
-
-          const bg = document.createElement("div");
-          bg.className = "filter-thumb-bg";
-          if (f.css !== "none") bg.style.filter = f.css;
-
-          bg.innerHTML = makeCityBuildingsSVG("#ffffff");
-          preview.appendChild(bg);
-          thumbWrap.appendChild(preview);
-
-          const label = document.createElement("div");
-          label.className = "filter-label";
-          label.textContent = f.name;
-
-          card.appendChild(thumbWrap);
-          card.appendChild(label);
-          card.addEventListener("click", () => selectFilter(f.id));
-          carousel.appendChild(card);
-        });
-      }
-
-      /* ────────────────────────────────────────
-         PANEL FILTERS BUILDER
-      ──────────────────────────────────────── */
-
-      function buildPanelFilters() {
-        const grid = document.getElementById("panel-filter-grid");
-        if (!grid) return;
-        grid.innerHTML = "";
-
-        FILTERS.forEach((f) => {
-          const card = document.createElement("div");
-          card.className =
-            "panel-filter-card" + (f.id === currentFilter ? " active" : "");
-          card.dataset.filterId = f.id;
-
-          const thumb = document.createElement("div");
-          thumb.className = "panel-filter-thumb";
-
-          const bg = document.createElement("div");
-          bg.className = "panel-filter-bg";
-          if (f.css !== "none") bg.style.filter = f.css;
-          bg.innerHTML = makeCityBuildingsSVG("#ffffff");
-          thumb.appendChild(bg);
-
-          const lbl = document.createElement("div");
-          lbl.className = "panel-filter-label";
-          lbl.textContent = f.name;
-
-          card.appendChild(thumb);
-          card.appendChild(lbl);
-          card.addEventListener("click", () => selectFilter(f.id));
-          grid.appendChild(card);
-        });
-      }
-
-      /* ────────────────────────────────────────
-         LANDMARK BROWSER
-      ──────────────────────────────────────── */
-
-      function buildLandmarkBrowser() {
-        const featuredRow = document.getElementById("featured-landmarks-row");
-        const allGrid = document.getElementById("all-landmarks-grid");
-        if (!featuredRow || !allGrid) return;
-        featuredRow.innerHTML = "";
-        allGrid.innerHTML = "";
-
-        Object.entries(LANDMARKS).forEach(([id, lm]) => {
-          if (lm.featured) {
-            const card = document.createElement("div");
-            card.className =
-              "landmark-featured-card color-transition" +
-              (id === currentLandmark ? " active" : "");
-            card.dataset.landmarkId = id;
-
-            const thumb = document.createElement("div");
-            thumb.className = "landmark-featured-thumb";
-            const grad = document.createElement("div");
-            grad.className = "landmark-featured-gradient";
-            grad.style.background = getLandmarkGradient(lm);
-            grad.innerHTML = makeCityBuildingsSVG("#ffffff");
-            thumb.appendChild(grad);
-
-            const info = document.createElement("div");
-            info.className = "landmark-featured-info";
-            info.innerHTML =
-              '<div class="landmark-featured-name">' +
-              lm.name +
-              '</div><div class="landmark-featured-sub">' +
-              lm.city +
-              ", " +
-              lm.country +
-              "</div>";
-
-            card.appendChild(thumb);
-            card.appendChild(info);
-            card.addEventListener("click", () => navigateTo(id));
-            featuredRow.appendChild(card);
-          }
-
-          const gridCard = document.createElement("div");
-          gridCard.className =
-            "landmark-grid-card" + (id === currentLandmark ? " active" : "");
-          gridCard.dataset.landmarkId = id;
-
-          const gThumb = document.createElement("div");
-          gThumb.className = "landmark-grid-thumb";
-          const gGrad = document.createElement("div");
-          gGrad.className = "landmark-grid-gradient";
-          gGrad.style.background = getLandmarkGradient(lm);
-          gGrad.innerHTML = makeCityBuildingsSVG("#ffffff");
-          gThumb.appendChild(gGrad);
-
-          const gLabel = document.createElement("div");
-          gLabel.className = "landmark-grid-label";
-          gLabel.textContent = lm.name;
-
-          gridCard.appendChild(gThumb);
-          gridCard.appendChild(gLabel);
-          gridCard.addEventListener("click", () => navigateTo(id));
-          allGrid.appendChild(gridCard);
-        });
-      }
-
-      /* ────────────────────────────────────────
-         PANEL LANDMARK GRID
-      ──────────────────────────────────────── */
-
-      function buildPanelLandmarks() {
-        const grid = document.getElementById("panel-landmark-grid");
-        if (!grid) return;
-        grid.innerHTML = "";
-
-        Object.entries(LANDMARKS).forEach(([id, lm]) => {
-          const card = document.createElement("div");
-          card.className =
-            "panel-landmark-card" + (id === currentLandmark ? " active" : "");
-          card.dataset.landmarkId = id;
-
-          const thumb = document.createElement("div");
-          thumb.className = "panel-landmark-thumb";
-          const grad = document.createElement("div");
-          grad.className = "panel-landmark-gradient";
-          grad.style.background = getLandmarkGradient(lm);
-          grad.innerHTML = makeCityBuildingsSVG("#ffffff");
-          thumb.appendChild(grad);
-
-          const lbl = document.createElement("div");
-          lbl.className = "panel-landmark-label";
-          lbl.textContent = lm.name;
-
-          card.appendChild(thumb);
-          card.appendChild(lbl);
-          card.addEventListener("click", () => navigateTo(id));
-          grid.appendChild(card);
-        });
-      }
-
-      /* ────────────────────────────────────────
-         TOAST
-      ──────────────────────────────────────── */
-
-      function showToast(msg) {
-        const t = document.getElementById("toast");
-        t.textContent = msg;
-        t.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
-      }
-
-      /* ────────────────────────────────────────
-         WALLPAPER DIALOG
-      ──────────────────────────────────────── */
-
-      function openWallpaperDialog() {
-        document.getElementById("wallpaper-dialog").classList.add("open");
-        document.getElementById("modal-scrim").classList.add("open");
-        const saved =
-          localStorage.getItem("mapaper_wallpaper_target") || "both";
-        const radio = document.querySelector(
-          'input[name="wt"][value="' + saved + '"]',
-        );
-        if (radio) radio.checked = true;
-      }
-
-      function closeWallpaperDialog() {
-        document.getElementById("wallpaper-dialog").classList.remove("open");
-        document.getElementById("modal-scrim").classList.remove("open");
-      }
-
-      /* ────────────────────────────────────────
-         RANDOM LANDMARK
-      ──────────────────────────────────────── */
-
-      function goRandom() {
-        const ids = Object.keys(LANDMARKS).filter(
-          (id) => id !== currentLandmark,
-        );
-        const next = ids[Math.floor(Math.random() * ids.length)];
-        localStorage.setItem("mapaper_random_window", new Date().toISOString());
-        navigateTo(next);
-      }
-
-      /* ────────────────────────────────────────
-         EVENT WIRING
-      ──────────────────────────────────────── */
-
-      document.addEventListener("DOMContentLoaded", () => {
-        /* Onboarding */
-        document.getElementById("explore-btn").addEventListener("click", () => {
-          const input = document.getElementById("token-input");
-          const token = input.value.trim();
-          if (!token || !token.startsWith("pk.")) {
-            showToast("Enter a valid Mapbox public token (starts with pk.)");
-            input.focus();
-            return;
-          }
-          localStorage.setItem("mapaper_token", token);
-          localStorage.setItem("mapaper_onboarding_completed", "true");
-          showScreen("screen-1");
-          initMap(token);
-        });
-
-        document
-          .getElementById("token-input")
-          .addEventListener("keydown", (e) => {
-            if (e.key === "Enter")
-              document.getElementById("explore-btn").click();
-          });
-
-        /* Bottom Sheet */
-        document
-          .getElementById("sheet-handle-wrap")
-          .addEventListener("click", () => {
-            setSheetExpanded(
-              !document
-                .getElementById("bottom-sheet")
-                .classList.contains("expanded"),
-            );
-          });
-
-        document
-          .getElementById("sheet-collapsed-view")
-          .addEventListener("click", () => {
-            setSheetExpanded(true);
-          });
-
-        document.addEventListener("click", (e) => {
-          const sheet = document.getElementById("bottom-sheet");
-          if (
-            sheet.classList.contains("expanded") &&
-            !sheet.contains(e.target)
-          ) {
-            setSheetExpanded(false);
-          }
-        });
-
-        /* FABs */
-        document
-          .getElementById("fab-wallpaper")
-          .addEventListener("click", openWallpaperDialog);
-        document
-          .getElementById("fab-random")
-          .addEventListener("click", goRandom);
-
-        /* Wallpaper Dialog */
-        document
-          .getElementById("modal-scrim")
-          .addEventListener("click", closeWallpaperDialog);
-        document
-          .getElementById("cancel-save-btn")
-          .addEventListener("click", closeWallpaperDialog);
-        document
-          .getElementById("confirm-save-btn")
-          .addEventListener("click", () => {
-            const sel = document.querySelector('input[name="wt"]:checked');
-            const val = sel ? sel.value : "both";
-            localStorage.setItem("mapaper_wallpaper_target", val);
-            closeWallpaperDialog();
-            const label =
-              val === "both"
-                ? "Home & Lock Screen"
-                : val === "home"
-                  ? "Home Screen"
-                  : "Lock Screen";
-            showToast("Wallpaper saved for " + label);
-          });
-
-        /* Panel save */
-        document
-          .getElementById("panel-save-btn")
-          .addEventListener("click", () => {
-            const sel = document.querySelector(
-              'input[name="panel-wt"]:checked',
-            );
-            const val = sel ? sel.value : "both";
-            localStorage.setItem("mapaper_wallpaper_target", val);
-            const label =
-              val === "both"
-                ? "Home & Lock Screen"
-                : val === "home"
-                  ? "Home Screen"
-                  : "Lock Screen";
-            showToast("Wallpaper saved for " + label);
-          });
-
-        /* Panel reset */
-        document
-          .getElementById("panel-reset-btn")
-          .addEventListener("click", () => {
-            if (confirm("Reset your Mapbox token?")) {
-              localStorage.removeItem("mapaper_token");
-              localStorage.removeItem("mapaper_onboarding_completed");
-              location.reload();
+          state.mapInstance.once("moveend", () => {
+            if (state.mapInstance.isStyleLoaded()) {
+              state.mapInstance.setConfigProperty(
+                "basemap",
+                "lightPreset",
+                state.activePreset,
+              );
             }
           });
-
-        /* Keep panel + sheet radio in sync */
-        document.querySelectorAll('input[name="wt"]').forEach((r) => {
-          r.addEventListener("change", () => {
-            const v = r.value;
-            const panel = document.querySelector(
-              'input[name="panel-wt"][value="' + v + '"]',
-            );
-            if (panel) panel.checked = true;
-          });
-        });
-
-        document.querySelectorAll('input[name="panel-wt"]').forEach((r) => {
-          r.addEventListener("change", () => {
-            const v = r.value;
-            const modal = document.querySelector(
-              'input[name="wt"][value="' + v + '"]',
-            );
-            if (modal) modal.checked = true;
-          });
-        });
-
-        /* ── Startup ── */
-        const token = localStorage.getItem("mapaper_token");
-        const done = localStorage.getItem("mapaper_onboarding_completed");
-
-        const savedLandmark = localStorage.getItem("mapaper_last_landmark");
-        if (savedLandmark && LANDMARKS[savedLandmark]) {
-          currentLandmark = savedLandmark;
         }
+        applyCanvasPreset();
+      }
 
-        if (token && done === "true") {
-          showScreen("screen-1");
-          initMap(token);
-        } else {
-          showScreen("screen-0");
+      /* ── Preset ── */
+      function getPresetForHour(h) {
+        if (h >= 5 && h < 7) return "dawn";
+        if (h >= 7 && h < 17) return "day";
+        if (h >= 17 && h < 20) return "dusk";
+        return "night";
+      }
+
+      function updatePreset() {
+        if (!state.autoLightPreset) return;
+        const h = new Date().getHours();
+        const preset = getPresetForHour(h);
+        state.activePreset = preset;
+        applyCanvasPreset();
+        if (state.mapInstance && state.mapInstance.isStyleLoaded()) {
+          state.mapInstance.setConfigProperty("basemap", "lightPreset", preset);
         }
+        updateNameplate(state.currentLandmark, false);
+      }
 
-        /* Restore wallpaper target radio */
-        const savedTarget =
-          localStorage.getItem("mapaper_wallpaper_target") || "both";
-        ["wt", "panel-wt"].forEach((name) => {
-          const r = document.querySelector(
-            'input[name="' + name + '"][value="' + savedTarget + '"]',
+      /* ── Status time ── */
+      function updateStatusTime() {
+        const now = new Date();
+        const h = now.getHours().toString().padStart(2, "0");
+        const m = now.getMinutes().toString().padStart(2, "0");
+        $("status-time").textContent = h + ":" + m;
+      }
+
+      /* ══════════════════════════════════════
+         NAMEPLATE
+         ══════════════════════════════════════ */
+      function updateNameplate(lm, animate) {
+        const preset = PRESETS[state.activePreset];
+        $("now-text").textContent = `${lm.name} · ${lm.city}`;
+        $("now-preset").textContent = preset.icon;
+        $("nameplate-city").textContent = `${lm.city}, ${lm.country}`;
+        $("nameplate-coords").textContent = lm.coords;
+        $("nameplate-preset-icon").textContent = preset.icon;
+        $("nameplate-preset-label").textContent = preset.label;
+        $("save-preview-label").textContent =
+          `${lm.name} · ${lm.city} · ${preset.label.toLowerCase()}`;
+
+        const nameEl = $("nameplate-name");
+        nameEl.textContent = lm.name;
+        if (animate) {
+          nameEl.classList.remove("animating");
+          void nameEl.offsetWidth; // force reflow
+          nameEl.classList.add("animating");
+          nameEl.addEventListener(
+            "animationend",
+            () => nameEl.classList.remove("animating"),
+            { once: true },
           );
-          if (r) r.checked = true;
+        }
+      }
+
+      /* ══════════════════════════════════════
+         FILTERS
+         ══════════════════════════════════════ */
+      function initFilters() {
+        const track = $("filter-track");
+        track.innerHTML = "";
+        FILTERS.forEach((f) => {
+          const chip = document.createElement("button");
+          chip.className =
+            "filter-chip" + (f.id === state.activeFilter ? " active" : "");
+          chip.dataset.id = f.id;
+          chip.setAttribute("aria-label", f.label + " filter");
+
+          const dotStyle =
+            f.dot.startsWith("linear-") || f.dot.startsWith("radial-")
+              ? `background:${f.dot};`
+              : `background:${f.dot};`;
+
+          chip.innerHTML = `<span class="filter-dot" style="${dotStyle}"></span><span>${f.label}</span>`;
+          chip.addEventListener("click", () => applyFilter(f.id, f.cool));
+          track.appendChild(chip);
+        });
+      }
+
+      function applyFilter(id, cool) {
+        state.activeFilter = id;
+        const app = $("main-app");
+        // Remove all filter classes
+        FILTERS.forEach((f) => app.classList.remove("filter-" + f.id));
+        if (id !== "original") app.classList.add("filter-" + id);
+        // Update chip states
+        $$(".filter-chip").forEach((c) => {
+          c.classList.remove("active", "active-cool");
+          if (c.dataset.id === id) {
+            c.classList.add(cool ? "active-cool" : "active");
+          }
+        });
+        resetAutoHide();
+      }
+
+      /* ══════════════════════════════════════
+         REVEAL / HIDE
+         ══════════════════════════════════════ */
+      function isLargeScreen() {
+        return window.innerWidth >= 840;
+      }
+
+      function setRevealed(val) {
+        state.isRevealed = val;
+        $("main-app").classList.toggle("revealed", val);
+        // Pass gestures to Mapbox GL when controls are visible.
+        // Capture taps via canvas-tap only when controls are hidden.
+        $("canvas-tap").style.pointerEvents = val ? "none" : "auto";
+      }
+
+      function scheduleAutoHide() {
+        clearTimeout(state.autoHideTimer);
+        state.autoHideTimer = setTimeout(() => {
+          if (!state.openSheet) setRevealed(false);
+        }, 4000);
+      }
+
+      function resetAutoHide() {
+        if (state.isRevealed) scheduleAutoHide();
+      }
+
+      $("canvas-tap").addEventListener("click", () => {
+        if (state.openSheet) return;
+        if (!state.isRevealed) {
+          setRevealed(true);
+          scheduleAutoHide();
+        } else {
+          // Tap canvas again → reset timer
+          resetAutoHide();
+        }
+      });
+
+      /* ══════════════════════════════════════
+         SHEET MANAGEMENT
+         ══════════════════════════════════════ */
+      function openSheet(id) {
+        if (state.openSheet) closeSheet(state.openSheet, false);
+        state.openSheet = id;
+        $(id).classList.add("open");
+        $("sheet-scrim").classList.add("active");
+        clearTimeout(state.autoHideTimer);
+        setRevealed(true);
+        if (id === "search-panel") {
+          setTimeout(() => $("search-input").focus(), 400);
+        }
+      }
+
+      function closeSheet(id, restore) {
+        if (!$(id)) return;
+        $(id).classList.remove("open");
+        $("sheet-scrim").classList.remove("active");
+        state.openSheet = null;
+        if (restore !== false) {
+          scheduleAutoHide();
+        }
+      }
+
+      // Close via ✕ buttons
+      $$("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeSheet(btn.dataset.close));
+      });
+
+      // Close via scrim tap
+      $("sheet-scrim").addEventListener("click", () => {
+        if (state.openSheet) closeSheet(state.openSheet);
+      });
+
+      /* ══════════════════════════════════════
+         DOCK BUTTONS
+         ══════════════════════════════════════ */
+      $("dock-random").addEventListener("click", () => {
+        const pool = LANDMARKS.filter(
+          (l) => !l.type && l.id !== state.currentLandmark.id,
+        );
+        const notSeen = pool.filter((l) => !state.randomWindow.includes(l.id));
+        const candidates = notSeen.length > 0 ? notSeen : pool;
+        const lm = candidates[Math.floor(Math.random() * candidates.length)];
+        navigateToLandmark(lm);
+        resetAutoHide();
+      });
+
+      $("dock-search").addEventListener("click", () => {
+        openSheet("search-panel");
+      });
+
+      $("dock-save").addEventListener("click", () => {
+        openSheet("save-panel");
+      });
+
+      $("dock-history").addEventListener("click", () => {
+        buildHistoryPanel();
+        openSheet("history-panel");
+      });
+
+      $("dock-settings").addEventListener("click", () => {
+        openSheet("settings-panel");
+      });
+
+      $("peek-pill-btn").addEventListener("click", () => {
+        openSheet("landmark-panel");
+      });
+
+      $("attribution-chip").addEventListener("click", () => {
+        openSheet("attribution-panel");
+      });
+
+      /* ══════════════════════════════════════
+         NAVIGATE TO LANDMARK
+         ══════════════════════════════════════ */
+      function navigateToLandmark(lm) {
+        state.currentLandmark = lm;
+        flyToLandmark(lm);
+        updateNameplate(lm, true);
+        addToHistory(lm);
+        // Update random window
+        state.randomWindow.push(lm.id);
+        if (state.randomWindow.length > 60) state.randomWindow.shift();
+        store("last_landmark", lm.id);
+      }
+
+      function addToHistory(lm) {
+        const entry = {
+          id: lm.id,
+          name: lm.name,
+          city: lm.city,
+          country: lm.country,
+          preset: state.activePreset,
+          time: new Date().toISOString(),
+        };
+        state.history.unshift(entry);
+        if (state.history.length > 200) state.history.pop();
+        store("history", state.history);
+      }
+
+      /* ══════════════════════════════════════
+         LANDMARK PANEL
+         ══════════════════════════════════════ */
+      function initLandmarkPanel() {
+        // Build landmarks tab
+        buildLandmarksTab();
+        // Tab switching
+        $$(".panel-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            $$(".panel-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            state.activeTab = tab.dataset.tab;
+            if (state.activeTab === "landmarks") buildLandmarksTab();
+            else buildTransportTab();
+          });
+        });
+      }
+
+      function buildLandmarksTab() {
+        const body = $("landmark-panel-body");
+        body.innerHTML = "";
+
+        // Featured section
+        const featured = LANDMARKS.filter((l) => l.featured && !l.type);
+        if (featured.length) {
+          const hdr = document.createElement("div");
+          hdr.className = "section-header";
+          hdr.textContent = "⭐ Featured";
+          body.appendChild(hdr);
+          featured.forEach((lm) => body.appendChild(makeLandmarkRow(lm, true)));
+        }
+
+        // Country groups
+        const countries = {};
+        LANDMARKS.filter((l) => !l.type).forEach((lm) => {
+          if (!countries[lm.country]) countries[lm.country] = [];
+          countries[lm.country].push(lm);
+        });
+        const sorted = Object.keys(countries).sort();
+
+        const hdr2 = document.createElement("div");
+        hdr2.className = "section-header";
+        hdr2.textContent = "🌍 All Countries";
+        body.appendChild(hdr2);
+
+        sorted.forEach((country) => {
+          const ch = document.createElement("div");
+          ch.className = "country-header";
+          ch.textContent = country;
+          body.appendChild(ch);
+          countries[country].forEach((lm) =>
+            body.appendChild(makeLandmarkRow(lm, false)),
+          );
+        });
+      }
+
+      function buildTransportTab() {
+        const body = $("landmark-panel-body");
+        body.innerHTML = "";
+
+        const airports = LANDMARKS.filter((l) => l.type === "airport");
+        const stations = LANDMARKS.filter((l) => l.type === "station");
+
+        if (airports.length) {
+          const hdr = document.createElement("div");
+          hdr.className = "section-header";
+          hdr.textContent = "✈ Airports";
+          body.appendChild(hdr);
+          airports.forEach((lm) =>
+            body.appendChild(makeLandmarkRow(lm, false)),
+          );
+        }
+        if (stations.length) {
+          const hdr = document.createElement("div");
+          hdr.className = "section-header";
+          hdr.textContent = "🚉 Train Stations";
+          body.appendChild(hdr);
+          stations.forEach((lm) =>
+            body.appendChild(makeLandmarkRow(lm, false)),
+          );
+        }
+      }
+
+      function makeLandmarkRow(lm, showBadge) {
+        const row = document.createElement("div");
+        row.className = "landmark-row";
+        row.innerHTML = `
+          <div class="landmark-row-swatch" style="background:${lm.grad}"></div>
+          <div class="landmark-row-info">
+            <div class="landmark-row-name">${lm.name}</div>
+            <div class="landmark-row-city">${lm.city}, ${lm.country}</div>
+          </div>
+          ${showBadge && lm.featured ? '<span class="landmark-row-badge">Premium</span>' : ""}
+          <span class="landmark-row-chevron">›</span>
+        `;
+        row.addEventListener("click", () => {
+          navigateToLandmark(lm);
+          closeSheet("landmark-panel");
+          resetAutoHide();
+        });
+        return row;
+      }
+
+      /* ══════════════════════════════════════
+         SEARCH
+         ══════════════════════════════════════ */
+      $("search-input").addEventListener("input", debounce(doSearch, 150));
+
+      function doSearch() {
+        const q = $("search-input").value.trim().toLowerCase();
+        const body = $("search-body");
+        if (!q) {
+          body.innerHTML =
+            '<div class="empty-state"><div class="empty-state-icon">🔍</div><span>Start typing to search landmarks</span></div>';
+          return;
+        }
+        const results = LANDMARKS.filter(
+          (l) =>
+            l.name.toLowerCase().includes(q) ||
+            l.city.toLowerCase().includes(q) ||
+            l.country.toLowerCase().includes(q),
+        );
+        body.innerHTML = "";
+        if (!results.length) {
+          body.innerHTML = `<div class="empty-state"><div class="empty-state-icon">😶</div><span>No results for "${q}"</span></div>`;
+          return;
+        }
+        const hdr = document.createElement("div");
+        hdr.className = "search-results-header";
+        hdr.textContent = `Results (${results.length})`;
+        body.appendChild(hdr);
+        results.forEach((lm) => {
+          const row = makeLandmarkRow(lm, true);
+          row.addEventListener("click", () => {
+            closeSheet("search-panel");
+            resetAutoHide();
+          });
+          body.appendChild(row);
+        });
+      }
+
+      /* ══════════════════════════════════════
+         HISTORY
+         ══════════════════════════════════════ */
+      function buildHistoryPanel() {
+        const body = $("history-body");
+        body.innerHTML = "";
+        if (!state.history.length) {
+          body.innerHTML =
+            '<div class="empty-state"><div class="empty-state-icon">⏱</div><span>No landmarks visited yet.<br>Browse and explore to build history.</span></div>';
+          return;
+        }
+        state.history.forEach((entry) => {
+          const preset = PRESETS[entry.preset] || PRESETS.day;
+          const row = document.createElement("div");
+          row.className = "history-row";
+          row.innerHTML = `
+            <div class="history-icon">${preset.icon}</div>
+            <div class="history-info">
+              <div class="history-name">${entry.name}</div>
+              <div class="history-meta">
+                <span>${entry.city}, ${entry.country}</span>
+                <span>${preset.label}</span>
+              </div>
+            </div>
+            <div class="history-time">${relativeTime(entry.time)}</div>
+          `;
+          row.addEventListener("click", () => {
+            const lm = LANDMARKS.find((l) => l.id === entry.id);
+            if (lm) {
+              navigateToLandmark(lm);
+              closeSheet("history-panel");
+              resetAutoHide();
+            }
+          });
+          body.appendChild(row);
+        });
+      }
+
+      function relativeTime(iso) {
+        const diff = Date.now() - new Date(iso).getTime();
+        const m = Math.floor(diff / 60000);
+        if (m < 1) return "Just now";
+        if (m < 60) return `${m}m ago`;
+        const h = Math.floor(m / 60);
+        if (h < 24) return `${h}h ago`;
+        return `${Math.floor(h / 24)}d ago`;
+      }
+
+      /* ══════════════════════════════════════
+         SAVE / WALLPAPER
+         ══════════════════════════════════════ */
+      // Wallpaper target selection
+      $$(".save-radio").forEach((radio) => {
+        radio.addEventListener("click", () => {
+          $$(".save-radio").forEach((r) => r.classList.remove("selected"));
+          radio.classList.add("selected");
+          state.wallpaperTarget = radio.dataset.target;
+          store("wallpaper_target", state.wallpaperTarget);
         });
       });
+
+      // Update save preview background to match current preset
+      function updateSavePreview() {
+        const preview = $("save-preview-canvas");
+        preview.style.background = getComputedStyle($("map-canvas")).background;
+      }
+
+      $("btn-set-wallpaper").addEventListener("click", () => {
+        showToast("Wallpaper set! (" + state.wallpaperTarget + ")");
+        closeSheet("save-panel");
+        resetAutoHide();
+      });
+
+      $("btn-save-gallery").addEventListener("click", () => {
+        showToast("Saved to gallery.");
+      });
+
+      /* ══════════════════════════════════════
+         SETTINGS
+         ══════════════════════════════════════ */
+      function applyMapConfig(configKey, val) {
+        if (state.mapInstance && state.mapInstance.isStyleLoaded()) {
+          state.mapInstance.setConfigProperty("basemap", configKey, val);
+        }
+      }
+
+      $("telemetry-toggle").addEventListener("click", () => {
+        state.telemetry = !state.telemetry;
+        $("telemetry-toggle").classList.toggle("on", state.telemetry);
+        $("telemetry-toggle").setAttribute("aria-checked", state.telemetry);
+        store("telemetry", state.telemetry);
+      });
+
+      $("auto-light-toggle").addEventListener("click", () => {
+        state.autoLightPreset = !state.autoLightPreset;
+        $("auto-light-toggle").classList.toggle("on", state.autoLightPreset);
+        $("auto-light-toggle").setAttribute(
+          "aria-checked",
+          state.autoLightPreset,
+        );
+        const row = $("manual-preset-row");
+        if (state.autoLightPreset) {
+          // Auto re-enabled: sync to time and hide manual selector
+          row.classList.remove("visible");
+          updatePreset();
+        } else {
+          // Auto disabled: show manual selector, highlight current preset
+          row.classList.add("visible");
+          $$(".preset-btn").forEach((b) => {
+            b.classList.toggle(
+              "active",
+              b.dataset.preset === state.activePreset,
+            );
+          });
+        }
+      });
+
+      // Manual preset buttons (shown when auto light is off)
+      $$(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = btn.dataset.preset;
+          state.activePreset = preset;
+          applyCanvasPreset();
+          applyMapConfig("lightPreset", preset);
+          updateNameplate(state.currentLandmark, false);
+          $$(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      // Map display + label config toggles
+      [
+        {
+          id: "landmarks3d-toggle",
+          stateKey: "show3dLandmarks",
+          configKey: "show3dLandmarks",
+        },
+        {
+          id: "buildings3d-toggle",
+          stateKey: "show3dObjects",
+          configKey: "show3dObjects",
+        },
+        {
+          id: "placelabels-toggle",
+          stateKey: "showPlaceLabels",
+          configKey: "showPlaceLabels",
+        },
+        {
+          id: "roadlabels-toggle",
+          stateKey: "showRoadLabels",
+          configKey: "showRoadLabels",
+        },
+        {
+          id: "poilabels-toggle",
+          stateKey: "showPoiLabels",
+          configKey: "showPointOfInterestLabels",
+        },
+        {
+          id: "transitlabels-toggle",
+          stateKey: "showTransitLabels",
+          configKey: "showTransitLabels",
+        },
+      ].forEach(({ id, stateKey, configKey }) => {
+        $(id).addEventListener("click", () => {
+          const val = !state[stateKey];
+          state[stateKey] = val;
+          $(id).classList.toggle("on", val);
+          $(id).setAttribute("aria-checked", val);
+          applyMapConfig(configKey, val);
+        });
+      });
+
+      $("privacy-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast("Opening Mapbox Privacy Policy…");
+      });
+
+      /* ══════════════════════════════════════
+         TOAST
+         ══════════════════════════════════════ */
+      let toastTimer;
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("visible"), 2500);
+      }
+
+      /* ══════════════════════════════════════
+         UTIL
+         ══════════════════════════════════════ */
+      function debounce(fn, ms) {
+        let t;
+        return (...args) => {
+          clearTimeout(t);
+          t = setTimeout(() => fn(...args), ms);
+        };
+      }
+
+      /* ══════════════════════════════════════
+         RESTORE SESSION
+         ══════════════════════════════════════ */
+      (function restoreSession() {
+        const savedToken = load("token", "");
+        const onboarded = load("onboarding", false);
+        const lastId = load("last_landmark", "frauenkirche");
+        state.history = load("history", []);
+        state.telemetry = load("telemetry", true);
+        $("telemetry-toggle").classList.toggle("on", state.telemetry);
+
+        if (savedToken) {
+          state.token = savedToken;
+          if (onboarded) {
+            const lm = LANDMARKS.find((l) => l.id === lastId) || LANDMARKS[1];
+            state.currentLandmark = lm;
+            launchMainApp();
+            return;
+          }
+        }
+        // Fresh start — show screen 0
+        showScreen(0);
+      })();
     </script>
   </body>
 </html>

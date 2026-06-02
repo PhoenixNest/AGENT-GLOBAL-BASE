@@ -2,10 +2,10 @@
 
 **Project:** MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)
 **Document Type:** Filter Style Guide Exhibit
-**Version:** v1.0 (Stage 2 Draft)
+**Version:** v1.1 (Stage 2 Final)
 **Author:** CDO Yuki Tanaka-Chen
-**Date:** 2026-05-31
-**Status:** Stage 2 Draft — pending CDO sign-off at Stage 2 gate
+**Date:** 2026-06-02
+**Status:** Stage 2 Complete — CDO sign-off confirmed · Party A + CEO Approved ✅
 **Paired Artifact:** `stage-2-prototype-ids/IDS.md`
 **Authority:** CDO pipeline ownership — Stage 2 (PRD → Prototype + IDS)
 
@@ -50,28 +50,29 @@ The canonical left-to-right order of the 14 filters in the `LazyRow` filter stri
 order is locked for v1.0 and constitutes a design decision — it is not a suggestion to
 engineering.
 
-| Position | Filter Name   | Group         | Rationale                                                                                |
-| :------- | :------------ | :------------ | :--------------------------------------------------------------------------------------- |
-| 1        | Original      | Neutral       | Always first — the identity pass-through and the user's safe return state                |
-| 2        | Warm          | Warm          | The signature filter — most accessible, highest cityscape suitability                    |
-| 3        | Cinematic     | Warm/Dramatic | The prestige filter — orange-teal grade, instantly recognisable as "professional"        |
-| 4        | Faded         | Warm          | Softer cinematic — lifted blacks read as "film" without the split-toning intensity       |
-| 5        | Cross-Process | Warm/Special  | The most distinctive warm filter — rewarding to discover, strong personality             |
-| 6        | Vivid         | Neutral/Warm  | High-energy option for users who want intensity; bridges warm group to dramatic group    |
-| 7        | Drama         | Dramatic      | Clarity-based — architecture-specific, makes 3D geometry pop                             |
-| 8        | Sepia         | Warm          | Historical register; pairs best with European landmarks at day preset                    |
-| 9        | Bleach Bypass | Dramatic      | Desaturated high-contrast; suits monochrome-adjacent users before they reach Mono/Noir   |
-| 10       | Tilt-Shift    | Special       | Miniature effect — works specifically on aerial/high-pitch landmark compositions         |
-| 11       | Vignette      | Special       | Framing effect — subtle finishing tool; pairs with any other filter                      |
-| 12       | Mono          | Cool/Neutral  | Clean luminance-only; the "serious photographer" choice                                  |
-| 13       | Noir          | Cool/Dramatic | High-contrast mono — the drama maximum; placed late so it is a deliberate reach          |
-| 14       | Cool          | Cool          | The single cool-register filter; placed last to signal it is the intentional alternative |
+| Position | Filter Name   | Group         | Rationale                                                                                     |
+| :------- | :------------ | :------------ | :-------------------------------------------------------------------------------------------- |
+| 1        | Original      | Neutral       | Always first — the identity pass-through and the user's safe return state                     |
+| 2        | Warm          | Warm          | The signature filter — most accessible, highest cityscape suitability                         |
+| 3        | Cinematic     | Warm/Dramatic | The prestige filter — orange-teal grade, instantly recognisable as "professional"             |
+| 4        | Cross-Process | Warm/Special  | Immediately distinctive after Cinematic — blue shadows, yellow highlights, strong personality |
+| 5        | Faded         | Warm          | Softer cinematic for users who find Cinematic too intense — lifted blacks, dreamy feel        |
+| 6        | Vivid         | Neutral/Warm  | High-energy option for users who want intensity; bridges warm group to dramatic group         |
+| 7        | Drama         | Dramatic      | Clarity-based — architecture-specific, makes 3D geometry pop                                  |
+| 8        | Sepia         | Warm          | Historical register; pairs best with European landmarks at day preset                         |
+| 9        | Bleach Bypass | Dramatic      | Desaturated high-contrast; suits monochrome-adjacent users before they reach Mono/Noir        |
+| 10       | Tilt-Shift    | Special       | Miniature effect — works specifically on aerial/high-pitch landmark compositions              |
+| 11       | Vignette      | Special       | Framing effect — subtle finishing tool; pairs with any other filter                           |
+| 12       | Mono          | Cool/Neutral  | Clean luminance-only; the "serious photographer" choice                                       |
+| 13       | Noir          | Cool/Dramatic | High-contrast mono — the drama maximum; placed late so it is a deliberate reach               |
+| 14       | Cool          | Cool          | The single cool-register filter; placed last to signal it is the intentional alternative      |
 
-**Implementation note:** The `LazyRow` must honour this exact left-to-right order. The
+**Implementation note:** The filter reel must honour this exact left-to-right order. The
 `Original` chip occupies a fixed position at index 0 and is always visible without
 scrolling on any supported screen width (≥ 360dp). The remaining 13 filters scroll
-horizontally. The strip renders the warm group (positions 2–5) without scrolling on screens
-≥ 400dp.
+horizontally on mobile. On wide screens (≥ 840dp) the filter reel switches to a 2-column
+grid layout for improved usability within the expanded side panel. The warm group (positions
+2–5) is visible without scrolling on screens ≥ 400dp.
 
 ---
 
@@ -388,7 +389,7 @@ implementation discoveries from the Stage 2 prototype validation (CTO-05: `Pixel
 capture test against AGSL `RenderEffect` composite).
 
 _Yuki Tanaka-Chen — Chief Design Officer_
-_2026-05-31_
+_2026-06-02_
 
 ---
 
@@ -396,6 +397,7 @@ _2026-05-31_
 **Authority:** `AGENTS.md` § 4.4 — Stage 2 · `company/pipeline/mobile-development/pipeline.md`
 **Version History:**
 
-| Version | Date       | Author               | Changes       |
-| :------ | :--------- | :------------------- | :------------ |
-| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial draft |
+| Version | Date       | Author               | Changes                                                                                                                                             |
+| :------ | :--------- | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial draft                                                                                                                                       |
+| 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Swap positions 4/5 (Cross-Process→4, Faded→5) to match live prototype; update filter reel note for wide-screen 2-col grid; status: Stage 2 approved |

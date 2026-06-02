@@ -1,10 +1,10 @@
 # Interaction Design Specification (IDS)
 
 **Project:** MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)
-**Version:** v1.0
+**Version:** v1.1
 **Author:** CDO Yuki Tanaka-Chen
-**Date:** 2026-05-31
-**Status:** Stage 2 Complete — Awaiting CEO Peter Chen Gate Approval ✅
+**Date:** 2026-06-02
+**Status:** Stage 2 Complete — Party A and CEO Peter Chen Approved ✅
 **Paired Artifacts:** PRD v1.1 · SRD v1.1 · prototype.md · filter-style-guide.md
 **Pipeline Stage:** Stage 2 — PRD → Mobile Prototype + IDS
 **Authority:** `AGENTS.md` §4.4 · `company/pipeline/mobile-development/pipeline.md` Stage 2
@@ -13,21 +13,21 @@
 
 ## 1. Document Metadata
 
-| Field               | Value                                                          |
-| :------------------ | :------------------------------------------------------------- |
-| **Project**         | MAPAPER (`io.dev.mapaper`)                                     |
-| **Author**          | Yuki Tanaka-Chen, CDO                                          |
-| **Date**            | 2026-05-31                                                     |
-| **Stage**           | 2 — PRD → Mobile Prototype + IDS                               |
-| **Status**          | Stage 2 Complete — Awaiting CEO Gate Approval ✅               |
-| **Platform**        | Android 13+ (API 33 · `minSdk = 33`)                           |
-| **Architecture**    | Single `MainActivity` + Jetpack Compose · `OnboardingActivity` |
-| **Design Language** | Hybrid D+A: Minimal-chrome idle · tap-to-reveal full controls  |
-| **Filter Priority** | Warm-toned + cinematic (Party A confirmed)                     |
-| **PRD Source**      | `stage-1-requirements/PRD.md` v1.1                             |
-| **SRD Source**      | `stage-1-requirements/SRD.md` v1.1                             |
-| **SOW Source**      | `stage-1-requirements/SOW-attribution.md` v1.1                 |
-| **Stage 0 Source**  | `telescope/2026-05-28-mapaper-requirements-investigation/`     |
+| Field               | Value                                                                |
+| :------------------ | :------------------------------------------------------------------- |
+| **Project**         | MAPAPER (`io.dev.mapaper`)                                           |
+| **Author**          | Yuki Tanaka-Chen, CDO                                                |
+| **Date**            | 2026-06-02                                                           |
+| **Stage**           | 2 — PRD → Web Prototype + IDS                                        |
+| **Status**          | Stage 2 Complete — Party A and CEO Approved ✅                       |
+| **Platform**        | Android 13+ (API 33 · `minSdk = 33`)                                 |
+| **Architecture**    | Single `MainActivity` + Jetpack Compose · `OnboardingActivity`       |
+| **Design Language** | Cartographic Luxe v2.0 — Amber Bronze palette · tap-to-reveal chrome |
+| **Filter Priority** | Warm-toned + cinematic (Party A confirmed)                           |
+| **PRD Source**      | `stage-1-requirements/PRD.md` v1.1                                   |
+| **SRD Source**      | `stage-1-requirements/SRD.md` v1.1                                   |
+| **SOW Source**      | `stage-1-requirements/SOW-attribution.md` v1.1                       |
+| **Stage 0 Source**  | `telescope/2026-05-28-mapaper-requirements-investigation/`           |
 
 ### 1.1 Scope of This Document
 
@@ -57,63 +57,85 @@ revealed state provides full control access without navigating away from the map
 
 ### 2.1 Color Tokens
 
-MAPAPER uses a **dark surface palette**. The Mapbox 3D canvas is dark at dawn/dusk/night and
-warm-lit at day; UI overlays must complement all four lighting presets without clashing. All overlay
-surfaces use dark glass-morphism with controlled opacity.
+MAPAPER uses the **Cartographic Luxe v2.0** dark palette. The primary accent is Amber Bronze
+(inspired by map pins, warmth, and premium cartographic printing). All overlay surfaces use
+dark glass-morphism that complements all four Mapbox lightPresets without clashing.
 
 ```
-CANVAS (the Mapbox surface — not a UI token, reference only)
-  canvas-bg:            Mapbox-rendered — varies by lightPreset
+PRIMARY — Amber Bronze (map pin · warmth · premium)
+  --mp-primary:            #E8A74B   // amber bronze — active states, accents
+  --mp-on-primary:         #1A0900   // text on primary surfaces
+  --mp-primary-container:  #3D2500   // filled chip selected bg, Save dock btn bg
+  --mp-primary-dim:        rgba(232, 167, 75, 0.18)  // subtle amber tint
+  --mp-primary-border:     rgba(232, 167, 75, 0.35)  // selected chip border
 
-SURFACE TOKENS (overlay composables, ordered by elevation)
-  surface-base:         #0A0A0C   // near-black · BottomSheet backgrounds
-  surface-elevated:     #141416   // slightly lighter · chip/card backgrounds
-  surface-glass:        rgba(10, 10, 12, 0.72)  // glass-morphism · FABs, pills
-  surface-glass-light:  rgba(10, 10, 12, 0.48)  // lighter glass · idle pill
+SURFACES — deep warm charcoal (ordered by elevation)
+  --mp-bg:    #0B0B0D   // canvas background
+  --mp-s1:    #131316   // ModalBottomSheet backgrounds
+  --mp-s2:    #1B1B1F   // chip / card backgrounds
+  --mp-s3:    #222227   // settings row backgrounds
+  --mp-s4:    #2C2C32   // hover states
+  --mp-glass: rgba(11, 11, 13, 0.88)  // action dock, filter reel, pills
 
-CONTENT TOKENS
-  content-primary:      #F2F2F7   // primary text on dark surface
-  content-secondary:    #AEAEB2   // secondary text, timestamps, country labels
-  content-tertiary:     #636366   // disabled, placeholder
-  content-accent:       #FF6B35   // warm orange — warm/cinematic filter active indicator
-  content-accent-cool:  #4A90D9   // cool blue — mono/noir filter active indicator
-  content-on-accent:    #FFFFFF   // text on accent surfaces
+CONTENT — warm off-white (aged paper feel)
+  --mp-c1:    #EAE8E3   // primary text
+  --mp-c2:    #9A9893   // secondary text, timestamps, city labels
+  --mp-c3:    #5C5A58   // disabled, placeholder, tertiary
 
-BORDER TOKENS
-  border-subtle:        rgba(255, 255, 255, 0.08)   // dividers on dark surface
-  border-prominent:     rgba(255, 255, 255, 0.20)   // selected chip border
+SECONDARY — Cartographic blue (water, distance)
+  --mp-blue:      #7EB8D4
+  --mp-blue-dim:  rgba(126, 184, 212, 0.15)
+
+BORDERS
+  --mp-border:    rgba(234, 232, 227, 0.10)  // dividers on dark surface
+  --mp-border-2:  rgba(234, 232, 227, 0.20)  // selected state borders
 
 ATTRIBUTION TOKENS
-  attribution-idle:     rgba(255, 255, 255, 0.40)   // 40% opacity — ToS-compliant minimum
+  attribution-idle:     rgba(255, 255, 255, 0.40)   // 40% — ToS-compliant minimum
   attribution-revealed: rgba(255, 255, 255, 1.00)   // 100% — full revealed state
 
-STATE OVERLAY TOKENS (applied over surface-glass)
-  state-hover:          rgba(255, 255, 255, 0.08)
-  state-pressed:        rgba(255, 255, 255, 0.16)
-  state-selected:       rgba(255, 107, 53, 0.20)    // warm orange tint on selected
-  state-disabled:       rgba(255, 255, 255, 0.04)
+STATE OVERLAY TOKENS
+  state-hover:     rgba(234, 232, 227, 0.08)
+  state-pressed:   rgba(234, 232, 227, 0.16)
+  state-selected:  rgba(232, 167, 75, 0.20)   // amber tint on selected filter chip
+  state-disabled:  rgba(234, 232, 227, 0.04)
 ```
+
+**Dynamic landmark theming:** When the user navigates to a new landmark, the app transitions
+`--mp-primary` and `--mp-primary-container` toward that landmark's signature color over 400ms.
+This is a prototype behavior — Android implementation is at Stage 3 ADR discretion.
 
 ### 2.2 Typography Scale
 
-All type is set in the system default Android typeface (Roboto on most devices; the app does not
-bundle a custom typeface to minimise APK weight). Sizes are in sp (scale-independent pixels).
+MAPAPER uses two typeface roles: a **display serif** for the landmark nameplate (elegance,
+atlas-quality identity) and the **system sans-serif** (Roboto) for all functional UI chrome.
+A monospace face is used for coordinate and data readouts.
 
-| Role              | Size | Weight   | Line Height | Token Name       | Usage                                        |
-| :---------------- | :--- | :------- | :---------- | :--------------- | :------------------------------------------- |
-| Landmark Name     | 18sp | SemiBold | 24sp        | `type-landmark`  | Panel rows, "Now" pill landmark display      |
-| City / Country    | 14sp | Regular  | 20sp        | `type-city`      | Panel subtitle, now pill city name           |
-| Country Header    | 12sp | Medium   | 16sp        | `type-header`    | Panel section headers (all-caps + tracking)  |
-| Filter Chip Label | 13sp | Medium   | 16sp        | `type-chip`      | Filter strip chips                           |
-| FAB Label         | 11sp | Medium   | 14sp        | `type-fab-label` | FAB icon labels (hidden in idle state)       |
-| Body              | 15sp | Regular  | 22sp        | `type-body`      | ModalBottomSheet content, settings           |
-| Caption           | 12sp | Regular  | 16sp        | `type-caption`   | Attribution chip text, timestamps in history |
-| Onboarding Title  | 28sp | Bold     | 36sp        | `type-hero`      | Onboarding screen 2 headline                 |
-| Onboarding Body   | 16sp | Regular  | 24sp        | `type-onboard`   | Onboarding body paragraphs                   |
+| Role                   | Typeface             | Size           | Weight  | Token Name        | Usage                                              |
+| :--------------------- | :------------------- | :------------- | :------ | :---------------- | :------------------------------------------------- |
+| **Landmark Nameplate** | **Playfair Display** | clamp(30–44sp) | **800** | `type-nameplate`  | Canvas overlay name — primary brand moment         |
+| Nameplate City         | Roboto Flex          | 13sp           | 500     | `type-city`       | City + country below nameplate                     |
+| Nameplate Coords       | Roboto Mono          | 11sp           | 400     | `type-mono-sm`    | Decimal degree coordinates — amber primary color   |
+| Panel Landmark Name    | Roboto Flex          | 18sp           | 600     | `type-landmark`   | Panel rows, "Now" pill landmark display            |
+| Panel City / Country   | Roboto Flex          | 14sp           | 400     | `type-city`       | Panel subtitle, "Now" pill city name               |
+| Panel Section Header   | Roboto Flex          | 12sp           | 500     | `type-header`     | Section headers (all-caps + tracking)              |
+| Filter Chip Label      | Roboto Flex          | 11sp           | 500     | `type-chip`       | Filter reel chips                                  |
+| Dock Button Label      | Roboto Flex          | 11sp           | 500     | `type-dock-label` | Action dock icon labels                            |
+| Body                   | Roboto Flex          | 15sp           | 400     | `type-body`       | ModalBottomSheet content, settings                 |
+| Caption / Mono         | Roboto Mono          | 11–12sp        | 400     | `type-mono`       | Attribution chip, timestamps, coordinates, version |
+| Onboarding Title       | Roboto Flex          | 28sp           | 700     | `type-hero`       | Onboarding headline                                |
+| Onboarding Body        | Roboto Flex          | 16sp           | 400     | `type-onboard`    | Onboarding body paragraphs                         |
 
-**Dynamic type:** All sizes scale with the Android system font scale. At 200% font scale, the filter
-strip uses horizontal scroll rather than wrapping (see §8). All sizes above are at 100% scale (scale
-factor 1.0).
+**Nameplate typeface (CDO authority):** The landmark nameplate uses Playfair Display 800 — a
+high-contrast display serif whose thick-thin stroke ratio reads as atlas-quality and premium
+against the dark cartographic canvas. This is a Stage 2 CDO design lock. Android implementation
+at Stage 3/5 may use Playfair Display bundled as a font resource, or an equivalent high-contrast
+display serif approved by CDO. APK weight impact should be evaluated — Playfair Display (subset
+to Latin) adds approximately 40–60 KB.
+
+**Dynamic type:** All Roboto Flex sizes scale with the Android system font scale. Playfair Display
+is exempt from system font scaling (display-only role; scaling it would break the layout). At 200%
+font scale, the filter reel uses horizontal scroll rather than wrapping. All sizes at 100% scale.
 
 ### 2.3 Spacing System (8dp grid)
 
@@ -214,64 +236,71 @@ Persistent top-left status indicator showing the user's current context.
 **Light preset icons:** 🌅 dawn · ☀️ day · 🌆 dusk · 🌙 night (system emoji — no custom asset
 required; correct rendering confirmed on Android 13+).
 
-### 3.3 Floating Action Buttons (FAB Stack)
+### 3.3 Action Dock
 
-Four FABs arranged vertically on the right rail. Order top-to-bottom: Save & Set → Random → Search
-→ History. An additional Settings FAB is positioned below the History FAB with a 16dp gap separator.
+Five action buttons arranged horizontally in a unified pill-shaped dock at the bottom of the
+bottom-chrome stack. Order left-to-right: Random → Search → Save → History → Settings.
+Save is the primary CTA and uses the amber primary fill.
 
-| Property             | Value                                              |
-| :------------------- | :------------------------------------------------- |
-| **FAB size**         | 44×44dp each                                       |
-| **Corner radius**    | 12dp                                               |
-| **Background**       | surface-glass (72% opacity)                        |
-| **Icon size**        | 20dp                                               |
-| **Icon color**       | content-primary                                    |
-| **Right margin**     | 16dp from screen edge                              |
-| **Gap between FABs** | 8dp                                                |
-| **Bottom anchor**    | Filter strip top edge + 8dp (FABs sit above strip) |
-| **Elevation**        | 6dp                                                |
-| **Touch target**     | 48dp extended touch area (4dp outset)              |
+| Property            | Value                                                         |
+| :------------------ | :------------------------------------------------------------ |
+| **Dock shape**      | Rounded pill · 6dp top corners · full-width                   |
+| **Dock background** | `--mp-glass` rgba(11, 11, 13, 0.88)                           |
+| **Dock elevation**  | 6dp                                                           |
+| **Button layout**   | Icon (20dp) stacked above label (11sp) · equal flex columns   |
+| **Button height**   | ~56dp effective touch area                                    |
+| **Save button**     | Amber primary fill (`--mp-primary-container`) · enlarged icon |
+| **Other buttons**   | Transparent bg · `--mp-c1` icon + label color                 |
+| **Animation in**    | `alpha = 0` idle → `alpha = 1.0` over 200ms ease-in revealed  |
+| **Capture state**   | `alpha = 0.0` during PixelCopy wallpaper capture              |
 
-**States:**
+**Button states:**
 
-| State    | Background                     | Icon color       | Scale transform |
-| :------- | :----------------------------- | :--------------- | :-------------- |
-| Default  | surface-glass 72%              | content-primary  | 1.0             |
-| Pressed  | surface-glass + state-pressed  | content-primary  | 0.96            |
-| Disabled | surface-glass + state-disabled | content-tertiary | 1.0             |
+| State   | Background                | Scale |
+| :------ | :------------------------ | :---- |
+| Default | Transparent (non-primary) | 1.0   |
+| Pressed | `state-pressed` overlay   | 0.90  |
+| Primary | Amber container fill      | 1.0   |
 
-**Idle / Revealed animation:**
+**Button reference:**
 
-- Idle: FABs `alpha = 0.0` (fully transparent — touch events pass through to canvas)
-- Revealed: FABs animate to `alpha = 1.0` over 200ms ease-in-out
-- During wallpaper capture: FABs `alpha = 0.0` (excluded from PixelCopy frame)
+| Button     | Icon | Label    | Content Description      |
+| :--------- | :--- | :------- | :----------------------- |
+| Random     | ⟳    | Random   | "Random landmark"        |
+| Search     | ⌕    | Search   | "Search landmarks"       |
+| Save & Set | ↑    | Save     | "Save and set wallpaper" |
+| History    | ⏱    | History  | "View history"           |
+| Settings   | ⚙    | Settings | "Settings"               |
 
-**FAB icon reference:**
+**Wide screen (≥840dp):** The entire bottom-chrome stack (peek pill + filter reel + action
+dock) transforms to a right-side vertical panel (360–400dp width), keeping the Mapbox canvas
+fully unobstructed at large breakpoints.
 
-| FAB        | Icon             | Content Description      |
-| :--------- | :--------------- | :----------------------- |
-| Save & Set | ↑ upload-style ↑ | "Save and set wallpaper" |
-| Random     | ⟲ shuffle        | "Random landmark"        |
-| Search     | 🔍 magnifier     | "Search landmarks"       |
-| History    | 🕐 clock         | "View history"           |
-| Settings   | ⚙ gear           | "Settings"               |
+### 3.4 Filter Reel Chip
 
-### 3.4 Filter Strip Chip
+Each chip consists of a color swatch dot (8dp circle) and a text label. The swatch dot
+previews the filter's dominant tone (amber for warm, gradient for cinematic, etc.).
 
-| Property          | Unselected                        | Selected                                      |
-| :---------------- | :-------------------------------- | :-------------------------------------------- |
-| **Height**        | 32dp                              | 32dp                                          |
-| **Width**         | Wrap content                      | Wrap content                                  |
-| **Padding**       | 12dp H · 8dp V                    | 12dp H · 8dp V                                |
-| **Corner radius** | 8dp                               | 8dp                                           |
-| **Background**    | Transparent                       | state-selected (warm orange tint)             |
-| **Border**        | border-subtle (1dp)               | border-prominent (1dp) + content-accent color |
-| **Label style**   | `type-chip` · content-secondary   | `type-chip` · content-accent (warm orange)    |
-| **Animation**     | —                                 | 150ms ease-in background + border transition  |
-| **Touch target**  | 48dp min height (strip container) | Same                                          |
+| Property          | Unselected                             | Selected                                     |
+| :---------------- | :------------------------------------- | :------------------------------------------- |
+| **Height**        | 32dp                                   | 32dp                                         |
+| **Width**         | Wrap content                           | Wrap content                                 |
+| **Padding**       | 12dp H · 8dp V                         | 12dp H · 8dp V                               |
+| **Corner radius** | 8dp                                    | 8dp                                          |
+| **Background**    | Transparent                            | `state-selected` (amber tint)                |
+| **Border**        | `--mp-border` (1dp)                    | `--mp-primary-border` (1dp) + amber color    |
+| **Swatch dot**    | 8dp circle · filter color (scaled 1.0) | Same · scaled 1.2 (slight emphasis)          |
+| **Label style**   | `type-chip` · `--mp-c2` (secondary)    | `type-chip` · `--mp-primary` (amber)         |
+| **Animation**     | —                                      | 150ms ease-in background + border transition |
+| **Touch target**  | 48dp min height (strip container)      | Same                                         |
 
-**Note for Mono/Noir/Cool group:** Selected state uses content-accent-cool (blue) instead of warm
-orange for the three "cool" filters, providing visual differentiation within the strip.
+**Cool filter group (Mono, Noir, Cool):** The chip `cool: true` flag allows the Android Lead
+to apply a blue accent variant in the selected state instead of amber — consistent with the
+original IDS specification.
+
+**Wide screen (≥840dp):** Filter reel switches to 2-column grid layout within the side panel.
+`max-height: 260px` with `overflow-y: auto`. Chips expand to full column width with left-aligned
+layout.
 
 ### 3.5 Panel Handle / Peek Row
 
@@ -435,15 +464,16 @@ convention).
 **Description:** Full control set visible over the canvas. Tap anywhere on canvas (not on a FAB or
 filter chip) to enter. Auto-hides after 4 seconds of inactivity.
 
-| Element            | Visible? | Value                       |
-| :----------------- | :------- | :-------------------------- |
-| Mapbox 3D canvas   | ✅       | Full-screen, 100% alpha     |
-| "Now" pill         | ✅       | 100% alpha                  |
-| Attribution chip   | ✅       | 100% alpha                  |
-| FAB stack (5 FABs) | ✅       | 100% alpha · 200ms ease-in  |
-| Filter strip       | ✅       | 100% alpha · 200ms ease-in  |
-| Panel peek row     | ✅       | 100% alpha · 200ms ease-in  |
-| Scrim over canvas  | ❌       | None — canvas fully visible |
+| Element              | Visible? | Value                                                    |
+| :------------------- | :------- | :------------------------------------------------------- |
+| Mapbox 3D canvas     | ✅       | Full-screen, 100% alpha · gestures pass through directly |
+| Full nameplate       | ✅       | Playfair Display landmark name + city + coords + preset  |
+| "Now" pill           | ✅       | 100% alpha (transitions to nameplate in revealed state)  |
+| Attribution chip     | ✅       | 100% alpha                                               |
+| Panel peek pill      | ✅       | "🗺 Browse landmarks ▲" · 200ms ease-in                  |
+| Filter reel          | ✅       | 100% alpha · 200ms ease-in                               |
+| Action dock (5 btns) | ✅       | 100% alpha · 200ms ease-in · Save btn amber-filled       |
+| Scrim over canvas    | ❌       | None — canvas fully visible                              |
 
 **Trigger:** Single tap anywhere on canvas (not on an interactive element).
 
@@ -619,94 +649,139 @@ requirement). Accessible via the Settings FAB (gear icon).
 | FAB stack        | ❌       | alpha = 0                    |
 | Filter strip     | ✅       | Below sheet                  |
 
-**Settings content (v1.0):**
+**Settings content (v1.1 — expanded):**
 
 ```
 Settings
-────────────────────────────
-Mapbox Telemetry
-Allow Mapbox to collect usage data to improve map services.
-[Toggle ON/OFF]  (default: ON)
+════════════════════════════
 
-[Mapbox Privacy Policy ↗]
+MAP DISPLAY
 ────────────────────────────
+Auto Light Preset          [◉ ON]
+  Match map lighting to time of day (dawn/day/dusk/night, updates every 60s).
+  When OFF → manual preset row appears:
+  [🌅 Dawn]  [☀ Day]  [🌆 Dusk]  [🌙 Night]  (tap to select)
+
+3D Landmarks               [◉ ON]
+  Show photorealistic 3D landmark geometry.
+
+3D Buildings               [◉ ON]
+  Show 3D building geometry in the surrounding city.
+
+MAP LABELS
+────────────────────────────
+Place Labels               [○ OFF]
+Road Labels                [○ OFF]
+POI Labels                 [○ OFF]
+Transit Labels             [○ OFF]
+  (All OFF by default — clean wallpaper aesthetic)
+
+PRIVACY
+────────────────────────────
+Mapbox Telemetry           [◉ ON]
+  Allow Mapbox to collect usage data to improve map services.
+  [Mapbox Privacy Policy ↗]
+
+MAPAPER v1.0.0
+════════════════════════════
 ```
 
-Toggle state persists in DataStore across restarts (PRD SR-015, NFR-TEL-01).
+**Map Display config properties** (via `map.setConfigProperty("basemap", key, value)`):
+
+- Auto Light Preset: controls `lightPreset` scheduler — value `"dawn"|"day"|"dusk"|"night"`
+- Manual preset buttons: sets `lightPreset` immediately when Auto is OFF
+- 3D Landmarks: `show3dLandmarks: boolean`
+- 3D Buildings: `show3dObjects: boolean`
+
+**Map Labels** (via `setConfigProperty("basemap", …)`):
+
+- `showPlaceLabels`, `showRoadLabels`, `showPointOfInterestLabels`, `showTransitLabels`
+- All default `false` — labels clutter the wallpaper aesthetic; user opt-in
+
+All toggle states persist in DataStore across restarts (SRD SR-015, NFR-TEL-01).
 
 ---
 
-## 6. Onboarding Flow (5 Screens)
+## 6. Onboarding Flow (4 Screens)
 
 ### Overview
 
 The onboarding flow runs in `OnboardingActivity` before `MainActivity` launches. It is shown once
-(DataStore `mapaper_onboarding_completed = false`). Each screen has a "Skip" affordance in the
-top-right corner (except Screen 1 — the token input screen requires either a token or an explicit
-demo-mode skip).
+(DataStore `mapaper_onboarding_completed = false`). Screens 1–3 each have a "Skip" affordance
+in the top-right corner. Screen 0 (token entry) requires either a token or an explicit demo-mode
+skip — no unconditional skip is provided.
 
-The Mapbox SDK is **not initialized** during `OnboardingActivity` (PRD CTO-06). Screen 4 (Pick a
-Hero) shows static pre-rendered reference images, not live map renders.
+The Mapbox SDK is **not initialized** during `OnboardingActivity` (PRD CTO-06). Screen 3 (Pick a
+Landmark) shows static pre-rendered reference images (gradient swatches + landmark names),
+not live Mapbox renders.
 
-### Screen 1 — Developer Token Input (Prototype Phase Only)
+The onboarding was redesigned from 5 screens to 4 in the Cartographic Luxe v2.0 rebuild. The
+separate Permissions screen was removed (no permissions required per PRD CTO-06); its content
+was consolidated into the Features screen.
+
+### Screen 0 — Developer Token Entry (Prototype Phase Only)
 
 > **Prototype-phase screen.** Removed at Stage 5. Production app uses `BuildConfig.MAPBOX_ACCESS_TOKEN` injection per SRD SR-003.
 
-| Element             | Spec                                                                                   |
-| :------------------ | :------------------------------------------------------------------------------------- |
-| **Background**      | surface-base (#0A0A0C) — full-screen dark                                              |
-| **MAPAPER logo**    | Centered, top third of screen                                                          |
-| **Headline**        | "Connect your map" · `type-hero` (28sp Bold)                                           |
-| **Body text**       | "Enter your Mapbox developer access token to load 3D landmark maps."                   |
-| **TextField label** | "Mapbox Developer Token"                                                               |
-| **Helper text**     | "This is temporary for the prototype phase and will not be included in the final app." |
-| **TextField type**  | `OutlinedTextField` · single-line · password-style masking (toggle show/hide)          |
-| **Continue button** | Filled · enabled only when field is non-empty · "Continue" label                       |
-| **Skip link**       | "Skip — use demo mode" · `type-caption` · content-tertiary · below CTA                 |
-| **Back gesture**    | Exits app (no previous screen)                                                         |
-| **On Continue**     | Writes `mapaper_token` to localStorage · advances to Screen 2                          |
-| **On Skip**         | Writes `mapaper_token = "demo"` · advances to Screen 2                                 |
+| Element              | Spec                                                                        |
+| :------------------- | :-------------------------------------------------------------------------- |
+| **Background**       | `--mp-bg` (#0B0B0D) — full-screen dark                                      |
+| **MAPAPER wordmark** | Roboto Flex 900 · amber primary · 12px letter-spacing · centered top-third  |
+| **Sub-label**        | Roboto Mono · "48.8566° N, 2.3522° E" · `--mp-c3` color                     |
+| **Headline**         | "Connect your map." · Roboto Flex 700 · `type-hero` (28sp)                  |
+| **TextField label**  | "Mapbox Access Token"                                                       |
+| **Helper text**      | "Prototype-phase only — not stored in production."                          |
+| **TextField type**   | Outlined field · single-line · password-style masking (toggle show/hide)    |
+| **Continue button**  | Filled amber primary · enabled only when field non-empty · "Continue" label |
+| **Skip button**      | Ghost/text button · "Skip — use demo mode" · `--mp-c3` color · below CTA    |
+| **Back gesture**     | Exits app (no previous screen)                                              |
+| **On Continue**      | Writes `mapaper_token` to localStorage · advances to Screen 1               |
+| **On Skip**          | Writes `mapaper_token = "demo"` · advances to Screen 1                      |
 
-### Screen 2 — Welcome
+### Screen 1 — Welcome Splash
 
-| Element            | Spec                                                               |
-| :----------------- | :----------------------------------------------------------------- |
-| **Background**     | Full-bleed static hero image (pre-rendered: Eiffel Tower at dusk)  |
-| **Gradient scrim** | Bottom 40% linear gradient: transparent → surface-base             |
-| **Logo**           | MAPAPER wordmark · top-center · content-primary                    |
-| **Tagline**        | "The world's cities, on your screen." · `type-hero` · bottom third |
-| **CTA**            | "Get Started" · filled primary button · bottom margin 48dp         |
-| **Skip**           | Top-right · `type-caption` · content-secondary                     |
-| **Back gesture**   | Returns to Screen 1                                                |
-| **On Get Started** | Advances to Screen 3                                               |
+| Element            | Spec                                                                          |
+| :----------------- | :---------------------------------------------------------------------------- |
+| **Background**     | Full-bleed CSS gradient hero (amber → deep charcoal) with SVG city silhouette |
+| **Gradient scrim** | Bottom gradient: transparent → `--mp-s1` (surface base)                       |
+| **Wordmark**       | MAPAPER · Roboto Flex 900 · amber primary · top-center overlaying hero        |
+| **Sub-label**      | "350 · Landmarks · Worldwide" · Roboto Mono · `--mp-c2` color                 |
+| **Tagline**        | "The world's cities, _on your screen._" · `type-hero` · bottom third          |
+| **Sub-copy**       | Feature summary · `type-onboard` · `--mp-c2` · 2 lines                        |
+| **CTA**            | "Get Started" · filled amber primary button                                   |
+| **Skip**           | Top-right · `type-caption` · `--mp-c2`                                        |
+| **Back gesture**   | Returns to Screen 0                                                           |
+| **On Get Started** | Advances to Screen 2                                                          |
 
-### Screen 3 — Permissions
+### Screen 2 — Features Overview
 
-| Element          | Spec                                                                                                                                                     |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Background**   | surface-base                                                                                                                                             |
-| **Icon**         | Large wallpaper/phone icon · centered · top half                                                                                                         |
-| **Headline**     | "Set beautiful wallpapers" · `type-hero`                                                                                                                 |
-| **Body**         | "MAPAPER can set your home and lock screen wallpaper directly — no extra apps needed. No permissions are required to browse landmarks or apply filters." |
-| **Feature list** | Three bullet points with icons: 🗺 Browse 350 landmarks · 🎨 Apply photography filters · 📱 Set as wallpaper in one tap                                  |
-| **CTA**          | "Continue" · filled primary button                                                                                                                       |
-| **Skip**         | Top-right · advances to Screen 4                                                                                                                         |
-| **Back gesture** | Returns to Screen 2                                                                                                                                      |
-| **On Continue**  | Advances to Screen 4                                                                                                                                     |
+| Element          | Spec                                                                                |
+| :--------------- | :---------------------------------------------------------------------------------- |
+| **Background**   | `--mp-bg`                                                                           |
+| **Eyebrow**      | "What you'll get" · `type-caption` · `--mp-c2`                                      |
+| **Title**        | "A new kind of wallpaper experience." · Roboto Flex 700                             |
+| **Feature list** | Three items: 🗺 350 iconic landmarks · 🌅 Live time-of-day lighting · 🎞 14 filters |
+| **Each item**    | Large icon + title (Roboto Flex 600) + 2-line description (Roboto Flex 400)         |
+| **CTA**          | "Choose Your First Landmark" · filled amber primary button                          |
+| **Skip**         | Top-right · advances to Screen 3                                                    |
+| **Back gesture** | Returns to Screen 1                                                                 |
+| **On CTA**       | Advances to Screen 3                                                                |
 
-### Screen 4 — Pick a Hero Landmark
+### Screen 3 — Pick a Landmark
 
-| Element                | Spec                                                                                |
-| :--------------------- | :---------------------------------------------------------------------------------- |
-| **Background**         | surface-base                                                                        |
-| **Headline**           | "Choose your first landmark" · `type-hero`                                          |
-| **Subheading**         | "Pick a city to start your journey." · `type-onboard`                               |
-| **Grid**               | 3×3 grid of 9 landmark tiles · 16dp corner radius · 12dp gap                        |
-| **Attribution**        | Static "© Mapbox · © OpenStreetMap" text below grid · `type-caption`                |
-| **Skip**               | Top-right · uses default landmark (Eiffel Tower, Paris) and proceeds                |
-| **Back gesture**       | Returns to Screen 3                                                                 |
-| **On tile tap**        | Highlights tile · writes `mapaper_last_landmark` · "Start Exploring" button appears |
-| **On Start Exploring** | Writes `mapaper_onboarding_completed = true` · launches `MainActivity`              |
+| Element                | Spec                                                                                           |
+| :--------------------- | :--------------------------------------------------------------------------------------------- |
+| **Background**         | `--mp-bg`                                                                                      |
+| **Title**              | "Your first landmark." · Roboto Flex 700 · `type-hero`                                         |
+| **Subtitle**           | "Tap one to begin." · `type-onboard` · `--mp-c2`                                               |
+| **Grid**               | Responsive grid of 9 landmark tiles (3×3 mobile · 4-col+ at ≥840dp) · gradient swatch cards    |
+| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Roboto Flex 600 white)            |
+| **Grid width**         | `min(960px, 100%)` centered — prevents flex-child collapse at wide breakpoints                 |
+| **Attribution**        | Static "© Mapbox · © OpenStreetMap" · `type-caption` · `--mp-c3`                               |
+| **Skip**               | No explicit skip button — "Start Exploring" button is enabled without selection (uses default) |
+| **Back gesture**       | Returns to Screen 2                                                                            |
+| **On tile tap**        | Highlights tile (amber ring + scale 1.04) · writes `mapaper_last_landmark` · enables CTA       |
+| **On Start Exploring** | Writes `mapaper_onboarding_completed = true` · initializes Mapbox · launches main app          |
 
 **The 9 hero landmark tiles (CDO selection for maximum global recognition and visual diversity):**
 
@@ -725,11 +800,12 @@ Hero) shows static pre-rendered reference images, not live map renders.
 Tiles 2, 3, and 4 represent three of the eight advanced-facade cities (Munich, Tokyo, NYC) —
 satisfying the directive to include at least 2 from the advanced-facade set.
 
-### Screen 5 — MainActivity Launches
+### Main App Launch
 
-Not a designed screen; the `OnboardingActivity` finishes, clears the back stack, and `MainActivity`
-starts with the camera flying to the landmark selected on Screen 4. The first view is Revealed
-Controls state (controls immediately visible for discoverability; auto-hide timer begins).
+Not a designed screen. The `OnboardingActivity` finishes, clears the back stack, and
+`MainActivity` starts. Mapbox GL map initializes with the stored access token. The camera
+flies to the landmark selected on Screen 3. The first view is Revealed Controls state
+(controls immediately visible for discoverability; auto-hide timer begins).
 
 ---
 
@@ -741,21 +817,21 @@ Controls state (controls immediately visible for discoverability; auto-hide time
 App Launch
   └─> DataStore: onboarding_completed = false
        └─> OnboardingActivity starts
-            Screen 1: Enter Mapbox token [token input]
-              ├─ Continue → writes mapaper_token → Screen 2
-              └─ Skip → writes mapaper_token="demo" → Screen 2
-            Screen 2: Welcome [Get Started]
+            Screen 0: Enter Mapbox token [token input]
+              ├─ Continue → writes mapaper_token → Screen 1
+              └─ Skip → writes mapaper_token="demo" → Screen 1
+            Screen 1: Welcome Splash [Get Started]
+              └─> Screen 2
+            Screen 2: Features Overview [Choose Your First Landmark]
               └─> Screen 3
-            Screen 3: Permissions [Continue]
-              └─> Screen 4
-            Screen 4: Pick a Hero [tap tile]
+            Screen 3: Pick a Landmark [tap tile]
               └─> writes mapaper_last_landmark
                   writes mapaper_onboarding_completed = true
                   [Start Exploring]
-                    └─> MainActivity launches
+                    └─> MainActivity launches (Mapbox GL initializes)
                          └─> Revealed Controls (4s auto-hide timer starts)
                               └─> Camera flies to selected landmark
-                                   └─> User taps Save FAB
+                                   └─> User taps Save (action dock)
                                         └─> PixelCopy capture (chrome alpha=0)
                                              └─> Preview & Crop screen
                                                   └─> User taps "Set Wallpaper"
@@ -947,17 +1023,20 @@ and WCAG 2.1 AA Large contrast simultaneously.
 The following design decisions are CDO authority and are locked at Stage 2. The CTO and CIO must not
 alter them in Stage 3 ADRs without CDO sign-off and a formal design change request.
 
-| Decision                            | Locked Value                                                           |
-| :---------------------------------- | :--------------------------------------------------------------------- |
-| Idle state chrome level             | Attribution chip at 40% + "Now" pill at 60% + swipe indicator only     |
-| Revealed state trigger              | Single tap anywhere on canvas                                          |
-| Auto-hide timeout                   | 4 seconds of inactivity                                                |
-| FAB order (top→bottom)              | Save & Set · Random · Search · History · Settings                      |
-| Filter strip ordering               | Original first · Warm group (2–5) · contrast/mono/cool/creative (6–14) |
-| Attribution chip opacity (idle)     | 40% (minimum ToS-compliant value)                                      |
-| ModalBottomSheet corner radius      | 16dp top corners                                                       |
-| Onboarding hero tiles (9 landmarks) | Per §6 Screen 4 table                                                  |
-| Filter count (v1.0)                 | 14 filters — no additions without CDO + CPO sign-off                   |
+| Decision                            | Locked Value                                                                     |
+| :---------------------------------- | :------------------------------------------------------------------------------- |
+| Idle state chrome level             | Attribution chip at 40% + "Now" pill at 60% + 4dp edge indicator only            |
+| Revealed state trigger              | Single tap anywhere on canvas                                                    |
+| Auto-hide timeout                   | 4 seconds of inactivity (no large-screen override)                               |
+| Action dock order (left→right)      | Random · Search · Save · History · Settings (Save = amber primary center)        |
+| Filter reel ordering                | Original first · Warm group (2–5) · contrast/mono/cool/creative (6–14)           |
+| Attribution chip opacity (idle)     | 40% (minimum ToS-compliant value)                                                |
+| ModalBottomSheet corner radius      | 16dp top corners                                                                 |
+| Onboarding hero tiles (9 landmarks) | Per §6 Screen 3 table                                                            |
+| Filter count (v1.0)                 | 14 filters — no additions without CDO + CPO sign-off                             |
+| Primary color system                | Cartographic Luxe v2.0 — Amber Bronze `#E8A74B` primary                          |
+| Nameplate typeface                  | Playfair Display 800 display serif — CDO authority, see §2.2 for APK weight note |
+| Settings sections                   | Map Display (lightPreset + 3D) + Map Labels + Privacy (telemetry)                |
 
 ### 10.2 Open Decisions for Stage 3 (CTO / CIO Authority)
 
@@ -986,7 +1065,17 @@ the deviation affects user discoverability or Mapbox ToS compliance).
 ---
 
 _Authored by Yuki Tanaka-Chen, CDO — Stage 2 deliverable_
+_Stage 2 Complete — Party A and CEO Peter Chen approved 2026-06-02 ✅_
 _Stage 0 research package: `telescope/2026-05-28-mapaper-requirements-investigation/`_
 _PRD source: `stage-1-requirements/PRD.md` v1.1_
 _Paired prototype: `stage-2-prototype-ids/prototype.md`_
 _Filter guide: `stage-2-prototype-ids/filter-style-guide.md`_
+
+---
+
+**Version History:**
+
+| Version | Date       | Author               | Changes                                                                                                                                                                  |
+| :------ | :--------- | :------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial Stage 2 IDS                                                                                                                                                      |
+| 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Cartographic Luxe v2.0 palette; FAB stack → action dock; filter reel spec; expanded settings (v1.1); onboarding 5→4 screens; Playfair Display nameplate; status approved |

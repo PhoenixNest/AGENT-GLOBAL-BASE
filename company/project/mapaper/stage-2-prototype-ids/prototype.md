@@ -1,70 +1,69 @@
 # MAPAPER — Stage 2 Prototype Wireframes
 
 **Project:** MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)
-**Document Type:** Prototype Wireframes (Party A Review Candidate)
+**Document Type:** Prototype Wireframes (Stage 2 Final)
 **Author:** CDO Yuki Tanaka-Chen
-**Date:** 2026-05-31
-**Status:** Stage 2 Complete — Awaiting CEO Peter Chen Gate Approval ✅
+**Date:** 2026-06-02
+**Status:** Stage 2 Complete — Party A and CEO Approved ✅
 **Paired Artifacts:** IDS.md · filter-style-guide.md · PRD v1.1
-**Pipeline Stage:** Stage 2 — PRD → Mobile Prototype + IDS
+**Pipeline Stage:** Stage 2 — PRD → Web Prototype + IDS
+**Design Language:** Cartographic Luxe v2.0 (replaces Hybrid D+A v1.0)
+**Redesign Directive:** Party A 2026-06-01 — remove prior prototype · Cartographic Luxe · unique MAPAPER identity
 
 ---
 
 ## 1. Prototype Metadata
 
-| Field             | Value                                                    |
-| :---------------- | :------------------------------------------------------- |
-| **Project**       | MAPAPER (`io.dev.mapaper`)                               |
-| **Author**        | Yuki Tanaka-Chen, CDO                                    |
-| **Date**          | 2026-05-31                                               |
-| **Status**        | Party A Review Candidate                                 |
-| **Design System** | Hybrid D+A: Minimal-chrome idle · Tap-to-reveal controls |
-| **Platform**      | Android 13+ (API 33)                                     |
-| **Screen Width**  | 393dp reference (≈ Pixel 7 / Galaxy S23 portrait)        |
-| **Status Bar**    | Transparent edge-to-edge                                 |
-| **Nav Bar**       | Gesture navigation (no button row in reference frames)   |
-| **Scale**         | All wireframes at ~60-char width for terminal legibility |
-| **Notation**      | `·` = Mapbox 3D canvas rendering · `░` = scrim overlay   |
+| Field             | Value                                                                     |
+| :---------------- | :------------------------------------------------------------------------ |
+| **Project**       | MAPAPER (`io.dev.mapaper`)                                                |
+| **Author**        | Yuki Tanaka-Chen, CDO                                                     |
+| **Date**          | 2026-06-02                                                                |
+| **Status**        | Stage 2 Complete — Party A and CEO Approved ✅                            |
+| **Design System** | Cartographic Luxe v2.0: Amber Bronze palette · Playfair Display nameplate |
+| **Platform**      | Android 13+ (API 33)                                                      |
+| **Screen Width**  | 393dp reference (≈ Pixel 7 / Galaxy S23 portrait)                         |
+| **Status Bar**    | Transparent edge-to-edge                                                  |
+| **Nav Bar**       | Gesture navigation (no button row in reference frames)                    |
+| **Scale**         | All wireframes at ~60-char width for terminal legibility                  |
+| **Notation**      | `·` = Mapbox 3D canvas rendering · `░` = scrim overlay                    |
 
 ---
 
-## 2. Onboarding Screens (5 Screens)
+## 2. Onboarding Screens (4 Screens)
+
+The onboarding flow has been redesigned from the original 5-screen structure to 4 screens
+(0–3). The Permissions screen was removed; the Features screen was consolidated. The
+Mapbox SDK is **not initialized** during onboarding — Screen 3 uses static pre-rendered
+reference images for the landmark grid.
 
 ---
 
-### SCREEN 1 — Developer Token Input (Prototype Phase Only)
+### SCREEN 0 — Developer Token Entry (Prototype Phase Only)
 
 ```
 ╔══════════════════════════════════════════════════╗
 ║  9:41                           WiFi  ████░  ║  ← status bar (transparent)
 ╠══════════════════════════════════════════════════╣
 ║                                                  ║
+║              M A P A P E R                       ║  ← wordmark · Roboto Flex 900
+║              48.8566° N, 2.3522° E               ║    amber primary · 12px tracking
+║                                                  ║    monospace coords below
 ║                                                  ║
-║              ┌──────────────────┐                ║
-║              │   M A P A P E R  │                ║  ← MAPAPER wordmark
-║              │    ─────────     │                ║    centered · type-hero
-║              └──────────────────┘                ║
-║                                                  ║
-║         Connect your map                         ║  ← 28sp Bold
-║                                                  ║
-║  Enter your Mapbox developer access token to     ║  ← 16sp Regular
-║  load 3D landmark maps.                          ║    type-onboard
+║              Connect your map.                   ║  ← headline · bold
 ║                                                  ║
 ║  ┌────────────────────────────────────────────┐  ║
-║  │ Mapbox Developer Token                     │  ║  ← OutlinedTextField
-║  │ ┌──────────────────────────────────────┐   │  ║    surface-elevated bg
-║  │ │ pk.eyJ1IjoiZXh•••••••••••           │[👁]│  ║    password-masked
-║  │ └──────────────────────────────────────┘   │  ║    toggle show/hide
-║  │ This is temporary for the prototype phase  │  ║  ← helper text
-║  │ and will not appear in the final app.      │  ║    type-caption
+║  │ Mapbox Access Token               [label]  │  ║  ← outlined field
+║  │  pk.eyJ1IjoiZXhhbXBsZSIsI…       [👁]      │  ║    password-masked
+║  │  Prototype-phase only — not stored in       │  ║  ← helper text
+║  │  production.                                │  ║
 ║  └────────────────────────────────────────────┘  ║
 ║                                                  ║
 ║  ┌────────────────────────────────────────────┐  ║
-║  │              C O N T I N U E              │  ║  ← filled primary CTA
-║  └────────────────────────────────────────────┘  ║    enabled when non-empty
+║  │                Continue                    │  ║  ← filled primary CTA
+║  └────────────────────────────────────────────┘  ║    disabled when field empty
 ║                                                  ║
-║          Skip — use demo mode                    ║  ← type-caption · link
-║                                                  ║    content-tertiary color
+║              Skip — use demo mode                ║  ← ghost button
 ║                                                  ║
 ╚══════════════════════════════════════════════════╝
 
@@ -73,86 +72,48 @@
   │  Token field empty → Continue button disabled        │
   │  Token field non-empty → Continue button enabled     │
   │  [👁] icon toggles plaintext / masked display        │
-  │  Continue → writes mapaper_token → Screen 2          │
-  │  Skip → writes mapaper_token="demo" → Screen 2       │
+  │  Continue → writes mapaper_token → Screen 1          │
+  │  Skip → writes mapaper_token="demo" → Screen 1       │
   │  Back gesture → exits app                            │
   └──────────────────────────────────────────────────────┘
 ```
 
+> **Prototype-phase screen.** Removed at Stage 5. Production uses
+> `BuildConfig.MAPBOX_ACCESS_TOKEN` injection per SRD SR-003.
+
 ---
 
-### SCREEN 2 — Welcome
+### SCREEN 1 — Welcome Splash
 
 ```
 ╔══════════════════════════════════════════════════╗
 ║  9:41                           WiFi  ████░  ║
 ╠══════════════════════════════════════════════════╣
-║                                           [Skip] ║  ← top-right · type-caption
-║                                                  ║
+║                                           [Skip] ║  ← top-right
 ║  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  ║
-║  ▓▓▓                                        ▓▓▓  ║
-║  ▓▓▓   [ Full-bleed static hero image       ]▓▓▓  ║  ← pre-rendered still
-║  ▓▓▓   [ Eiffel Tower at dusk              ]▓▓▓  ║    no Mapbox SDK active
-║  ▓▓▓   [ warm amber lighting               ]▓▓▓  ║
-║  ▓▓▓   [ photorealistic 3D render          ]▓▓▓  ║
+║  ▓▓▓  [ Full-bleed 3D landmark hero CSS bg  ]▓▓▓  ║  ← CSS gradient + SVG
+║  ▓▓▓  [ warm amber sky · silhouette cityscape]▓▓▓ ║    no Mapbox SDK active
 ║  ▓▓▓                                        ▓▓▓  ║
 ║  ▓▓▓         M A P A P E R                  ▓▓▓  ║  ← wordmark top-center
-║  ▓▓▓                                        ▓▓▓  ║    on image
-║  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  ║
-║  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  ║
+║  ▓▓▓         350 · Landmarks · Worldwide    ▓▓▓  ║    monospace sub-label
 ║  ▓▓▓                                        ▓▓▓  ║
-║  ▓▓▓   The world's cities,                  ▓▓▓  ║  ← 28sp Bold tagline
-║  ▓▓▓   on your screen.                      ▓▓▓  ║    bottom-third overlay
-║  ▓▓▓                                        ▓▓▓  ║
-║  ▓▓▓  ┌──────────────────────────────────┐  ▓▓▓  ║
-║  ▓▓▓  │          G E T  S T A R T E D   │  ▓▓▓  ║  ← filled CTA
-║  ▓▓▓  └──────────────────────────────────┘  ▓▓▓  ║    48dp height
 ║  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  ║
-╚══════════════════════════════════════════════════╝
-```
-
----
-
-### SCREEN 3 — Permissions
-
-```
-╔══════════════════════════════════════════════════╗
-║  9:41                           WiFi  ████░  ║
-╠══════════════════════════════════════════════════╣
-║                                           [Skip] ║
 ║                                                  ║
+║  The world's cities,                             ║  ← tagline · bottom third
+║  on your screen.                                 ║    italic em on second line
 ║                                                  ║
-║              ┌──────────────────┐                ║
-║              │                  │                ║
-║              │    📱            │                ║  ← large phone+wallpaper
-║              │   ┌──────┐       │                ║    icon · centered
-║              │   │ map  │       │                ║    top half of screen
-║              │   │ 🗺   │       │                ║
-║              │   └──────┘       │                ║
-║              └──────────────────┘                ║
-║                                                  ║
-║       Set beautiful wallpapers                   ║  ← 28sp Bold
-║                                                  ║
-║  MAPAPER can set your home and lock screen       ║  ← 15sp Regular
-║  wallpaper directly — no extra apps needed.      ║    type-body
-║  No location permissions are required.           ║
-║                                                  ║
-║  ─────────────────────────────────────────────   ║
-║  🗺  Browse 350 iconic landmarks worldwide       ║  ← feature bullets
-║  🎨  Apply 14 photography-style filters          ║    16sp
-║  📱  Set as wallpaper in one tap                 ║
-║  ─────────────────────────────────────────────   ║
+║  Photorealistic 3D landmarks. Four time-of-day   ║  ← sub-copy · secondary
+║  moods. Fourteen cinematic filters. One tap.     ║
 ║                                                  ║
 ║  ┌────────────────────────────────────────────┐  ║
-║  │              C O N T I N U E              │  ║
+║  │                Get Started                 │  ║  ← filled primary CTA
 ║  └────────────────────────────────────────────┘  ║
-║                                                  ║
 ╚══════════════════════════════════════════════════╝
 ```
 
 ---
 
-### SCREEN 4 — Pick a Hero Landmark
+### SCREEN 2 — Features Overview
 
 ```
 ╔══════════════════════════════════════════════════╗
@@ -160,56 +121,78 @@
 ╠══════════════════════════════════════════════════╣
 ║                                           [Skip] ║
 ║                                                  ║
-║  Choose your first landmark                      ║  ← 24sp Bold
-║  Pick a city to start your journey.              ║  ← 15sp Regular
+║  What you'll get                                 ║  ← eyebrow · caption
+║  A new kind of wallpaper experience.             ║  ← title · bold
 ║                                                  ║
-║  ┌──────────────┐┌──────────────┐┌──────────┐   ║
-║  │              ││              ││          │   ║
-║  │  Eiffel      ││  Frauenkirche││  Tokyo   │   ║  ← row 1
-║  │  Tower       ││  ⭐Munich    ││  Tower⭐  │   ║    80dp height each
-║  │  Paris, FR   ││  Germany     ││  Japan   │   ║    16dp corner radius
-║  └──────────────┘└──────────────┘└──────────┘   ║
+║  🗺  350 iconic landmarks                        ║  ← feature item
+║       Hand-curated views of the world's          ║
+║       greatest cities, each framed at its        ║
+║       most cinematic angle.                      ║
 ║                                                  ║
-║  ┌──────────────┐┌──────────────┐┌──────────┐   ║
-║  │              ││              ││          │   ║
-║  │  Statue of   ││  Sydney      ││  Sagrada │   ║  ← row 2
-║  │  Liberty ⭐  ││  Opera House ││  Família │   ║
-║  │  NYC, USA    ││  Australia   ││  Spain   │   ║
-║  └──────────────┘└──────────────┘└──────────┘   ║
+║  🌅  Live time-of-day lighting                   ║  ← feature item
+║       Dawn, day, dusk, or night — the scene      ║
+║       adapts to your local time, every 60s.      ║
 ║                                                  ║
-║  ┌──────────────┐┌──────────────┐┌──────────┐   ║
-║  │              ││              ││          │   ║
-║  │  Big Ben     ││  Colosseum   ││  Burj    │   ║  ← row 3
-║  │  London, UK  ││  Rome, Italy ││  Khalifa │   ║
-║  │              ││              ││  Dubai   │   ║
-║  └──────────────┘└──────────────┘└──────────┘   ║
+║  🎞  14 cinematic filters                        ║  ← feature item
+║       Studio-grade color filters rendered        ║
+║       in real-time via AGSL shaders.             ║
+║                                                  ║
+║  ┌────────────────────────────────────────────┐  ║
+║  │         Choose Your First Landmark         │  ║  ← filled primary CTA
+║  └────────────────────────────────────────────┘  ║
+╚══════════════════════════════════════════════════╝
+```
+
+---
+
+### SCREEN 3 — Pick a Landmark
+
+```
+╔══════════════════════════════════════════════════╗
+║  9:41                           WiFi  ████░  ║
+╠══════════════════════════════════════════════════╣
+║                                                  ║
+║  Your first landmark.                            ║  ← title · bold
+║  Tap one to begin.                               ║  ← subtitle · secondary
+║                                                  ║
+║  ┌──────┐┌──────┐┌──────┐┌──────┐┌──────┐      ║  ← 5-col on mobile
+║  │      ││      ││      ││      ││      │      ║    (4-col on ≥840dp)
+║  │Eiffel││Frauen││Tokyo ││Statue││Sydney│      ║    gradient-swatch cards
+║  │Tower ││kirche││Tower ││Libert││Opera │      ║    3:4 aspect ratio
+║  └──────┘└──────┘└──────┘└──────┘└──────┘      ║
+║  ┌──────┐┌──────┐┌──────┐┌──────┐              ║
+║  │      ││      ││      ││      │              ║
+║  │Sagrada│BigBen│Coloss.│Burj  │              ║
+║  │Família│London│ Rome  │Khalif│              ║
+║  └──────┘└──────┘└──────┘└──────┘              ║
 ║                                                  ║
 ║  © Mapbox · © OpenStreetMap                      ║  ← static attribution
-║                                                  ║    type-caption · 100%
-║                                                  ║
+║  ┌────────────────────────────────────────────┐  ║
+║  │         Start Exploring →                  │  ║  ← enabled after tile tap
+║  └────────────────────────────────────────────┘  ║
 ╚══════════════════════════════════════════════════╝
 
   After tile tap:
   ┌──────────────────────────────────────────────────────┐
-  │  Selected tile: highlight ring (content-accent)      │
-  │  ┌────────────────────────────────────────────────┐  │
-  │  │          S T A R T  E X P L O R I N G        │  │  ← appears below grid
-  │  └────────────────────────────────────────────────┘  │
+  │  Selected tile: amber ring + scale(1.04) transform   │
+  │  Start Exploring button: enabled                     │
   │  writes mapaper_last_landmark                        │
   │  writes mapaper_onboarding_completed = true          │
-  │  launches MainActivity → camera flies to landmark    │
+  │  launches Main App → camera flies to landmark        │
   └──────────────────────────────────────────────────────┘
 
-  Key: ⭐ = advanced-facade city (premium 3D detail)
+  Wide screen (≥ 840dp): landmark grid uses 4-column layout
+  constrained to min(960px, 100%) centered width.
 ```
 
 ---
 
-### SCREEN 5 — MainActivity Launch
+### Main App Launch
 
 ```
-  [No designed screen — OnboardingActivity.finish()]
-  [MainActivity starts · camera flies to selected landmark]
+  [Onboarding screens unmount — Main App div activates]
+  [Mapbox GL map initializes with stored token]
+  [Camera flies to selected landmark]
   [Initial state: Revealed Controls (4s auto-hide timer begins)]
   → See APP STATE 2 (Revealed Controls) wireframe below
 ```
@@ -269,49 +252,44 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 ╔══════════════════════════════════════════════════╗
 ║  9:41                           WiFi  ████░  ║
 ╠══════════════════════════════════════════════════╣
-║ ╭──────────────────────────╮                     ║
-║ │📍Frauenkirche·19:47·🌅   │                     ║  ← "Now" pill · 100% α
-║ ╰──────────────────────────╯                     ║
+║ ╭──────────────────────────────────────────────╮ ║
+║ │  Frauenkirche                                │ ║  ← full nameplate revealed
+║ │  Munich, Germany  48.1372°N  11.5730°E  🌅   │ ║    Playfair Display 800
+║ ╰──────────────────────────────────────────────╯ ║    Roboto Mono coords
+║                                                  ║    fade-up 500ms animation
+║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·   ║
+║  ·                                           ·   ║
+║  ·      3D Mapbox Standard Canvas            ·   ║  ← MapboxMap full-screen
+║  ·      Frauenkirche, Munich                 ·   ║    gestures pass through
+║  ·      lightPreset: dusk                    ·   ║    when controls revealed
+║  ·                                           ·   ║
+║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·   ║
 ║                                                  ║
-║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ┌──────┐  ║
-║  ·                                    │  ↑   │  ║  ← Save & Set FAB
-║  ·      3D Mapbox Standard Canvas     │ Save │  ║    44×44dp · 12dp r
-║  ·      Frauenkirche, Munich          └──────┘  ║    surface-glass 72%
-║  ·      lightPreset: dusk                        ║    elevation 6dp
-║  ·                              8dp gap          ║
-║  ·                                    ┌──────┐  ║  ← Random FAB
-║  ·                                    │  ⟲   │  ║
-║  ·                                    │Rndm  │  ║
-║  ·                                    └──────┘  ║
-║  ·                              8dp gap          ║
-║  ·                                    ┌──────┐  ║  ← Search FAB
-║  ·                                    │  🔍  │  ║
-║  ·                                    │ Srch │  ║
-║  ·                                    └──────┘  ║
-║  ·                              8dp gap          ║
-║  ·                                    ┌──────┐  ║  ← History FAB
-║  ·                                    │  🕐  │  ║
-║  ·                                    │ Hist │  ║
-╠══════════════════════════════════════╧══════╧══╣
-║  ── handle ──                                    ║  ← Panel Peek Row
-║  Frauenkirche, Munich          swipe up ▲        ║    56dp height · surface-base
 ╠══════════════════════════════════════════════════╣
-║ ◀ [Original] [Warm] [Cinematic] [X-Process]  ▶   ║  ← Filter strip (LazyRow)
-║   [Faded] [Vivid] [Drama] [Mono] [Noir]          ║    48dp height
+║   🗺 Browse landmarks ▲                          ║  ← Panel Peek Pill
+╠══════════════════════════════════════════════════╣
+║  [○Orig] [●Warm] [○Cine] [○X-Proc] [○Faded] ▶   ║  ← Filter Reel (scroll)
+║                                                  ║    dot swatch per chip
+╠══════════════════════════════════════════════════╣
+║  ╭──────────────────────────────────────────╮    ║
+║  │  ⟳ Random  ⌕ Search  [↑ Save]  ⏱  ⚙  │    ║  ← Action Dock
+║  ╰──────────────────────────────────────────╯    ║    Save = amber primary btn
 ╠══════════════════════════════════════════════════╣
 ║ © Mapbox · © OpenStreetMap           (@ 100% α)  ║  ← attribution chip 100%α
 ╚══════════════════════════════════════════════════╝
 
-  Component dims:   FAB: 44×44dp · 12dp corner · 16dp right margin
-                    FAB gap: 8dp between each
-                    FABs anchored above filter strip top edge
-                    Panel Peek: 56dp · always above filter strip
-                    Filter strip: 48dp height
-                    Attribution: 24dp · left-aligned · above nav inset
+  Bottom Chrome (top → bottom):
+    1. Panel Peek Pill: "🗺 Browse landmarks ▲" — taps open Landmark Panel
+    2. Filter Reel: horizontal scroll · dot swatch + label per chip
+    3. Action Dock: unified bar · 5 buttons (Random · Search · Save · History · Settings)
+       Save = amber-filled primary · others = surface-glass secondary
 
-  Settings FAB:     Below History FAB with 16dp separator gap (not shown — ⚙)
-  Auto-hide:        Inactivity timer: 4s → fade to State 1 (200ms ease-out)
-  Fade-in:          200ms ease-in from State 1 (all chrome simultaneously)
+  Nameplate:  Full-nameplate animates in when revealed (opacity+translateY 500ms)
+              Playfair Display 800 for landmark name · Roboto Mono for coords
+  Auto-hide:  Inactivity timer: 4s → fade to State 1 (200ms ease-out)
+  Fade-in:    200ms ease-in from State 1 (all chrome simultaneously)
+  Gestures:   canvas-tap pointer-events: none when revealed → Mapbox receives
+              all pinch/rotate/drag events directly
 ```
 
 ---
@@ -543,38 +521,53 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 ╔══════════════════════════════════════════════════╗
 ║  9:41                           WiFi  ████░  ║
 ╠══════════════════════════════════════════════════╣
-║ ╭──────────────────────────╮                     ║
-║ │📍Frauenkirche·19:47·🌅   │                     ║
-║ ╰──────────────────────────╯                     ║
-║  ░░░░░░░░░  3D Canvas dim  ░░░░░░░░░░░░░░░░░░   ║
-║  ░  ╔════════════════════════════════════════╗   ║
-║  ░  ║   ─────────────────                   ║   ║
-║  ░  ║  ⚙  Settings                          ║   ║  ← title
-║  ░  ╠════════════════════════════════════════╣   ║
-║  ░  ║                                       ║   ║
-║  ░  ║  Mapbox Telemetry                  [◉]║   ║  ← toggle ON (default)
-║  ░  ║  Allow Mapbox to collect usage data   ║   ║    type-body
-║  ░  ║  to improve map services.             ║   ║
-║  ░  ║                                       ║   ║
-║  ░  ║  [Mapbox Privacy Policy ↗]            ║   ║  ← external link
-║  ░  ║                                       ║   ║
-║  ░  ╠════════════════════════════════════════╣   ║
-║  ░  ║  MAPAPER v1.0.0                       ║   ║  ← version footer
-║  ░  ╚════════════════════════════════════════╝   ║
+║  ╭──────────────────────────────────────────────╮║
+║  │  ⚙  Settings                           [✕]  │║  ← bottom sheet · handle
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  MAP DISPLAY                               ║  ║  ← section header
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  Auto Light Preset                 [◉ ON] ║  ║  ← toggle · default ON
+║  ║  Match map lighting to time of day.        ║  ║    auto dawn/day/dusk/night
+║  ║                                            ║  ║
+║  ║  [🌅 Dawn] [☀ Day] [🌆 Dusk] [🌙 Night]   ║  ║  ← manual presets (hidden
+║  ║   (shown only when Auto disabled)          ║  ║     when Auto is ON)
+║  ║                                            ║  ║
+║  ║  3D Landmarks                       [◉ ON]║  ║  ← toggle
+║  ║  3D Buildings                       [◉ ON]║  ║  ← toggle
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  MAP LABELS                                ║  ║  ← section header
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  Place Labels                       [○ off]║  ║  ← toggle · default OFF
+║  ║  Road Labels                        [○ off]║  ║  ← toggle · default OFF
+║  ║  POI Labels                         [○ off]║  ║  ← toggle · default OFF
+║  ║  Transit Labels                     [○ off]║  ║  ← toggle · default OFF
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  PRIVACY                                   ║  ║  ← section header
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  Mapbox Telemetry                   [◉ ON]║  ║  ← toggle · default ON
+║  ║  [Mapbox Privacy Policy ↗]                ║  ║  ← external link
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  MAPAPER v1.0.0-prototype                  ║  ║  ← version footer
+║  ╚════════════════════════════════════════════╝  ║
 ╠══════════════════════════════════════════════════╣
-║ ◀ [Original] [Warm] [Cinematic] [X-Process]  ▶   ║
+║  [○Orig] [●Warm] [○Cine] [○X-Proc]  ▶            ║
 ╠══════════════════════════════════════════════════╣
 ║ © Mapbox · © OpenStreetMap                       ║
 ╚══════════════════════════════════════════════════╝
 
-  Toggle:  Default ON · state persists in mapaper_telemetry_enabled (localStorage)
-           Wires to Mapbox SDK telemetry-disable API (SRD SR-015)
-           Android Lead must verify correct v11.24.3 API method name (PRD CTO-09)
+  Map Display:  All 4 config properties via Mapbox setConfigProperty("basemap", …)
+                lightPreset: "dawn"|"day"|"dusk"|"night" (auto from time or manual)
+                show3dLandmarks: boolean · show3dObjects: boolean
+                Manual preset row only visible when Auto Light Preset = OFF
+  Map Labels:   showPlaceLabels, showRoadLabels, showPointOfInterestLabels,
+                showTransitLabels — all default OFF for clean wallpaper aesthetic
+  Privacy:      Mapbox Telemetry toggle wires to SDK telemetry-disable API (SRD SR-015)
+                All states persist in localStorage (prototype) / DataStore (production)
 ```
 
 ---
 
-## 4. Hybrid D+A Design — Idle vs Revealed Comparison
+## 4. Cartographic Luxe — Idle vs Revealed Comparison
 
 _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → Revealed._
 
@@ -586,77 +579,79 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
 ╔═══════════════════════╗         ╔═══════════════════════╗
 ║ 9:41     WiFi ████░  ║         ║ 9:41     WiFi ████░  ║
 ╠═══════════════════════╣         ╠═══════════════════════╣
-║╭─────────────────────╮║         ║╭─────────────────────╮║
-║│📍Munich·19:47·🌅    │║ 60%α   ║│📍Munich·19:47·🌅    │║ 100%α
-║╰─────────────────────╯║         ║╰─────────────────────╯║
+║╭─────────────────────╮║ 60%α   ║  Frauenkirche          ║ full nameplate
+║│📍Munich·19:47·🌅    │║ pill   ║  Munich, Germany       ║ Playfair Display 800
+║╰─────────────────────╯║         ║  48.1372°N·11.5730°E 🌅║ Roboto Mono coords
 ║                       ║         ║                       ║
-║  · · · · · · · · · ·  ║         ║  · · · · · · ┌──────┐║
-║  ·                 ·  ║         ║  ·            │  ↑   │║ ← Save
-║  ·  3D CANVAS      ·  ║         ║  ·  3D CANVAS │ Save │║   44×44dp
-║  ·  Frauenkirche   ·  ║         ║  ·            └──────┘║
-║  ·  Munich         ·  ║         ║  ·                    ║   8dp gap
-║  ·  dusk preset    ·  ║         ║  ·            ┌──────┐║ ← Random
-║  ·                 ·  ║         ║  ·            │  ⟲   │║
-║  ·  ·  ·  ·  ·  ·  ·  ║         ║  ·            └──────┘║
-║  ·                 ·  ║         ║  ·                    ║   8dp gap
-║  ·  ·  ·  ·  ·  ·  ·  ║         ║  ·            ┌──────┐║ ← Search
-║  ·                 ·  ║         ║  ·            │  🔍  │║
-║  ·  ·  ·  ·  ·  ·  ·  ║         ║  ·            └──────┘║
-║  ·                 ·  ║         ║  ·                    ║   8dp gap
-║  ·  ·  ·  ·  ·  ·  ·  ║         ║  ·            ┌──────┐║ ← History
-║                       ║         ║               │  🕐  │║
-║              ──────── ║ ← 4dp   ╠═══════════════╧══════╧╣
-║© Mapbox·© OSM    40%α ║         ║ ── Frauenkirche ▲     ║ ← Peek row
+║  · · · · · · · · · ·  ║         ║  · · · · · · · · · ·  ║
+║  ·                 ·  ║         ║  ·                 ·  ║
+║  ·  3D CANVAS      ·  ║         ║  ·  3D CANVAS      ·  ║
+║  ·  Frauenkirche   ·  ║         ║  ·  Frauenkirche   ·  ║
+║  ·  Munich         ·  ║         ║  ·  Munich         ·  ║
+║  ·  dusk preset    ·  ║         ║  ·  dusk preset    ·  ║
+║  ·  ·  ·  ·  ·  ·  ·  ║         ║  ·  ·  ·  ·  ·  ·  ·  ║
+║              ──────── ║ 4dp    ╠═══════════════════════╣
+║© Mapbox·© OSM    40%α ║         ║ 🗺 Browse landmarks ▲ ║ ← peek pill
 ╚═══════════════════════╝         ╠═══════════════════════╣
-                                  ║[Orig][Warm][Cine]  ▶  ║ ← Filter strip
+                                  ║[Orig][Warm][Cine]  ▶  ║ ← filter reel
+                                  ╠═══════════════════════╣
+                                  ║⟳Random ⌕Srch [↑Save] ║ ← action dock
+                                  ║         ⏱Hist  ⚙Sett  ║   Save=amber
                                   ╠═══════════════════════╣
                                   ║© Mapbox·© OSM  100%α  ║
                                   ╚═══════════════════════╝
 
-  ┌────────────────────────────────────────────────────────────────┐
-  │ IDLE: Attribution 40% · "Now" pill 60% · swipe indicator only │
-  │ REVEALED: All chrome 100% · FABs visible · filter strip shown │
-  │ TRANSITION: 200ms ease-in-out opacity · no layout shift       │
-  │ AUTO-HIDE: 4s inactivity → fade back to IDLE (200ms ease-out) │
-  └────────────────────────────────────────────────────────────────┘
+  ┌────────────────────────────────────────────────────────────────────┐
+  │ IDLE:     Attribution 40% · "Now" pill 60% · 4dp edge indicator  │
+  │ REVEALED: Full nameplate · all chrome 100% · bottom chrome shown  │
+  │ TRANSITION: 200ms ease-in-out opacity · no layout shift           │
+  │ AUTO-HIDE: 4s inactivity → fade back to IDLE (200ms ease-out)     │
+  │ GESTURES:  canvas-tap passes through to Mapbox when revealed      │
+  └────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
 ## 5. Key Interaction Annotations
 
-### FAB Stack
+### Action Dock
 
 ```
   ┌──────────────────────────────────────────────────────────────────┐
-  │  FAB: 44×44dp visible · 48×48dp touch target (4dp outset)       │
-  │  Corner radius: 12dp (premium squircle, not pill)                │
-  │  Background: surface-glass (#0A0A0C at 72% opacity)              │
-  │  Elevation: 6dp → shadow: 0 4px 16px rgba(0,0,0,0.56)           │
-  │  Right margin: 16dp from screen edge                             │
-  │  Icon size: 20dp · color: content-primary (#F2F2F7)              │
-  │  Gap between FABs: 8dp                                           │
-  │  All FABs: alpha=0 during wallpaper PixelCopy capture            │
+  │  Dock container: full-width pill · surface-glass 88% · 6dp top r │
+  │  5 buttons: Random · Search · [Save] · History · Settings        │
+  │  Save button: amber primary (--mp-primary #E8A74B) · filled      │
+  │  Other buttons: surface-glass secondary · icon + label layout    │
+  │  Button height: ~56dp · icon 20dp · label 11px caption           │
+  │  Animation: fadeIn 200ms ease-in from idle state                 │
+  │  Dock: alpha=0 during wallpaper PixelCopy capture                │
+  │                                                                  │
+  │  Wide screen (≥840dp): dock transforms to right-side vertical    │
+  │  panel containing all controls                                   │
   │                                                                  │
   │  PRD AC satisfied:                                               │
   │  § 4.5 AC-2: All surfaces accessible from MainActivity           │
-  │  § 4.5 AC-8: Random FAB uses no-repeat N=60 sliding window       │
+  │  § 4.5 AC-8: Random uses no-repeat N=60 sliding window           │
   └──────────────────────────────────────────────────────────────────┘
 ```
 
-### Filter Strip
+### Filter Reel
 
 ```
   ┌──────────────────────────────────────────────────────────────────┐
-  │  Strip container: full-width · 48dp height                       │
+  │  Reel container: full-width · 48dp height                        │
   │  Background: surface-glass 72% · top border: border-subtle 1dp   │
-  │  Chip: 32dp height · 12dp H padding · 8dp V padding              │
-  │  Chip corner radius: 8dp                                         │
-  │  Chip gap: 4dp between chips in LazyRow                          │
+  │  Chip: dot swatch (8dp circle) + label text                      │
+  │  Chip corner radius: 8dp · 12dp H padding · 8dp V padding        │
+  │  Chip gap: 4dp between chips in horizontal scroll                │
   │  Scroll: horizontal momentum · no snapping · 16dp fade edges     │
+  │  Selected chip: amber border + amber text + swatch scale 1.2     │
+  │                                                                  │
+  │  Wide screen (≥840dp): reel switches to 2-column grid layout     │
+  │  within the side panel (max-height 260px, overflow-y scroll)     │
   │                                                                  │
   │  PRD AC satisfied:                                               │
-  │  § 4.4 AC-1: 14 filters in prescribed order                      │
+  │  § 4.4 AC-1: 14 filters in prescribed order (Original first)     │
   │  § 4.4 AC-2: AGSL applies within 100ms                           │
   │  § 4.4 AC-4: Strip renders ≥45 FPS during switch                 │
   │  § 4.4 AC-5: Silent fallback to Original on shader failure       │
@@ -664,19 +659,32 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
   └──────────────────────────────────────────────────────────────────┘
 ```
 
-### Panel Peek Row
+### Panel Peek Pill
 
 ```
   ┌──────────────────────────────────────────────────────────────────┐
-  │  Peek row height: 56dp · background: surface-base (fully opaque) │
-  │  Drag indicator: 32×3dp pill · border-subtle · centered · 8dp top│
-  │  Landmark name: type-landmark (18sp SemiBold) · left 16dp        │
-  │  City/country: type-city (14sp Regular) · content-secondary      │
-  │  Swipe hint: "swipe up ▲" · type-caption · right-aligned        │
+  │  Peek pill: "🗺 Browse landmarks ▲" · full-width pill button     │
+  │  Height: 40dp · surface-glass bg · amber icon + text             │
+  │  Sits above filter reel in the bottom-chrome stack               │
+  │  Tap: opens Landmark Panel ModalBottomSheet                      │
   │                                                                  │
   │  PRD AC satisfied:                                               │
   │  § 4.2 AC-1: Panel opens as ModalBottomSheet                     │
   │  § 4.5 AC-5: Panel tap → landmark panel expands                  │
+  └──────────────────────────────────────────────────────────────────┘
+```
+
+### Nameplate (Full Revealed State)
+
+```
+  ┌──────────────────────────────────────────────────────────────────┐
+  │  Nameplate container: absolute top-left, inset 20px              │
+  │  Landmark name: Playfair Display 800 · clamp(30px, 8vw, 44px)    │
+  │  City + country: Roboto Flex 500 · 13px                          │
+  │  Coordinates: Roboto Mono · 11px · amber primary color           │
+  │  Light preset badge: Roboto Mono · icon + label                  │
+  │  Animation: fade-up from translateY(8px) → 0 · 500ms ease-decel │
+  │  Idle: compact "Now" pill (landmark · time · preset icon)        │
   └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -782,6 +790,6 @@ SR-001 through SR-003).
 ---
 
 _Authored by Yuki Tanaka-Chen, CDO — Stage 2 deliverable_
-_Party A review candidate · Awaiting CEO Peter Chen gate sign-off ✅_
+_Stage 2 Complete — Party A and CEO Peter Chen approved 2026-06-02 ✅_
 _Paired IDS: `stage-2-prototype-ids/IDS.md`_
 _Filter guide: `stage-2-prototype-ids/filter-style-guide.md`_
