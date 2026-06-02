@@ -1,0 +1,134 @@
+{
+  "checkpoint_id": "stage1-gate-approved",
+  "stage": 1,
+  "milestone": "Stage 1 Requirements gate approved — PRD, SRD, SOW complete",
+  "timestamp": "2026-05-31T00:00:00Z",
+  "session_id": "session-20260531-000000",
+  "platform_strategy": "Android-only",
+  "platform_breakdown": {
+    "track_a_android": {
+      "status": "FULL",
+      "progress_percent": 0,
+      "lead": "TBD (Stage 3 architecture not yet assigned)",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    },
+    "track_b_ios": {
+      "status": "N/A",
+      "progress_percent": 0,
+      "lead": "N/A",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    },
+    "track_c_cross_platform": {
+      "status": "N/A",
+      "technology": "N/A",
+      "progress_percent": 0,
+      "lead": "N/A",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    }
+  },
+  "artifacts": [
+    "company/project/mapaper/stage-1-requirements/PRD.md",
+    "company/project/mapaper/stage-1-requirements/SRD.md",
+    "company/project/mapaper/stage-1-requirements/SOW-attribution.md",
+    "company/project/mapaper/stage-1-requirements/reviews/REVIEW-CTO.md",
+    "company/project/mapaper/stage-1-requirements/reviews/REVIEW-CIO.md"
+  ],
+  "gate_criteria": {
+    "target_platform_confirmed_android_only": true,
+    "cto_review_complete_revisions_applied": true,
+    "cio_review_complete_revisions_applied": true,
+    "prd_finalised_no_pending_revisions": true,
+    "srd_finalised_no_pending_revisions": true,
+    "prd_srd_archived_as_paired_artifact": true,
+    "ceo_gate_cleared": true
+  },
+  "resume_point": {
+    "next_task": "Begin Stage 2 — CDO produces Web Prototype and IDS",
+    "file_to_open": "company/project/mapaper/stage-2-prototype-ids/",
+    "section": "Stage 2 kickoff",
+    "context": "Stage 1 fully approved. Platform locked: Android-only. Proceed to prototype authoring."
+  },
+  "metrics": {
+    "stage_progress_percent": 100,
+    "total_time_spent_min": 0,
+    "tasks_completed": 5,
+    "tasks_remaining": 0
+  },
+  "security_state": {
+    "srd_compliance_percent": 100,
+    "masvs_categories_compliant": [],
+    "open_security_findings": {
+      "p0": 0,
+      "p1": 0,
+      "p2": 0,
+      "p3": 0
+    },
+    "sast_findings": {
+      "android": { "p0": 0, "p1": 0, "p2": 0 },
+      "ios": { "p0": 0, "p1": 0, "p2": 0 }
+    },
+    "dependency_vulnerabilities": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0
+    },
+    "pen_test_status": "Not Started",
+    "dast_status": "Not Started"
+  },
+  "technology_state": {
+    "adr_compliance": {
+      "ADR Platform Strategy": "N/A — Stage 3 not yet authored",
+      "ADR String Key Taxonomy": "N/A — Stage 3 not yet authored",
+      "ADR Security Crypto": "N/A — Stage 3 not yet authored",
+      "ADR Security Storage": "N/A — Stage 3 not yet authored",
+      "ADR Security Pinning": "N/A — Stage 3 not yet authored",
+      "ADR Security Platform": "N/A — Stage 3 not yet authored"
+    },
+    "tsd_technology_versions": {
+      "android_networking": "TBD — Stage 3",
+      "ios_networking": "N/A",
+      "android_storage": "TBD — Stage 3",
+      "ios_storage": "N/A"
+    },
+    "open_technology_exceptions": 0
+  },
+  "risks": [],
+  "milestone_history": [
+    {
+      "milestone": "PRD v1 authored by CPO Marcus Tran-Yoshida",
+      "timestamp": "2026-05-29T00:00:00Z",
+      "progress_percent": 30,
+      "session_id": "session-20260529-000000"
+    },
+    {
+      "milestone": "SRD v1 authored by CSO Dr. Sarah Chen",
+      "timestamp": "2026-05-29T00:00:00Z",
+      "progress_percent": 60,
+      "session_id": "session-20260529-000000"
+    },
+    {
+      "milestone": "SOW and Mapbox attribution checklist authored by CLO Dr. Victoria Svensson-Park",
+      "timestamp": "2026-05-29T00:00:00Z",
+      "progress_percent": 75,
+      "session_id": "session-20260529-000000"
+    },
+    {
+      "milestone": "CTO and CIO reviews complete; revisions applied",
+      "timestamp": "2026-05-29T00:00:00Z",
+      "progress_percent": 90,
+      "session_id": "session-20260529-000000"
+    },
+    {
+      "milestone": "Stage 1 archived as CEO-approved",
+      "timestamp": "2026-05-31T00:00:00Z",
+      "progress_percent": 100,
+      "session_id": "session-20260531-000000"
+    }
+  ]
+}

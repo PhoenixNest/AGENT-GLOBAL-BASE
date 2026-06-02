@@ -1,0 +1,176 @@
+{
+  "checkpoint_id": "stage2-gate-review",
+  "stage": 2,
+  "milestone": "Stage 2 Prototype + IDS in gate review — verification phase ongoing",
+  "timestamp": "2026-06-02T12:00:00Z",
+  "session_id": "session-20260602-120000",
+  "platform_strategy": "Android-only",
+  "platform_breakdown": {
+    "track_a_android": {
+      "status": "FULL",
+      "progress_percent": 0,
+      "lead": "TBD (Stage 3 architecture not yet assigned)",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    },
+    "track_b_ios": {
+      "status": "N/A",
+      "progress_percent": 0,
+      "lead": "N/A",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    },
+    "track_c_cross_platform": {
+      "status": "N/A",
+      "technology": "N/A",
+      "progress_percent": 0,
+      "lead": "N/A",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    }
+  },
+  "artifacts": [
+    "company/project/mapaper/stage-2-prototype-ids/prototype.html",
+    "company/project/mapaper/stage-2-prototype-ids/prototype.md",
+    "company/project/mapaper/stage-2-prototype-ids/IDS.md",
+    "company/project/mapaper/stage-2-prototype-ids/filter-style-guide.md",
+    "company/project/mapaper/stage-2-prototype-ids/spike-qvp1-landmark-params.md"
+  ],
+  "gate_criteria": {
+    "web_prototype_cartographic_luxe_built": true,
+    "prototype_annotations_complete": true,
+    "ids_interaction_design_spec_complete": true,
+    "filter_style_guide_complete": true,
+    "spike_qvp1_viewing_angles_validated": true,
+    "verification_mode_overlay_implemented": true,
+    "all_verification_bugs_resolved": true,
+    "party_a_gate_approval": false,
+    "ceo_gate_approval": false
+  },
+  "resume_point": {
+    "next_task": "Await Party A and CEO Stage 2 gate approval",
+    "file_to_open": "company/project/mapaper/stage-2-prototype-ids/prototype.html",
+    "section": "Final verification review",
+    "context": "All prototype deliverables complete. Verification fixes applied (Verification Mode null-ref, canvas-tap blocker, script tag JS, Q-VP-1 viewing angles). Gate approval from Party A and CEO is the sole remaining blocker."
+  },
+  "metrics": {
+    "stage_progress_percent": 95,
+    "total_time_spent_min": 0,
+    "tasks_completed": 7,
+    "tasks_remaining": 1
+  },
+  "security_state": {
+    "srd_compliance_percent": 0,
+    "masvs_categories_compliant": [],
+    "open_security_findings": {
+      "p0": 0,
+      "p1": 0,
+      "p2": 0,
+      "p3": 0
+    },
+    "sast_findings": {
+      "android": { "p0": 0, "p1": 0, "p2": 0 },
+      "ios": { "p0": 0, "p1": 0, "p2": 0 }
+    },
+    "dependency_vulnerabilities": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0
+    },
+    "pen_test_status": "Not Started",
+    "dast_status": "Not Started"
+  },
+  "technology_state": {
+    "adr_compliance": {
+      "ADR Platform Strategy": "N/A — Stage 3 not yet authored",
+      "ADR String Key Taxonomy": "N/A — Stage 3 not yet authored",
+      "ADR Security Crypto": "N/A — Stage 3 not yet authored",
+      "ADR Security Storage": "N/A — Stage 3 not yet authored",
+      "ADR Security Pinning": "N/A — Stage 3 not yet authored",
+      "ADR Security Platform": "N/A — Stage 3 not yet authored"
+    },
+    "tsd_technology_versions": {
+      "android_networking": "TBD — Stage 3",
+      "ios_networking": "N/A",
+      "android_storage": "TBD — Stage 3",
+      "ios_storage": "N/A"
+    },
+    "open_technology_exceptions": 0
+  },
+  "risks": [
+    {
+      "description": "Stage 2 gate approval pending from Party A and CEO — blocks Stage 3 entry",
+      "severity": "Medium",
+      "mitigation": "All prototype deliverables and verification fixes are complete. Awaiting stakeholder review session."
+    },
+    {
+      "description": "Mapbox Standard SDK v11.24.3 — potential breaking changes before Stage 3 ADR lock",
+      "severity": "Low",
+      "mitigation": "Monitor Mapbox changelog; validate SDK version at Stage 3 TSD authoring."
+    },
+    {
+      "description": "landmarks.json 350-entry dataset still in DRAFT status — spike Q-VP-1 validated viewing angles but dataset not formally approved",
+      "severity": "Medium",
+      "mitigation": "Escalate landmarks.json formal approval to Party A before Stage 3 begins."
+    }
+  ],
+  "milestone_history": [
+    {
+      "milestone": "CDO filter style guide exhibit authored",
+      "timestamp": "2026-05-31T00:00:00Z",
+      "progress_percent": 20,
+      "session_id": "session-20260531-000000"
+    },
+    {
+      "milestone": "CDO Stage 2 IDS and prototype wireframes authored",
+      "timestamp": "2026-05-31T00:00:00Z",
+      "progress_percent": 40,
+      "session_id": "session-20260531-000000"
+    },
+    {
+      "milestone": "Prototype rebuilt with Mapbox GL JS and adaptive layout",
+      "timestamp": "2026-05-31T00:00:00Z",
+      "progress_percent": 55,
+      "session_id": "session-20260531-000000"
+    },
+    {
+      "milestone": "CDO MD3 redesign — Cartographic Luxe v2.0 (Material Design 3, dynamic theming)",
+      "timestamp": "2026-06-02T00:00:00Z",
+      "progress_percent": 70,
+      "session_id": "session-20260602-000000"
+    },
+    {
+      "milestone": "Stage 2 deliverables finalized — Cartographic Luxe v2.0 prototype complete",
+      "timestamp": "2026-06-02T00:00:00Z",
+      "progress_percent": 80,
+      "session_id": "session-20260602-000000"
+    },
+    {
+      "milestone": "Verification Mode overlay added (Shift+Alt+V); agent/prototype merged",
+      "timestamp": "2026-06-02T00:00:00Z",
+      "progress_percent": 85,
+      "session_id": "session-20260602-000000"
+    },
+    {
+      "milestone": "CHN landmarks replaced with HKG/MAC/TWN alternatives; agent/data merged",
+      "timestamp": "2026-06-02T00:00:00Z",
+      "progress_percent": 87,
+      "session_id": "session-20260602-000000"
+    },
+    {
+      "milestone": "Verification bugs resolved: null-ref, canvas-tap, script tag JS breakage",
+      "timestamp": "2026-06-02T00:00:00Z",
+      "progress_percent": 92,
+      "session_id": "session-20260602-000000"
+    },
+    {
+      "milestone": "Q-VP-1 spike: optimal viewing angles curated for all 350 landmarks",
+      "timestamp": "2026-06-02T00:00:00Z",
+      "progress_percent": 95,
+      "session_id": "session-20260602-000000"
+    }
+  ]
+}
