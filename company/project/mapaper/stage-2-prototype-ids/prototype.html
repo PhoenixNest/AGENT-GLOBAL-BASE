@@ -924,8 +924,9 @@
         pointer-events: none; /* inert by default; setRevealed(false) sets auto */
       }
 
-      /* ── Attribution chip ── */
+      /* ── Attribution chip (removed per Party A) ── */
       .attribution-chip {
+        display: none;
         position: absolute;
         bottom: 0;
         left: 0;
@@ -964,60 +965,17 @@
         transition: opacity var(--t-mid) var(--ease);
       }
 
-      /* Compact "now" pill (idle state) */
+      /* Compact "now" pill — hidden (full nameplate always shown) */
       .now-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 12px;
-        border-radius: var(--r-full);
-        background: var(--mp-glass);
-        border: 1px solid var(--mp-border);
-        transition: opacity var(--t-mid) var(--ease);
-      }
-      .now-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--mp-primary);
-        flex-shrink: 0;
-      }
-      .now-text {
-        font-size: var(--fs-caption);
-        font-weight: 600;
-        color: var(--mp-c1);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 200px;
-      }
-      .now-preset {
-        font-size: 13px;
-        flex-shrink: 0;
-      }
-      /* In idle state: pill at 60% opacity */
-      #main-app:not(.revealed) .now-pill {
-        opacity: 0.6;
-      }
-      /* In revealed state: pill hidden, full nameplate shown */
-      #main-app.revealed .now-pill {
-        opacity: 0;
-        pointer-events: none;
+        display: none;
       }
 
-      /* Full nameplate (revealed state) */
+      /* Full nameplate — always visible */
       .full-nameplate {
-        opacity: 0;
-        transform: translateY(8px);
-        transition:
-          opacity var(--t-mid) var(--ease),
-          transform var(--t-mid) var(--ease-decel);
-        pointer-events: none;
-        padding-top: 4px;
-      }
-      #main-app.revealed .full-nameplate {
         opacity: 1;
         transform: translateY(0);
+        pointer-events: none;
+        padding-top: 4px;
       }
 
       .nameplate-name {
@@ -1042,6 +1000,11 @@
         font-size: var(--fs-label);
         font-weight: 500;
         color: var(--mp-c2);
+      }
+
+      .nameplate-city,
+      .nameplate-preset-badge {
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
       }
 
       .nameplate-coords {
@@ -3484,6 +3447,7 @@
         openSheet: null,
         mapInstance: null,
         autoHideTimer: null,
+        isTouching: false,
         activeTab: "landmarks",
       };
 
@@ -3620,9 +3584,8 @@
         updateStatusTime();
         setInterval(updateStatusTime, 30000);
         setInterval(updatePreset, 60000);
-        // Start revealed so user sees controls first, then auto-hide
+        // Controls start always-on; auto-hide only triggers after user interaction
         setRevealed(true);
-        scheduleAutoHide();
       }
 
       /* ── Mapbox init ── */
@@ -3720,8 +3683,7 @@
             zoom: lm.zoom,
             pitch: lm.pitch,
             bearing: lm.bearing,
-            curve: 1.42,
-            speed: 0.8,
+            duration: 1000,
             essential: true,
           });
           state.mapInstance.once("moveend", () => {
@@ -3851,8 +3813,8 @@
       function scheduleAutoHide() {
         clearTimeout(state.autoHideTimer);
         state.autoHideTimer = setTimeout(() => {
-          if (!state.openSheet) setRevealed(false);
-        }, 4000);
+          if (!state.openSheet && !state.isTouching) setRevealed(false);
+        }, 5000);
       }
 
       function resetAutoHide() {
@@ -3861,13 +3823,31 @@
 
       $("canvas-tap").addEventListener("click", () => {
         if (state.openSheet) return;
-        if (!state.isRevealed) {
-          setRevealed(true);
-          scheduleAutoHide();
-        } else {
-          // Tap canvas again → reset timer
-          resetAutoHide();
-        }
+        setRevealed(true);
+        scheduleAutoHide();
+      });
+
+      // Track touch/mouse activity on the map to extend the auto-hide timer.
+      // While finger is on screen the timer is suspended; 5s countdown starts on lift.
+      ["touchstart", "mousedown"].forEach((evt) => {
+        $("map-canvas").addEventListener(
+          evt,
+          () => {
+            state.isTouching = true;
+            clearTimeout(state.autoHideTimer);
+          },
+          { passive: true },
+        );
+      });
+      ["touchend", "touchcancel", "mouseup"].forEach((evt) => {
+        $("map-canvas").addEventListener(
+          evt,
+          () => {
+            state.isTouching = false;
+            if (state.isRevealed && !state.openSheet) scheduleAutoHide();
+          },
+          { passive: true },
+        );
       });
 
       /* ══════════════════════════════════════
@@ -3940,9 +3920,7 @@
         openSheet("landmark-panel");
       });
 
-      $("attribution-chip").addEventListener("click", () => {
-        openSheet("attribution-panel");
-      });
+      // Attribution chip removed per Party A — panel kept for Stage 3 compliance review
 
       /* ══════════════════════════════════════
          NAVIGATE TO LANDMARK

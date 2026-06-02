@@ -3,10 +3,10 @@
 ## Current State
 
 - **Stage:** 2 (Prototype + IDS)
-- **Stage Progress:** 95% (verification fixes applied; gate approval pending)
+- **Stage Progress:** 99% (Party A feedback applied; gate approval pending)
 - **Platform Strategy:** Android-only
 - **Status:** Gate Review
-- **Last Updated:** 2026-06-02 12:00:00 UTC
+- **Last Updated:** 2026-06-02 16:00:00 UTC
 - **Session ID:** session-20260602-120000
 
 ## Stage Status
@@ -62,6 +62,10 @@ Overall: 95%
 - [x] `runValidationSweep()` Q-VP-1 automated check on all 350 entries at prototype startup (range check + hero-range check)
 - [x] Prototype onboarding grid now draws from `featured` landmark set (not hardcoded first 9 entries)
 - [x] Search extended to match `name_local` (local-language names, e.g. 東京タワー, Tour Eiffel)
+- [x] Control panel auto-hide: always-on at start; 5-second timer starts on tap/touchend; suspended while finger is on screen
+- [x] Attribution chip (`© Mapbox · © OpenStreetMap`) removed from map overlay (Party A feedback)
+- [x] Landmark nameplate (name, city, coords) always visible — no longer gated to revealed state
+- [x] Landmark switching fly animation: fixed 1-second duration (down from variable speed-based)
 
 ### In Progress
 
@@ -87,6 +91,7 @@ Overall: 95%
 | ----------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                                         | Client prototype verification                  |
 | session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete | Await Stage 2 gate approval from Party A + CEO |
+| session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation        | CEO gate approval                              |
 
 ## Risk Flags
 
