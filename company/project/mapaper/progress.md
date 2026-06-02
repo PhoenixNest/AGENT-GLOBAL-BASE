@@ -1,0 +1,143 @@
+# Pipeline Progress — MAPAPER
+
+## Current State
+
+- **Stage:** 2 (Prototype + IDS)
+- **Stage Progress:** 95% (verification fixes applied; gate approval pending)
+- **Platform Strategy:** Android-only
+- **Status:** Gate Review
+- **Last Updated:** 2026-06-02 12:00:00 UTC
+- **Session ID:** session-20260602-120000
+
+## Stage Status
+
+| Stage | Name                       | Status         | Entry Date | Exit Date  | Artifacts Produced                                                                          | User Approval? |
+| ----- | -------------------------- | -------------- | ---------- | ---------- | ------------------------------------------------------------------------------------------- | -------------- |
+| 0     | Problem Validation         | ✅ Complete    | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                         | ❌ No          |
+| 1     | Requirements               | ✅ Complete    | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                           | ✅ Yes         |
+| 2     | Prototype + IDS            | 🟠 Gate Review | 2026-05-31 | —          | prototype.html (Cartographic Luxe v2.0), prototype.md, IDS.md, filter-style-guide.md, spike-qvp1-landmark-params.md | ✅ Pending     |
+| 3     | Architecture               | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
+| 4     | Implementation Plan        | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
+| 5     | Development                | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
+| 6     | Arch. & Conformance Review | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
+| 7     | Automated Testing          | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
+| 8     | Integrity Verification     | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
+| 9     | Translation Production     | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
+| 9.5   | Internal Dogfood           | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
+| 10    | Release Readiness          | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
+| 11    | Live Operations            | —              | —          | —          | —                                                                                           | ⚠️ QBR         |
+
+## Current Stage Details (Stage 2 — Prototype + IDS)
+
+### Platform Progress (Stage 5 only)
+
+> N/A — Stage 5 not active.
+
+```
+Stage 2: Prototype + IDS (Gate Review)
+Overall: 95%
+├── Track A Android — Gate Review (verification phase)
+├── Track B iOS — N/A (Android-only project)
+└── Track C Cross-Platform — N/A (Android-only project)
+```
+
+### Cross-Track Dependencies (Stage 5 only)
+
+> N/A — Stage 5 not active.
+
+### Completed
+
+- [x] Web prototype (Cartographic Luxe v2.0) built and delivered (`prototype.html`)
+- [x] Prototype wireframes and annotations documented (`prototype.md`)
+- [x] Interaction Design Specification authored (`IDS.md`)
+- [x] Filter Style Guide produced (`filter-style-guide.md`)
+- [x] Spike Q-VP-1: landmark viewing angle parameters validated (`spike-qvp1-landmark-params.md`)
+- [x] CDO Material Design 3 redesign with dynamic landmark theming applied
+- [x] Verification Mode overlay (Shift+Alt+V) implemented and null-reference fixed
+- [x] Canvas-tap blocker on Continue button during onboarding fixed
+- [x] `</script>` in comment breaking JS block fixed
+- [x] Q-VP-1 optimal viewing angles curated for all 350 landmarks
+
+### In Progress
+
+- [ ] Stage 2 gate review verification (Party A + CEO approval pending)
+
+### Pending
+
+- [ ] Party A Stage 2 gate sign-off
+- [ ] CEO Stage 2 gate sign-off
+- [ ] Stage 3 entry (Architecture — UML Engineering Package, ADRs, TSD)
+
+## Resume Instructions
+
+**If interrupted, resume here:**
+
+1. Open `company/project/mapaper/stage-2-prototype-ids/prototype.html` — verify all verification fixes are in place
+2. Confirm the four verification issues are resolved: Verification Mode null-ref, canvas-tap, script tag JS breakage, viewing angle curation
+3. Await Party A and CEO formal Stage 2 gate approval before proceeding to Stage 3 Architecture
+
+## Session Log
+
+| Session ID              | Date       | Duration | Accomplishments                                               | Next Steps                              |
+| ----------------------- | ---------- | -------- | ------------------------------------------------------------- | --------------------------------------- |
+| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3) | Await Stage 2 gate approval from Party A + CEO |
+
+## Risk Flags
+
+| Risk                                                       | Severity | Mitigation                                                         | Owner                  |
+| ---------------------------------------------------------- | -------- | ------------------------------------------------------------------ | ---------------------- |
+| Stage 2 gate approval pending from Party A and CEO         | Medium   | Verification fixes applied; schedule review session with Party A   | CPO Marcus Tran-Yoshida |
+| landmarks.json (350 entries) is DRAFT — not formally approved | Medium | Spike Q-VP-1 viewing angles validated; formal approval pending Stage 3 entry | CTO Dr. Kenji Nakamura |
+
+## Security Gate Failures
+
+> No CI/CD pipeline active at Stage 2. Security gate tracking begins at Stage 5.
+
+| Gate         | Failure Details | Severity | Owner | SLA | Resolved?    |
+| ------------ | --------------- | -------- | ----- | --- | ------------ |
+| —            | —               | —        | —     | —   | —            |
+
+## Technology Risk Register
+
+> Tracks technology-specific risks: ADR compliance status, technology decision health, vendor/dependency vulnerabilities, platform SDK deprecation timelines.
+
+| Risk                                                      | ADR Reference         | Current Status | Likelihood | Impact | Mitigation                                                              | Owner                  | Review Date |
+| --------------------------------------------------------- | --------------------- | -------------- | ---------- | ------ | ----------------------------------------------------------------------- | ---------------------- | ----------- |
+| Mapbox Standard SDK v11.24.3 — breaking API changes       | TSD §3 (not yet authored — Stage 3) | Monitoring     | Low        | High   | Pin SDK version in Stage 3 ADR; review Mapbox release notes before lock | CTO Dr. Kenji Nakamura | 2026-06-09  |
+| landmarks.json 350-entry dataset — DRAFT status           | —                     | Active         | Medium     | Medium | Spike Q-VP-1 viewing angles validated; await formal dataset approval before Stage 3 data layer design | CTO Dr. Kenji Nakamura | 2026-06-09  |
+
+## Security Metrics (Stage 5+)
+
+> Not yet active — security metrics tracked from Stage 5 (Development) onward.
+
+| Metric                       | Android | iOS | KMP Shared |
+| ---------------------------- | ------- | --- | ---------- |
+| SRD requirements implemented | —       | N/A | N/A        |
+| SAST findings (open)         | —       | N/A | N/A        |
+| Dependency vulnerabilities   | —       | N/A | N/A        |
+| Security review coverage     | —       | N/A | N/A        |
+
+## Translation Progress (Stage 9)
+
+> Not yet active — translation tracked from Stage 9 onward.
+
+| Language | Total Strings | TM Leverage % | Post-Editing % | BLEU Score | TER Score | Linguistic QA Pass Rate | Status     |
+| -------- | ------------- | ------------- | -------------- | ---------- | --------- | ----------------------- | ---------- |
+| English  | —             | —             | —              | —          | —         | —                       | ⚪ Pending |
+| Chinese  | —             | —             | —              | —          | —         | —                       | ⚪ Pending |
+| Japanese | —             | —             | —              | —          | —         | —                       | ⚪ Pending |
+| Korean   | —             | —             | —              | —          | —         | —                       | ⚪ Pending |
+| French   | —             | —             | —              | —          | —         | —                       | ⚪ Pending |
+
+### Stage 9 Checkpoint Status
+
+> Not yet active.
+
+| Phase                              | Status       | Owner          | Output                       |
+| ---------------------------------- | ------------ | -------------- | ---------------------------- |
+| String Extraction Readiness        | ☐ Not Started | Tomas Dvoracek | Pre-audit results            |
+| Phase A: R&D Extraction            | ☐ Not Started | Tomas Dvoracek | STRING-EXTRACTION-HANDOFF.md |
+| Phase B: TMS Translation           | ☐ Not Started | CTO-L          | Translation package          |
+| Linguistic QA                      | ☐ Not Started | Linguists      | QA results per language      |
+| Platform Resource Validation       | ☐ Not Started | CTO-L          | Resource file audit          |
+| TRANSLATION-VERIFICATION-REPORT.md | ☐ Not Started | CTO-L          | Final report                 |
