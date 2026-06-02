@@ -11,21 +11,21 @@
 
 ## Stage Status
 
-| Stage | Name                       | Status         | Entry Date | Exit Date  | Artifacts Produced                                                                          | User Approval? |
-| ----- | -------------------------- | -------------- | ---------- | ---------- | ------------------------------------------------------------------------------------------- | -------------- |
-| 0     | Problem Validation         | ✅ Complete    | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                         | ❌ No          |
-| 1     | Requirements               | ✅ Complete    | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                           | ✅ Yes         |
+| Stage | Name                       | Status         | Entry Date | Exit Date  | Artifacts Produced                                                                                                  | User Approval? |
+| ----- | -------------------------- | -------------- | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 0     | Problem Validation         | ✅ Complete    | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                                                 | ❌ No          |
+| 1     | Requirements               | ✅ Complete    | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                                                    | ✅ Yes         |
 | 2     | Prototype + IDS            | 🟠 Gate Review | 2026-05-31 | —          | prototype.html (Cartographic Luxe v2.0), prototype.md, IDS.md, filter-style-guide.md, spike-qvp1-landmark-params.md | ✅ Pending     |
-| 3     | Architecture               | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
-| 4     | Implementation Plan        | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
-| 5     | Development                | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
-| 6     | Arch. & Conformance Review | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
-| 7     | Automated Testing          | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
-| 8     | Integrity Verification     | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
-| 9     | Translation Production     | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
-| 9.5   | Internal Dogfood           | ⚪ Pending     | —          | —          | —                                                                                           | ❌ No          |
-| 10    | Release Readiness          | ⚪ Pending     | —          | —          | —                                                                                           | ✅ Yes         |
-| 11    | Live Operations            | —              | —          | —          | —                                                                                           | ⚠️ QBR         |
+| 3     | Architecture               | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
+| 4     | Implementation Plan        | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
+| 5     | Development                | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
+| 6     | Arch. & Conformance Review | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
+| 7     | Automated Testing          | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
+| 8     | Integrity Verification     | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
+| 9     | Translation Production     | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
+| 9.5   | Internal Dogfood           | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
+| 10    | Release Readiness          | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
+| 11    | Live Operations            | —              | —          | —          | —                                                                                                                   | ⚠️ QBR         |
 
 ## Current Stage Details (Stage 2 — Prototype + IDS)
 
@@ -78,33 +78,33 @@ Overall: 95%
 
 ## Session Log
 
-| Session ID              | Date       | Duration | Accomplishments                                               | Next Steps                              |
-| ----------------------- | ---------- | -------- | ------------------------------------------------------------- | --------------------------------------- |
+| Session ID              | Date       | Duration | Accomplishments                                                 | Next Steps                                     |
+| ----------------------- | ---------- | -------- | --------------------------------------------------------------- | ---------------------------------------------- |
 | session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3) | Await Stage 2 gate approval from Party A + CEO |
 
 ## Risk Flags
 
-| Risk                                                       | Severity | Mitigation                                                         | Owner                  |
-| ---------------------------------------------------------- | -------- | ------------------------------------------------------------------ | ---------------------- |
-| Stage 2 gate approval pending from Party A and CEO         | Medium   | Verification fixes applied; schedule review session with Party A   | CPO Marcus Tran-Yoshida |
-| landmarks.json (350 entries) is DRAFT — not formally approved | Medium | Spike Q-VP-1 viewing angles validated; formal approval pending Stage 3 entry | CTO Dr. Kenji Nakamura |
+| Risk                                                          | Severity | Mitigation                                                                   | Owner                   |
+| ------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------- | ----------------------- |
+| Stage 2 gate approval pending from Party A and CEO            | Medium   | Verification fixes applied; schedule review session with Party A             | CPO Marcus Tran-Yoshida |
+| landmarks.json (350 entries) is DRAFT — not formally approved | Medium   | Spike Q-VP-1 viewing angles validated; formal approval pending Stage 3 entry | CTO Dr. Kenji Nakamura  |
 
 ## Security Gate Failures
 
 > No CI/CD pipeline active at Stage 2. Security gate tracking begins at Stage 5.
 
-| Gate         | Failure Details | Severity | Owner | SLA | Resolved?    |
-| ------------ | --------------- | -------- | ----- | --- | ------------ |
-| —            | —               | —        | —     | —   | —            |
+| Gate | Failure Details | Severity | Owner | SLA | Resolved? |
+| ---- | --------------- | -------- | ----- | --- | --------- |
+| —    | —               | —        | —     | —   | —         |
 
 ## Technology Risk Register
 
 > Tracks technology-specific risks: ADR compliance status, technology decision health, vendor/dependency vulnerabilities, platform SDK deprecation timelines.
 
-| Risk                                                      | ADR Reference         | Current Status | Likelihood | Impact | Mitigation                                                              | Owner                  | Review Date |
-| --------------------------------------------------------- | --------------------- | -------------- | ---------- | ------ | ----------------------------------------------------------------------- | ---------------------- | ----------- |
-| Mapbox Standard SDK v11.24.3 — breaking API changes       | TSD §3 (not yet authored — Stage 3) | Monitoring     | Low        | High   | Pin SDK version in Stage 3 ADR; review Mapbox release notes before lock | CTO Dr. Kenji Nakamura | 2026-06-09  |
-| landmarks.json 350-entry dataset — DRAFT status           | —                     | Active         | Medium     | Medium | Spike Q-VP-1 viewing angles validated; await formal dataset approval before Stage 3 data layer design | CTO Dr. Kenji Nakamura | 2026-06-09  |
+| Risk                                                | ADR Reference                       | Current Status | Likelihood | Impact | Mitigation                                                                                            | Owner                  | Review Date |
+| --------------------------------------------------- | ----------------------------------- | -------------- | ---------- | ------ | ----------------------------------------------------------------------------------------------------- | ---------------------- | ----------- |
+| Mapbox Standard SDK v11.24.3 — breaking API changes | TSD §3 (not yet authored — Stage 3) | Monitoring     | Low        | High   | Pin SDK version in Stage 3 ADR; review Mapbox release notes before lock                               | CTO Dr. Kenji Nakamura | 2026-06-09  |
+| landmarks.json 350-entry dataset — DRAFT status     | —                                   | Active         | Medium     | Medium | Spike Q-VP-1 viewing angles validated; await formal dataset approval before Stage 3 data layer design | CTO Dr. Kenji Nakamura | 2026-06-09  |
 
 ## Security Metrics (Stage 5+)
 
@@ -133,8 +133,8 @@ Overall: 95%
 
 > Not yet active.
 
-| Phase                              | Status       | Owner          | Output                       |
-| ---------------------------------- | ------------ | -------------- | ---------------------------- |
+| Phase                              | Status        | Owner          | Output                       |
+| ---------------------------------- | ------------- | -------------- | ---------------------------- |
 | String Extraction Readiness        | ☐ Not Started | Tomas Dvoracek | Pre-audit results            |
 | Phase A: R&D Extraction            | ☐ Not Started | Tomas Dvoracek | STRING-EXTRACTION-HANDOFF.md |
 | Phase B: TMS Translation           | ☐ Not Started | CTO-L          | Translation package          |
