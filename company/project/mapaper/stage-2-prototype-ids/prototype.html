@@ -3372,6 +3372,7 @@
               attributionControl: false,
               logoPosition: "bottom-left",
             });
+            window.__map = map;
             map.on("load", () => {
               map.setConfigProperty(
                 "basemap",
@@ -4137,8 +4138,9 @@
               " ❌" +
               counts.disproven;
 
-            if (typeof map !== "undefined" && map) {
-              map.flyTo({
+            var _vpMap = typeof map !== "undefined" && map ? map : window.__map;
+            if (_vpMap) {
+              _vpMap.flyTo({
                 center: [lm.lng, lm.lat],
                 zoom: saved ? saved.zoom : lm.zoom,
                 pitch: saved ? saved.pitch : lm.pitch,
@@ -4201,8 +4203,10 @@
             .addEventListener("click", function () {
               if (!vpLandmarks.length) return;
               var lm = vpLandmarks[vpIndex];
-              if (typeof map !== "undefined" && map) {
-                map.flyTo({
+              var _vpMapFly =
+                typeof map !== "undefined" && map ? map : window.__map;
+              if (_vpMapFly) {
+                _vpMapFly.flyTo({
                   center: [lm.lng, lm.lat],
                   zoom:
                     parseFloat(document.getElementById("vp-zoom").value) ||
