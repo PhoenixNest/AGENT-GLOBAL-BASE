@@ -2147,49 +2147,151 @@
         right: 16px;
         width: 340px;
         background: rgba(11, 11, 13, 0.97);
-        border: 1px solid #E8A74B;
+        border: 1px solid #e8a74b;
         border-radius: 12px;
         padding: 16px;
         z-index: 99999;
-        font-family: 'Roboto Flex', sans-serif;
-        color: #EAE8E3;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+        font-family: "Roboto Flex", sans-serif;
+        color: #eae8e3;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
         backdrop-filter: blur(8px);
       }
-      #verify-panel.active { display: block; }
-      #verify-panel label { font-size: 10px; color: #888; display: block; margin-bottom: 2px; }
+      #verify-panel.active {
+        display: block;
+      }
+      #verify-panel label {
+        font-size: 10px;
+        color: #888;
+        display: block;
+        margin-bottom: 2px;
+      }
       #verify-panel input[type="number"],
       #verify-panel input[type="text"] {
         width: 100%;
-        background: #0B0B0D;
+        background: #0b0b0d;
         border: 1px solid #333;
         border-radius: 4px;
-        color: #EAE8E3;
+        color: #eae8e3;
         padding: 5px 7px;
         font-size: 13px;
         box-sizing: border-box;
       }
-      #verify-panel input:focus { outline: none; border-color: #E8A74B; }
-      #verify-panel button { cursor: pointer; font-family: inherit; }
-      .vp-btn-group { display: flex; gap: 6px; margin-bottom: 10px; }
-      .vp-verdict-verified { flex:1; padding: 7px 4px; background: #0d2b0d; border: 1px solid #4caf50; border-radius: 6px; color: #4caf50; font-size: 12px; }
-      .vp-verdict-adjust { flex:1; padding: 7px 4px; background: #2b1f0d; border: 1px solid #E8A74B; border-radius: 6px; color: #E8A74B; font-size: 12px; }
-      .vp-verdict-disproven { flex:1; padding: 7px 4px; background: #2b0d0d; border: 1px solid #f44336; border-radius: 6px; color: #f44336; font-size: 12px; }
-      .vp-verdict-verified:hover { background: #1a4a1a; }
-      .vp-verdict-adjust:hover { background: #4a2f0d; }
-      .vp-verdict-disproven:hover { background: #4a0d0d; }
-      .vp-verdict-verified.selected { background: #1a4a1a; font-weight: 700; }
-      .vp-verdict-adjust.selected { background: #4a2f0d; font-weight: 700; }
-      .vp-verdict-disproven.selected { background: #4a0d0d; font-weight: 700; }
-      .vp-nav-btn { flex:1; padding: 6px; background: #1a1a1f; border: 1px solid #444; border-radius: 6px; color: #EAE8E3; font-size: 13px; }
-      .vp-nav-btn:hover { border-color: #888; }
-      .vp-fly-btn { padding: 6px 14px; background: #1a1a1f; border: 1px solid #E8A74B; border-radius: 6px; color: #E8A74B; font-size: 13px; }
-      .vp-export-btn { padding: 5px 12px; background: #E8A74B; border: none; border-radius: 4px; color: #0B0B0D; font-size: 11px; font-weight: 700; }
-      .vp-export-btn:hover { background: #f0b85a; }
-      #vp-load-area { text-align: center; padding: 20px 0; }
-      #vp-load-area p { font-size: 13px; color: #888; margin: 0 0 12px; }
-      #vp-file-input { display: none; }
-      .vp-load-btn { display: inline-block; padding: 8px 20px; background: #E8A74B; border: none; border-radius: 6px; color: #0B0B0D; font-size: 13px; font-weight: 700; cursor: pointer; }
+      #verify-panel input:focus {
+        outline: none;
+        border-color: #e8a74b;
+      }
+      #verify-panel button {
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .vp-btn-group {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .vp-verdict-verified {
+        flex: 1;
+        padding: 7px 4px;
+        background: #0d2b0d;
+        border: 1px solid #4caf50;
+        border-radius: 6px;
+        color: #4caf50;
+        font-size: 12px;
+      }
+      .vp-verdict-adjust {
+        flex: 1;
+        padding: 7px 4px;
+        background: #2b1f0d;
+        border: 1px solid #e8a74b;
+        border-radius: 6px;
+        color: #e8a74b;
+        font-size: 12px;
+      }
+      .vp-verdict-disproven {
+        flex: 1;
+        padding: 7px 4px;
+        background: #2b0d0d;
+        border: 1px solid #f44336;
+        border-radius: 6px;
+        color: #f44336;
+        font-size: 12px;
+      }
+      .vp-verdict-verified:hover {
+        background: #1a4a1a;
+      }
+      .vp-verdict-adjust:hover {
+        background: #4a2f0d;
+      }
+      .vp-verdict-disproven:hover {
+        background: #4a0d0d;
+      }
+      .vp-verdict-verified.selected {
+        background: #1a4a1a;
+        font-weight: 700;
+      }
+      .vp-verdict-adjust.selected {
+        background: #4a2f0d;
+        font-weight: 700;
+      }
+      .vp-verdict-disproven.selected {
+        background: #4a0d0d;
+        font-weight: 700;
+      }
+      .vp-nav-btn {
+        flex: 1;
+        padding: 6px;
+        background: #1a1a1f;
+        border: 1px solid #444;
+        border-radius: 6px;
+        color: #eae8e3;
+        font-size: 13px;
+      }
+      .vp-nav-btn:hover {
+        border-color: #888;
+      }
+      .vp-fly-btn {
+        padding: 6px 14px;
+        background: #1a1a1f;
+        border: 1px solid #e8a74b;
+        border-radius: 6px;
+        color: #e8a74b;
+        font-size: 13px;
+      }
+      .vp-export-btn {
+        padding: 5px 12px;
+        background: #e8a74b;
+        border: none;
+        border-radius: 4px;
+        color: #0b0b0d;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .vp-export-btn:hover {
+        background: #f0b85a;
+      }
+      #vp-load-area {
+        text-align: center;
+        padding: 20px 0;
+      }
+      #vp-load-area p {
+        font-size: 13px;
+        color: #888;
+        margin: 0 0 12px;
+      }
+      #vp-file-input {
+        display: none;
+      }
+      .vp-load-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: #e8a74b;
+        border: none;
+        border-radius: 6px;
+        color: #0b0b0d;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
@@ -3955,150 +4057,231 @@
         var vpResults = {}; // { [id]: { verdict, zoom, pitch, bearing, notes } }
         var vpActive = false;
 
-        // #verify-panel is injected after </script> — defer all DOM lookups until fully parsed
-        document.addEventListener('DOMContentLoaded', function () {
-          var panel    = document.getElementById('verify-panel');
-          var loadArea = document.getElementById('vp-load-area');
-          var mainArea = document.getElementById('vp-main');
-          var fileInput = document.getElementById('vp-file-input');
+        // #verify-panel is injected after the closing script tag — defer all DOM lookups until fully parsed
+        document.addEventListener("DOMContentLoaded", function () {
+          var panel = document.getElementById("verify-panel");
+          var loadArea = document.getElementById("vp-load-area");
+          var mainArea = document.getElementById("vp-main");
+          var fileInput = document.getElementById("vp-file-input");
 
           // Toggle panel visibility
-          document.addEventListener('keydown', function (e) {
-          if (e.shiftKey && e.altKey && e.key === 'V') {
-            vpActive = !vpActive;
-            panel.classList.toggle('active', vpActive);
-          }
-        });
-
-        // Load landmarks.json from file picker
-        fileInput.addEventListener('change', function (e) {
-          var file = e.target.files[0];
-          if (!file) return;
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            try {
-              vpLandmarks = JSON.parse(ev.target.result);
-              vpIndex = 0;
-              loadArea.style.display = 'none';
-              mainArea.style.display = 'block';
-              vpNavigateTo(0);
-            } catch (err) {
-              alert('Failed to parse landmarks.json: ' + err.message);
+          document.addEventListener("keydown", function (e) {
+            if (e.shiftKey && e.altKey && e.key === "V") {
+              vpActive = !vpActive;
+              panel.classList.toggle("active", vpActive);
             }
-          };
-          reader.readAsText(file);
-        });
-
-        function vpNavigateTo(idx) {
-          if (!vpLandmarks.length) return;
-          vpIndex = Math.max(0, Math.min(idx, vpLandmarks.length - 1));
-          var lm = vpLandmarks[vpIndex];
-          var saved = vpResults[lm.id];
-
-          document.getElementById('vp-counter').textContent = (vpIndex + 1) + ' / ' + vpLandmarks.length;
-          document.getElementById('vp-name').textContent = lm.name_en;
-          document.getElementById('vp-meta').textContent = lm.id + ' · ' + lm.city + ', ' + lm.country;
-          document.getElementById('vp-zoom').value    = saved ? saved.zoom    : lm.zoom;
-          document.getElementById('vp-pitch').value   = saved ? saved.pitch   : lm.pitch;
-          document.getElementById('vp-bearing').value = saved ? saved.bearing : lm.bearing;
-          document.getElementById('vp-notes').value   = saved ? (saved.notes || '') : '';
-
-          ['verified','adjust','disproven'].forEach(function(v) {
-            document.getElementById('vp-btn-' + v).classList.toggle('selected', saved && saved.verdict === v);
           });
 
-          var counts = { verified: 0, adjust: 0, disproven: 0 };
-          Object.values(vpResults).forEach(function(r) { if (counts[r.verdict] !== undefined) counts[r.verdict]++; });
-          var total = counts.verified + counts.adjust + counts.disproven;
-          document.getElementById('vp-stats').textContent =
-            total + '/' + vpLandmarks.length + ' reviewed · ✅' + counts.verified + ' ⚙️' + counts.adjust + ' ❌' + counts.disproven;
-
-          if (typeof map !== 'undefined' && map) {
-            map.flyTo({
-              center: [lm.lng, lm.lat],
-              zoom:    saved ? saved.zoom    : lm.zoom,
-              pitch:   saved ? saved.pitch   : lm.pitch,
-              bearing: saved ? saved.bearing : lm.bearing,
-              duration: 1200,
-              essential: true
-            });
-          }
-        }
-
-        function vpSaveVerdict(verdict) {
-          if (!vpLandmarks.length) return;
-          var lm = vpLandmarks[vpIndex];
-          vpResults[lm.id] = {
-            verdict:  verdict,
-            zoom:     parseFloat(document.getElementById('vp-zoom').value)    || lm.zoom,
-            pitch:    parseFloat(document.getElementById('vp-pitch').value)   || lm.pitch,
-            bearing:  parseFloat(document.getElementById('vp-bearing').value) || lm.bearing,
-            notes:    document.getElementById('vp-notes').value.trim()
-          };
-          ['verified','adjust','disproven'].forEach(function(v) {
-            document.getElementById('vp-btn-' + v).classList.toggle('selected', v === verdict);
-          });
-          var counts = { verified: 0, adjust: 0, disproven: 0 };
-          Object.values(vpResults).forEach(function(r) { if (counts[r.verdict] !== undefined) counts[r.verdict]++; });
-          var total = counts.verified + counts.adjust + counts.disproven;
-          document.getElementById('vp-stats').textContent =
-            total + '/' + vpLandmarks.length + ' reviewed · ✅' + counts.verified + ' ⚙️' + counts.adjust + ' ❌' + counts.disproven;
-        }
-
-        document.getElementById('vp-prev').addEventListener('click', function () { vpNavigateTo(vpIndex - 1); });
-        document.getElementById('vp-next').addEventListener('click', function () { vpNavigateTo(vpIndex + 1); });
-        document.getElementById('vp-fly').addEventListener('click',  function () {
-          if (!vpLandmarks.length) return;
-          var lm = vpLandmarks[vpIndex];
-          if (typeof map !== 'undefined' && map) {
-            map.flyTo({
-              center: [lm.lng, lm.lat],
-              zoom:    parseFloat(document.getElementById('vp-zoom').value)    || lm.zoom,
-              pitch:   parseFloat(document.getElementById('vp-pitch').value)   || lm.pitch,
-              bearing: parseFloat(document.getElementById('vp-bearing').value) || lm.bearing,
-              duration: 1500,
-              essential: true
-            });
-          }
-        });
-
-        document.getElementById('vp-btn-verified').addEventListener('click',  function () { vpSaveVerdict('verified'); });
-        document.getElementById('vp-btn-adjust').addEventListener('click',    function () { vpSaveVerdict('adjust'); });
-        document.getElementById('vp-btn-disproven').addEventListener('click', function () { vpSaveVerdict('disproven'); });
-
-        document.getElementById('vp-export').addEventListener('click', function () {
-          if (!vpLandmarks.length) { alert('No landmarks loaded.'); return; }
-          var counts = { verified: 0, adjust: 0, disproven: 0 };
-          var results = vpLandmarks.map(function (lm) {
-            var r = vpResults[lm.id];
-            var verdict = r ? r.verdict : 'pending';
-            if (counts[verdict] !== undefined) counts[verdict]++;
-            return {
-              id:      lm.id,
-              verdict: verdict,
-              zoom:    r ? r.zoom    : lm.zoom,
-              pitch:   r ? r.pitch   : lm.pitch,
-              bearing: r ? r.bearing : lm.bearing,
-              notes:   r ? (r.notes || '') : ''
+          // Load landmarks.json from file picker
+          fileInput.addEventListener("change", function (e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              try {
+                vpLandmarks = JSON.parse(ev.target.result);
+                vpIndex = 0;
+                loadArea.style.display = "none";
+                mainArea.style.display = "block";
+                vpNavigateTo(0);
+              } catch (err) {
+                alert("Failed to parse landmarks.json: " + err.message);
+              }
             };
+            reader.readAsText(file);
           });
-          var output = {
-            exportDate:     new Date().toISOString(),
-            totalLandmarks: vpLandmarks.length,
-            totalVerified:  counts.verified,
-            totalAdjusted:  counts.adjust,
-            totalDisproven: counts.disproven,
-            totalPending:   vpLandmarks.length - counts.verified - counts.adjust - counts.disproven,
-            results: results
-          };
-          var blob = new Blob([JSON.stringify(output, null, 2)], { type: 'application/json' });
-          var url  = URL.createObjectURL(blob);
-          var a    = document.createElement('a');
-          a.href     = url;
-          a.download = 'verification-results-' + new Date().toISOString().slice(0, 10) + '.json';
-          a.click();
-          URL.revokeObjectURL(url);
-        }); // vp-export click
+
+          function vpNavigateTo(idx) {
+            if (!vpLandmarks.length) return;
+            vpIndex = Math.max(0, Math.min(idx, vpLandmarks.length - 1));
+            var lm = vpLandmarks[vpIndex];
+            var saved = vpResults[lm.id];
+
+            document.getElementById("vp-counter").textContent =
+              vpIndex + 1 + " / " + vpLandmarks.length;
+            document.getElementById("vp-name").textContent = lm.name_en;
+            document.getElementById("vp-meta").textContent =
+              lm.id + " · " + lm.city + ", " + lm.country;
+            document.getElementById("vp-zoom").value = saved
+              ? saved.zoom
+              : lm.zoom;
+            document.getElementById("vp-pitch").value = saved
+              ? saved.pitch
+              : lm.pitch;
+            document.getElementById("vp-bearing").value = saved
+              ? saved.bearing
+              : lm.bearing;
+            document.getElementById("vp-notes").value = saved
+              ? saved.notes || ""
+              : "";
+
+            ["verified", "adjust", "disproven"].forEach(function (v) {
+              document
+                .getElementById("vp-btn-" + v)
+                .classList.toggle("selected", saved && saved.verdict === v);
+            });
+
+            var counts = { verified: 0, adjust: 0, disproven: 0 };
+            Object.values(vpResults).forEach(function (r) {
+              if (counts[r.verdict] !== undefined) counts[r.verdict]++;
+            });
+            var total = counts.verified + counts.adjust + counts.disproven;
+            document.getElementById("vp-stats").textContent =
+              total +
+              "/" +
+              vpLandmarks.length +
+              " reviewed · ✅" +
+              counts.verified +
+              " ⚙️" +
+              counts.adjust +
+              " ❌" +
+              counts.disproven;
+
+            if (typeof map !== "undefined" && map) {
+              map.flyTo({
+                center: [lm.lng, lm.lat],
+                zoom: saved ? saved.zoom : lm.zoom,
+                pitch: saved ? saved.pitch : lm.pitch,
+                bearing: saved ? saved.bearing : lm.bearing,
+                duration: 1200,
+                essential: true,
+              });
+            }
+          }
+
+          function vpSaveVerdict(verdict) {
+            if (!vpLandmarks.length) return;
+            var lm = vpLandmarks[vpIndex];
+            vpResults[lm.id] = {
+              verdict: verdict,
+              zoom:
+                parseFloat(document.getElementById("vp-zoom").value) || lm.zoom,
+              pitch:
+                parseFloat(document.getElementById("vp-pitch").value) ||
+                lm.pitch,
+              bearing:
+                parseFloat(document.getElementById("vp-bearing").value) ||
+                lm.bearing,
+              notes: document.getElementById("vp-notes").value.trim(),
+            };
+            ["verified", "adjust", "disproven"].forEach(function (v) {
+              document
+                .getElementById("vp-btn-" + v)
+                .classList.toggle("selected", v === verdict);
+            });
+            var counts = { verified: 0, adjust: 0, disproven: 0 };
+            Object.values(vpResults).forEach(function (r) {
+              if (counts[r.verdict] !== undefined) counts[r.verdict]++;
+            });
+            var total = counts.verified + counts.adjust + counts.disproven;
+            document.getElementById("vp-stats").textContent =
+              total +
+              "/" +
+              vpLandmarks.length +
+              " reviewed · ✅" +
+              counts.verified +
+              " ⚙️" +
+              counts.adjust +
+              " ❌" +
+              counts.disproven;
+          }
+
+          document
+            .getElementById("vp-prev")
+            .addEventListener("click", function () {
+              vpNavigateTo(vpIndex - 1);
+            });
+          document
+            .getElementById("vp-next")
+            .addEventListener("click", function () {
+              vpNavigateTo(vpIndex + 1);
+            });
+          document
+            .getElementById("vp-fly")
+            .addEventListener("click", function () {
+              if (!vpLandmarks.length) return;
+              var lm = vpLandmarks[vpIndex];
+              if (typeof map !== "undefined" && map) {
+                map.flyTo({
+                  center: [lm.lng, lm.lat],
+                  zoom:
+                    parseFloat(document.getElementById("vp-zoom").value) ||
+                    lm.zoom,
+                  pitch:
+                    parseFloat(document.getElementById("vp-pitch").value) ||
+                    lm.pitch,
+                  bearing:
+                    parseFloat(document.getElementById("vp-bearing").value) ||
+                    lm.bearing,
+                  duration: 1500,
+                  essential: true,
+                });
+              }
+            });
+
+          document
+            .getElementById("vp-btn-verified")
+            .addEventListener("click", function () {
+              vpSaveVerdict("verified");
+            });
+          document
+            .getElementById("vp-btn-adjust")
+            .addEventListener("click", function () {
+              vpSaveVerdict("adjust");
+            });
+          document
+            .getElementById("vp-btn-disproven")
+            .addEventListener("click", function () {
+              vpSaveVerdict("disproven");
+            });
+
+          document
+            .getElementById("vp-export")
+            .addEventListener("click", function () {
+              if (!vpLandmarks.length) {
+                alert("No landmarks loaded.");
+                return;
+              }
+              var counts = { verified: 0, adjust: 0, disproven: 0 };
+              var results = vpLandmarks.map(function (lm) {
+                var r = vpResults[lm.id];
+                var verdict = r ? r.verdict : "pending";
+                if (counts[verdict] !== undefined) counts[verdict]++;
+                return {
+                  id: lm.id,
+                  verdict: verdict,
+                  zoom: r ? r.zoom : lm.zoom,
+                  pitch: r ? r.pitch : lm.pitch,
+                  bearing: r ? r.bearing : lm.bearing,
+                  notes: r ? r.notes || "" : "",
+                };
+              });
+              var output = {
+                exportDate: new Date().toISOString(),
+                totalLandmarks: vpLandmarks.length,
+                totalVerified: counts.verified,
+                totalAdjusted: counts.adjust,
+                totalDisproven: counts.disproven,
+                totalPending:
+                  vpLandmarks.length -
+                  counts.verified -
+                  counts.adjust -
+                  counts.disproven,
+                results: results,
+              };
+              var blob = new Blob([JSON.stringify(output, null, 2)], {
+                type: "application/json",
+              });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = url;
+              a.download =
+                "verification-results-" +
+                new Date().toISOString().slice(0, 10) +
+                ".json";
+              a.click();
+              URL.revokeObjectURL(url);
+            }); // vp-export click
         }); // DOMContentLoaded
       })();
       // ============================================================
@@ -4106,53 +4289,140 @@
       // ============================================================
     </script>
 
-  <!-- VERIFICATION MODE PANEL (Shift+Alt+V) -->
-  <div id="verify-panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <span style="font-size:11px;color:#E8A74B;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Verification Mode</span>
-      <span id="vp-counter" style="font-size:11px;color:#888;font-family:'Roboto Mono',monospace;">—</span>
+    <!-- VERIFICATION MODE PANEL (Shift+Alt+V) -->
+    <div id="verify-panel">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 12px;
+        "
+      >
+        <span
+          style="
+            font-size: 11px;
+            color: #e8a74b;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+          "
+          >Verification Mode</span
+        >
+        <span
+          id="vp-counter"
+          style="
+            font-size: 11px;
+            color: #888;
+            font-family: &quot;Roboto Mono&quot;, monospace;
+          "
+          >—</span
+        >
+      </div>
+
+      <!-- File load screen -->
+      <div id="vp-load-area">
+        <p>
+          Load
+          <code
+            style="
+              font-family: &quot;Roboto Mono&quot;, monospace;
+              font-size: 12px;
+              color: #e8a74b;
+            "
+            >landmarks.json</code
+          >
+          to begin
+        </p>
+        <label class="vp-load-btn" for="vp-file-input">Choose File</label>
+        <input type="file" id="vp-file-input" accept=".json" />
+      </div>
+
+      <!-- Main verification UI (hidden until file loaded) -->
+      <div id="vp-main" style="display: none">
+        <div
+          id="vp-name"
+          style="
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            line-height: 1.3;
+          "
+        ></div>
+        <div
+          id="vp-meta"
+          style="
+            font-size: 11px;
+            color: #888;
+            font-family: &quot;Roboto Mono&quot;, monospace;
+            margin-bottom: 12px;
+          "
+        ></div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+          "
+        >
+          <div>
+            <label>Zoom</label
+            ><input id="vp-zoom" type="number" step="0.5" min="10" max="22" />
+          </div>
+          <div>
+            <label>Pitch</label
+            ><input id="vp-pitch" type="number" step="5" min="0" max="85" />
+          </div>
+          <div>
+            <label>Bearing</label
+            ><input
+              id="vp-bearing"
+              type="number"
+              step="15"
+              min="-180"
+              max="180"
+            />
+          </div>
+        </div>
+
+        <div class="vp-btn-group">
+          <button class="vp-verdict-verified" id="vp-btn-verified">
+            &#x2705; Verified
+          </button>
+          <button class="vp-verdict-adjust" id="vp-btn-adjust">
+            &#x2699;&#xfe0f; Adjust
+          </button>
+          <button class="vp-verdict-disproven" id="vp-btn-disproven">
+            &#x274c; Disproven
+          </button>
+        </div>
+
+        <div style="margin-bottom: 10px">
+          <label>Notes</label>
+          <input type="text" id="vp-notes" placeholder="Optional notes..." />
+        </div>
+
+        <div style="display: flex; gap: 6px; margin-bottom: 12px">
+          <button class="vp-nav-btn" id="vp-prev">&#8592; Prev</button>
+          <button class="vp-fly-btn" id="vp-fly">Fly</button>
+          <button class="vp-nav-btn" id="vp-next">Next &#8594;</button>
+        </div>
+
+        <div
+          style="
+            padding-top: 10px;
+            border-top: 1px solid #2a2a2f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <span id="vp-stats" style="font-size: 11px; color: #888"></span>
+          <button class="vp-export-btn" id="vp-export">Export JSON</button>
+        </div>
+      </div>
     </div>
-
-    <!-- File load screen -->
-    <div id="vp-load-area">
-      <p>Load <code style="font-family:'Roboto Mono',monospace;font-size:12px;color:#E8A74B;">landmarks.json</code> to begin</p>
-      <label class="vp-load-btn" for="vp-file-input">Choose File</label>
-      <input type="file" id="vp-file-input" accept=".json">
-    </div>
-
-    <!-- Main verification UI (hidden until file loaded) -->
-    <div id="vp-main" style="display:none;">
-      <div id="vp-name" style="font-size:15px;font-weight:600;margin-bottom:2px;line-height:1.3;"></div>
-      <div id="vp-meta" style="font-size:11px;color:#888;font-family:'Roboto Mono',monospace;margin-bottom:12px;"></div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
-        <div><label>Zoom</label><input id="vp-zoom" type="number" step="0.5" min="10" max="22"></div>
-        <div><label>Pitch</label><input id="vp-pitch" type="number" step="5" min="0" max="85"></div>
-        <div><label>Bearing</label><input id="vp-bearing" type="number" step="15" min="-180" max="180"></div>
-      </div>
-
-      <div class="vp-btn-group">
-        <button class="vp-verdict-verified" id="vp-btn-verified">&#x2705; Verified</button>
-        <button class="vp-verdict-adjust" id="vp-btn-adjust">&#x2699;&#xfe0f; Adjust</button>
-        <button class="vp-verdict-disproven" id="vp-btn-disproven">&#x274c; Disproven</button>
-      </div>
-
-      <div style="margin-bottom:10px;">
-        <label>Notes</label>
-        <input type="text" id="vp-notes" placeholder="Optional notes...">
-      </div>
-
-      <div style="display:flex;gap:6px;margin-bottom:12px;">
-        <button class="vp-nav-btn" id="vp-prev">&#8592; Prev</button>
-        <button class="vp-fly-btn" id="vp-fly">Fly</button>
-        <button class="vp-nav-btn" id="vp-next">Next &#8594;</button>
-      </div>
-
-      <div style="padding-top:10px;border-top:1px solid #2a2a2f;display:flex;justify-content:space-between;align-items:center;">
-        <span id="vp-stats" style="font-size:11px;color:#888;"></span>
-        <button class="vp-export-btn" id="vp-export">Export JSON</button>
-      </div>
-    </div>
-  </div>
   </body>
 </html>
