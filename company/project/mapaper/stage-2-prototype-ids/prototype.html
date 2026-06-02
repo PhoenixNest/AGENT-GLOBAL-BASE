@@ -2850,8 +2850,8 @@
           country: "France",
           lat: 48.8584,
           lng: 2.2945,
-          zoom: 17,
-          pitch: 65,
+          zoom: 17.2,
+          pitch: 68,
           bearing: 210,
           preset: "dusk",
           grad: "linear-gradient(135deg,#2D1B4A,#8B3A5A,#E8A74B)",
@@ -2863,14 +2863,14 @@
           name: "Frauenkirche",
           city: "Munich",
           country: "Germany",
-          lat: 48.1372,
-          lng: 11.573,
+          lat: 48.1385,
+          lng: 11.5733,
           zoom: 17,
           pitch: 65,
           bearing: 30,
           preset: "dusk",
           grad: "linear-gradient(135deg,#1A0E05,#5C3A10,#E8A74B)",
-          coords: "48.1372°N 11.5730°E",
+          coords: "48.1385°N 11.5733°E",
           featured: true,
         },
         {
@@ -2881,7 +2881,7 @@
           lat: 35.6586,
           lng: 139.7454,
           zoom: 17,
-          pitch: 60,
+          pitch: 62,
           bearing: 180,
           preset: "night",
           grad: "linear-gradient(135deg,#050B2A,#0A1F5C,#7EB8D4)",
@@ -2895,8 +2895,8 @@
           country: "USA",
           lat: 40.6892,
           lng: -74.0445,
-          zoom: 16,
-          pitch: 55,
+          zoom: 16.5,
+          pitch: 58,
           bearing: 120,
           preset: "day",
           grad: "linear-gradient(135deg,#1A2A10,#3A6020,#8FB876)",
@@ -2970,7 +2970,7 @@
           country: "UAE",
           lat: 25.1972,
           lng: 55.2744,
-          zoom: 16,
+          zoom: 17,
           pitch: 70,
           bearing: 150,
           preset: "night",
@@ -2987,7 +2987,7 @@
           lat: 52.5208,
           lng: 13.4094,
           zoom: 17,
-          pitch: 60,
+          pitch: 68,
           bearing: 45,
           preset: "dusk",
           grad: "linear-gradient(135deg,#1A1020,#4A3060,#E8A74B)",
@@ -3014,14 +3014,14 @@
           name: "Helsinki Cathedral",
           city: "Helsinki",
           country: "Finland",
-          lat: 60.17,
-          lng: 24.952,
+          lat: 60.1703,
+          lng: 24.9521,
           zoom: 17,
-          pitch: 60,
-          bearing: 180,
+          pitch: 65,
+          bearing: 0,
           preset: "day",
           grad: "linear-gradient(135deg,#102030,#205080,#7EB8D4)",
-          coords: "60.1700°N 24.9520°E",
+          coords: "60.1703°N 24.9521°E",
           featured: true,
         },
         {
@@ -3046,9 +3046,9 @@
           country: "India",
           lat: 27.1751,
           lng: 78.0421,
-          zoom: 16,
-          pitch: 55,
-          bearing: 150,
+          zoom: 16.5,
+          pitch: 62,
+          bearing: 0,
           preset: "dawn",
           grad: "linear-gradient(135deg,#201005,#705030,#E8D0A0)",
           coords: "27.1751°N 78.0421°E",
@@ -3076,9 +3076,9 @@
           country: "Peru",
           lat: -13.1631,
           lng: -72.545,
-          zoom: 15,
-          pitch: 55,
-          bearing: 120,
+          zoom: 16,
+          pitch: 58,
+          bearing: 315,
           preset: "day",
           grad: "linear-gradient(135deg,#051505,#205020,#60A040)",
           coords: "13.1631°S 72.5450°W",
@@ -3108,9 +3108,9 @@
           country: "Singapore",
           lat: 1.3644,
           lng: 103.9915,
-          zoom: 14,
-          pitch: 40,
-          bearing: 0,
+          zoom: 15.5,
+          pitch: 55,
+          bearing: 180,
           preset: "day",
           grad: "linear-gradient(135deg,#0A1520,#205080,#7EB8D4)",
           coords: "1.3644°N 103.9915°E",
@@ -3124,8 +3124,8 @@
           country: "Japan",
           lat: 35.6896,
           lng: 139.7006,
-          zoom: 16,
-          pitch: 55,
+          zoom: 17,
+          pitch: 60,
           bearing: 90,
           preset: "night",
           grad: "linear-gradient(135deg,#050B2A,#0A1F5C,#7EB8D4)",
@@ -3138,14 +3138,14 @@
           name: "Gare de Lyon",
           city: "Paris",
           country: "France",
-          lat: 48.8446,
-          lng: 2.3735,
-          zoom: 17,
-          pitch: 55,
-          bearing: 200,
+          lat: 48.8443,
+          lng: 2.3737,
+          zoom: 17.5,
+          pitch: 62,
+          bearing: 90,
           preset: "day",
           grad: "linear-gradient(135deg,#2D1B4A,#8B3A5A,#E8A74B)",
-          coords: "48.8446°N 2.3735°E",
+          coords: "48.8443°N 2.3737°E",
           featured: false,
           type: "station",
         },
@@ -3425,7 +3425,26 @@
         canvas.className = "preset-" + state.activePreset;
       }
 
+      function validateLandmarkParams(lm) {
+        const issues = [];
+        if (lm.zoom < 14.0 || lm.zoom > 18.5)
+          issues.push(`zoom ${lm.zoom} outside [14.0, 18.5]`);
+        if (lm.pitch < 40.0 || lm.pitch > 85.0)
+          issues.push(`pitch ${lm.pitch} outside [40.0, 85.0]`);
+        if (lm.bearing < 0.0 || lm.bearing >= 360.0)
+          issues.push(`bearing ${lm.bearing} outside [0, 360)`);
+        if (lm.lat < -90.0 || lm.lat > 90.0)
+          issues.push(`lat ${lm.lat} outside [-90, 90]`);
+        if (lm.lng < -180.0 || lm.lng > 180.0)
+          issues.push(`lng ${lm.lng} outside [-180, 180]`);
+        return issues;
+      }
+
       function flyToLandmark(lm) {
+        const issues = validateLandmarkParams(lm);
+        if (issues.length > 0) {
+          console.warn(`[MAPAPER] landmark "${lm.name}" param issues:`, issues);
+        }
         if (state.mapInstance) {
           state.mapInstance.flyTo({
             center: [lm.lng, lm.lat],
