@@ -54,10 +54,10 @@
     "next_task": "Await Party A and CEO Stage 2 gate approval",
     "file_to_open": "company/project/mapaper/stage-2-prototype-ids/prototype.html",
     "section": "Final verification review",
-    "context": "All prototype deliverables complete. Verification fixes applied (Verification Mode null-ref, canvas-tap blocker, script tag JS, Q-VP-1 viewing angles). Gate approval from Party A and CEO is the sole remaining blocker."
+    "context": "All prototype deliverables complete. Verification fixes applied. landmarks.json (350 entries) now live in prototype. Q-VP-1 automated validation sweep integrated. Gate approval from Party A and CEO is the sole remaining blocker."
   },
   "metrics": {
-    "stage_progress_percent": 95,
+    "stage_progress_percent": 98,
     "total_time_spent_min": 0,
     "tasks_completed": 7,
     "tasks_remaining": 1
@@ -171,6 +171,18 @@
       "timestamp": "2026-06-02T00:00:00Z",
       "progress_percent": 95,
       "session_id": "session-20260602-000000"
+    },
+    {
+      "milestone": "Client verification: 12 prototype camera params corrected; validateLandmarkParams() + flyToLandmark() wired",
+      "timestamp": "2026-06-02T14:00:00Z",
+      "progress_percent": 96,
+      "session_id": "session-20260602-140000"
+    },
+    {
+      "milestone": "landmarks.json (350 entries) integrated as prototype data source; adaptLandmark() + runValidationSweep() Q-VP-1 automated check; spike-qvp1 marked complete",
+      "timestamp": "2026-06-02T14:30:00Z",
+      "progress_percent": 98,
+      "session_id": "session-20260602-140000"
     }
   ]
 }

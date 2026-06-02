@@ -2295,6 +2295,32 @@
     </style>
   </head>
   <body>
+    <!-- Loading screen shown during landmarks.json fetch -->
+    <div
+      id="loading-screen"
+      style="
+        position: fixed;
+        inset: 0;
+        background: #0b0b0d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;Roboto Mono&quot;, monospace;
+          font-size: 11px;
+          letter-spacing: 2px;
+          color: #5c5a58;
+          text-transform: uppercase;
+        "
+      >
+        Loading landmarks&hellip;
+      </div>
+    </div>
+
     <!-- ══════════════════════════════════
          SCREEN 0 — Token Entry
          ══════════════════════════════════ -->
@@ -2840,8 +2866,8 @@
          Cartographic Luxe Design System
          ═══════════════════════════════════════════════════ */
 
-      /* ── Landmark data ── */
-      const LANDMARKS = [
+      /* ── Demo landmark data (fallback when landmarks.json cannot be fetched) ── */
+      const DEMO_LANDMARKS = [
         // Onboarding grid (9)
         {
           id: "eiffel",
@@ -3151,6 +3177,249 @@
         },
       ];
 
+      /* ════════════════════════════════════════
+         LANDMARK DATA PIPELINE
+         Loads landmarks.json (350 entries) via fetch.
+         Falls back to DEMO_LANDMARKS (20 entries) if
+         served via file:// protocol without a server.
+         ════════════════════════════════════════ */
+
+      /* ISO 3166-1 α-3 → display name */
+      const COUNTRY_NAMES = {
+        ARE: "UAE",
+        ARG: "Argentina",
+        AUS: "Australia",
+        AUT: "Austria",
+        BEL: "Belgium",
+        BRA: "Brazil",
+        CAN: "Canada",
+        CHE: "Switzerland",
+        CHL: "Chile",
+        CZE: "Czech Republic",
+        DEU: "Germany",
+        DNK: "Denmark",
+        EGY: "Egypt",
+        ESP: "Spain",
+        FIN: "Finland",
+        FRA: "France",
+        GBR: "United Kingdom",
+        GRC: "Greece",
+        HKG: "Hong Kong",
+        HUN: "Hungary",
+        IDN: "Indonesia",
+        IND: "India",
+        IRL: "Ireland",
+        ISR: "Israel",
+        ITA: "Italy",
+        JPN: "Japan",
+        KEN: "Kenya",
+        KOR: "South Korea",
+        MAC: "Macau",
+        MAR: "Morocco",
+        MEX: "Mexico",
+        MYS: "Malaysia",
+        NLD: "Netherlands",
+        NOR: "Norway",
+        NZL: "New Zealand",
+        PER: "Peru",
+        POL: "Poland",
+        PRT: "Portugal",
+        QAT: "Qatar",
+        SGP: "Singapore",
+        SWE: "Sweden",
+        THA: "Thailand",
+        TUR: "Turkey",
+        TWN: "Taiwan",
+        USA: "United States",
+        ZAF: "South Africa",
+      };
+
+      /* Gradient palette by country code */
+      const COUNTRY_GRADS = {
+        FRA: "linear-gradient(135deg,#2D1B4A,#8B3A5A,#E8A74B)",
+        DEU: "linear-gradient(135deg,#1A0E05,#5C3A10,#E8A74B)",
+        AUT: "linear-gradient(135deg,#1A0E05,#5C3A10,#E8A74B)",
+        CHE: "linear-gradient(135deg,#1A0E05,#5C3A10,#E8A74B)",
+        GBR: "linear-gradient(135deg,#101520,#2A3A50,#8898B0)",
+        IRL: "linear-gradient(135deg,#0A1A10,#2A5028,#7AB870)",
+        ESP: "linear-gradient(135deg,#2A0A05,#8B3010,#E87030)",
+        PRT: "linear-gradient(135deg,#1A1005,#603A10,#E87030)",
+        ITA: "linear-gradient(135deg,#2A1A05,#7A5020,#C88A40)",
+        GRC: "linear-gradient(135deg,#0A1828,#1A4878,#7EB8D4)",
+        NLD: "linear-gradient(135deg,#1A1005,#603A10,#E87030)",
+        BEL: "linear-gradient(135deg,#1A1005,#503010,#C07030)",
+        SWE: "linear-gradient(135deg,#102030,#205080,#7EB8D4)",
+        NOR: "linear-gradient(135deg,#0A1828,#1A4878,#7EB8D4)",
+        FIN: "linear-gradient(135deg,#102030,#205080,#7EB8D4)",
+        DNK: "linear-gradient(135deg,#1A0808,#5A1818,#C04040)",
+        POL: "linear-gradient(135deg,#1A0808,#5A1818,#C04040)",
+        CZE: "linear-gradient(135deg,#1A0808,#5A1818,#C04040)",
+        HUN: "linear-gradient(135deg,#1A0808,#5A1818,#C04040)",
+        USA: "linear-gradient(135deg,#1A2A10,#3A6020,#8FB876)",
+        CAN: "linear-gradient(135deg,#1A0505,#5C1010,#C83020)",
+        BRA: "linear-gradient(135deg,#0A1505,#205020,#8FB876)",
+        ARG: "linear-gradient(135deg,#0A1828,#1A4878,#7EB8D4)",
+        MEX: "linear-gradient(135deg,#1A1005,#604020,#C88050)",
+        CHL: "linear-gradient(135deg,#100808,#402010,#C06030)",
+        PER: "linear-gradient(135deg,#1A0808,#602010,#C04020)",
+        JPN: "linear-gradient(135deg,#050B2A,#0A1F5C,#7EB8D4)",
+        KOR: "linear-gradient(135deg,#050A20,#0A1A50,#6090D0)",
+        HKG: "linear-gradient(135deg,#1A0528,#481070,#A060D0)",
+        MAC: "linear-gradient(135deg,#1A0528,#481070,#A060D0)",
+        TWN: "linear-gradient(135deg,#1A0528,#481070,#A060D0)",
+        IND: "linear-gradient(135deg,#201005,#705030,#E8D0A0)",
+        THA: "linear-gradient(135deg,#1A1005,#604020,#E8C020)",
+        MYS: "linear-gradient(135deg,#051510,#105030,#40C080)",
+        IDN: "linear-gradient(135deg,#051020,#1A4060,#40A080)",
+        SGP: "linear-gradient(135deg,#0A1520,#205080,#7EB8D4)",
+        ARE: "linear-gradient(135deg,#1A0805,#601A08,#E84010)",
+        QAT: "linear-gradient(135deg,#1A1005,#604020,#D09040)",
+        ISR: "linear-gradient(135deg,#1A1505,#605030,#C0A060)",
+        EGY: "linear-gradient(135deg,#1A1005,#705030,#E8C060)",
+        MAR: "linear-gradient(135deg,#2A1505,#905030,#E89060)",
+        KEN: "linear-gradient(135deg,#1A0808,#602010,#C04030)",
+        ZAF: "linear-gradient(135deg,#1A0A05,#603020,#C06030)",
+        AUS: "linear-gradient(135deg,#0A2030,#1A5070,#7EB8D4)",
+        NZL: "linear-gradient(135deg,#0A1515,#1A4040,#40A090)",
+        TUR: "linear-gradient(135deg,#1A0808,#5C1A10,#E86030)",
+      };
+
+      const TRANSPORT_GRAD = {
+        airport: "linear-gradient(135deg,#0A1020,#1A3050,#5080A0)",
+        train_station: "linear-gradient(135deg,#101010,#252525,#4A4A4A)",
+      };
+
+      const PRESET_CYCLE = ["dusk", "night", "dawn", "day"];
+
+      function deriveGrad(raw) {
+        if (raw.type === "airport") return TRANSPORT_GRAD.airport;
+        if (raw.type === "train_station") return TRANSPORT_GRAD.train_station;
+        return (
+          COUNTRY_GRADS[raw.country] ||
+          "linear-gradient(135deg,#1A1010,#404030,#C0B870)"
+        );
+      }
+
+      function derivePreset(raw, idx) {
+        if (raw.type === "airport" || raw.type === "train_station")
+          return "day";
+        if (raw.cameraMode === "indoor") return "day";
+        return PRESET_CYCLE[idx % 4];
+      }
+
+      function formatCoords(lat, lng) {
+        const latDir = lat >= 0 ? "N" : "S";
+        const lngDir = lng >= 0 ? "E" : "W";
+        return `${Math.abs(lat).toFixed(4)}°${latDir} ${Math.abs(lng).toFixed(4)}°${lngDir}`;
+      }
+
+      function adaptLandmark(raw, idx) {
+        const typeNorm =
+          raw.type === "train_station"
+            ? "station"
+            : raw.type === "airport"
+              ? "airport"
+              : undefined;
+        return {
+          id: raw.id,
+          name: raw.name_en,
+          name_local: raw.name !== raw.name_en ? raw.name : null,
+          city: raw.city,
+          country: COUNTRY_NAMES[raw.country] || raw.country,
+          country_code: raw.country,
+          lat: raw.lat,
+          lng: raw.lng,
+          zoom: raw.zoom,
+          pitch: raw.pitch,
+          bearing: raw.bearing,
+          cameraMode: raw.cameraMode,
+          featured: raw.featured,
+          mapboxIconId: raw.mapboxIconId,
+          type: typeNorm,
+          preset: derivePreset(raw, idx),
+          grad: deriveGrad(raw),
+          coords: formatCoords(raw.lat, raw.lng),
+        };
+      }
+
+      /* Q-VP-1 automated parameter validation sweep */
+      function runValidationSweep(landmarks) {
+        let rangePass = 0;
+        const rangeIssues = [];
+        const heroIssues = [];
+        landmarks.forEach((lm) => {
+          const problems = validateLandmarkParams(lm);
+          if (problems.length === 0) {
+            rangePass++;
+          } else {
+            rangeIssues.push({ id: lm.id, name: lm.name, problems });
+          }
+          if (!lm.type) {
+            if (lm.zoom < 16.0)
+              heroIssues.push(`${lm.id}: zoom ${lm.zoom} below hero min 16.0`);
+            if (lm.pitch < 55.0)
+              heroIssues.push(
+                `${lm.id}: pitch ${lm.pitch} below hero min 55.0`,
+              );
+            if (lm.pitch > 75.0)
+              heroIssues.push(
+                `${lm.id}: pitch ${lm.pitch} above hero max 75.0`,
+              );
+          }
+        });
+        if (rangeIssues.length > 0) {
+          console.warn(
+            `[MAPAPER Q-VP-1] Range check: ${rangePass}/${landmarks.length} passed.`,
+            rangeIssues,
+          );
+        } else {
+          console.info(
+            `[MAPAPER Q-VP-1] Range check: all ${landmarks.length} entries passed. ✅`,
+          );
+        }
+        const heroCount = landmarks.filter((l) => !l.type).length;
+        if (heroIssues.length > 0) {
+          console.warn(
+            `[MAPAPER Q-VP-1] Hero-range check: ${heroIssues.length}/${heroCount} landmark entries outside hero range.`,
+            heroIssues,
+          );
+        } else {
+          console.info(
+            `[MAPAPER Q-VP-1] Hero-range check: all ${heroCount} landmark entries within hero range. ✅`,
+          );
+        }
+      }
+
+      /* populated by loadLandmarks(); falls back to DEMO_LANDMARKS on fetch failure */
+      let LANDMARKS = [];
+
+      async function loadLandmarks() {
+        try {
+          const resp = await fetch("./landmarks.json");
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const raw = await resp.json();
+          LANDMARKS = raw.map((entry, i) => adaptLandmark(entry, i));
+          runValidationSweep(LANDMARKS);
+          console.info(
+            "[MAPAPER] Loaded " +
+              LANDMARKS.length +
+              " landmarks from landmarks.json.",
+          );
+        } catch (e) {
+          console.warn(
+            "[MAPAPER] Could not load landmarks.json (" +
+              e.message +
+              "). Using 20-entry demo set." +
+              " Serve via a local HTTP server for full 350-landmark data.",
+          );
+          LANDMARKS = DEMO_LANDMARKS;
+          runValidationSweep(LANDMARKS);
+        } finally {
+          const loadEl = document.getElementById("loading-screen");
+          if (loadEl) loadEl.style.display = "none";
+        }
+      }
+
       const FILTERS = [
         { id: "original", label: "Original", dot: "#9A9893", cool: false },
         { id: "warm", label: "Warm", dot: "#E8A74B", cool: false },
@@ -3196,7 +3465,7 @@
         token: "",
         demoMode: false,
         selectedOnboardLandmark: null,
-        currentLandmark: LANDMARKS[1], // Frauenkirche default
+        currentLandmark: null, // set by restoreSession() after landmarks load
         activeFilter: "original",
         activePreset: "dusk",
         history: [],
@@ -3307,7 +3576,7 @@
       function buildOnboardingGrid() {
         const grid = $("landmark-grid");
         if (grid.children.length > 0) return;
-        const nine = LANDMARKS.slice(0, 9);
+        const nine = LANDMARKS.filter((l) => l.featured && !l.type).slice(0, 9);
         nine.forEach((lm) => {
           const card = document.createElement("div");
           card.className = "lm-card";
@@ -3822,6 +4091,7 @@
         const results = LANDMARKS.filter(
           (l) =>
             l.name.toLowerCase().includes(q) ||
+            (l.name_local && l.name_local.toLowerCase().includes(q)) ||
             l.city.toLowerCase().includes(q) ||
             l.country.toLowerCase().includes(q),
         );
@@ -4047,10 +4317,10 @@
       /* ══════════════════════════════════════
          RESTORE SESSION
          ══════════════════════════════════════ */
-      (function restoreSession() {
+      function restoreSession() {
         const savedToken = load("token", "");
         const onboarded = load("onboarding", false);
-        const lastId = load("last_landmark", "frauenkirche");
+        const lastId = load("last_landmark", "");
         state.history = load("history", []);
         state.telemetry = load("telemetry", true);
         $("telemetry-toggle").classList.toggle("on", state.telemetry);
@@ -4058,15 +4328,19 @@
         if (savedToken) {
           state.token = savedToken;
           if (onboarded) {
-            const lm = LANDMARKS.find((l) => l.id === lastId) || LANDMARKS[1];
+            const defaultLm =
+              LANDMARKS.find((l) => l.featured && !l.type) || LANDMARKS[0];
+            const lm =
+              (lastId && LANDMARKS.find((l) => l.id === lastId)) || defaultLm;
             state.currentLandmark = lm;
             launchMainApp();
             return;
           }
         }
-        // Fresh start — show screen 0
         showScreen(0);
-      })();
+      }
+
+      loadLandmarks().then(restoreSession);
 
       // ============================================================
       // VERIFICATION MODE  (Shift + Alt + V)

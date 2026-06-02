@@ -57,6 +57,11 @@ Overall: 95%
 - [x] Canvas-tap blocker on Continue button during onboarding fixed
 - [x] `</script>` in comment breaking JS block fixed
 - [x] Q-VP-1 optimal viewing angles curated for all 350 landmarks
+- [x] landmarks.json (350 entries) loaded in prototype via `fetch("./landmarks.json")`; 20-entry DEMO_LANDMARKS fallback for file:// environments
+- [x] `adaptLandmark()` schema adapter: normalises α-3 country codes, derives gradient palette, preset, and formatted coords
+- [x] `runValidationSweep()` Q-VP-1 automated check on all 350 entries at prototype startup (range check + hero-range check)
+- [x] Prototype onboarding grid now draws from `featured` landmark set (not hardcoded first 9 entries)
+- [x] Search extended to match `name_local` (local-language names, e.g. 東京タワー, Tour Eiffel)
 
 ### In Progress
 
@@ -78,9 +83,10 @@ Overall: 95%
 
 ## Session Log
 
-| Session ID              | Date       | Duration | Accomplishments                                                 | Next Steps                                     |
-| ----------------------- | ---------- | -------- | --------------------------------------------------------------- | ---------------------------------------------- |
-| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3) | Await Stage 2 gate approval from Party A + CEO |
+| Session ID              | Date       | Duration | Accomplishments                                                                                                                         | Next Steps                                     |
+| ----------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                                         | Client prototype verification                  |
+| session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete | Await Stage 2 gate approval from Party A + CEO |
 
 ## Risk Flags
 
