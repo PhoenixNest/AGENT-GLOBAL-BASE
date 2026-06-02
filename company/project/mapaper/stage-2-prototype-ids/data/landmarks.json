@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "id": "CL-001",
     "name_en": "Statue of Liberty",
@@ -13,7 +13,8 @@
     "bearing": 120.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dedicated in 1886, this copper statue was a gift from France and stands as an enduring symbol of freedom and democracy."
   },
   {
     "id": "CL-002",
@@ -29,7 +30,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1931 during the Great Depression, this Art Deco skyscraper held the title of world's tallest building for 40 years."
   },
   {
     "id": "CL-003",
@@ -45,7 +47,8 @@
     "bearing": 330.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1883, this Gothic-arched suspension bridge was the longest in the world at the time of its completion."
   },
   {
     "id": "CL-004",
@@ -61,7 +64,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2014 on the site of the September 11 attacks, it stands at 541 m as the tallest building in the Western Hemisphere."
   },
   {
     "id": "CL-005",
@@ -77,7 +81,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1930, this Art Deco masterpiece briefly held the title of world's tallest building for just 11 months."
   },
   {
     "id": "CL-006",
@@ -93,7 +98,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1902, this triangular landmark was one of New York's first skyscrapers and an early example of steel-frame construction."
   },
   {
     "id": "CL-007",
@@ -109,7 +115,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1939, this complex of 19 Art Deco commercial buildings in Midtown Manhattan is a National Historic Landmark."
   },
   {
     "id": "CL-008",
@@ -125,7 +132,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Named after the New York Times in 1904, Times Square is the entertainment heart of NYC, famous for its New Year's Eve ball drop."
   },
   {
     "id": "CL-009",
@@ -141,7 +149,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2019, this 16-story interactive structure by Thomas Heatherwick features 2,500 steps across 154 interconnected staircases."
   },
   {
     "id": "CL-010",
@@ -157,7 +166,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Erected in 1892 to commemorate the centennial of Washington's inauguration, this marble arch is the gateway to Greenwich Village."
   },
   {
     "id": "CL-011",
@@ -173,7 +183,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Frank Lloyd Wright and opened in 1959, its spiraling rotunda is considered one of the 20th century's greatest architectural works."
   },
   {
     "id": "CL-012",
@@ -189,7 +200,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1878, this Gothic Revival cathedral on Fifth Avenue is the seat of the Archdiocese of New York."
   },
   {
     "id": "CL-013",
@@ -205,7 +217,8 @@
     "bearing": 280.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1937, this Art Deco suspension bridge was the longest main span in the world at 1,280 m for 27 years."
   },
   {
     "id": "CL-014",
@@ -221,7 +234,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1972, this 48-story pyramid-shaped skyscraper was San Francisco's tallest building for 48 years."
   },
   {
     "id": "CL-015",
@@ -237,7 +251,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1933 with funds bequeathed by Lillie Hitchcock Coit, this 64-meter fluted concrete column offers panoramic Bay views."
   },
   {
     "id": "CL-016",
@@ -253,7 +268,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "These Victorian and Edwardian houses, many built between 1892 and 1896, are photographed against the modern San Francisco skyline."
   },
   {
     "id": "CL-017",
@@ -269,7 +285,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "A federal penitentiary from 1934 to 1963, this island fortress in San Francisco Bay housed notorious inmates including Al Capone."
   },
   {
     "id": "CL-018",
@@ -285,7 +302,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1898 with its distinctive 75-meter clock tower, this landmark survived the 1906 earthquake and now houses a celebrated marketplace."
   },
   {
     "id": "CL-019",
@@ -301,7 +319,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2018, this 326-meter skyscraper features a programmable LED crown visible for miles across San Francisco."
   },
   {
     "id": "CL-020",
@@ -317,7 +336,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally built for the 1915 Panama-Pacific Exposition in San Francisco, this Roman-style rotunda was rebuilt in concrete in 1967."
   },
   {
     "id": "CL-021",
@@ -333,7 +353,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1998, the Bellagio is famous for its eight-acre lake featuring the world's largest choreographed fountain system with 1,200 jets."
   },
   {
     "id": "CL-022",
@@ -349,7 +370,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1999, this Venice-themed resort recreates the Grand Canal with gondola rides on the Las Vegas Strip."
   },
   {
     "id": "CL-023",
@@ -365,7 +387,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1993, this pyramid-shaped hotel features a 315,000-watt searchlight — the world's strongest beam — visible 275 miles away."
   },
   {
     "id": "CL-024",
@@ -381,7 +404,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1966 and continuously expanding, Caesars Palace defined Las Vegas luxury with its Roman-themed architecture."
   },
   {
     "id": "CL-025",
@@ -397,7 +421,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Standing 350 m tall, the STRAT Tower opened in 1996 and features thrill rides on its SkyPod observation deck."
   },
   {
     "id": "CL-026",
@@ -413,7 +438,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2023, this 112-meter-diameter spherical venue features the world's largest exterior LED display surface."
   },
   {
     "id": "CL-027",
@@ -429,7 +455,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally erected in 1923 to advertise a real estate development, the 'Hollywoodland' sign was shortened to 'Hollywood' in 1949."
   },
   {
     "id": "CL-028",
@@ -445,7 +472,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1935 on the slope of Mount Hollywood, this Art Deco observatory offers telescopes free to the public."
   },
   {
     "id": "CL-029",
@@ -461,7 +489,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Frank Gehry and opened in 2003, the stainless steel curves of Disney Hall are home to the LA Philharmonic."
   },
   {
     "id": "CL-030",
@@ -477,7 +506,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1997 and designed by Richard Meier, this hilltop museum complex houses one of the world's foremost art collections."
   },
   {
     "id": "CL-031",
@@ -493,7 +523,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1989, this 310-meter skyscraper was the tallest building west of the Mississippi River for over two decades."
   },
   {
     "id": "CL-032",
@@ -509,7 +540,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built between 1792 and 1800, the White House has been the official residence of every U.S. President since John Adams."
   },
   {
     "id": "CL-033",
@@ -525,7 +557,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1800 and expanded in 1868, the U.S. Capitol has been the seat of Congress since the nation's earliest days."
   },
   {
     "id": "CL-034",
@@ -541,7 +574,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1884 after a 36-year construction, this 169-meter obelisk remained the world's tallest structure for five years."
   },
   {
     "id": "CL-035",
@@ -557,7 +591,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dedicated in 1922, this Greek Revival memorial was the site of Martin Luther King Jr.'s 'I Have a Dream' speech in 1963."
   },
   {
     "id": "CL-036",
@@ -573,7 +608,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dedicated in 1943 on Jefferson's 200th birthday, this neoclassical memorial stands on the Tidal Basin surrounded by cherry trees."
   },
   {
     "id": "CL-037",
@@ -589,7 +625,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1973, the Willis Tower (formerly Sears Tower) was the world's tallest building for 25 years at 442 meters."
   },
   {
     "id": "CL-038",
@@ -605,7 +642,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Anish Kapoor and installed in 2004, this 110-ton polished steel sculpture reflects and distorts Chicago's skyline."
   },
   {
     "id": "CL-039",
@@ -621,7 +659,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1925, this neo-Gothic skyscraper is embedded with stone fragments from famous structures worldwide."
   },
   {
     "id": "CL-040",
@@ -637,7 +676,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1969, the John Hancock Center was the world's second-tallest building at completion with 360-degree observation views."
   },
   {
     "id": "CL-041",
@@ -653,7 +693,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1976 and standing 553 m tall, the CN Tower was the world's tallest free-standing structure for 32 years."
   },
   {
     "id": "CL-042",
@@ -669,7 +710,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1914 and expanded with the Michael Lee-Chin Crystal in 2007, the ROM is Canada's largest museum of world culture."
   },
   {
     "id": "CL-043",
@@ -685,7 +727,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built between 1911 and 1914 by Sir Henry Pellatt, this 98-room Gothic Revival castle was the largest private residence in Canada."
   },
   {
     "id": "CL-044",
@@ -701,7 +744,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for Expo 86, this five-sail-shaped convention center and cruise ship terminal on Vancouver Harbour is an iconic city landmark."
   },
   {
     "id": "CL-045",
@@ -717,7 +761,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "First built in 1889 and rebuilt over decades, this 136-meter suspension bridge spans 70 m above the Capilano River."
   },
   {
     "id": "CL-046",
@@ -733,7 +778,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1829, this Gothic Revival church in Old Montreal is renowned for its stunning blue interior adorned with gold stars."
   },
   {
     "id": "CL-047",
@@ -749,7 +795,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for the 1976 Summer Olympics, Montreal's Olympic Stadium features a 175-meter inclined tower and retractable roof."
   },
   {
     "id": "CL-048",
@@ -765,7 +812,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1859; Parliament Hill has served as Canada's seat of federal government since Confederation in 1867."
   },
   {
     "id": "CL-049",
@@ -781,7 +829,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Inaugurated in 1910 to celebrate Mexico's centennial of independence, this 45-meter victory column is Mexico City's most iconic monument."
   },
   {
     "id": "CL-050",
@@ -797,7 +846,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Inaugurated in 1934, Mexico City's Palacio de Bellas Artes features an Art Nouveau exterior with murals by Rivera and Orozco."
   },
   {
     "id": "CL-051",
@@ -813,7 +863,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1573 on the site of an Aztec temple — the oldest and largest cathedral in the Americas after 250 years of building."
   },
   {
     "id": "CL-052",
@@ -829,7 +880,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built beginning in 1785 on Chapultepec Hill, this is the only royal castle in North America; once the residence of Emperor Maximilian I."
   },
   {
     "id": "CL-053",
@@ -845,7 +897,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built around 100 AD, this 63-meter pyramid at Teotihuacan is the third-largest in the world and part of Mesoamerica's greatest ruins."
   },
   {
     "id": "CL-054",
@@ -861,7 +914,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built between the 9th and 12th centuries by the Maya, El Castillo has 365 steps representing the solar calendar; a UNESCO World Heritage Site."
   },
   {
     "id": "CL-055",
@@ -877,7 +931,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1791 as a symbol of Prussian power, the Brandenburg Gate became a symbol of German division and reunification in 1989."
   },
   {
     "id": "CL-056",
@@ -893,7 +948,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1894 and famously rebuilt with a glass dome by Norman Foster in 1999, the Reichstag offers public rooftop views."
   },
   {
     "id": "CL-057",
@@ -909,7 +965,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1905, this Baroque Revival cathedral on Museum Island is the main Protestant church in Berlin."
   },
   {
     "id": "CL-058",
@@ -925,7 +982,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1969, the Berliner Fernsehturm at 368 m is the tallest structure in Germany — a symbol of East German ambition."
   },
   {
     "id": "CL-059",
@@ -941,7 +999,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Erected in 1873, the Siegessäule was famously the backdrop for Barack Obama's 2008 Berlin speech."
   },
   {
     "id": "CL-060",
@@ -957,7 +1016,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "From 1961 to 1990, Checkpoint Charlie was the best-known crossing between East and West Berlin and the site of Cold War confrontations."
   },
   {
     "id": "CL-061",
@@ -973,7 +1033,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "A 1,316-meter stretch of the Berlin Wall turned into the world's largest open-air gallery in 1990, with murals by international artists."
   },
   {
     "id": "CL-062",
@@ -989,7 +1050,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built beginning in 1695 for Queen Sophie Charlotte, this is the largest palace in Berlin with Baroque and Rococo architecture."
   },
   {
     "id": "CL-063",
@@ -1005,7 +1067,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dedicated in 1998 and expanded in 2010, this memorial at Bernauer Strasse honors those who died attempting to cross the Berlin Wall."
   },
   {
     "id": "CL-064",
@@ -1021,7 +1084,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Munich's central square since 1158 — the Neo-Gothic New Town Hall (1867–1908) features a Glockenspiel with 43 bells and 32 figures."
   },
   {
     "id": "CL-065",
@@ -1037,7 +1101,8 @@
     "bearing": 30.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1488, Munich's Cathedral of Our Lady features twin onion-domed towers that have defined the city's skyline for 500 years."
   },
   {
     "id": "CL-066",
@@ -1053,7 +1118,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1664 as a Bavarian royal summer residence. The Baroque palace complex features a 200-meter-wide façade."
   },
   {
     "id": "CL-067",
@@ -1069,7 +1135,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2007, BMW Welt is a multi-functional customer experience and delivery center designed by Coop Himmelb(l)au."
   },
   {
     "id": "CL-068",
@@ -1085,7 +1152,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2005, Allianz Arena was the first stadium in the world with a full-color-changing exterior, glowing white, red, or blue."
   },
   {
     "id": "CL-069",
@@ -1101,7 +1169,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The English Garden, established in 1789, is one of the world's largest urban parks. Its Chinese Tower (1789) hosts a traditional beer garden."
   },
   {
     "id": "CL-070",
@@ -1117,7 +1186,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for the 1972 Munich Olympics, the 291-meter Olympic Tower hosts a rotating restaurant and observation deck with Alpine views."
   },
   {
     "id": "CL-071",
@@ -1133,7 +1203,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded by Duke Wilhelm V of Bavaria in 1589, the Hofbräuhaus is one of the world's most famous beer halls with 400 years of history."
   },
   {
     "id": "CL-072",
@@ -1149,7 +1220,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2006 and designed by UNStudio, this double-helix-shaped museum in Stuttgart traces automotive history from Karl Benz's 1886 car."
   },
   {
     "id": "CL-073",
@@ -1165,7 +1237,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2009 next to Porsche's historic factory in Stuttgart-Zuffenhausen, this floating building features over 80 historical Porsches."
   },
   {
     "id": "CL-074",
@@ -1181,7 +1254,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Neues Schloss on Stuttgart's Schlossplatz was built between 1746 and 1807 as the royal residence of the Kingdom of Württemberg."
   },
   {
     "id": "CL-075",
@@ -1197,7 +1271,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1956 as the world's first TV tower with a reinforced concrete shaft, the Stuttgart Fernsehturm served as the global model."
   },
   {
     "id": "CL-076",
@@ -1213,7 +1288,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1842 as a private Moorish-style bath for King Wilhelm I, the Wilhelma is now one of the world's largest zoo-botanical gardens."
   },
   {
     "id": "CL-077",
@@ -1229,7 +1305,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1248 but paused for 300 years; completed in 1880, this Gothic masterpiece is a UNESCO World Heritage Site."
   },
   {
     "id": "CL-078",
@@ -1245,7 +1322,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1911, this cathedral-flanked bridge in Cologne is decorated with over 500,000 padlocks placed by couples as symbols of love."
   },
   {
     "id": "CL-079",
@@ -1261,7 +1339,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built from 1869 as a retreat for King Ludwig II, this fairy-tale castle in the Bavarian Alps inspired Disneyland's Sleeping Beauty Castle."
   },
   {
     "id": "CL-080",
@@ -1277,7 +1356,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Römer has served as Frankfurt's city hall since 1405 — its three-gabled façade on Römerberg is one of Germany's most photographed buildings."
   },
   {
     "id": "CL-081",
@@ -1293,7 +1373,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2017 after 10 years of construction, Hamburg's Elbphilharmonie sits atop a 19th-century warehouse with a wave-shaped glass roof."
   },
   {
     "id": "CL-082",
@@ -1309,7 +1390,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally built in 1743, the Church of Our Lady was destroyed in the 1945 Dresden firebombing and fully rebuilt using the original stones by 2005."
   },
   {
     "id": "CL-083",
@@ -1325,7 +1407,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "A Renaissance castle ruin above the Neckar River, largely destroyed in 1693 and now one of Germany's most celebrated architectural ruins."
   },
   {
     "id": "CL-084",
@@ -1341,7 +1424,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1478, one of only two surviving city gates of medieval Lübeck; a masterpiece of North German Brick Gothic and a UNESCO site."
   },
   {
     "id": "CL-085",
@@ -1357,7 +1441,8 @@
     "bearing": 210.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Gustave Eiffel and completed in 1889 for the World's Fair, this iron lattice tower became the world's most-visited paid monument."
   },
   {
     "id": "CL-086",
@@ -1373,7 +1458,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Commissioned by Napoleon in 1806 and completed in 1836, this 50-meter triumphal arch houses the Tomb of the Unknown Soldier."
   },
   {
     "id": "CL-087",
@@ -1389,7 +1475,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1163; this Gothic cathedral suffered a devastating fire in 2019 and reopened after restoration in December 2024."
   },
   {
     "id": "CL-088",
@@ -1405,7 +1492,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally a medieval fortress (1190), the Louvre became a public museum in 1793 and is today the world's most visited art museum."
   },
   {
     "id": "CL-089",
@@ -1421,7 +1509,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1875 after the Franco-Prussian War; this white travertine basilica atop Montmartre is visible from across Paris."
   },
   {
     "id": "CL-090",
@@ -1437,7 +1526,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1758–1790 as a church, then converted to a mausoleum during the Revolution, the Panthéon holds France's greatest citizens."
   },
   {
     "id": "CL-091",
@@ -1453,7 +1543,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built by King Louis IX between 1242 and 1248 to house Passion relics, Sainte-Chapelle is celebrated for 15 floor-to-ceiling stained glass windows."
   },
   {
     "id": "CL-092",
@@ -1469,7 +1560,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1875 and designed by Charles Garnier, this opulent Beaux-Arts opera house inspired 'The Phantom of the Opera.'"
   },
   {
     "id": "CL-093",
@@ -1485,7 +1577,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1977 and designed by Renzo Piano and Richard Rogers, the Pompidou Centre's inside-out architecture exposed all structural elements."
   },
   {
     "id": "CL-094",
@@ -1501,7 +1594,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Housed in a Beaux-Arts railway station (1900) and opened in 1986, the Musée d'Orsay contains the world's largest Impressionist collection."
   },
   {
     "id": "CL-095",
@@ -1517,7 +1611,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1671–1676 by Louis XIV as a home for injured war veterans, Les Invalides is also the burial site of Napoleon Bonaparte."
   },
   {
     "id": "CL-096",
@@ -1533,7 +1628,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Laid out in 1755 and the site of guillotine executions during the Revolution, the Place de la Concorde is Paris's largest public square."
   },
   {
     "id": "CL-097",
@@ -1549,7 +1645,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1896–1900 for the World's Fair and named after Tsar Alexander III, this ornate bridge is considered Paris's most beautiful."
   },
   {
     "id": "CL-098",
@@ -1565,7 +1662,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for the 1900 Universal Exposition with its spectacular iron-and-glass roof, the Grand Palais hosts major exhibitions and events."
   },
   {
     "id": "CL-099",
@@ -1581,7 +1679,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1889 at the foot of Montmartre, the Moulin Rouge cabaret is the birthplace of the modern can-can dance."
   },
   {
     "id": "CL-100",
@@ -1597,7 +1696,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for Louis XIV beginning in 1661, the Palace of Versailles with its Hall of Mirrors and 800-hectare gardens became a UNESCO site in 1979."
   },
   {
     "id": "CL-101",
@@ -1613,7 +1713,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "This island commune with its medieval abbey dates to the 8th century; a new bridge in 2014 restored the natural tidal flow around the island."
   },
   {
     "id": "CL-102",
@@ -1629,7 +1730,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1872–1884 on the hill where Roman Lyon was founded, this Romano-Byzantine basilica overlooks all of modern Lyon."
   },
   {
     "id": "CL-103",
@@ -1645,7 +1747,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1853–1864 on Marseille's highest point (149 m), this Romanesque-Byzantine basilica is visible throughout the city and harbor."
   },
   {
     "id": "CL-104",
@@ -1661,7 +1764,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1822 and funded by English visitors, this 7-kilometer seaside promenade in Nice became the signature of the French Riviera."
   },
   {
     "id": "CL-105",
@@ -1677,7 +1781,8 @@
     "bearing": 300.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed around 80 AD, this elliptical amphitheatre held up to 80,000 spectators and hosted gladiatorial contests for nearly 400 years."
   },
   {
     "id": "CL-106",
@@ -1693,7 +1798,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1762 by Nicola Salvi, the Trevi Fountain is the largest Baroque fountain in Rome, fed by the ancient Aqua Virgo aqueduct."
   },
   {
     "id": "CL-107",
@@ -1709,7 +1815,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built around 125 AD under Emperor Hadrian, the Pantheon's unreinforced concrete dome (43.3 m) remained the world's largest for 1,300 years."
   },
   {
     "id": "CL-108",
@@ -1725,7 +1832,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1506; Michelangelo designed its iconic dome in 1546, and the basilica was consecrated in 1626."
   },
   {
     "id": "CL-109",
@@ -1741,7 +1849,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The center of Roman public life for centuries, the Forum contained the most important temples of ancient Rome, active from the 7th century BC."
   },
   {
     "id": "CL-110",
@@ -1757,7 +1866,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1723–1725 to connect Trinità dei Monti church with Piazza di Spagna, these 135 steps are the widest stairway in Europe."
   },
   {
     "id": "CL-111",
@@ -1773,7 +1883,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 123–139 AD as Hadrian's mausoleum, Castel Sant'Angelo later served as a papal fortress and is connected to the Vatican by a passage."
   },
   {
     "id": "CL-112",
@@ -1789,7 +1900,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1473–1481, the Sistine Chapel ceiling was painted by Michelangelo from 1508 to 1512 and remains one of art history's greatest works."
   },
   {
     "id": "CL-113",
@@ -1805,7 +1917,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1296; Brunelleschi's double-shell dome (1436) was the largest built since antiquity and remained unsurpassed for centuries."
   },
   {
     "id": "CL-114",
@@ -1821,7 +1934,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1345, the Ponte Vecchio is Florence's oldest bridge and the only one spared by the Germans in 1944; lined with jewelers since the 16th century."
   },
   {
     "id": "CL-115",
@@ -1837,7 +1951,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1314, this fortified palace has been the seat of Florence's civic government for seven centuries."
   },
   {
     "id": "CL-116",
@@ -1853,7 +1968,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built by Giorgio Vasari from 1560 for Cosimo I de' Medici, the Uffizi opened as a public gallery in 1769 with one of the world's greatest art collections."
   },
   {
     "id": "CL-117",
@@ -1869,7 +1985,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 828 AD to house the relics of St. Mark, Venice's cathedral was rebuilt in its current Byzantine form after a fire in 976 AD."
   },
   {
     "id": "CL-118",
@@ -1885,7 +2002,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Doge's Palace was the center of Venetian power from the 9th century; its current Gothic structure dates to the 14th–15th centuries."
   },
   {
     "id": "CL-119",
@@ -1901,7 +2019,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1591, the Rialto is Venice's oldest bridge across the Grand Canal, replacing wooden bridges dating to the 12th century."
   },
   {
     "id": "CL-120",
@@ -1917,7 +2036,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Venice's 3.8-kilometer main waterway is lined with over 170 buildings mostly dating from the 13th to 18th centuries."
   },
   {
     "id": "CL-121",
@@ -1933,7 +2053,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1386; the Duomo di Milano took until 1965 to complete and is adorned with 3,400 statues — the world's largest Gothic cathedral."
   },
   {
     "id": "CL-122",
@@ -1949,7 +2070,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1877, this covered arcade in Milan's Piazza del Duomo is one of the world's oldest shopping malls and a 19th-century iron-glass masterpiece."
   },
   {
     "id": "CL-123",
@@ -1965,7 +2087,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1173 and the tower started leaning during construction due to soft ground; completed after 200 years and straightened slightly in 2001."
   },
   {
     "id": "CL-124",
@@ -1981,7 +2104,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Buried by Vesuvius in 79 AD and rediscovered in 1748, Pompeii provides an extraordinary snapshot of Roman life frozen in time."
   },
   {
     "id": "CL-125",
@@ -1997,7 +2121,8 @@
     "bearing": 200.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The clock tower was completed in 1859 and renamed 'Elizabeth Tower' in 2012; 'Big Ben' refers to the 13.7-ton bell housed within."
   },
   {
     "id": "CL-126",
@@ -2013,7 +2138,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1894, this bascule and suspension bridge can be raised to allow tall ships through and is one of London's iconic symbols."
   },
   {
     "id": "CL-127",
@@ -2029,7 +2155,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Buckingham House (1703) was converted into a palace by John Nash from 1826; the official London residence since Queen Victoria in 1837."
   },
   {
     "id": "CL-128",
@@ -2045,7 +2172,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in March 2000 as part of the millennium celebrations, the 135-meter Ferris wheel was the world's tallest observation wheel for several years."
   },
   {
     "id": "CL-129",
@@ -2061,7 +2189,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded by William the Conqueror in 1066–1070, the Tower served as a royal palace, prison, and treasury — and still houses the Crown Jewels."
   },
   {
     "id": "CL-130",
@@ -2077,7 +2206,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Christopher Wren and completed in 1710 after the Great Fire, St Paul's iconic dome was London's tallest building for over 250 years."
   },
   {
     "id": "CL-131",
@@ -2093,7 +2223,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 960 AD and rebuilt by King Henry III in 1245, Westminster Abbey has been the coronation church of English monarchs since 1066."
   },
   {
     "id": "CL-132",
@@ -2109,7 +2240,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2012 and designed by Renzo Piano, The Shard stands 310 m tall as the tallest building in the UK with 72 habitable floors."
   },
   {
     "id": "CL-133",
@@ -2125,7 +2257,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The current neo-Gothic Palace of Westminster was rebuilt after the 1834 fire and has been a UNESCO World Heritage Site since 1987."
   },
   {
     "id": "CL-134",
@@ -2141,7 +2274,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Laid out in the 1840s to commemorate the 1805 Battle of Trafalgar, the square features Nelson's Column at 51.6 meters."
   },
   {
     "id": "CL-135",
@@ -2157,7 +2291,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1819 at the heart of London's West End, Piccadilly Circus is famous for its illuminated signs and the statue of Anteros."
   },
   {
     "id": "CL-136",
@@ -2173,7 +2308,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1753 and opened to the public in 1759, the British Museum was the world's first public national museum."
   },
   {
     "id": "CL-137",
@@ -2189,7 +2325,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2003 and designed by Norman Foster, the 41-story Gherkin revolutionized sustainable skyscraper design in London."
   },
   {
     "id": "CL-138",
@@ -2205,7 +2342,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1872 as a tribute from Queen Victoria to Prince Albert who died in 1861, this Gothic Revival monument stands in Kensington Gardens."
   },
   {
     "id": "CL-139",
@@ -2221,7 +2359,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Situated on a volcanic rock fortified since the 2nd century, Edinburgh Castle was pivotal in Scottish history and houses the Crown Jewels of Scotland."
   },
   {
     "id": "CL-140",
@@ -2237,7 +2376,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1844, this 61-meter Victorian Gothic spire on Princes Street is the world's largest monument to a writer, honoring Sir Walter Scott."
   },
   {
     "id": "CL-141",
@@ -2253,7 +2393,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Erected around 3000–2000 BC, Stonehenge is one of the world's most famous archaeological mysteries, aligned with the summer solstice sunrise."
   },
   {
     "id": "CL-142",
@@ -2269,7 +2410,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built around 70 AD around the sacred spring of Sulis Minerva in Bath, this complex is one of Britain's finest Roman remains."
   },
   {
     "id": "CL-143",
@@ -2285,7 +2427,8 @@
     "bearing": 60.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Gaudí began the Nativity façade in 1882; he worked on it until his death in 1926 and the cathedral is expected to be completed in 2026."
   },
   {
     "id": "CL-144",
@@ -2301,7 +2444,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Antoni Gaudí and built 1900–1914 for Eusebi Güell, this UNESCO park features Gaudí's iconic mosaic-covered serpentine bench."
   },
   {
     "id": "CL-145",
@@ -2317,7 +2461,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Redesigned by Antoni Gaudí between 1904 and 1906, the building's façade is clad in a mosaic of broken ceramic tiles with a dragon-scale roof."
   },
   {
     "id": "CL-146",
@@ -2333,7 +2478,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built by Antoni Gaudí 1906–1912, this UNESCO World Heritage Site is celebrated for its undulating stone façade and innovative rooftop chimney design."
   },
   {
     "id": "CL-147",
@@ -2349,7 +2495,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1957 and with a capacity of nearly 100,000, Camp Nou is Europe's largest football stadium and home to FC Barcelona."
   },
   {
     "id": "CL-148",
@@ -2365,7 +2512,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built by Carles Buigas for the 1929 International Exposition, the Magic Fountain is famous for its spectacular light and water shows."
   },
   {
     "id": "CL-149",
@@ -2381,7 +2529,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1298 on the site of an earlier Romanesque church; the Gothic façade was only completed in 1913."
   },
   {
     "id": "CL-150",
@@ -2397,7 +2546,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built between 1738 and 1755 on the site of a Moorish castle, the Royal Palace of Madrid is the largest royal palace in Europe with 3,418 rooms."
   },
   {
     "id": "CL-151",
@@ -2413,7 +2563,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Laid out by Juan de Herrera and completed in 1619, Plaza Mayor served as a marketplace, bullfighting arena, and place of public executions."
   },
   {
     "id": "CL-152",
@@ -2429,7 +2580,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1777–1782 as the central post office, Madrid's Cibeles Palace is named after the goddess fountain outside; now the City Hall."
   },
   {
     "id": "CL-153",
@@ -2445,7 +2597,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Commissioned by Charles III and completed in 1778, this Neoclassical arch was the first monument in Spain built to celebrate peace."
   },
   {
     "id": "CL-154",
@@ -2461,7 +2614,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built on the site of an Almohad mosque between 1401 and 1528, Seville Cathedral is the world's largest Gothic cathedral and houses Columbus's tomb."
   },
   {
     "id": "CL-155",
@@ -2477,7 +2631,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for the 1929 Ibero-American Exposition, the Plaza de España features a semicircular building with bridges representing Spain's 50 provinces."
   },
   {
     "id": "CL-156",
@@ -2493,7 +2648,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built primarily in the 13th–14th centuries by the Nasrid emirs, the Alhambra in Granada is the finest example of Moorish architecture in Europe."
   },
   {
     "id": "CL-157",
@@ -2509,7 +2665,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1800 and moved to Amsterdam in 1808, the Rijksmuseum's 1885 building houses Rembrandt's 'Night Watch.'"
   },
   {
     "id": "CL-158",
@@ -2525,7 +2682,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Anne Frank and her family hid in the secret annex of this 17th-century house from 1942 until their discovery and arrest in 1944."
   },
   {
     "id": "CL-159",
@@ -2541,7 +2699,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built as Amsterdam's city hall 1648–1655 at the height of the Dutch Golden Age, it became a royal palace in 1808 under Napoleon's brother."
   },
   {
     "id": "CL-160",
@@ -2557,7 +2716,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1996 and nicknamed 'The Swan' for its asymmetric pylon, this 800-meter bridge spans the Maas River in Rotterdam."
   },
   {
     "id": "CL-161",
@@ -2573,7 +2733,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Piet Blom and built in 1984, Rotterdam's cubic houses tilt at 45 degrees, representing an abstract village atop a city."
   },
   {
     "id": "CL-162",
@@ -2589,7 +2750,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built around 1740 as part of a water management system, these 19 windmills form the largest concentration of historic windmills in the Netherlands."
   },
   {
     "id": "CL-163",
@@ -2605,7 +2767,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1852 and designed by Carl Ludwig Engel, the Lutheran cathedral with five green domes dominates Senate Square in Helsinki."
   },
   {
     "id": "CL-164",
@@ -2621,7 +2784,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by brothers Timo and Tuomo Suomalainen and opened in 1969, the Rock Church is excavated from solid granite and famed for its acoustics."
   },
   {
     "id": "CL-165",
@@ -2637,7 +2801,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1868 in the Russian Orthodox tradition, Uspenski Cathedral on Market Square is the main Orthodox cathedral of Helsinki."
   },
   {
     "id": "CL-166",
@@ -2653,7 +2818,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built by Sweden beginning in 1748, this sea fortress served Swedish, Russian, and Finnish forces before becoming a UNESCO World Heritage Site in 1991."
   },
   {
     "id": "CL-167",
@@ -2669,7 +2835,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dedicated in 1967 and designed by Eila Hiltunen, this wave-form steel organ-pipe monument in Helsinki's Sibelius Park honors the composer."
   },
   {
     "id": "CL-168",
@@ -2685,7 +2852,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2018 on Finland's 101st independence day, this award-winning timber and white steel library symbolizes Finland's commitment to public space."
   },
   {
     "id": "CL-169",
@@ -2701,7 +2869,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Carl Ludwig Engel and completed in the 1820s, Senate Square is the heart of Helsinki — one of the finest Empire Style compositions in the world."
   },
   {
     "id": "CL-170",
@@ -2717,7 +2886,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2012 and designed by K2S Architects, this oval timber chapel in the Kamppi Shopping Centre offers a quiet urban sanctuary."
   },
   {
     "id": "CL-171",
@@ -2733,7 +2903,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began around 1100 AD; legend holds that Charlemagne founded the Grossmünster over the graves of Zurich's patron saints."
   },
   {
     "id": "CL-172",
@@ -2749,7 +2920,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Zytglogge clock tower in Bern dates to around 1218 and features an astronomical clock from the 1530s; Einstein reportedly gained inspiration here."
   },
   {
     "id": "CL-173",
@@ -2765,7 +2937,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally built in 1333, the Chapel Bridge is Europe's oldest covered wooden bridge; partially destroyed by fire in 1993 and faithfully rebuilt."
   },
   {
     "id": "CL-174",
@@ -2781,7 +2954,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "This 4,478-meter pyramid peak on the Swiss-Italian border was first climbed in 1865 and is one of the most iconic mountains in the Alps."
   },
   {
     "id": "CL-175",
@@ -2797,7 +2971,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dating to the 12th century and greatly expanded in the 13th century, Chillon Castle on Lake Geneva was immortalized by Lord Byron in 1816."
   },
   {
     "id": "CL-176",
@@ -2813,7 +2988,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in its current Baroque form 1696–1712, Schönbrunn Palace with its 1,441 rooms was the main imperial summer residence of the Habsburgs."
   },
   {
     "id": "CL-177",
@@ -2829,7 +3005,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1137; the south tower, completed in 1433, rises 136 m and houses the 21-ton Pummerin bell cast from Ottoman cannons."
   },
   {
     "id": "CL-178",
@@ -2845,7 +3022,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1714–1723 as a summer residence for Prince Eugene of Savoy, the Upper Belvedere now houses Klimt's 'The Kiss.'"
   },
   {
     "id": "CL-179",
@@ -2861,7 +3039,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in the 13th century and expanded over 700 years; the Hofburg was the principal imperial palace of the Habsburg dynasty."
   },
   {
     "id": "CL-180",
@@ -2877,7 +3056,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1077, Hohensalzburg Fortress perched above Salzburg is one of the largest and best-preserved medieval castles in Europe."
   },
   {
     "id": "CL-181",
@@ -2893,7 +3073,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Inhabited for over 7,000 years, Hallstatt's lakeside alpine setting is so iconic it was replicated in China and is a UNESCO World Heritage Site."
   },
   {
     "id": "CL-182",
@@ -2909,7 +3090,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built after a fire destroyed the original in 1697, the current Baroque palace was completed in 1760 and remains the official residence of the Swedish monarch."
   },
   {
     "id": "CL-183",
@@ -2925,7 +3107,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1990, the Vasa Museum houses the only preserved 17th-century warship in the world — the Vasa sank in 1628 and was salvaged in 1961."
   },
   {
     "id": "CL-184",
@@ -2941,7 +3124,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1923 in Swedish National Romantic style, Stockholm City Hall hosts the annual Nobel Prize banquet in its Blue Hall and Golden Hall."
   },
   {
     "id": "CL-185",
@@ -2957,7 +3141,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Settled since the 13th century, Gamla Stan preserves a remarkably intact medieval street layout of narrow lanes and colorful buildings."
   },
   {
     "id": "CL-186",
@@ -2973,7 +3158,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2008 and designed by Snøhetta, Oslo Opera House features a sloping marble roof you can walk on and won the 2009 Mies van der Rohe Award."
   },
   {
     "id": "CL-187",
@@ -2989,7 +3175,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Created by sculptor Gustav Vigeland from 1907 to 1942, Frognerparken contains 212 bronze, granite, and wrought-iron sculptures on the human condition."
   },
   {
     "id": "CL-188",
@@ -3005,7 +3192,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Unveiled in 1913 and sculpted by Edvard Eriksen, the Little Mermaid statue in Copenhagen harbor is one of the world's most recognizable sculptures."
   },
   {
     "id": "CL-189",
@@ -3021,7 +3209,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Constructed 1670–1673 by King Christian V using Swedish prisoners of war, Nyhavn was a busy commercial port and is now a celebrated promenade."
   },
   {
     "id": "CL-190",
@@ -3037,7 +3226,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1843, Tivoli is one of the world's oldest amusement parks, said to have inspired Walt Disney; it welcomes over 4 million visitors annually."
   },
   {
     "id": "CL-191",
@@ -3053,7 +3243,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Largely rebuilt after Louis XIV's bombardment in 1695, Brussels' Grand-Place is one of Europe's finest public squares and a UNESCO World Heritage Site."
   },
   {
     "id": "CL-192",
@@ -3069,7 +3260,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built for the 1958 Brussels World's Fair, the Atomium represents an iron crystal magnified 165 billion times — a symbol of the atomic age."
   },
   {
     "id": "CL-193",
@@ -3085,7 +3277,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Cast in bronze in 1619 by Hieronimus Duquesnoy, this 61-centimeter fountain statue in Brussels is one of Europe's most unusual cultural icons."
   },
   {
     "id": "CL-194",
@@ -3101,7 +3294,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Belfry dates to the 13th century with additions in the 14th–15th centuries; its 83-meter tower houses a 47-bell carillon and is a UNESCO site."
   },
   {
     "id": "CL-195",
@@ -3117,7 +3311,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1516–1519 to guard Lisbon's harbor and ceremonially receive Vasco da Gama's returning ships, Belém Tower is a UNESCO World Heritage Site."
   },
   {
     "id": "CL-196",
@@ -3133,7 +3328,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Commissioned by King Manuel I in 1501 to honor Vasco da Gama's voyage to India, this UNESCO monastery is the finest example of Manueline architecture."
   },
   {
     "id": "CL-197",
@@ -3149,7 +3345,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Fortified since the 1st century BC, the current Moorish castle in Lisbon was captured by the first king of Portugal in 1147."
   },
   {
     "id": "CL-198",
@@ -3165,7 +3362,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1886 by a student of Gustave Eiffel, this 172-meter double-deck metal arch bridge in Porto was the world's longest of its kind at the time."
   },
   {
     "id": "CL-199",
@@ -3181,7 +3379,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1842–1854 by King Ferdinand II on a 16th-century monastery's ruins, Pena Palace in Sintra mixes Moorish, Gothic, and Manueline styles."
   },
   {
     "id": "CL-200",
@@ -3197,7 +3396,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Inhabited since the Neolithic period, the Acropolis's Parthenon was built between 447 and 432 BC and dedicated to the goddess Athena."
   },
   {
     "id": "CL-201",
@@ -3213,7 +3413,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in the 6th century BC but wasn't completed until 131 AD under Hadrian; only 15 of the original 104 Corinthian columns remain."
   },
   {
     "id": "CL-202",
@@ -3229,7 +3430,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally built in 330 BC and restored in marble for the 1896 Athens Olympics, this is the world's only stadium built entirely of white marble."
   },
   {
     "id": "CL-203",
@@ -3245,7 +3447,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "This clifftop village on Santorini's volcanic caldera has been rebuilt after a 1956 earthquake and is celebrated for its legendary sunset views."
   },
   {
     "id": "CL-204",
@@ -3261,7 +3464,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Wawel Castle in Kraków served as the official seat of Polish kings from 1038 until the capital moved to Warsaw in 1596; a UNESCO World Heritage Site."
   },
   {
     "id": "CL-205",
@@ -3277,7 +3481,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "A 'gift from the Soviet Union to the Polish people,' this 1955 Stalinist skyscraper in Warsaw was Poland's tallest building for decades."
   },
   {
     "id": "CL-206",
@@ -3293,7 +3498,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded around 870 AD, Prague Castle at 70,000 sq m is the largest ancient castle complex in the world and the seat of Czech presidents."
   },
   {
     "id": "CL-207",
@@ -3309,7 +3515,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built from 1357 under King Charles IV, Charles Bridge features 30 Baroque statues added from 1683 onward; Prague's only crossing until 1841."
   },
   {
     "id": "CL-208",
@@ -3325,7 +3532,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Prague's main market since the 10th century, this square features the famous 1410 astronomical clock — one of the oldest still functioning."
   },
   {
     "id": "CL-209",
@@ -3341,7 +3549,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 929 AD with a Romanesque rotunda; the current Gothic cathedral was under continuous construction from 1344 to 1929."
   },
   {
     "id": "CL-210",
@@ -3357,7 +3566,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1592 by Queen Elizabeth I, Trinity College is Ireland's oldest university and houses the 9th-century illuminated Book of Kells."
   },
   {
     "id": "CL-211",
@@ -3373,7 +3583,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Cast in 1816 in Shropshire, England, Dublin's Ha'penny Bridge is named after the halfpenny toll once charged to cross the Liffey."
   },
   {
     "id": "CL-212",
@@ -3389,7 +3600,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Rising 214 m above the Atlantic Ocean, the Cliffs of Moher stretch for 14 kilometers and are home to significant seabird colonies."
   },
   {
     "id": "CL-213",
@@ -3405,7 +3617,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1885–1904 in a Gothic Revival style, this 96-meter-high landmark on the Danube is the third-largest parliament building in the world."
   },
   {
     "id": "CL-214",
@@ -3421,7 +3634,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1902 in Neo-Romanesque style, Fisherman's Bastion was built to commemorate the role of the fishermen's guild in defending Budapest."
   },
   {
     "id": "CL-215",
@@ -3437,7 +3651,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1958 and modeled on the Eiffel Tower, Tokyo Tower at 333 m served as Japan's main broadcast tower and a symbol of postwar recovery."
   },
   {
     "id": "CL-216",
@@ -3453,7 +3668,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2012 and standing 634 m tall, Tokyo Skytree is Japan's tallest structure and the world's second-tallest, with two observation decks."
   },
   {
     "id": "CL-217",
@@ -3469,7 +3685,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 628 AD, Sensō-ji is Tokyo's oldest Buddhist temple; its Kaminarimon Thunder Gate and Nakamise shopping street are iconic Tokyo experiences."
   },
   {
     "id": "CL-218",
@@ -3485,7 +3702,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dedicated in 1920 to Emperor Meiji and Empress Shōken, Meiji Shrine is set within 70 hectares of forested land in central Tokyo."
   },
   {
     "id": "CL-219",
@@ -3501,7 +3719,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Shibuya Scramble Crossing sees up to 3,000 people crossing simultaneously and is often cited as the world's busiest pedestrian intersection."
   },
   {
     "id": "CL-220",
@@ -3517,7 +3736,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The current Imperial Palace was built after WWII on the site of Edo Castle (1457); the East Gardens are open to the public year-round."
   },
   {
     "id": "CL-221",
@@ -3533,7 +3753,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1993, Rainbow Bridge spans the northern part of Tokyo Bay connecting Shibaura and the Odaiba waterfront district."
   },
   {
     "id": "CL-222",
@@ -3549,7 +3770,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Kenzō Tange and completed in 1990, the twin-towered government building in Shinjuku offers free observation decks at 202 meters."
   },
   {
     "id": "CL-223",
@@ -3565,7 +3787,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 1393, Zōjō-ji in Minato served as the funerary temple for six Tokugawa shoguns and still stands in the shadow of Tokyo Tower."
   },
   {
     "id": "CL-224",
@@ -3581,7 +3804,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Kaminarimon 'Thunder Gate' was originally erected in 941 AD; the current gate was rebuilt in 1960 and features a famous 700-kg red lantern."
   },
   {
     "id": "CL-225",
@@ -3597,7 +3821,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally a shogun's retirement villa built in 1397 and converted to a Zen temple, Kinkaku-ji's top two floors are covered entirely in gold leaf."
   },
   {
     "id": "CL-226",
@@ -3613,7 +3838,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Founded in 711 AD, Fushimi Inari Taisha is the head Inari shrine in Kyoto, famous for thousands of vermilion torii gates winding up Mount Inari."
   },
   {
     "id": "CL-227",
@@ -3629,7 +3855,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally founded in 778 AD, the current main hall was built in 1633 without a single nail and stands on wooden stilts 13 meters high."
   },
   {
     "id": "CL-228",
@@ -3645,7 +3872,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "This dense bamboo forest in Kyoto's Arashiyama district has been treasured since the Heian Period for its otherworldly atmosphere."
   },
   {
     "id": "CL-229",
@@ -3661,7 +3889,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1583 by Toyotomi Hideyoshi, Osaka Castle was central to Japan's unification; the current structure dates to a 1931 reconstruction."
   },
   {
     "id": "CL-230",
@@ -3677,7 +3906,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "A canal-side entertainment district dating to 1612, Dōtonbori is famous for its giant signs including the iconic Glico running man (1935)."
   },
   {
     "id": "CL-231",
@@ -3693,7 +3923,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "At 3,776 m, Mount Fuji is Japan's highest peak and an active stratovolcano last erupted in 1707–1708; a UNESCO World Cultural Heritage Site since 2013."
   },
   {
     "id": "CL-232",
@@ -3709,7 +3940,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Largely constructed 1601–1609, Himeji Castle is the finest surviving example of Japanese castle architecture, nicknamed the 'White Heron Castle.'"
   },
   {
     "id": "CL-233",
@@ -3725,7 +3957,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Peak Tram to Victoria Peak (552 m) began operating in 1888, making it one of Asia's earliest funicular railways."
   },
   {
     "id": "CL-234",
@@ -3741,7 +3974,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1993, the 34-meter Tian Tan (Big) Buddha on Lantau Island stands on a three-platform lotus throne symbolizing harmony."
   },
   {
     "id": "CL-235",
@@ -3757,7 +3991,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by I.M. Pei and completed in 1990, the Bank of China Tower at 367 m was the tallest building in Asia from 1990 to 1992."
   },
   {
     "id": "CL-236",
@@ -3773,7 +4008,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The façade is all that remains of the Church of Mater Dei, built by Jesuit priests in 1602–1640 and destroyed by fire in 1835."
   },
   {
     "id": "CL-237",
@@ -3789,7 +4025,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2001 and standing 338 m tall, Macau Tower offers the world's highest commercially available bungee jump at 233 meters."
   },
   {
     "id": "CL-238",
@@ -3805,7 +4042,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2004 and reaching 508 m, Taipei 101 was the world's tallest building from 2004 to 2010; its design is inspired by bamboo segments."
   },
   {
     "id": "CL-239",
@@ -3821,7 +4059,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1976–1980 to honor the former ROC president, this 70-meter white memorial features the world's largest arch gate at its main entrance."
   },
   {
     "id": "CL-240",
@@ -3837,7 +4076,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Taiwan's largest natural lake at 7.93 km², Sun Moon Lake (1,748 m altitude) is a sacred site for the Thao people and a colonial-era resort."
   },
   {
     "id": "CL-241",
@@ -3853,7 +4093,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1395 as the main Joseon dynasty palace, Gyeongbokgung was destroyed by Japan in the early 20th century and is being progressively restored."
   },
   {
     "id": "CL-242",
@@ -3869,7 +4110,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1980 on Namsan Mountain at 479 m above sea level, N Seoul Tower is a cultural complex and one of Seoul's most visible landmarks."
   },
   {
     "id": "CL-243",
@@ -3885,7 +4127,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Situated between two royal palaces, this neighborhood preserves hundreds of traditional Korean hanok houses from the Joseon dynasty."
   },
   {
     "id": "CL-244",
@@ -3901,7 +4144,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2017 and reaching 555 m, Lotte World Tower is South Korea's tallest building with a glass-floored observation deck at 500 meters."
   },
   {
     "id": "CL-245",
@@ -3917,7 +4161,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1631–1653 by Emperor Shah Jahan as a mausoleum for his wife Mumtaz Mahal, the Taj Mahal is the finest example of Mughal architecture."
   },
   {
     "id": "CL-246",
@@ -3933,7 +4178,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1931, India Gate in New Delhi is a 42-meter arch designed by Edwin Lutyens to honor 70,000 Indian soldiers who died in WWI."
   },
   {
     "id": "CL-247",
@@ -3949,7 +4195,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1638–1648 by Emperor Shah Jahan as the main residence of the Mughal emperors, the Red Fort takes its name from its massive red sandstone walls."
   },
   {
     "id": "CL-248",
@@ -3965,7 +4212,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1193; at 72.5 m, this 800-year-old UNESCO minaret is the tallest brick minaret in the world."
   },
   {
     "id": "CL-249",
@@ -3981,7 +4229,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1986 and designed by Fariborz Sahba, the Baha'i House of Worship in Delhi with 27 marble petal-shaped surfaces has won multiple architectural awards."
   },
   {
     "id": "CL-250",
@@ -3997,7 +4246,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1799 by Maharaja Sawai Pratap Singh, the Palace of the Winds features 953 small windows designed for royal women to observe street festivals unseen."
   },
   {
     "id": "CL-251",
@@ -4013,7 +4263,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built to commemorate the 1911 royal visit and completed in 1924, this 26-meter arch in Mumbai also witnessed the departure of Britain's last troops in 1948."
   },
   {
     "id": "CL-252",
@@ -4029,7 +4280,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1782 when King Rama I moved the capital to Bangkok, the Grand Palace served as the official royal residence for 150 years."
   },
   {
     "id": "CL-253",
@@ -4045,7 +4297,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Named after the Hindu god Aruna, the Temple of Dawn features a 79-meter prang decorated with colorful porcelain tiles, built in the early 19th century."
   },
   {
     "id": "CL-254",
@@ -4061,7 +4314,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Dating to the 16th century, Wat Pho is home to the famous 46-meter reclining Buddha and is considered Thailand's first university of traditional medicine."
   },
   {
     "id": "CL-255",
@@ -4077,7 +4331,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in the 9th century under the Sailendra dynasty, Borobudur in Java is the world's largest Buddhist temple with 2,672 relief panels; a UNESCO site."
   },
   {
     "id": "CL-256",
@@ -4093,7 +4348,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in the 16th century by the Hindu priest Nirartha, Tanah Lot is one of Bali's most important sea temples, accessible only at low tide."
   },
   {
     "id": "CL-257",
@@ -4109,7 +4365,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1998 and designed by César Pelli, the Petronas Twin Towers were the world's tallest buildings from 1998 to 2004 at 452 meters."
   },
   {
     "id": "CL-258",
@@ -4125,7 +4382,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The 400-million-year-old Batu Caves limestone hill houses temples built in the 1890s; the 43-meter golden Murugan statue was unveiled in 2006."
   },
   {
     "id": "CL-259",
@@ -4141,7 +4399,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2004 and reaching 508 m, Taipei 101 was the world's tallest building from 2004 to 2010; its bamboo-inspired design symbolizes resilience."
   },
   {
     "id": "CL-260",
@@ -4157,7 +4416,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1976–1980 to honor the former ROC president, this 70-meter white memorial features the world's largest arch gate at its main entrance."
   },
   {
     "id": "CL-261",
@@ -4173,7 +4433,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2010 and designed by Moshe Safdie, Marina Bay Sands features three 55-story towers topped by the SkyPark — an infinity pool 200 m above Singapore."
   },
   {
     "id": "CL-262",
@@ -4189,7 +4450,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2012, this 101-hectare nature park in Singapore features 18 iconic Supertree structures (25–50 m tall) and two climate-controlled conservatories."
   },
   {
     "id": "CL-263",
@@ -4205,7 +4467,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Unveiled in 1972, the Merlion — a mythical lion-fish creature — is the official symbol of Singapore, representing its name and seafaring history."
   },
   {
     "id": "CL-264",
@@ -4221,7 +4484,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built by Emperor Justinian between 532 and 537 AD, Hagia Sophia was the world's largest cathedral for nearly a thousand years; now a mosque."
   },
   {
     "id": "CL-265",
@@ -4237,7 +4501,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1609–1616 by Sultan Ahmed I, the Blue Mosque is distinguished by its six minarets and 20,000 hand-painted İznik blue tiles."
   },
   {
     "id": "CL-266",
@@ -4253,7 +4518,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built from 1459 onward by Mehmed II after the Ottoman conquest of Constantinople, Topkapı Palace was the administrative center of the Ottoman Empire."
   },
   {
     "id": "CL-267",
@@ -4269,7 +4535,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1348 by Genoese colonists as a watchtower, the 67-meter Galata Tower has been rebuilt several times and offers panoramic Istanbul views."
   },
   {
     "id": "CL-268",
@@ -4285,7 +4552,8 @@
     "bearing": 150.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2010 and standing 828 m tall, the Burj Khalifa is the world's tallest building with an observation deck at 555 meters."
   },
   {
     "id": "CL-269",
@@ -4301,7 +4569,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1999 on an artificial island, this 321-meter sail-shaped tower was designed to evoke a dhow and is Dubai's most recognizable symbol."
   },
   {
     "id": "CL-270",
@@ -4317,7 +4586,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2018, the 150-meter Dubai Frame in Zabeel Park is designed to frame views of old and new Dubai from its glass-floored sky bridge."
   },
   {
     "id": "CL-271",
@@ -4333,7 +4603,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The Western Wall is the last remaining section of the retaining wall surrounding the Second Temple, destroyed by the Romans in 70 AD."
   },
   {
     "id": "CL-272",
@@ -4349,7 +4620,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 685–691 AD by Umayyad caliph Abd al-Malik, the Dome of the Rock on the Temple Mount is one of Islam's earliest significant monuments."
   },
   {
     "id": "CL-273",
@@ -4365,7 +4637,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Jørn Utzon, construction began in 1959 and completed in 1973; the sail-shaped shells became a UNESCO World Heritage Site in 2007."
   },
   {
     "id": "CL-274",
@@ -4381,7 +4654,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1932, Sydney Harbour Bridge with its 503-meter main arch is the world's largest steel arch bridge, known as 'The Coathanger.'"
   },
   {
     "id": "CL-275",
@@ -4397,7 +4671,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "A popular swimming destination since the 1880s, Bondi Beach's name derives from the Aboriginal word 'boondi' meaning water breaking over rocks."
   },
   {
     "id": "CL-276",
@@ -4413,7 +4688,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1910, Flinders Street Station is Australia's busiest railway station, recognized by its Edwardian Baroque dome and ochre-yellow facade."
   },
   {
     "id": "CL-277",
@@ -4429,7 +4705,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in 1880 for Melbourne's International Exhibition, it was the first Australian structure inscribed on the UNESCO World Heritage List in 2004."
   },
   {
     "id": "CL-278",
@@ -4445,7 +4722,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Uluru is a 348-meter sandstone monolith sacred to the Anangu for tens of thousands of years; climbing was permanently banned in 2019."
   },
   {
     "id": "CL-279",
@@ -4461,7 +4739,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1997 and standing 328 m tall, Auckland's Sky Tower is the tallest free-standing structure in the Southern Hemisphere."
   },
   {
     "id": "CL-280",
@@ -4477,7 +4756,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Carved by glaciers and described by Kipling as the 'eighth wonder of the world,' Milford Sound's 1,692-meter Mitre Peak rises directly from the water."
   },
   {
     "id": "CL-281",
@@ -4493,7 +4773,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1931 after nine years of construction, this 30-meter Art Deco statue stands atop 710-meter Corcovado Mountain in Rio de Janeiro."
   },
   {
     "id": "CL-282",
@@ -4509,7 +4790,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The iconic 396-meter granite peak at Guanabara Bay's entrance has been accessible by cable car since 1912 and is Rio's oldest tourist attraction."
   },
   {
     "id": "CL-283",
@@ -4525,7 +4807,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened for the 1950 World Cup, the Maracanã held over 199,000 spectators in its original form — a world record for football attendance still standing."
   },
   {
     "id": "CL-284",
@@ -4541,7 +4824,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1968 and designed by Lina Bo Bardi, MASP's suspended 'picture frame' building above Avenida Paulista was a revolutionary architectural statement."
   },
   {
     "id": "CL-285",
@@ -4557,7 +4841,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in just 31 days in 1936 for the 400th anniversary of Buenos Aires' first founding, this 67-meter obelisk is the city's most iconic monument."
   },
   {
     "id": "CL-286",
@@ -4573,7 +4858,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "The pink color of Argentina's presidential palace dates to the mid-19th century; Eva Perón famously addressed the crowds from its balcony."
   },
   {
     "id": "CL-287",
@@ -4589,7 +4875,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction began in 1889 and was completed in 1908; Teatro Colón is one of the world's top opera houses with a capacity of 2,478."
   },
   {
     "id": "CL-288",
@@ -4605,7 +4892,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in the mid-15th century as an Inca estate for Emperor Pachacuti, Machu Picchu was 'rediscovered' by Hiram Bingham in 1911; a UNESCO site."
   },
   {
     "id": "CL-289",
@@ -4621,7 +4909,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Established in 1535 by Francisco Pizarro, Lima's Plaza Mayor is surrounded by the Cathedral, Government Palace, and Archbishop's Palace."
   },
   {
     "id": "CL-290",
@@ -4637,7 +4926,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 2014 at 300 m, the Costanera Center Tower in Santiago is the tallest building in South America."
   },
   {
     "id": "CL-291",
@@ -4653,7 +4943,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built around 2560 BC as Pharaoh Khufu's tomb, the Great Pyramid was the world's tallest structure for 3,800 years — the last Ancient Wonder still standing."
   },
   {
     "id": "CL-292",
@@ -4669,7 +4960,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Carved from a single limestone block around 2500 BC during the reign of Pharaoh Khafre, the 73-meter Great Sphinx is the world's largest monolithic sculpture."
   },
   {
     "id": "CL-293",
@@ -4685,7 +4977,8 @@
     "bearing": 135.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Construction at Karnak began around 2055 BC and continued for over 2,000 years; the Hypostyle Hall's 134 massive columns are among the greatest ancient spaces."
   },
   {
     "id": "CL-294",
@@ -4701,7 +4994,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Carved out of a mountain 1264–1244 BC by Ramesses II, the Abu Simbel temples were relocated by UNESCO engineering in 1964–1968 to avoid reservoir flooding."
   },
   {
     "id": "CL-295",
@@ -4717,7 +5011,8 @@
     "bearing": 225.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Estimated to be 600 million years old, Table Mountain is one of the world's oldest — its flat top inspired the Xhosa name 'Hoerikwaggo,' meaning 'sea mountain.'"
   },
   {
     "id": "CL-296",
@@ -4733,7 +5028,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "First rounded by Bartolomeu Dias in 1488, the Cape of Good Hope was historically the most treacherous point on the sea route between the Atlantic and Indian Oceans."
   },
   {
     "id": "CL-297",
@@ -4749,7 +5045,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Used as a prison from the 17th century, Robben Island held Nelson Mandela from 1964 to 1982; it became a UNESCO World Heritage Site in 1999."
   },
   {
     "id": "CL-298",
@@ -4765,7 +5062,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built in the 12th century under the Almohad dynasty, the Koutoubia's 70-meter minaret in Marrakech is the oldest of the three great Almohad minarets."
   },
   {
     "id": "CL-299",
@@ -4781,7 +5079,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Created by French painter Jacques Majorelle in 1923, this cobalt-blue garden in Marrakech was later owned by Yves Saint Laurent, who is buried here."
   },
   {
     "id": "CL-300",
@@ -4797,7 +5096,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1973, the KICC in Nairobi features a distinctive cylindrical tower and serves as Kenya's primary conference venue and symbol of modern nationhood."
   },
   {
     "id": "TA-001",
@@ -4813,7 +5113,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1948 and renamed for President Kennedy in 1963, JFK is New York's largest airport handling over 62 million passengers annually."
   },
   {
     "id": "TA-002",
@@ -4829,7 +5130,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1927 as Mills Field, SFO is one of the West Coast's first airports and serves as a major Pacific gateway with an award-winning museum."
   },
   {
     "id": "TA-003",
@@ -4845,7 +5147,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1931 as Japan's first civil airport, Haneda handles over 85 million passengers annually — consistently among the world's top-5 busiest."
   },
   {
     "id": "TA-004",
@@ -4861,7 +5164,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2020 after 14 years of troubled construction, BER replaced Berlin's Tegel and Schönefeld airports to serve the reunified German capital."
   },
   {
     "id": "TA-005",
@@ -4877,7 +5181,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1992, Munich Airport was the first in the world to use a passenger-centric satellite system and is repeatedly voted Europe's best airport."
   },
   {
     "id": "TA-006",
@@ -4893,7 +5198,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1981, Changi Airport has won Skytrax's World's Best Airport a record number of times; its Jewel features a 40-meter indoor waterfall (2019)."
   },
   {
     "id": "TA-007",
@@ -4909,7 +5215,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1942 as a military base, this Las Vegas airport — renamed from McCarran in 2021 — is famous for its in-terminal slot machines."
   },
   {
     "id": "TA-008",
@@ -4925,7 +5232,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1952 to handle flights for the Helsinki Summer Olympics, Helsinki-Vantaa is consistently rated among Europe's most efficient airports."
   },
   {
     "id": "TA-009",
@@ -4941,7 +5249,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1978 after years of protest against its construction on Narita farmland, Narita remains one of Japan's primary international gateways."
   },
   {
     "id": "TA-010",
@@ -4957,7 +5266,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2001 to replace the over-capacity Gimpo Airport, Incheon has won multiple Skytrax awards and features a casino, ice rink, and cultural center."
   },
   {
     "id": "TA-011",
@@ -4973,7 +5283,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built on reclaimed land at Chek Lap Kok island and opened in 1998, HKIA replaced the legendary Kai Tak Airport and handles over 70 million passengers."
   },
   {
     "id": "TA-012",
@@ -4989,7 +5300,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1920 and named after pioneering aviator Charles Kingsford Smith, this is Australia's oldest and busiest airport, just 8 km from Sydney's CBD."
   },
   {
     "id": "TA-013",
@@ -5005,7 +5317,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1960 and expanded continuously, Dubai Airport became the world's busiest by international passenger traffic in 2014 with over 90 million annually."
   },
   {
     "id": "TA-014",
@@ -5021,7 +5334,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1954 as DF Malan Airport on the Cape Flats, Cape Town International serves as the primary gateway to South Africa's western cape region."
   },
   {
     "id": "TA-015",
@@ -5037,7 +5351,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1985 to supplement congested Congonhas Airport, Guarulhos serves as South America's busiest international airport with over 40 million passengers."
   },
   {
     "id": "TA-016",
@@ -5053,7 +5368,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1936 on the site of the Rhein-Main Air Base, Frankfurt Airport is Germany's largest and one of Europe's busiest hub airports."
   },
   {
     "id": "TA-017",
@@ -5069,7 +5385,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1939 as Malton Airport and renamed for Prime Minister Pearson in 1984, this is Canada's busiest airport handling over 50 million passengers."
   },
   {
     "id": "TA-018",
@@ -5085,7 +5402,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1928 and one of Latin America's oldest airports, NAICM served Mexico City as its main airport for over nine decades."
   },
   {
     "id": "TA-019",
@@ -5101,7 +5419,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1979 as Chiang Kai-shek Airport and renamed in 2006, Taoyuan has won numerous service awards and handles over 48 million passengers annually."
   },
   {
     "id": "TA-020",
@@ -5117,7 +5436,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1962 and renamed for Prime Minister Indira Gandhi in 1986, this is India's busiest and South Asia's largest airport."
   },
   {
     "id": "TA-021",
@@ -5133,7 +5453,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2014, Hamad International in Doha was purpose-built as a Qatar Airways hub and regularly wins Skytrax's Middle East Best Airport award."
   },
   {
     "id": "TA-022",
@@ -5149,7 +5470,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1936 as the Lydda Airport under the British Mandate, Ben Gurion International near Tel Aviv is regarded as one of the world's most secure airports."
   },
   {
     "id": "TA-023",
@@ -5165,7 +5487,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1952 as Jan Smuts Airport and renamed in 2006 for ANC leader Oliver Tambo, O.R. Tambo is Africa's busiest airport by passenger traffic."
   },
   {
     "id": "TA-024",
@@ -5181,7 +5504,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1967 and named for the founder of Chile's air force, this Santiago airport handles over 22 million passengers as South America's fifth-busiest."
   },
   {
     "id": "TA-025",
@@ -5197,7 +5521,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2018 to replace congested Atatürk Airport, Istanbul Airport is one of the world's largest with an eventual capacity for 200 million passengers."
   },
   {
     "id": "TS-001",
@@ -5213,7 +5538,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2006 after 10 years of construction, Berlin Hauptbahnhof is Europe's largest cross-platform train station, handling over 300,000 passengers daily."
   },
   {
     "id": "TS-002",
@@ -5229,7 +5555,8 @@
     "bearing": 315.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "First opened in 1840, Munich Hauptbahnhof was largely rebuilt after WWII; a major renovation project is underway to expand Europe's busiest terminal."
   },
   {
     "id": "TS-003",
@@ -5245,7 +5572,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Eliel Saarinen and opened in 1919, Helsinki's Central Station is considered one of the finest National Romantic–Art Nouveau buildings in the world."
   },
   {
     "id": "TS-004",
@@ -5261,7 +5589,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1922 and designed by Paul Bonatz, Stuttgart Hauptbahnhof is a national monument currently being converted as part of the Stuttgart 21 project."
   },
   {
     "id": "TS-005",
@@ -5277,7 +5606,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1868 and designed by William Henry Barlow, St Pancras was restored and reopened in 2007 as the UK's Eurostar terminal."
   },
   {
     "id": "TS-006",
@@ -5293,7 +5623,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1905, Antwerp Centraal was called the 'Railway Cathedral'; its stunning neoclassical and Art Nouveau interior spans four levels."
   },
   {
     "id": "TS-007",
@@ -5309,7 +5640,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1864 and the busiest railway station in Europe with 200 million passengers annually, Paris Gare du Nord is a hub for Eurostar and Thalys trains."
   },
   {
     "id": "TS-008",
@@ -5325,7 +5657,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1914 and designed by Kingo Tatsuno in the Dutch Renaissance style, Tokyo Station's Marunouchi brick building was meticulously restored in 2012."
   },
   {
     "id": "TS-009",
@@ -5341,7 +5674,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Completed in 1931 in fascist monumental style after 20 years of construction, Milan Centrale's 72-meter central hall is lavishly decorated throughout."
   },
   {
     "id": "TS-010",
@@ -5357,7 +5691,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1950 on the site of the earlier 1867 station, Rome Termini is Italy's busiest railway station and incorporates remains of the ancient Servian Wall."
   },
   {
     "id": "TS-011",
@@ -5373,7 +5708,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1851 and rebuilt in 1892, Atocha's 1992 renovation transformed its 19th-century iron-and-glass hall into a tropical garden with over 7,000 plants."
   },
   {
     "id": "TS-012",
@@ -5389,7 +5725,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1871, Zürich Hauptbahnhof is Europe's largest terminal station with 26 platforms; its vast underground concourse was added in 1971."
   },
   {
     "id": "TS-013",
@@ -5405,7 +5742,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Pierre Cuypers and opened in 1889, Amsterdam Centraal's Gothic-Renaissance façade on the harbor was controversial for blocking the waterfront."
   },
   {
     "id": "TS-014",
@@ -5421,7 +5759,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "First opened in 1859 and rebuilt in 1894, Köln Hauptbahnhof is situated next to Cologne Cathedral and is Germany's most-used railway station."
   },
   {
     "id": "TS-015",
@@ -5437,7 +5776,8 @@
     "bearing": 90.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1900 for the Universal Exposition, Paris Gare de Lyon is famous for its 67-meter clock tower and the celebrated Le Train Bleu brasserie."
   },
   {
     "id": "TS-016",
@@ -5453,7 +5793,8 @@
     "bearing": 180.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 2012 on the site of the former Südbahnhof, Wien Hauptbahnhof is Austria's largest station and the first in Vienna to serve all directions."
   },
   {
     "id": "TS-017",
@@ -5469,7 +5810,8 @@
     "bearing": 270.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1884 and designed by Gyula Rochlitz, Budapest Keleti features a fresco of Queen Victoria and Emperor Franz Joseph above the main entrance."
   },
   {
     "id": "TS-018",
@@ -5485,7 +5827,8 @@
     "bearing": 45.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Designed by Santiago Calatrava and opened in 2009, Liège-Guillemins' dramatic 200-meter steel-and-glass arch is one of the world's most beautiful modern stations."
   },
   {
     "id": "TS-019",
@@ -5501,7 +5844,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1997 and designed by Hiroshi Hara, Kyoto Station's 470-meter glass and steel atrium is one of Japan's largest and most dramatic public spaces."
   },
   {
     "id": "TS-020",
@@ -5517,7 +5861,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1891 during the Japanese colonial era and rebuilt in 1989, Taipei Main Station is a major hub for high-speed rail, metro, and intercity trains."
   },
   {
     "id": "TS-021",
@@ -5533,7 +5878,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Built 1886–1887 in Neo-Manueline style reminiscent of a palace, Lisbon's Rossio Station features distinctive horseshoe-shaped arches by José Luís Monteiro."
   },
   {
     "id": "TS-022",
@@ -5549,7 +5895,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Originally opened in 1871 and rebuilt in 1909 in Art Nouveau style by Josef Fanta, Prague's main station features a celebrated ornate domed ceiling."
   },
   {
     "id": "TS-023",
@@ -5565,7 +5912,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1888, Frankfurt Hauptbahnhof's spectacular 170-meter-wide, three-nave train shed was a landmark of 19th-century structural engineering."
   },
   {
     "id": "TS-024",
@@ -5581,7 +5929,8 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": true,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1913 and built by the Vanderbilt family, Grand Central Terminal has 44 platforms — the most of any station in the world — and a famous celestial ceiling."
   },
   {
     "id": "TS-025",
@@ -5597,6 +5946,7 @@
     "bearing": 0.0,
     "cameraMode": "outdoor",
     "featured": false,
-    "mapboxIconId": null
+    "mapboxIconId": null,
+    "brief": "Opened in 1871, Stockholm Centralstation's 1927 expansion added the distinctive redbrick main hall; rebuilt underground in the 1950s for the City Line."
   }
 ]

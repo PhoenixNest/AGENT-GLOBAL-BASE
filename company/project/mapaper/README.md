@@ -62,16 +62,35 @@
 
 ---
 
+## Directory Structure
+
+```
+mapaper/
+├── README.md                              ← This file — project index
+├── monitoring/                            ← Progress Monitoring & Recovery System
+│   ├── progress.md                        ← Layer 1: real-time pipeline state
+│   ├── sessions/                          ← Layer 2: session audit trails
+│   └── checkpoints/                       ← Layer 3: machine-readable milestones
+├── stage-1-requirements/                  ← Stage 1 deliverables
+│   ├── PRD.md · SRD.md · SOW-attribution.md
+│   └── reviews/REVIEW-CTO.md · REVIEW-CIO.md
+└── stage-2-prototype-ids/                 ← Stage 2 deliverables
+    ├── prototype.html · prototype.md      ← Interactive prototype + wireframes
+    ├── IDS.md · filter-style-guide.md     ← Interaction Design Spec + Filter Guide
+    ├── data/landmarks.json                ← 350-entry landmark dataset (DRAFT)
+    └── spikes/spike-qvp1-landmark-params.md ← Q-VP-1 validation spike
+```
+
 ## Monitoring System
 
 Progress Monitoring & Recovery System (three-layer) — mandatory from Stage 4; initialized 2026-06-02.
 
-| Layer | File                                    | Purpose                                   |
-| :---- | :-------------------------------------- | :---------------------------------------- |
-| 1     | `progress.md`                           | Real-time pipeline state (working memory) |
-| 2     | `sessions/session-20260602-120000.md`   | Session audit trail (episodic memory)     |
-| 3     | `checkpoints/stage1-gate-approved.json` | Stage 1 gate approval record              |
-| 3     | `checkpoints/stage2-gate-review.json`   | Stage 2 verification-phase snapshot       |
+| Layer | File                                               | Purpose                                   |
+| :---- | :------------------------------------------------- | :---------------------------------------- |
+| 1     | `monitoring/progress.md`                           | Real-time pipeline state (working memory) |
+| 2     | `monitoring/sessions/session-20260602-120000.md`   | Session audit trail (episodic memory)     |
+| 3     | `monitoring/checkpoints/stage1-gate-approved.json` | Stage 1 gate approval record              |
+| 3     | `monitoring/checkpoints/stage2-gate-review.json`   | Stage 2 verification-phase snapshot       |
 
 **Spec:** `company/pipeline/mobile-development/monitoring.md`
 

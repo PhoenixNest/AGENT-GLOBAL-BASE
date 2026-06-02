@@ -949,6 +949,36 @@
         opacity: 1;
       }
 
+      /* ── Landmark brief (shown when controls are hidden) ── */
+      .landmark-brief {
+        position: absolute;
+        bottom: 28px;
+        left: 20px;
+        right: 20px;
+        font-size: var(--fs-caption);
+        color: rgba(234, 232, 227, 0.65);
+        line-height: 1.55;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+        opacity: 0;
+        transition: opacity var(--t-mid) var(--ease);
+        pointer-events: none;
+        z-index: 15;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      /* Fade in when controls are hidden */
+      #main-app:not(.revealed) .landmark-brief {
+        opacity: 1;
+      }
+      @media (min-width: 840px) {
+        .landmark-brief {
+          right: auto;
+          max-width: 340px;
+        }
+      }
+
       /* ════════════════════════════════════════
          LANDMARK NAMEPLATE
          Revealed: bold landmark name + coords
@@ -2523,10 +2553,13 @@
       </div>
       <!-- /bottom-chrome -->
 
-      <!-- Attribution chip -->
+      <!-- Attribution chip (hidden per Party A) -->
       <div class="attribution-chip" id="attribution-chip">
         © Mapbox · © OpenStreetMap
       </div>
+
+      <!-- Landmark brief (visible when controls are hidden) -->
+      <div class="landmark-brief" id="landmark-brief"></div>
 
       <!-- Scrim -->
       <div class="sheet-scrim" id="sheet-scrim"></div>
@@ -3298,6 +3331,7 @@
           cameraMode: raw.cameraMode,
           featured: raw.featured,
           mapboxIconId: raw.mapboxIconId,
+          brief: raw.brief || null,
           type: typeNorm,
           preset: derivePreset(raw, idx),
           grad: deriveGrad(raw),
@@ -3358,7 +3392,7 @@
 
       async function loadLandmarks() {
         try {
-          const resp = await fetch("./landmarks.json");
+          const resp = await fetch("./data/landmarks.json");
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const raw = await resp.json();
           LANDMARKS = raw.map((entry, i) => adaptLandmark(entry, i));
@@ -3683,7 +3717,7 @@
             zoom: lm.zoom,
             pitch: lm.pitch,
             bearing: lm.bearing,
-            duration: 1000,
+            duration: 1500,
             essential: true,
           });
           state.mapInstance.once("moveend", () => {
@@ -3740,6 +3774,7 @@
         $("nameplate-preset-label").textContent = preset.label;
         $("save-preview-label").textContent =
           `${lm.name} · ${lm.city} · ${preset.label.toLowerCase()}`;
+        $("landmark-brief").textContent = lm.brief || "";
 
         const nameEl = $("nameplate-name");
         nameEl.textContent = lm.name;
