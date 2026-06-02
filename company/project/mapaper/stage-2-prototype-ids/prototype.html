@@ -3954,13 +3954,15 @@
         var vpResults = {}; // { [id]: { verdict, zoom, pitch, bearing, notes } }
         var vpActive = false;
 
-        var panel    = document.getElementById('verify-panel');
-        var loadArea = document.getElementById('vp-load-area');
-        var mainArea = document.getElementById('vp-main');
-        var fileInput = document.getElementById('vp-file-input');
+        // #verify-panel is injected after </script> — defer all DOM lookups until fully parsed
+        document.addEventListener('DOMContentLoaded', function () {
+          var panel    = document.getElementById('verify-panel');
+          var loadArea = document.getElementById('vp-load-area');
+          var mainArea = document.getElementById('vp-main');
+          var fileInput = document.getElementById('vp-file-input');
 
-        // Toggle panel visibility
-        document.addEventListener('keydown', function (e) {
+          // Toggle panel visibility
+          document.addEventListener('keydown', function (e) {
           if (e.shiftKey && e.altKey && e.key === 'V') {
             vpActive = !vpActive;
             panel.classList.toggle('active', vpActive);
@@ -4095,7 +4097,8 @@
           a.download = 'verification-results-' + new Date().toISOString().slice(0, 10) + '.json';
           a.click();
           URL.revokeObjectURL(url);
-        });
+        }); // vp-export click
+        }); // DOMContentLoaded
       })();
       // ============================================================
       // END VERIFICATION MODE
