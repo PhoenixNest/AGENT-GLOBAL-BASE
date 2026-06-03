@@ -1693,6 +1693,33 @@
         border-color: var(--mp-primary-border);
       }
 
+      /* ── Day-mode adaptive text (light map background) ── */
+      #main-app.map-light .nameplate-name {
+        color: #1c1208;
+        text-shadow: 0 1px 12px rgba(255, 255, 255, 0.6);
+      }
+      #main-app.map-light .nameplate-city,
+      #main-app.map-light .nameplate-preset-badge {
+        color: rgba(28, 18, 8, 0.72);
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.5);
+      }
+      #main-app.map-light .nameplate-coords {
+        color: #b07a1a;
+        opacity: 0.85;
+      }
+      #main-app.map-light .nameplate-facts {
+        color: rgba(28, 18, 8, 0.5);
+        text-shadow: 0 1px 6px rgba(255, 255, 255, 0.4);
+      }
+      #main-app.map-light .nameplate-info-btn {
+        color: rgba(28, 18, 8, 0.5);
+        border-color: rgba(28, 18, 8, 0.2);
+      }
+      #main-app.map-light .nameplate-info-btn:hover {
+        color: #b07a1a;
+        border-color: rgba(176, 122, 26, 0.45);
+      }
+
       .landmark-row-badge {
         font-size: 9px;
         font-weight: 700;
@@ -4005,6 +4032,9 @@
       function applyCanvasPreset() {
         const canvas = $("map-canvas");
         canvas.className = "preset-" + state.activePreset;
+        const mainApp = $("main-app");
+        if (mainApp)
+          mainApp.classList.toggle("map-light", state.activePreset === "day");
       }
 
       function validateLandmarkParams(lm) {
