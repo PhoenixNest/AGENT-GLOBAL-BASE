@@ -6,8 +6,8 @@
 - **Stage Progress:** 100% technical (CEO gate approval pending)
 - **Platform Strategy:** Android-only
 - **Status:** Gate Review
-- **Last Updated:** 2026-06-02 16:00:00 UTC
-- **Session ID:** session-20260602-120000
+- **Last Updated:** 2026-06-03 10:00:00 UTC
+- **Session ID:** session-20260603-020000
 
 ## Stage Status
 
@@ -75,6 +75,14 @@ Overall: 95%
 - [x] `adaptLandmark()` extended — all 7 new fields passed through to UI model
 - [x] Nameplate fact line: Est. YEAR · UNESCO WH badge shown below city/coords
 - [x] Landmark panel rows: year + visitors/pax meta line added under city
+- [x] Token validation: `restoreSession()` rejects non-`pk.`/`"demo"` stored tokens; `initMap()` adds secondary guard (commit `ecab3fd`)
+- [x] Party A S3-round-1: `.landmark-brief` redesigned as frosted-glass card with gradient accent bar, "LANDMARK BRIEF" tag, 3-line text, and "Details ›" button wired to `openLandmarkDetail()`
+- [x] Party A S3-round-1: Font upgrade — Roboto Flex replaced with DM Sans (optical-size variable, 300–700) throughout; Google Fonts URL updated
+- [x] Party A S3-round-1: `.nameplate-info-btn` — `pointer-events: all` added to fix unclickable detail button (parent had `pointer-events: none`)
+- [x] Party A S3-round-1: `.bottom-chrome` at 840px+ — `right: 0 → 20px`; nameplate right offsets `360px → 384px` (840px+) and `400px → 424px` (1200px+) (commits `79de49d`)
+- [x] Party A S3-round-2 (three-agent swarm): Brief panel redesigned as immersive map overlay at 840px+ — card container stripped, full description text unclamped, text-shadow for readability, positioned left zone (left: 20px, right: 404px) matching nameplate visual language (`agent/ui/brief-panel`)
+- [x] Party A S3-round-2 (three-agent swarm): Right-panel gradient softened at 840px+ — peak opacity 0.72 → 0.56, 4-stop natural feathered curve (`agent/ui/shadow-fix`)
+- [x] Party A S3-round-2 (three-agent swarm): `.bottom-sheet` transforms to left-side panel at 840px+ — `translateX(-100%)` slide-in, full height, 400px wide, right edge rounded, drag handle hidden (`agent/ui/detail-panel`)
 
 ### In Progress
 
@@ -103,6 +111,8 @@ Overall: 95%
 | session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation        | CEO gate approval                              |
 | session-20260602-180000 | 2026-06-02 | —        | Fly → 1.5s; brief info (350 entries); directory restructure; SPIKE-BRIEF-001 plan authored                                              | CEO gate approval                              |
 | session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                      | CEO gate approval                              |
+| session-20260603-010000 | 2026-06-03 | —        | Token validation fix (localStorage CORS bug); Party A S3-round-1: brief card redesign, DM Sans font, pointer-events fix, panel spacing  | Party A + CEO gate approval                    |
+| session-20260603-020000 | 2026-06-03 | —        | Party A S3-round-2 (three-agent swarm): brief panel map overlay; shadow gradient; detail sheet → left side panel at 840px+              | Party A + CEO gate approval                    |
 
 ## Risk Flags
 
