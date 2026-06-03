@@ -2350,6 +2350,31 @@
           margin-left: auto;
           margin-right: auto;
         }
+        /* Detail/search sheets: left-side panel in large-screen mode */
+        .bottom-sheet {
+          inset: 0;
+          right: auto;
+          width: min(400px, calc(100vw - 380px));
+          max-height: 100vh;
+          border-radius: 0 var(--r-xl) var(--r-xl) 0;
+          border-top: none;
+          border-right: 1px solid var(--mp-border);
+          transform: translateX(-100%);
+          transition: transform var(--t-slow) var(--ease-decel);
+          box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5);
+        }
+        .bottom-sheet.open {
+          transform: translateX(0);
+        }
+        .sheet-handle-bar {
+          display: none;
+        }
+        .sheet-header {
+          padding-top: 52px;
+        }
+        #search-panel {
+          min-height: 0;
+        }
       }
 
       /* Extra-large / desktop preview (1200dp+) */
