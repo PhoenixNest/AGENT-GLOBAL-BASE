@@ -3821,7 +3821,11 @@
       /* ── Mapbox init ── */
       function initMap() {
         const canvas = $("map-canvas");
-        if (state.token && state.token !== "demo") {
+        if (
+          state.token &&
+          state.token !== "demo" &&
+          state.token.startsWith("pk.")
+        ) {
           try {
             mapboxgl.accessToken = state.token;
             const map = new mapboxgl.Map({
@@ -4654,7 +4658,16 @@
         state.telemetry = load("telemetry", true);
         $("telemetry-toggle").classList.toggle("on", state.telemetry);
 
-        if (savedToken) {
+        // Reject any stored token that is not a valid Mapbox public token or "demo".
+        // Guards against corrupted localStorage entries (e.g. a URL stored as the token).
+        const tokenValid =
+          savedToken === "demo" ||
+          (typeof savedToken === "string" && savedToken.startsWith("pk."));
+        if (savedToken && !tokenValid) {
+          store("token", "");
+        }
+
+        if (tokenValid) {
           state.token = savedToken;
           if (onboarded) {
             const defaultLm =
