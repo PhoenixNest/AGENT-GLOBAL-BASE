@@ -1058,6 +1058,24 @@
         font-family: "Roboto Mono", monospace;
       }
 
+      /* ── Landmark fact line (yearBuilt + UNESCO badge) ── */
+      .nameplate-facts {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+        font-family: "Roboto Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        color: rgba(234, 232, 227, 0.45);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+        min-height: 14px;
+      }
+      .nameplate-facts-unesco {
+        color: var(--mp-primary);
+        opacity: 0.75;
+      }
+
       /* Cinematic name reveal animation */
       @keyframes nameplateReveal {
         0% {
@@ -1462,6 +1480,136 @@
         font-size: var(--fs-caption);
         color: var(--mp-c2);
         margin-top: 2px;
+      }
+      .landmark-row-meta {
+        font-size: 10px;
+        color: var(--mp-c3);
+        margin-top: 2px;
+        font-family: "Roboto Mono", monospace;
+        letter-spacing: 0.04em;
+      }
+
+      /* ════════════════════════════════════════
+         LANDMARK DETAIL SHEET
+         ════════════════════════════════════════ */
+      .detail-hero {
+        height: 80px;
+        margin: 4px 20px 14px;
+        border-radius: var(--r-md);
+        flex-shrink: 0;
+      }
+      .detail-location {
+        padding: 0 20px 12px;
+        font-size: 10px;
+        font-family: "Roboto Mono", monospace;
+        letter-spacing: 0.06em;
+        color: var(--mp-c3);
+        border-bottom: 1px solid var(--mp-border);
+      }
+      .detail-brief-text {
+        padding: 12px 20px;
+        font-size: var(--fs-body);
+        color: var(--mp-c2);
+        line-height: 1.6;
+        border-bottom: 1px solid var(--mp-border);
+      }
+      .detail-facts-section {
+        padding: 12px 20px 4px;
+      }
+      .detail-facts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--mp-border);
+        border: 1px solid var(--mp-border);
+        border-radius: var(--r-sm);
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .detail-fact {
+        background: var(--mp-s2);
+        padding: 10px 12px;
+      }
+      .detail-fact-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--mp-c3);
+        margin-bottom: 3px;
+        font-family: "Roboto Mono", monospace;
+      }
+      .detail-fact-value {
+        font-size: var(--fs-label);
+        font-weight: 600;
+        color: var(--mp-c1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .detail-fact-value.highlight {
+        color: var(--mp-primary);
+      }
+      .detail-actions {
+        display: flex;
+        gap: 10px;
+        padding: 0 20px 20px;
+      }
+      .detail-wiki-btn {
+        flex: 1;
+        padding: 10px 8px;
+        border-radius: var(--r-sm);
+        border: 1px solid var(--mp-border);
+        background: var(--mp-s2);
+        color: var(--mp-c2);
+        font-size: var(--fs-label);
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        transition: background var(--t-fast) var(--ease);
+        white-space: nowrap;
+      }
+      .detail-wiki-btn:hover {
+        background: var(--mp-s3);
+      }
+      .detail-nav-btn {
+        flex: 2;
+        padding: 10px 8px;
+        border-radius: var(--r-sm);
+        background: var(--mp-primary);
+        color: var(--mp-on-primary);
+        font-size: var(--fs-label);
+        font-weight: 700;
+        text-align: center;
+        cursor: pointer;
+        transition: opacity var(--t-fast) var(--ease);
+        white-space: nowrap;
+      }
+      .detail-nav-btn:hover {
+        opacity: 0.88;
+      }
+
+      /* ── Nameplate info button ── */
+      .nameplate-info-btn {
+        font-size: 10px;
+        font-family: "Roboto Mono", monospace;
+        letter-spacing: 0.06em;
+        color: rgba(234, 232, 227, 0.45);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+        padding: 1px 5px;
+        border-radius: var(--r-full);
+        border: 1px solid rgba(234, 232, 227, 0.2);
+        background: rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        transition:
+          color var(--t-fast) var(--ease),
+          border-color var(--t-fast) var(--ease);
+        backdrop-filter: blur(4px);
+        line-height: 1.6;
+      }
+      .nameplate-info-btn:hover {
+        color: var(--mp-primary);
+        border-color: var(--mp-primary-border);
       }
 
       .landmark-row-badge {
@@ -2487,6 +2635,16 @@
               <span id="nameplate-preset-label">DUSK</span>
             </span>
           </div>
+          <!-- Landmark fact line: yearBuilt · UNESCO badge · details button -->
+          <div class="nameplate-facts" id="nameplate-facts">
+            <button
+              class="nameplate-info-btn"
+              id="nameplate-info-btn"
+              style="display: none"
+            >
+              ⓘ Details
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2560,6 +2718,37 @@
 
       <!-- Landmark brief (visible when controls are hidden) -->
       <div class="landmark-brief" id="landmark-brief"></div>
+
+      <!-- ── LANDMARK DETAIL SHEET ── -->
+      <div class="bottom-sheet" id="landmark-detail">
+        <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
+        <div class="sheet-header">
+          <span class="sheet-title" id="detail-sheet-title"
+            >Landmark Details</span
+          >
+          <button class="sheet-close" data-close="landmark-detail">✕</button>
+        </div>
+        <div class="sheet-body">
+          <div class="detail-hero" id="detail-hero"></div>
+          <div class="detail-location" id="detail-location"></div>
+          <div class="detail-brief-text" id="detail-brief-text"></div>
+          <div class="detail-facts-section">
+            <div class="detail-facts-grid" id="detail-facts-grid"></div>
+          </div>
+          <div class="detail-actions">
+            <a
+              class="detail-wiki-btn"
+              id="detail-wiki-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              >🌐 Wikipedia</a
+            >
+            <button class="detail-nav-btn" id="detail-nav-btn">
+              ▶ Navigate
+            </button>
+          </div>
+        </div>
+      </div>
 
       <!-- Scrim -->
       <div class="sheet-scrim" id="sheet-scrim"></div>
@@ -3332,6 +3521,13 @@
           featured: raw.featured,
           mapboxIconId: raw.mapboxIconId,
           brief: raw.brief || null,
+          yearBuilt: raw.yearBuilt ?? null,
+          architect: raw.architect || null,
+          height: raw.height ?? null,
+          area: raw.area ?? null,
+          visitorsPerYear: raw.visitorsPerYear ?? null,
+          unescoSite: raw.unescoSite === true,
+          wikiUrl: raw.wikiUrl || null,
           type: typeNorm,
           preset: derivePreset(raw, idx),
           grad: deriveGrad(raw),
@@ -3776,6 +3972,31 @@
           `${lm.name} · ${lm.city} · ${preset.label.toLowerCase()}`;
         $("landmark-brief").textContent = lm.brief || "";
 
+        // Fact line: yearBuilt + UNESCO badge + details button
+        const factsEl = $("nameplate-facts");
+        const infoBtn = $("nameplate-info-btn");
+        Array.from(factsEl.childNodes).forEach((n) => {
+          if (n !== infoBtn) factsEl.removeChild(n);
+        });
+        const hasExtended =
+          lm.yearBuilt !== null || lm.unescoSite || lm.architect !== null;
+        if (lm.yearBuilt !== null) {
+          const yr =
+            lm.yearBuilt < 0
+              ? `${Math.abs(lm.yearBuilt)} BC`
+              : String(lm.yearBuilt);
+          const span = document.createElement("span");
+          span.textContent = `Est. ${yr}`;
+          factsEl.insertBefore(span, infoBtn);
+        }
+        if (lm.unescoSite) {
+          const badge = document.createElement("span");
+          badge.className = "nameplate-facts-unesco";
+          badge.textContent = "UNESCO WH";
+          factsEl.insertBefore(badge, infoBtn);
+        }
+        infoBtn.style.display = hasExtended ? "" : "none";
+
         const nameEl = $("nameplate-name");
         nameEl.textContent = lm.name;
         if (animate) {
@@ -3913,6 +4134,92 @@
       // Close via ✕ buttons
       $$("[data-close]").forEach((btn) => {
         btn.addEventListener("click", () => closeSheet(btn.dataset.close));
+      });
+
+      /* ══════════════════════════════════════
+         LANDMARK DETAIL SHEET
+         ══════════════════════════════════════ */
+      function renderDetailSheet(lm) {
+        $("detail-sheet-title").textContent = lm.name;
+        $("detail-hero").style.background = lm.grad;
+
+        const yr =
+          lm.yearBuilt !== null
+            ? lm.yearBuilt < 0
+              ? `${Math.abs(lm.yearBuilt)} BC`
+              : String(lm.yearBuilt)
+            : null;
+        $("detail-location").textContent = [
+          lm.city,
+          lm.country,
+          yr ? `Est. ${yr}` : null,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+
+        const briefEl = $("detail-brief-text");
+        briefEl.textContent = lm.brief || "";
+        briefEl.style.display = lm.brief ? "" : "none";
+
+        // Facts grid
+        const grid = $("detail-facts-grid");
+        grid.innerHTML = "";
+        const facts = [];
+        if (yr) facts.push({ label: "Built", value: yr });
+        if (lm.architect)
+          facts.push({ label: "Architect", value: lm.architect });
+        if (lm.height !== null)
+          facts.push({ label: "Height", value: `${lm.height} m` });
+        if (lm.area !== null)
+          facts.push({ label: "Area", value: `${lm.area} ha` });
+        if (lm.visitorsPerYear !== null) {
+          const unit = lm.type ? "M pax/yr" : "M visitors/yr";
+          facts.push({
+            label: "Visitors",
+            value: `${lm.visitorsPerYear}${unit}`,
+          });
+        }
+        if (lm.unescoSite) {
+          facts.push({
+            label: "Heritage",
+            value: "UNESCO WH",
+            highlight: true,
+          });
+        }
+        facts.forEach(({ label, value, highlight }) => {
+          const cell = document.createElement("div");
+          cell.className = "detail-fact";
+          cell.innerHTML = `<div class="detail-fact-label">${label}</div><div class="detail-fact-value${highlight ? " highlight" : ""}">${value}</div>`;
+          grid.appendChild(cell);
+        });
+        $("detail-facts-grid").parentElement.style.display = facts.length
+          ? ""
+          : "none";
+
+        // Wiki link
+        const wikiBtn = $("detail-wiki-btn");
+        if (lm.wikiUrl) {
+          wikiBtn.href = lm.wikiUrl;
+          wikiBtn.style.display = "";
+        } else {
+          wikiBtn.style.display = "none";
+        }
+
+        // Navigate button
+        $("detail-nav-btn").onclick = () => {
+          navigateToLandmark(lm);
+          closeSheet("landmark-detail");
+          resetAutoHide();
+        };
+      }
+
+      function openLandmarkDetail(lm) {
+        renderDetailSheet(lm);
+        openSheet("landmark-detail");
+      }
+
+      $("nameplate-info-btn").addEventListener("click", () => {
+        openLandmarkDetail(state.currentLandmark);
       });
 
       // Close via scrim tap
@@ -4071,19 +4378,33 @@
       function makeLandmarkRow(lm, showBadge) {
         const row = document.createElement("div");
         row.className = "landmark-row";
+        const metaParts = [];
+        if (lm.yearBuilt !== null) {
+          metaParts.push(
+            lm.yearBuilt < 0
+              ? `${Math.abs(lm.yearBuilt)} BC`
+              : String(lm.yearBuilt),
+          );
+        }
+        if (lm.visitorsPerYear !== null) {
+          const unit = lm.type ? "M pax/yr" : "M visitors/yr";
+          metaParts.push(`${lm.visitorsPerYear}${unit}`);
+        }
+        const metaHtml = metaParts.length
+          ? `<div class="landmark-row-meta">${metaParts.join(" · ")}</div>`
+          : "";
         row.innerHTML = `
           <div class="landmark-row-swatch" style="background:${lm.grad}"></div>
           <div class="landmark-row-info">
             <div class="landmark-row-name">${lm.name}</div>
             <div class="landmark-row-city">${lm.city}, ${lm.country}</div>
+            ${metaHtml}
           </div>
           ${showBadge && lm.featured ? '<span class="landmark-row-badge">Premium</span>' : ""}
           <span class="landmark-row-chevron">›</span>
         `;
         row.addEventListener("click", () => {
-          navigateToLandmark(lm);
-          closeSheet("landmark-panel");
-          resetAutoHide();
+          openLandmarkDetail(lm);
         });
         return row;
       }
@@ -4118,12 +4439,7 @@
         hdr.textContent = `Results (${results.length})`;
         body.appendChild(hdr);
         results.forEach((lm) => {
-          const row = makeLandmarkRow(lm, true);
-          row.addEventListener("click", () => {
-            closeSheet("search-panel");
-            resetAutoHide();
-          });
-          body.appendChild(row);
+          body.appendChild(makeLandmarkRow(lm, true));
         });
       }
 

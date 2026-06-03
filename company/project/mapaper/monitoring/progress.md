@@ -71,6 +71,10 @@ Overall: 95%
 - [x] `.landmark-brief` overlay added — fades in at bottom-left when controls hide; full-width mobile, 340px desktop
 - [x] Stage 2 directory restructured: `monitoring/` · `data/` · `spikes/`; `fetch` path updated
 - [x] SPIKE-BRIEF-001: Phase 2 landmark brief implementation plan authored
+- [x] §2.3 Extended data: yearBuilt, architect, height, area, visitorsPerYear, unescoSite, wikiUrl added to all 350 landmarks.json entries
+- [x] `adaptLandmark()` extended — all 7 new fields passed through to UI model
+- [x] Nameplate fact line: Est. YEAR · UNESCO WH badge shown below city/coords
+- [x] Landmark panel rows: year + visitors/pax meta line added under city
 
 ### In Progress
 
@@ -98,6 +102,7 @@ Overall: 95%
 | session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete | Await Stage 2 gate approval from Party A + CEO |
 | session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation        | CEO gate approval                              |
 | session-20260602-180000 | 2026-06-02 | —        | Fly → 1.5s; brief info (350 entries); directory restructure; SPIKE-BRIEF-001 plan authored                                              | CEO gate approval                              |
+| session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                      | CEO gate approval                              |
 
 ## Risk Flags
 
