@@ -83,6 +83,10 @@ Overall: 95%
 - [x] Party A S3-round-2 (three-agent swarm): Brief panel redesigned as immersive map overlay at 840px+ — card container stripped, full description text unclamped, text-shadow for readability, positioned left zone (left: 20px, right: 404px) matching nameplate visual language (`agent/ui/brief-panel`)
 - [x] Party A S3-round-2 (three-agent swarm): Right-panel gradient softened at 840px+ — peak opacity 0.72 → 0.56, 4-stop natural feathered curve (`agent/ui/shadow-fix`)
 - [x] Party A S3-round-2 (three-agent swarm): `.bottom-sheet` transforms to left-side panel at 840px+ — `translateX(-100%)` slide-in, full height, 400px wide, right edge rounded, drag handle hidden (`agent/ui/detail-panel`)
+- [x] Party A S3-round-3 (three-agent swarm): `.bottom-chrome` shadow replaced with `radial-gradient(ellipse 110% 90% at 100% 100%)` — no left-edge intrusion, shadow concentrates at controls zone (`agent/ui/shadow-r3`)
+- [x] Party A S3-round-3 (three-agent swarm): "Ambient Editorial" brief panel — bottom-left anchor (`left: 0, bottom: 0, width: min(520px, 100vw-424px)`), radial gradient from corner, `blur(10px) saturate(1.15)`, full unclamped text, amber tag (`agent/ui/brief-r3`)
+- [x] Party A S3-round-3 (three-agent swarm): Day-mode adaptive text — `applyCanvasPreset()` toggles `map-light` on `#main-app`; nameplate-name → `#1c1208` dark brown + white glow; city/coords/facts dark tones (`agent/ui/daymode-text`)
+- [x] Bug fix: `#main-app:not(.revealed)` → `#main-app.active:not(.revealed)` — prevents brief panel from blocking onboarding clicks at 840px+
 
 ### In Progress
 
@@ -113,6 +117,7 @@ Overall: 95%
 | session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                      | CEO gate approval                              |
 | session-20260603-010000 | 2026-06-03 | —        | Token validation fix (localStorage CORS bug); Party A S3-round-1: brief card redesign, DM Sans font, pointer-events fix, panel spacing  | Party A + CEO gate approval                    |
 | session-20260603-020000 | 2026-06-03 | —        | Party A S3-round-2 (three-agent swarm): brief panel map overlay; shadow gradient; detail sheet → left side panel at 840px+              | Party A + CEO gate approval                    |
+| session-20260603-030000 | 2026-06-03 | —        | Party A S3-round-3 (three-agent swarm): radial shadow; Ambient Editorial brief; day-mode dark text; onboarding pointer-events bug fix   | Party A + CEO gate approval                    |
 
 ## Risk Flags
 
