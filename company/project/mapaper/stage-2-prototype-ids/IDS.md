@@ -114,17 +114,17 @@ A monospace face is used for coordinate and data readouts.
 | Role                   | Typeface             | Size           | Weight  | Token Name        | Usage                                              |
 | :--------------------- | :------------------- | :------------- | :------ | :---------------- | :------------------------------------------------- |
 | **Landmark Nameplate** | **Instrument Serif** | clamp(30–44sp) | **800** | `type-nameplate`  | Canvas overlay name — primary brand moment         |
-| Nameplate City         | Plus Jakarta Sans          | 13sp           | 500     | `type-city`       | City + country below nameplate                     |
+| Nameplate City         | Plus Jakarta Sans    | 13sp           | 500     | `type-city`       | City + country below nameplate                     |
 | Nameplate Coords       | Roboto Mono          | 11sp           | 400     | `type-mono-sm`    | Decimal degree coordinates — amber primary color   |
-| Panel Landmark Name    | Plus Jakarta Sans          | 18sp           | 600     | `type-landmark`   | Panel rows, "Now" pill landmark display            |
-| Panel City / Country   | Plus Jakarta Sans          | 14sp           | 400     | `type-city`       | Panel subtitle, "Now" pill city name               |
-| Panel Section Header   | Plus Jakarta Sans          | 12sp           | 500     | `type-header`     | Section headers (all-caps + tracking)              |
-| Filter Chip Label      | Plus Jakarta Sans          | 11sp           | 500     | `type-chip`       | Filter reel chips                                  |
-| Dock Button Label      | Plus Jakarta Sans          | 11sp           | 500     | `type-dock-label` | Action dock icon labels                            |
-| Body                   | Plus Jakarta Sans          | 15sp           | 400     | `type-body`       | ModalBottomSheet content, settings                 |
+| Panel Landmark Name    | Plus Jakarta Sans    | 18sp           | 600     | `type-landmark`   | Panel rows, "Now" pill landmark display            |
+| Panel City / Country   | Plus Jakarta Sans    | 14sp           | 400     | `type-city`       | Panel subtitle, "Now" pill city name               |
+| Panel Section Header   | Plus Jakarta Sans    | 12sp           | 500     | `type-header`     | Section headers (all-caps + tracking)              |
+| Filter Chip Label      | Plus Jakarta Sans    | 11sp           | 500     | `type-chip`       | Filter reel chips                                  |
+| Dock Button Label      | Plus Jakarta Sans    | 11sp           | 500     | `type-dock-label` | Action dock icon labels                            |
+| Body                   | Plus Jakarta Sans    | 15sp           | 400     | `type-body`       | ModalBottomSheet content, settings                 |
 | Caption / Mono         | Roboto Mono          | 11–12sp        | 400     | `type-mono`       | Attribution chip, timestamps, coordinates, version |
-| Onboarding Title       | Plus Jakarta Sans          | 28sp           | 700     | `type-hero`       | Onboarding headline                                |
-| Onboarding Body        | Plus Jakarta Sans          | 16sp           | 400     | `type-onboard`    | Onboarding body paragraphs                         |
+| Onboarding Title       | Plus Jakarta Sans    | 28sp           | 700     | `type-hero`       | Onboarding headline                                |
+| Onboarding Body        | Plus Jakarta Sans    | 16sp           | 400     | `type-onboard`    | Onboarding body paragraphs                         |
 
 **Nameplate typeface (CDO authority):** The landmark nameplate uses Instrument Serif 800 — a
 high-contrast display serif whose thick-thin stroke ratio reads as atlas-quality and premium
@@ -532,6 +532,7 @@ SECTION 3 — Transportation (50 entries)
 **Panel tabs:** Two tabs above the list — "🗺 Landmarks" (Country + Featured) and "✈ Transportation" — matching the Stage 0 line art IA reference. Default tab: Landmarks.
 
 **Country Chips Filter Row (CDO authority):** Directly below the panel tabs, a horizontally scrollable country chips row allows quick switching between countries:
+
 - **"All" Chip:** Renders the default landmarks tab structure (Featured cities section, followed by the alphabetical "All Countries" headers).
 - **Country-Specific Chips:** Renders only the landmarks belonging to the selected country (e.g., Germany, France, Japan, etc.), hiding the full Featured list and other countries.
 - **Tab Context:** The country chips row is only visible when the "🗺 Landmarks" tab is active. It is automatically hidden when the "✈ Transportation" tab is selected.
@@ -727,20 +728,20 @@ was consolidated into the Features screen.
 
 > **Prototype-phase screen.** Removed at Stage 5. Production app uses `BuildConfig.MAPBOX_ACCESS_TOKEN` injection per SRD SR-003.
 
-| Element              | Spec                                                                        |
-| :------------------- | :-------------------------------------------------------------------------- |
-| **Background**       | `--mp-bg` (#0B0B0D) — full-screen dark                                      |
-| **MAPAPER wordmark** | Plus Jakarta Sans 900 · amber primary · 12px letter-spacing · centered top-third  |
-| **Sub-label**        | Roboto Mono · "48.8566° N, 2.3522° E" · `--mp-c3` color                     |
-| **Headline**         | "Connect your map." · Plus Jakarta Sans 700 · `type-hero` (28sp)                  |
-| **TextField label**  | "Mapbox Access Token"                                                       |
-| **Helper text**      | "Prototype-phase only — not stored in production."                          |
-| **TextField type**   | Outlined field · single-line · password-style masking (toggle show/hide)    |
-| **Continue button**  | Filled amber primary · enabled only when field non-empty · "Continue" label |
-| **Skip button**      | Ghost/text button · "Skip — use demo mode" · `--mp-c3` color · below CTA    |
-| **Back gesture**     | Exits app (no previous screen)                                              |
-| **On Continue**      | Writes `mapaper_token` to localStorage · advances to Screen 1               |
-| **On Skip**          | Writes `mapaper_token = "demo"` · advances to Screen 1                      |
+| Element              | Spec                                                                             |
+| :------------------- | :------------------------------------------------------------------------------- |
+| **Background**       | `--mp-bg` (#0B0B0D) — full-screen dark                                           |
+| **MAPAPER wordmark** | Plus Jakarta Sans 900 · amber primary · 12px letter-spacing · centered top-third |
+| **Sub-label**        | Roboto Mono · "48.8566° N, 2.3522° E" · `--mp-c3` color                          |
+| **Headline**         | "Connect your map." · Plus Jakarta Sans 700 · `type-hero` (28sp)                 |
+| **TextField label**  | "Mapbox Access Token"                                                            |
+| **Helper text**      | "Prototype-phase only — not stored in production."                               |
+| **TextField type**   | Outlined field · single-line · password-style masking (toggle show/hide)         |
+| **Continue button**  | Filled amber primary · enabled only when field non-empty · "Continue" label      |
+| **Skip button**      | Ghost/text button · "Skip — use demo mode" · `--mp-c3` color · below CTA         |
+| **Back gesture**     | Exits app (no previous screen)                                                   |
+| **On Continue**      | Writes `mapaper_token` to localStorage · advances to Screen 1                    |
+| **On Skip**          | Writes `mapaper_token = "demo"` · advances to Screen 1                           |
 
 ### Screen 1 — Welcome Splash
 
@@ -748,7 +749,7 @@ was consolidated into the Features screen.
 | :----------------- | :---------------------------------------------------------------------------- |
 | **Background**     | Full-bleed CSS gradient hero (amber → deep charcoal) with SVG city silhouette |
 | **Gradient scrim** | Bottom gradient: transparent → `--mp-s1` (surface base)                       |
-| **Wordmark**       | MAPAPER · Plus Jakarta Sans 900 · amber primary · top-center overlaying hero        |
+| **Wordmark**       | MAPAPER · Plus Jakarta Sans 900 · amber primary · top-center overlaying hero  |
 | **Sub-label**      | "350 · Landmarks · Worldwide" · Roboto Mono · `--mp-c2` color                 |
 | **Tagline**        | "The world's cities, _on your screen._" · `type-hero` · bottom third          |
 | **Sub-copy**       | Feature summary · `type-onboard` · `--mp-c2` · 2 lines                        |
@@ -759,27 +760,27 @@ was consolidated into the Features screen.
 
 ### Screen 2 — Features Overview
 
-| Element          | Spec                                                                                |
-| :--------------- | :---------------------------------------------------------------------------------- |
-| **Background**   | `--mp-bg`                                                                           |
-| **Eyebrow**      | "What you'll get" · `type-caption` · `--mp-c2`                                      |
-| **Title**        | "A new kind of wallpaper experience." · Plus Jakarta Sans 700                             |
-| **Feature list** | Three items: 🗺 350 iconic landmarks · 🌅 Live time-of-day lighting · 🎞 14 filters |
-| **Each item**    | Large icon + title (Plus Jakarta Sans 600) + 2-line description (Plus Jakarta Sans 400)         |
-| **CTA**          | "Choose Your First Landmark" · filled amber primary button                          |
-| **Skip**         | Top-right · advances to Screen 3                                                    |
-| **Back gesture** | Returns to Screen 1                                                                 |
-| **On CTA**       | Advances to Screen 3                                                                |
+| Element          | Spec                                                                                    |
+| :--------------- | :-------------------------------------------------------------------------------------- |
+| **Background**   | `--mp-bg`                                                                               |
+| **Eyebrow**      | "What you'll get" · `type-caption` · `--mp-c2`                                          |
+| **Title**        | "A new kind of wallpaper experience." · Plus Jakarta Sans 700                           |
+| **Feature list** | Three items: 🗺 350 iconic landmarks · 🌅 Live time-of-day lighting · 🎞 14 filters     |
+| **Each item**    | Large icon + title (Plus Jakarta Sans 600) + 2-line description (Plus Jakarta Sans 400) |
+| **CTA**          | "Choose Your First Landmark" · filled amber primary button                              |
+| **Skip**         | Top-right · advances to Screen 3                                                        |
+| **Back gesture** | Returns to Screen 1                                                                     |
+| **On CTA**       | Advances to Screen 3                                                                    |
 
 ### Screen 3 — Pick a Landmark
 
 | Element                | Spec                                                                                           |
 | :--------------------- | :--------------------------------------------------------------------------------------------- |
 | **Background**         | `--mp-bg`                                                                                      |
-| **Title**              | "Your first landmark." · Plus Jakarta Sans 700 · `type-hero`                                         |
+| **Title**              | "Your first landmark." · Plus Jakarta Sans 700 · `type-hero`                                   |
 | **Subtitle**           | "Tap one to begin." · `type-onboard` · `--mp-c2`                                               |
 | **Grid**               | Responsive grid of 9 landmark tiles (3×3 mobile · 4-col+ at ≥840dp) · gradient swatch cards    |
-| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Plus Jakarta Sans 600 white)            |
+| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Plus Jakarta Sans 600 white)      |
 | **Grid width**         | `min(960px, 100%)` centered — prevents flex-child collapse at wide breakpoints                 |
 | **Attribution**        | Static "© Mapbox · © OpenStreetMap" · `type-caption` · `--mp-c3`                               |
 | **Skip**               | No explicit skip button — "Start Exploring" button is enabled without selection (uses default) |
