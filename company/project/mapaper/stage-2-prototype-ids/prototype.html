@@ -1513,6 +1513,43 @@
         border-bottom-color: var(--mp-primary);
       }
 
+      .country-chips-container {
+        display: flex;
+        gap: 8px;
+        padding: 10px 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--mp-border);
+        background: var(--mp-s1);
+      }
+      .country-chips-container::-webkit-scrollbar {
+        display: none;
+      }
+      .country-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 14px;
+        border-radius: var(--r-full);
+        font-size: var(--fs-caption);
+        font-weight: 600;
+        color: var(--mp-c2);
+        background: var(--mp-s3);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all var(--t-fast) var(--ease);
+      }
+      .country-chip:hover {
+        color: var(--mp-c1);
+        background: var(--mp-s4);
+      }
+      .country-chip.active {
+        color: var(--mp-on-primary);
+        background: var(--mp-primary);
+        font-weight: 700;
+      }
+
       .section-header {
         padding: 16px 20px 8px;
         font-size: var(--fs-caption);
@@ -2894,6 +2931,9 @@
           <div class="panel-tab active" data-tab="landmarks">🗺 Landmarks</div>
           <div class="panel-tab" data-tab="transport">✈ Transport</div>
         </div>
+        <div class="country-chips-container" id="country-chips-container">
+          <!-- Populated by JS -->
+        </div>
         <div class="sheet-body" id="landmark-panel-body">
           <!-- Populated by JS -->
         </div>
@@ -3809,6 +3849,7 @@
         autoHideTimer: null,
         isTouching: false,
         activeTab: "landmarks",
+        selectedCountry: "All",
       };
 
       /* ── Storage helpers ── */
@@ -4457,43 +4498,77 @@
         const body = $("landmark-panel-body");
         body.innerHTML = "";
 
-        // Featured section
-        const featured = LANDMARKS.filter((l) => l.featured && !l.type);
-        if (featured.length) {
-          const hdr = document.createElement("div");
-          hdr.className = "section-header";
-          hdr.textContent = "⭐ Featured";
-          body.appendChild(hdr);
-          featured.forEach((lm) => body.appendChild(makeLandmarkRow(lm, true)));
+        // Show country chips container for landmarks tab
+        const chipsContainer = $("country-chips-container");
+        if (chipsContainer) {
+          chipsContainer.style.display = "flex";
+          if (chipsContainer.children.length === 0) {
+            buildCountryChips();
+          }
         }
 
-        // Country groups
-        const countries = {};
-        LANDMARKS.filter((l) => !l.type).forEach((lm) => {
-          if (!countries[lm.country]) countries[lm.country] = [];
-          countries[lm.country].push(lm);
-        });
-        const sorted = Object.keys(countries).sort();
+        // Featured section
+        const featured = LANDMARKS.filter((l) => l.featured && !l.type);
 
-        const hdr2 = document.createElement("div");
-        hdr2.className = "section-header";
-        hdr2.textContent = "🌍 All Countries";
-        body.appendChild(hdr2);
+        if (state.selectedCountry === "All") {
+          if (featured.length) {
+            const hdr = document.createElement("div");
+            hdr.className = "section-header";
+            hdr.textContent = "⭐ Featured";
+            body.appendChild(hdr);
+            featured.forEach((lm) =>
+              body.appendChild(makeLandmarkRow(lm, true)),
+            );
+          }
 
-        sorted.forEach((country) => {
-          const ch = document.createElement("div");
-          ch.className = "country-header";
-          ch.textContent = country;
-          body.appendChild(ch);
-          countries[country].forEach((lm) =>
-            body.appendChild(makeLandmarkRow(lm, false)),
+          // Country groups
+          const countries = {};
+          LANDMARKS.filter((l) => !l.type).forEach((lm) => {
+            if (!countries[lm.country]) countries[lm.country] = [];
+            countries[lm.country].push(lm);
+          });
+          const sorted = Object.keys(countries).sort();
+
+          const hdr2 = document.createElement("div");
+          hdr2.className = "section-header";
+          hdr2.textContent = "🌍 All Countries";
+          body.appendChild(hdr2);
+
+          sorted.forEach((country) => {
+            const ch = document.createElement("div");
+            ch.className = "country-header";
+            ch.textContent = country;
+            body.appendChild(ch);
+            countries[country].forEach((lm) =>
+              body.appendChild(makeLandmarkRow(lm, false)),
+            );
+          });
+        } else {
+          // Specific country view
+          const filtered = LANDMARKS.filter(
+            (l) => !l.type && l.country === state.selectedCountry,
           );
-        });
+
+          const hdr = document.createElement("div");
+          hdr.className = "section-header";
+          hdr.textContent = `📍 ${state.selectedCountry}`;
+          body.appendChild(hdr);
+
+          filtered.forEach((lm) => {
+            body.appendChild(makeLandmarkRow(lm, lm.featured));
+          });
+        }
       }
 
       function buildTransportTab() {
         const body = $("landmark-panel-body");
         body.innerHTML = "";
+
+        // Hide country chips container for transport tab
+        const chipsContainer = $("country-chips-container");
+        if (chipsContainer) {
+          chipsContainer.style.display = "none";
+        }
 
         const airports = LANDMARKS.filter((l) => l.type === "airport");
         const stations = LANDMARKS.filter((l) => l.type === "station");
@@ -4516,6 +4591,49 @@
             body.appendChild(makeLandmarkRow(lm, false)),
           );
         }
+      }
+
+      function buildCountryChips() {
+        const container = $("country-chips-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        // Get unique countries in the dataset (excluding transport)
+        const countries = {};
+        LANDMARKS.filter((l) => !l.type).forEach((lm) => {
+          countries[lm.country] = true;
+        });
+        const sorted = Object.keys(countries).sort();
+
+        // Create "All" chip
+        const allChip = document.createElement("button");
+        allChip.className =
+          "country-chip" + (state.selectedCountry === "All" ? " active" : "");
+        allChip.textContent = "All";
+        allChip.addEventListener("click", () => selectCountryFilter("All"));
+        container.appendChild(allChip);
+
+        // Create country chips
+        sorted.forEach((c) => {
+          const chip = document.createElement("button");
+          chip.className =
+            "country-chip" + (state.selectedCountry === c ? " active" : "");
+          chip.textContent = c;
+          chip.addEventListener("click", () => selectCountryFilter(c));
+          container.appendChild(chip);
+        });
+      }
+
+      function selectCountryFilter(country) {
+        state.selectedCountry = country;
+        $$(".country-chip").forEach((chip) => {
+          if (chip.textContent === country) {
+            chip.classList.add("active");
+          } else {
+            chip.classList.remove("active");
+          }
+        });
+        buildLandmarksTab();
       }
 
       function makeLandmarkRow(lm, showBadge) {
