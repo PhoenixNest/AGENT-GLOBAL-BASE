@@ -20,7 +20,7 @@
 | **Author**        | Yuki Tanaka-Chen, CDO                                                     |
 | **Date**          | 2026-06-02                                                                |
 | **Status**        | Stage 2 Complete — Party A and CEO Approved ✅                            |
-| **Design System** | Cartographic Luxe v2.0: Amber Bronze palette · Instrument Serif nameplate |
+| **Design System** | Cartographic Luxe v2.0: Amber Bronze palette · Bonheur Royale nameplate |
 | **Platform**      | Android 13+ (API 33)                                                      |
 | **Screen Width**  | 393dp reference (≈ Pixel 7 / Galaxy S23 portrait)                         |
 | **Status Bar**    | Transparent edge-to-edge                                                  |
@@ -46,8 +46,8 @@ reference images for the landmark grid.
 ║  9:41                           WiFi  ████░  ║  ← status bar (transparent)
 ╠══════════════════════════════════════════════════╣
 ║                                                  ║
-║              M A P A P E R                       ║  ← wordmark · Plus Jakarta Sans 900
-║              48.8566° N, 2.3522° E               ║    amber primary · 12px tracking
+║                 Mapaper                          ║  ← wordmark · Bonheur Royale Normal
+║              48.8566° N, 2.3522° E               ║    amber primary
 ║                                                  ║    monospace coords below
 ║                                                  ║
 ║              Connect your map.                   ║  ← headline · bold
@@ -94,7 +94,7 @@ reference images for the landmark grid.
 ║  ▓▓▓  [ Full-bleed 3D landmark hero CSS bg  ]▓▓▓  ║  ← CSS gradient + SVG
 ║  ▓▓▓  [ warm amber sky · silhouette cityscape]▓▓▓ ║    no Mapbox SDK active
 ║  ▓▓▓                                        ▓▓▓  ║
-║  ▓▓▓         M A P A P E R                  ▓▓▓  ║  ← wordmark top-center
+║  ▓▓▓            Mapaper                     ▓▓▓  ║  ← wordmark top-center
 ║  ▓▓▓         350 · Landmarks · Worldwide    ▓▓▓  ║    monospace sub-label
 ║  ▓▓▓                                        ▓▓▓  ║
 ║  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  ║
@@ -254,7 +254,7 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 ╠══════════════════════════════════════════════════╣
 ║ ╭──────────────────────────────────────────────╮ ║
 ║ │  Frauenkirche                                │ ║  ← full nameplate revealed
-║ │  Munich, Germany  48.1372°N  11.5730°E  🌅   │ ║    Instrument Serif 800
+║ │  Munich, Germany  48.1372°N  11.5730°E  🌅   │ ║    Bonheur Royale Normal
 ║ ╰──────────────────────────────────────────────╯ ║    Roboto Mono coords
 ║                                                  ║    fade-up 500ms animation
 ║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·   ║
@@ -285,7 +285,7 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
        Save = amber-filled primary · others = surface-glass secondary
 
   Nameplate:  Full-nameplate animates in when revealed (opacity+translateY 500ms)
-              Instrument Serif 800 for landmark name · Roboto Mono for coords
+              Bonheur Royale Normal for landmark name · Roboto Mono for coords
   Auto-hide:  Inactivity timer: 4s → fade to State 1 (200ms ease-out)
   Fade-in:    200ms ease-in from State 1 (all chrome simultaneously)
   Gestures:   canvas-tap pointer-events: none when revealed → Mapbox receives
@@ -581,7 +581,7 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
 ║ 9:41     WiFi ████░  ║         ║ 9:41     WiFi ████░  ║
 ╠═══════════════════════╣         ╠═══════════════════════╣
 ║╭─────────────────────╮║ 60%α   ║  Frauenkirche          ║ full nameplate
-║│📍Munich·19:47·🌅    │║ pill   ║  Munich, Germany       ║ Instrument Serif 800
+║│📍Munich·19:47·🌅    │║ pill   ║  Munich, Germany       ║ Bonheur Royale Normal
 ║╰─────────────────────╯║         ║  48.1372°N·11.5730°E 🌅║ Roboto Mono coords
 ║                       ║         ║                       ║
 ║  · · · · · · · · · ·  ║         ║  · · · · · · · · · ·  ║
@@ -680,8 +680,8 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
 ```
   ┌──────────────────────────────────────────────────────────────────┐
   │  Nameplate container: absolute top-left, inset 20px              │
-  │  Landmark name: Instrument Serif 800 · clamp(30px, 8vw, 44px)    │
-  │  City + country: Plus Jakarta Sans 500 · 13px                          │
+  │  Landmark name: Bonheur Royale Normal · clamp(30px, 8vw, 44px)    │
+  │  City + country: Google Sans Flex 500 · 13px                          │
   │  Coordinates: Roboto Mono · 11px · amber primary color           │
   │  Light preset badge: Roboto Mono · icon + label                  │
   │  Animation: fade-up from translateY(8px) → 0 · 500ms ease-decel │
@@ -700,7 +700,7 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
 ║                                                  ║
 ║                                                  ║
 ║              ╔══════════════════╗                ║
-║              ║   M A P A P E R ║                ║  ← wordmark
+║              ║     Mapaper      ║                ║  ← wordmark
 ║              ╚══════════════════╝                ║    centered
 ║                                                  ║
 ║         Connect your map                         ║  ← 28sp Bold
