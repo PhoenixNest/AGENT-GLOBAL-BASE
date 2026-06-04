@@ -14,19 +14,19 @@
 
 ## 1. Prototype Metadata
 
-| Field             | Value                                                                     |
-| :---------------- | :------------------------------------------------------------------------ |
-| **Project**       | MAPAPER (`io.dev.mapaper`)                                                |
-| **Author**        | Yuki Tanaka-Chen, CDO                                                     |
-| **Date**          | 2026-06-02                                                                |
-| **Status**        | Stage 2 Complete — Party A and CEO Approved ✅                            |
+| Field             | Value                                                                   |
+| :---------------- | :---------------------------------------------------------------------- |
+| **Project**       | MAPAPER (`io.dev.mapaper`)                                              |
+| **Author**        | Yuki Tanaka-Chen, CDO                                                   |
+| **Date**          | 2026-06-02                                                              |
+| **Status**        | Stage 2 Complete — Party A and CEO Approved ✅                          |
 | **Design System** | Cartographic Luxe v2.0: Amber Bronze palette · Bonheur Royale nameplate |
-| **Platform**      | Android 13+ (API 33)                                                      |
-| **Screen Width**  | 393dp reference (≈ Pixel 7 / Galaxy S23 portrait)                         |
-| **Status Bar**    | Transparent edge-to-edge                                                  |
-| **Nav Bar**       | Gesture navigation (no button row in reference frames)                    |
-| **Scale**         | All wireframes at ~60-char width for terminal legibility                  |
-| **Notation**      | `·` = Mapbox 3D canvas rendering · `░` = scrim overlay                    |
+| **Platform**      | Android 13+ (API 33)                                                    |
+| **Screen Width**  | 393dp reference (≈ Pixel 7 / Galaxy S23 portrait)                       |
+| **Status Bar**    | Transparent edge-to-edge                                                |
+| **Nav Bar**       | Gesture navigation (no button row in reference frames)                  |
+| **Scale**         | All wireframes at ~60-char width for terminal legibility                |
+| **Notation**      | `·` = Mapbox 3D canvas rendering · `░` = scrim overlay                  |
 
 ---
 

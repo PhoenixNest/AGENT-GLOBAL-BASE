@@ -111,20 +111,20 @@ MAPAPER uses two typeface roles: a **display serif** for the landmark nameplate 
 atlas-quality identity) and the **system sans-serif** (Roboto) for all functional UI chrome.
 A monospace face is used for coordinate and data readouts.
 
-| Role                   | Typeface             | Size           | Weight  | Token Name        | Usage                                              |
-| :--------------------- | :------------------- | :------------- | :------ | :---------------- | :------------------------------------------------- |
+| Role                   | Typeface           | Size           | Weight     | Token Name        | Usage                                              |
+| :--------------------- | :----------------- | :------------- | :--------- | :---------------- | :------------------------------------------------- |
 | **Landmark Nameplate** | **Bonheur Royale** | clamp(30–44sp) | **Normal** | `type-nameplate`  | Canvas overlay name — primary brand moment         |
-| Nameplate City         | Google Sans Flex    | 13sp           | 500     | `type-city`       | City + country below nameplate                     |
-| Nameplate Coords       | Roboto Mono          | 11sp           | 400     | `type-mono-sm`    | Decimal degree coordinates — amber primary color   |
-| Panel Landmark Name    | Google Sans Flex    | 18sp           | 600     | `type-landmark`   | Panel rows, "Now" pill landmark display            |
-| Panel City / Country   | Google Sans Flex    | 14sp           | 400     | `type-city`       | Panel subtitle, "Now" pill city name               |
-| Panel Section Header   | Google Sans Flex    | 12sp           | 500     | `type-header`     | Section headers (all-caps + tracking)              |
-| Filter Chip Label      | Google Sans Flex    | 11sp           | 500     | `type-chip`       | Filter reel chips                                  |
-| Dock Button Label      | Google Sans Flex    | 11sp           | 500     | `type-dock-label` | Action dock icon labels                            |
-| Body                   | Google Sans Flex    | 15sp           | 400     | `type-body`       | ModalBottomSheet content, settings                 |
-| Caption / Mono         | Roboto Mono          | 11–12sp        | 400     | `type-mono`       | Attribution chip, timestamps, coordinates, version |
-| Onboarding Title       | Google Sans Flex    | 28sp           | 700     | `type-hero`       | Onboarding headline                                |
-| Onboarding Body        | Google Sans Flex    | 16sp           | 400     | `type-onboard`    | Onboarding body paragraphs                         |
+| Nameplate City         | Google Sans Flex   | 13sp           | 500        | `type-city`       | City + country below nameplate                     |
+| Nameplate Coords       | Roboto Mono        | 11sp           | 400        | `type-mono-sm`    | Decimal degree coordinates — amber primary color   |
+| Panel Landmark Name    | Google Sans Flex   | 18sp           | 600        | `type-landmark`   | Panel rows, "Now" pill landmark display            |
+| Panel City / Country   | Google Sans Flex   | 14sp           | 400        | `type-city`       | Panel subtitle, "Now" pill city name               |
+| Panel Section Header   | Google Sans Flex   | 12sp           | 500        | `type-header`     | Section headers (all-caps + tracking)              |
+| Filter Chip Label      | Google Sans Flex   | 11sp           | 500        | `type-chip`       | Filter reel chips                                  |
+| Dock Button Label      | Google Sans Flex   | 11sp           | 500        | `type-dock-label` | Action dock icon labels                            |
+| Body                   | Google Sans Flex   | 15sp           | 400        | `type-body`       | ModalBottomSheet content, settings                 |
+| Caption / Mono         | Roboto Mono        | 11–12sp        | 400        | `type-mono`       | Attribution chip, timestamps, coordinates, version |
+| Onboarding Title       | Google Sans Flex   | 28sp           | 700        | `type-hero`       | Onboarding headline                                |
+| Onboarding Body        | Google Sans Flex   | 16sp           | 400        | `type-onboard`    | Onboarding body paragraphs                         |
 
 **Nameplate typeface (CDO authority):** The landmark nameplate uses Bonheur Royale Normal — a
 high-contrast display serif whose thick-thin stroke ratio reads as atlas-quality and premium
@@ -467,7 +467,7 @@ filter chip) to enter. Auto-hides after 4 seconds of inactivity.
 | Element              | Visible? | Value                                                    |
 | :------------------- | :------- | :------------------------------------------------------- |
 | Mapbox 3D canvas     | ✅       | Full-screen, 100% alpha · gestures pass through directly |
-| Full nameplate       | ✅       | Bonheur Royale landmark name + city + coords + preset  |
+| Full nameplate       | ✅       | Bonheur Royale landmark name + city + coords + preset    |
 | "Now" pill           | ✅       | 100% alpha (transitions to nameplate in revealed state)  |
 | Attribution chip     | ✅       | 100% alpha                                               |
 | Panel peek pill      | ✅       | "🗺 Browse landmarks ▲" · 200ms ease-in                  |
@@ -728,20 +728,20 @@ was consolidated into the Features screen.
 
 > **Prototype-phase screen.** Removed at Stage 5. Production app uses `BuildConfig.MAPBOX_ACCESS_TOKEN` injection per SRD SR-003.
 
-| Element              | Spec                                                                             |
-| :------------------- | :------------------------------------------------------------------------------- |
-| **Background**       | `--mp-bg` (#0B0B0D) — full-screen dark                                           |
+| Element              | Spec                                                                            |
+| :------------------- | :------------------------------------------------------------------------------ |
+| **Background**       | `--mp-bg` (#0B0B0D) — full-screen dark                                          |
 | **MAPAPER wordmark** | Google Sans Flex 900 · amber primary · 12px letter-spacing · centered top-third |
-| **Sub-label**        | Roboto Mono · "48.8566° N, 2.3522° E" · `--mp-c3` color                          |
+| **Sub-label**        | Roboto Mono · "48.8566° N, 2.3522° E" · `--mp-c3` color                         |
 | **Headline**         | "Connect your map." · Google Sans Flex 700 · `type-hero` (28sp)                 |
-| **TextField label**  | "Mapbox Access Token"                                                            |
-| **Helper text**      | "Prototype-phase only — not stored in production."                               |
-| **TextField type**   | Outlined field · single-line · password-style masking (toggle show/hide)         |
-| **Continue button**  | Filled amber primary · enabled only when field non-empty · "Continue" label      |
-| **Skip button**      | Ghost/text button · "Skip — use demo mode" · `--mp-c3` color · below CTA         |
-| **Back gesture**     | Exits app (no previous screen)                                                   |
-| **On Continue**      | Writes `mapaper_token` to localStorage · advances to Screen 1                    |
-| **On Skip**          | Writes `mapaper_token = "demo"` · advances to Screen 1                           |
+| **TextField label**  | "Mapbox Access Token"                                                           |
+| **Helper text**      | "Prototype-phase only — not stored in production."                              |
+| **TextField type**   | Outlined field · single-line · password-style masking (toggle show/hide)        |
+| **Continue button**  | Filled amber primary · enabled only when field non-empty · "Continue" label     |
+| **Skip button**      | Ghost/text button · "Skip — use demo mode" · `--mp-c3` color · below CTA        |
+| **Back gesture**     | Exits app (no previous screen)                                                  |
+| **On Continue**      | Writes `mapaper_token` to localStorage · advances to Screen 1                   |
+| **On Skip**          | Writes `mapaper_token = "demo"` · advances to Screen 1                          |
 
 ### Screen 1 — Welcome Splash
 
@@ -749,7 +749,7 @@ was consolidated into the Features screen.
 | :----------------- | :---------------------------------------------------------------------------- |
 | **Background**     | Full-bleed CSS gradient hero (amber → deep charcoal) with SVG city silhouette |
 | **Gradient scrim** | Bottom gradient: transparent → `--mp-s1` (surface base)                       |
-| **Wordmark**       | MAPAPER · Google Sans Flex 900 · amber primary · top-center overlaying hero  |
+| **Wordmark**       | MAPAPER · Google Sans Flex 900 · amber primary · top-center overlaying hero   |
 | **Sub-label**      | "350 · Landmarks · Worldwide" · Roboto Mono · `--mp-c2` color                 |
 | **Tagline**        | "The world's cities, _on your screen._" · `type-hero` · bottom third          |
 | **Sub-copy**       | Feature summary · `type-onboard` · `--mp-c2` · 2 lines                        |
@@ -760,27 +760,27 @@ was consolidated into the Features screen.
 
 ### Screen 2 — Features Overview
 
-| Element          | Spec                                                                                    |
-| :--------------- | :-------------------------------------------------------------------------------------- |
-| **Background**   | `--mp-bg`                                                                               |
-| **Eyebrow**      | "What you'll get" · `type-caption` · `--mp-c2`                                          |
-| **Title**        | "A new kind of wallpaper experience." · Google Sans Flex 700                           |
-| **Feature list** | Three items: 🗺 350 iconic landmarks · 🌅 Live time-of-day lighting · 🎞 14 filters     |
+| Element          | Spec                                                                                  |
+| :--------------- | :------------------------------------------------------------------------------------ |
+| **Background**   | `--mp-bg`                                                                             |
+| **Eyebrow**      | "What you'll get" · `type-caption` · `--mp-c2`                                        |
+| **Title**        | "A new kind of wallpaper experience." · Google Sans Flex 700                          |
+| **Feature list** | Three items: 🗺 350 iconic landmarks · 🌅 Live time-of-day lighting · 🎞 14 filters   |
 | **Each item**    | Large icon + title (Google Sans Flex 600) + 2-line description (Google Sans Flex 400) |
-| **CTA**          | "Choose Your First Landmark" · filled amber primary button                              |
-| **Skip**         | Top-right · advances to Screen 3                                                        |
-| **Back gesture** | Returns to Screen 1                                                                     |
-| **On CTA**       | Advances to Screen 3                                                                    |
+| **CTA**          | "Choose Your First Landmark" · filled amber primary button                            |
+| **Skip**         | Top-right · advances to Screen 3                                                      |
+| **Back gesture** | Returns to Screen 1                                                                   |
+| **On CTA**       | Advances to Screen 3                                                                  |
 
 ### Screen 3 — Pick a Landmark
 
 | Element                | Spec                                                                                           |
 | :--------------------- | :--------------------------------------------------------------------------------------------- |
 | **Background**         | `--mp-bg`                                                                                      |
-| **Title**              | "Your first landmark." · Google Sans Flex 700 · `type-hero`                                   |
+| **Title**              | "Your first landmark." · Google Sans Flex 700 · `type-hero`                                    |
 | **Subtitle**           | "Tap one to begin." · `type-onboard` · `--mp-c2`                                               |
 | **Grid**               | Responsive grid of 9 landmark tiles (3×3 mobile · 4-col+ at ≥840dp) · gradient swatch cards    |
-| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Google Sans Flex 600 white)      |
+| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Google Sans Flex 600 white)       |
 | **Grid width**         | `min(960px, 100%)` centered — prevents flex-child collapse at wide breakpoints                 |
 | **Attribution**        | Static "© Mapbox · © OpenStreetMap" · `type-caption` · `--mp-c3`                               |
 | **Skip**               | No explicit skip button — "Start Exploring" button is enabled without selection (uses default) |
@@ -1028,20 +1028,20 @@ and WCAG 2.1 AA Large contrast simultaneously.
 The following design decisions are CDO authority and are locked at Stage 2. The CTO and CIO must not
 alter them in Stage 3 ADRs without CDO sign-off and a formal design change request.
 
-| Decision                            | Locked Value                                                                     |
-| :---------------------------------- | :------------------------------------------------------------------------------- |
-| Idle state chrome level             | Attribution chip at 40% + "Now" pill at 60% + 4dp edge indicator only            |
-| Revealed state trigger              | Single tap anywhere on canvas                                                    |
-| Auto-hide timeout                   | 4 seconds of inactivity (no large-screen override)                               |
-| Action dock order (left→right)      | Random · Search · Save · History · Settings (Save = amber primary center)        |
-| Filter reel ordering                | Original first · Warm group (2–5) · contrast/mono/cool/creative (6–14)           |
-| Attribution chip opacity (idle)     | 40% (minimum ToS-compliant value)                                                |
-| ModalBottomSheet corner radius      | 16dp top corners                                                                 |
-| Onboarding hero tiles (9 landmarks) | Per §6 Screen 3 table                                                            |
-| Filter count (v1.0)                 | 14 filters — no additions without CDO + CPO sign-off                             |
-| Primary color system                | Cartographic Luxe v2.0 — Amber Bronze `#E8A74B` primary                          |
+| Decision                            | Locked Value                                                                      |
+| :---------------------------------- | :-------------------------------------------------------------------------------- |
+| Idle state chrome level             | Attribution chip at 40% + "Now" pill at 60% + 4dp edge indicator only             |
+| Revealed state trigger              | Single tap anywhere on canvas                                                     |
+| Auto-hide timeout                   | 4 seconds of inactivity (no large-screen override)                                |
+| Action dock order (left→right)      | Random · Search · Save · History · Settings (Save = amber primary center)         |
+| Filter reel ordering                | Original first · Warm group (2–5) · contrast/mono/cool/creative (6–14)            |
+| Attribution chip opacity (idle)     | 40% (minimum ToS-compliant value)                                                 |
+| ModalBottomSheet corner radius      | 16dp top corners                                                                  |
+| Onboarding hero tiles (9 landmarks) | Per §6 Screen 3 table                                                             |
+| Filter count (v1.0)                 | 14 filters — no additions without CDO + CPO sign-off                              |
+| Primary color system                | Cartographic Luxe v2.0 — Amber Bronze `#E8A74B` primary                           |
 | Nameplate typeface                  | Bonheur Royale Normal display serif — CDO authority, see §2.2 for APK weight note |
-| Settings sections                   | Map Display (lightPreset + 3D) + Map Labels + Privacy (telemetry)                |
+| Settings sections                   | Map Display (lightPreset + 3D) + Map Labels + Privacy (telemetry)                 |
 
 ### 10.2 Open Decisions for Stage 3 (CTO / CIO Authority)
 
@@ -1080,7 +1080,7 @@ _Filter guide: `stage-2-prototype-ids/filter-style-guide.md`_
 
 **Version History:**
 
-| Version | Date       | Author               | Changes                                                                                                                                                                  |
-| :------ | :--------- | :------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial Stage 2 IDS                                                                                                                                                      |
+| Version | Date       | Author               | Changes                                                                                                                                                                |
+| :------ | :--------- | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial Stage 2 IDS                                                                                                                                                    |
 | 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Cartographic Luxe v2.0 palette; FAB stack → action dock; filter reel spec; expanded settings (v1.1); onboarding 5→4 screens; Bonheur Royale nameplate; status approved |
