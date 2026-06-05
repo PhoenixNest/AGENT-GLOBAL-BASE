@@ -4,11 +4,23 @@
 **Document Type:** Prototype Wireframes (Stage 2 Final)
 **Author:** CDO Yuki Tanaka-Chen
 **Date:** 2026-06-02
-**Status:** Stage 2 Complete — Party A and CEO Approved ✅
+**Status:** Stage 2 Complete — Party A and CEO Approved ✅ · Post-approval amendments active
 **Paired Artifacts:** IDS.md · filter-style-guide.md · PRD v1.1
 **Pipeline Stage:** Stage 2 — PRD → Web Prototype + IDS
 **Design Language:** Cartographic Luxe v2.0 (replaces Hybrid D+A v1.0)
 **Redesign Directive:** Party A 2026-06-01 — remove prior prototype · Cartographic Luxe · unique MAPAPER identity
+
+### Post-Approval Amendments (2026-06-05)
+
+| #     | Change                                                                                                                                                                                                                                                                                                                                                                                                | Feedback Source  |
+| :---- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------- |
+| PA-01 | **Onboarding grid fix** — Screen 3 now uses a fixed CDO/CPO editorial list (`ONBOARDING_IDS`) of 9 globally iconic landmarks (Eiffel Tower, Big Ben, Colosseum, Burj Khalifa, Tokyo Tower, Sagrada Família, Statue of Liberty, Sydney Opera House, Frauenkirche) instead of `slice(0,9)` on array order, which was returning 9 consecutive NYC landmarks.                                             | Party A feedback |
+| PA-02 | **Newcomer Tutorial** — New 3-step modal overlay (`#tutorial-overlay`) auto-shows on first main app launch (tracked via `mp_tutorial_seen` in localStorage). Steps: ① Cinematic Filters ② Explore Landmarks ③ Set as Wallpaper. Navigated via Next/Back with dot-pager step indicator. Dismissible via ✕, Skip, scrim tap, or "Got it!" on step 3. Replayable from Settings → Help → Replay Tutorial. | Party A feedback |
+| PA-03 | **Auto-hide Controls toggle** — New toggle in Settings → Map Display: "Auto-hide Controls" (default ON). When ON: control panel hides after 5 s of inactivity (existing behaviour). When OFF: panel stays visible; pending timer is cancelled and controls are restored if hidden.                                                                                                                    | Party A feedback |
+| PA-04 | **Landmark Image Application** — Integrated the 49 generated landmark thumbnail line-art images (where available) into the onboarding pick screen cards, the main explore panel lists/search rows, and the landmark details sheet header.                                                                                                                                                             | Client feedback  |
+| PA-05 | **History Panel Expansion** — Reconfigured the history panel bottom-sheet to open expanded by default on mobile devices (`min-height: 65vh`) to match the search panel behavior and improve browsing.                                                                                                                                                                                                 | Client feedback  |
+| PA-06 | **Details UI Square Scaling** — Redesigned the details panel image header (`.detail-hero`) as an auto-stretching perfect square (`aspect-ratio: 1 / 1`) matching the aspect ratio of the generated landmark line-art drawings on all device widths, avoiding horizontal pillarbox gaps.                                                                                                               | Client feedback  |
+| PA-07 | **History List Swatches** — Replaced the generic time-of-day emojis in the history panel list rows with the actual landmark thumbnail swatches (image thumbnails or dynamic gradients).                                                                                                                                                                                                               | Client feedback  |
 
 ---
 
@@ -193,19 +205,133 @@ reference images for the landmark grid.
   [Onboarding screens unmount — Main App div activates]
   [Mapbox GL map initializes with stored token]
   [Camera flies to selected landmark]
-  [Initial state: Revealed Controls (4s auto-hide timer begins)]
+  [Initial state: Revealed Controls (5s auto-hide timer begins)]
+  [600ms delay → Newcomer Tutorial auto-shows if tutorial_seen = false]
   → See APP STATE 2 (Revealed Controls) wireframe below
+  → See NEWCOMER TUTORIAL wireframe below
 ```
 
 ---
 
-## 3. Main App States (8 States)
+## 2b. Newcomer Tutorial (PA-02)
+
+_Auto-shows on first main app launch (600 ms after controls are revealed). Accessible
+at any time via Settings → Help → Replay Tutorial. Tracked via `mp_tutorial_seen`
+(localStorage). Three steps — dot pager, Next / Back navigation._
+
+---
+
+### TUTORIAL STEP 1 — Cinematic Filters
+
+```
+╔══════════════════════════════════════════════════╗
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   ║
+║  ░░░  3D Canvas (65% scrim — tutorial active) ░░ ║
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   ║
+║  ░  ╔══════════════════════════════════════╗  ░   ║
+║  ░  ║                               [✕]   ║  ░   ║  ← close · top-right
+║  ░  ║                                      ║  ░   ║
+║  ░  ║          ● ◦ ◦                       ║  ░   ║  ← step 1 of 3
+║  ░  ║                                      ║  ░   ║    active dot: amber
+║  ░  ║            🎨                        ║  ░   ║  ← 48px icon
+║  ░  ║                                      ║  ░   ║
+║  ░  ║      Cinematic Filters               ║  ░   ║  ← title · Google Sans Flex 700
+║  ░  ║                                      ║  ░   ║
+║  ░  ║  Swipe through 14 studio-grade       ║  ░   ║  ← body · secondary
+║  ░  ║  color filters in the reel at the    ║  ░   ║
+║  ░  ║  bottom of the screen to transform   ║  ░   ║
+║  ░  ║  your view.                          ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║  ┌──────────┐  ┌──────────────────┐  ║  ░   ║
+║  ░  ║  │ [hidden] │  │    Next  →       │  ║  ░   ║  ← Back hidden on step 1
+║  ░  ║  └──────────┘  └──────────────────┘  ║  ░   ║    Next: amber filled
+║  ░  ║                                      ║  ░   ║
+║  ░  ║         Skip Tutorial                ║  ░   ║  ← underlined text link
+║  ░  ╚══════════════════════════════════════╝  ░   ║
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   ║
+╚══════════════════════════════════════════════════╝
+```
+
+---
+
+### TUTORIAL STEP 2 — Explore Landmarks
+
+```
+╔══════════════════════════════════════════════════╗
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   ║
+║  ░░░  3D Canvas (65% scrim — tutorial active) ░░ ║
+║  ░  ╔══════════════════════════════════════╗  ░   ║
+║  ░  ║                               [✕]   ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║          ◦ ● ◦                       ║  ░   ║  ← step 2 of 3
+║  ░  ║                                      ║  ░   ║
+║  ░  ║            🗺️                        ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║      Explore Landmarks               ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║  Tap "Browse landmarks" to open the  ║  ░   ║
+║  ░  ║  full panel, or hit Random for a     ║  ░   ║
+║  ░  ║  surprise destination across         ║  ░   ║
+║  ░  ║  350+ iconic locations.              ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║  ┌──────────┐  ┌──────────────────┐  ║  ░   ║
+║  ░  ║  │ ← Back   │  │    Next  →       │  ║  ░   ║  ← Back: outlined
+║  ░  ║  └──────────┘  └──────────────────┘  ║  ░   ║    Next: amber filled
+║  ░  ║                                      ║  ░   ║
+║  ░  ║         Skip Tutorial                ║  ░   ║
+║  ░  ╚══════════════════════════════════════╝  ░   ║
+╚══════════════════════════════════════════════════╝
+```
+
+---
+
+### TUTORIAL STEP 3 — Set as Wallpaper
+
+```
+╔══════════════════════════════════════════════════╗
+║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   ║
+║  ░░░  3D Canvas (65% scrim — tutorial active) ░░ ║
+║  ░  ╔══════════════════════════════════════╗  ░   ║
+║  ░  ║                               [✕]   ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║          ◦ ◦ ●                       ║  ░   ║  ← step 3 of 3
+║  ░  ║                                      ║  ░   ║
+║  ░  ║            📱                        ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║      Set as Wallpaper                ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║  Tap the amber Save button to        ║  ░   ║
+║  ░  ║  capture the current view and set    ║  ░   ║
+║  ░  ║  it as your home screen or lock      ║  ░   ║
+║  ░  ║  screen wallpaper.                   ║  ░   ║
+║  ░  ║                                      ║  ░   ║
+║  ░  ║  ┌──────────┐  ┌──────────────────┐  ║  ░   ║
+║  ░  ║  │ ← Back   │  │   Got it!  ✓     │  ║  ░   ║  ← Back: outlined
+║  ░  ║  └──────────┘  └──────────────────┘  ║  ░   ║    Got it!: amber filled
+║  ░  ║         [Skip Tutorial hidden]        ║  ░   ║  ← hidden on final step
+║  ░  ╚══════════════════════════════════════╝  ░   ║
+╚══════════════════════════════════════════════════╝
+
+  Interactions:
+  ┌──────────────────────────────────────────────────────┐
+  │  Next → (step 1–2): advance step, update dot pager   │
+  │  Back (step 2–3): retreat step, update dot pager     │
+  │  Got it! ✓ (step 3): dismiss + write tutorial_seen   │
+  │  ✕ / Skip / scrim tap: dismiss + write tutorial_seen │
+  │  Replay: Settings → Help → Replay Tutorial           │
+  │    → closes settings sheet → 300ms → openTutorial()  │
+  └──────────────────────────────────────────────────────┘
+```
+
+---
+
+## 3. Main App States (7 States)
 
 ---
 
 ### APP STATE 1 — Idle Canvas (Default)
 
-_After 4 seconds of inactivity. Maximum immersion._
+_After 5 seconds of inactivity when Auto-hide enabled (PA-03). Maximum immersion._
 
 ```
 ╔══════════════════════════════════════════════════╗
@@ -246,7 +372,7 @@ _After 4 seconds of inactivity. Maximum immersion._
 
 ### APP STATE 2 — Revealed Controls
 
-_Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer running._
+_Full control set visible. Chrome fades in over 200ms. 5s auto-hide timer running when enabled (PA-03)._
 
 ```
 ╔══════════════════════════════════════════════════╗
@@ -286,7 +412,7 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 
   Nameplate:  Full-nameplate animates in when revealed (opacity+translateY 500ms)
               Bonheur Royale Normal for landmark name · Roboto Mono for coords
-  Auto-hide:  Inactivity timer: 4s → fade to State 1 (200ms ease-out)
+  Auto-hide:  Inactivity timer: 5s when enabled (PA-03) → fade to State 1 (200ms ease-out)
   Fade-in:    200ms ease-in from State 1 (all chrome simultaneously)
   Gestures:   canvas-tap pointer-events: none when revealed → Mapbox receives
               all pinch/rotate/drag events directly
@@ -418,7 +544,10 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 
 ---
 
-### APP STATE 6 — Filter Active (Cinematic Selected)
+### APP STATE 6 — Filter Active (Filter Reel)
+
+_Placed adjacent to APP STATE 2 for reading continuity. Filter selection is a visual sub-state of
+Revealed Controls — `applyFilter()` does not change `state.isRevealed` or `state.openSheet`._
 
 ```
 ╔══════════════════════════════════════════════════╗
@@ -427,37 +556,34 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 ║ ╭──────────────────────────╮                     ║
 ║ │📍Frauenkirche·19:47·🌅   │                     ║
 ║ ╰──────────────────────────╯                     ║
-║                                                  ║
-║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ┌──────┐  ║
-║  ·                                    │  ↑   │  ║
-║  ·  ◉ CINEMATIC FILTER ACTIVE         │ Save │  ║  ← "◉" active filter badge
-║  ·  Orange-and-teal split-tone        └──────┘  ║    on canvas annotation
-║  ·  applied via AGSL RenderEffect                ║    (not actual UI element)
-║  ·                                    ┌──────┐  ║
-║  ·                                    │  ⟲   │  ║
-║  ·                                    │Rndm  │  ║
-║  ·                                    └──────┘  ║
-║  ·                                    ┌──────┐  ║
-║  ·                                    │  🔍  │  ║
-║  ·                                    │ Srch │  ║
-║  ·                                    └──────┘  ║
-║  ·                                    ┌──────┐  ║
-║  ·                                    │  🕐  │  ║
-║  ·                                    │ Hist │  ║
-╠══════════════════════════════════════╧══════╧══╣
-║  ── handle ──                                    ║
-║  Frauenkirche, Munich          swipe up ▲        ║
+║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·   ║
+║  ·                                           ·   ║
+║  ·   ◉ CINEMATIC FILTER ACTIVE               ·   ║  ← canvas annotation only
+║  ·   Orange-and-teal split-tone              ·   ║    (not an actual UI element)
+║  ·   applied via AGSL RenderEffect           ·   ║
+║  ·                                           ·   ║
+║  ·   (No layout change — remains in          ·   ║
+║  ·    APP STATE 2; auto-hide timer resets    ·   ║
+║  ·    on each filter tap)                    ·   ║
+║  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·   ║
 ╠══════════════════════════════════════════════════╣
-║ ◀ [Original] [Warm] [◉CINEMATIC] [X-Process] ▶  ║  ← ◉ selected chip
-║                                                  ║    warm orange border+bg
+║  🗺 Browse landmarks ▲                           ║  ← Panel Peek (unchanged)
+╠══════════════════════════════════════════════════╣
+║ ◀ [○Orig] [○Warm] [◉CINE] [○X-Pro] [○Fade] ▶   ║  ← ◉ amber border+tint
+╠══════════════════════════════════════════════════╣
+║  ╭────────────────────────────────────────╮      ║
+║  │  ⟲ Rndm  🔍 Srch  [↑ Save]  🕐  ⚙  │      ║  ← Action Dock (5 buttons)
+║  ╰────────────────────────────────────────╯      ║
 ╠══════════════════════════════════════════════════╣
 ║ © Mapbox · © OpenStreetMap                       ║
 ╚══════════════════════════════════════════════════╝
 
-  Selected chip style:  content-accent (orange) · border-prominent
+  Selected chip style:  content-accent (amber) · border-prominent
                         state-selected bg tint · 150ms ease-in transition
   Canvas effect:        AGSL shader within 100ms of tap (PRD AC §4.4.2)
   Auto-hide timer:      Resets on each filter tap — controls stay visible
+  Layout note:          No structural change from APP STATE 2; applyFilter()
+                        only sets state.activeFilter and swaps CSS class.
 ```
 
 ---
@@ -535,6 +661,9 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 ║  ║                                            ║  ║
 ║  ║  3D Landmarks                       [◉ ON]║  ║  ← toggle
 ║  ║  3D Buildings                       [◉ ON]║  ║  ← toggle
+║  ║  Auto-hide Controls                 [◉ ON]║  ║  ← toggle · default ON (PA-03)
+║  ║  Hide control panel after 5 s of          ║  ║    OFF = panel always visible
+║  ║  inactivity.                              ║  ║
 ║  ╠════════════════════════════════════════════╣  ║
 ║  ║  MAP LABELS                                ║  ║  ← section header
 ║  ╠════════════════════════════════════════════╣  ║
@@ -548,6 +677,11 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
 ║  ║  Mapbox Telemetry                   [◉ ON]║  ║  ← toggle · default ON
 ║  ║  [Mapbox Privacy Policy ↗]                ║  ║  ← external link
 ║  ╠════════════════════════════════════════════╣  ║
+║  ║  HELP                                      ║  ║  ← section header (PA-02)
+║  ╠════════════════════════════════════════════╣  ║
+║  ║  Replay Tutorial                        ›  ║  ║  ← tappable row
+║  ║  Show the newcomer tutorial again.         ║  ║    closes sheet → 300ms delay
+║  ╠════════════════════════════════════════════╣  ║
 ║  ║  MAPAPER v1.0.0-prototype                  ║  ║  ← version footer
 ║  ╚════════════════════════════════════════════╝  ║
 ╠══════════════════════════════════════════════════╣
@@ -560,10 +694,12 @@ _Full control set visible. Chrome fades in over 200ms. 4s auto-hide timer runnin
                 lightPreset: "dawn"|"day"|"dusk"|"night" (auto from time or manual)
                 show3dLandmarks: boolean · show3dObjects: boolean
                 Manual preset row only visible when Auto Light Preset = OFF
+                Auto-hide Controls: default ON — hides panel after 5 s inactivity (PA-03)
   Map Labels:   showPlaceLabels, showRoadLabels, showPointOfInterestLabels,
                 showTransitLabels — all default OFF for clean wallpaper aesthetic
   Privacy:      Mapbox Telemetry toggle wires to SDK telemetry-disable API (SRD SR-015)
                 All states persist in localStorage (prototype) / DataStore (production)
+  Help:         Replay Tutorial row → closes settings → 300 ms → openTutorial() (PA-02)
 ```
 
 ---
@@ -575,7 +711,7 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
 ```
 ════════════════════════════════════════════════════════════════════════
   IDLE CANVAS                     REVEALED CONTROLS
-  (Default · ~98% canvas)         (After tap · 4s auto-hide)
+  (Default · ~98% canvas)         (After tap · 5s auto-hide when enabled)
 ════════════════════════════════════════════════════════════════════════
 ╔═══════════════════════╗         ╔═══════════════════════╗
 ║ 9:41     WiFi ████░  ║         ║ 9:41     WiFi ████░  ║
@@ -606,7 +742,7 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
   │ IDLE:     Attribution 40% · "Now" pill 60% · 4dp edge indicator  │
   │ REVEALED: Full nameplate · all chrome 100% · bottom chrome shown  │
   │ TRANSITION: 200ms ease-in-out opacity · no layout shift           │
-  │ AUTO-HIDE: 4s inactivity → fade back to IDLE (200ms ease-out)     │
+  │ AUTO-HIDE: 5s inactivity when enabled (PA-03) → IDLE (200ms)      │
   │ GESTURES:  canvas-tap passes through to Mapbox when revealed      │
   └────────────────────────────────────────────────────────────────────┘
 ```
@@ -680,11 +816,11 @@ _Side-by-side: the same moment, two states. Tap anywhere on the Idle canvas → 
 ```
   ┌──────────────────────────────────────────────────────────────────┐
   │  Nameplate container: absolute top-left, inset 20px              │
-  │  Landmark name: Bonheur Royale Normal · clamp(30px, 8vw, 44px)    │
-  │  City + country: Google Sans Flex 500 · 13px                          │
+  │  Landmark name: Bonheur Royale Normal · clamp(36px, 10vw, 52px)  │
+  │  City + country: Google Sans Flex 500 · 13px                     │
   │  Coordinates: Roboto Mono · 11px · amber primary color           │
   │  Light preset badge: Roboto Mono · icon + label                  │
-  │  Animation: fade-up from translateY(8px) → 0 · 500ms ease-decel │
+  │  Animation: fade-up from translateY(8px) → 0 · 500ms ease-decel  │
   │  Idle: compact "Now" pill (landmark · time · preset icon)        │
   └──────────────────────────────────────────────────────────────────┘
 ```
@@ -760,6 +896,7 @@ Each key maps to the production DataStore field it represents.
 | `mapaper_wallpaper_target`     | `string`     | `"both"`                      | `wallpaper_target`          | PRD §4.5 Wallpaper Targets |
 | `mapaper_history`              | `JSON array` | `[]`                          | DataStore history store     | PRD NFR-DATA-01            |
 | `mapaper_random_window`        | `JSON array` | `[]`                          | Random window state (N=60)  | PRD §4.5 Random Pool       |
+| `mp_tutorial_seen`             | `boolean`    | `false`                       | N/A — prototype-only key    | PA-02                      |
 
 ### localStorage Behavior Notes
 

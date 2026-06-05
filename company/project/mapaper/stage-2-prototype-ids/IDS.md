@@ -113,7 +113,7 @@ A monospace face is used for coordinate and data readouts.
 
 | Role                   | Typeface           | Size           | Weight     | Token Name        | Usage                                              |
 | :--------------------- | :----------------- | :------------- | :--------- | :---------------- | :------------------------------------------------- |
-| **Landmark Nameplate** | **Bonheur Royale** | clamp(30–44sp) | **Normal** | `type-nameplate`  | Canvas overlay name — primary brand moment         |
+| **Landmark Nameplate** | **Bonheur Royale** | clamp(36–52sp) | **Normal** | `type-nameplate`  | Canvas overlay name — primary brand moment         |
 | Nameplate City         | Google Sans Flex   | 13sp           | 500        | `type-city`       | City + country below nameplate                     |
 | Nameplate Coords       | Roboto Mono        | 11sp           | 400        | `type-mono-sm`    | Decimal degree coordinates — amber primary color   |
 | Panel Landmark Name    | Google Sans Flex   | 18sp           | 600        | `type-landmark`   | Panel rows, "Now" pill landmark display            |
@@ -319,18 +319,18 @@ layout.
 
 Applies to Landmark Panel, Search, History, and Attribution Detail Sheet.
 
-| Property           | Value                                                              |
-| :----------------- | :----------------------------------------------------------------- |
-| **Corner radius**  | 16dp (top-left + top-right only)                                   |
-| **Background**     | surface-base                                                       |
-| **Elevation**      | 16dp                                                               |
-| **Scrim opacity**  | 40% (canvas dims behind the sheet)                                 |
-| **Default height** | 60% of screen height (expandable to 95% via drag)                  |
-| **Dismiss**        | Drag-down gesture · back button · tap outside scrim area           |
-| **Animation in**   | Slide up from bottom · 300ms ease-out                              |
-| **Animation out**  | Slide down · 250ms ease-in                                         |
-| **Handle**         | 32×3dp pill · border-subtle · centered · 8dp from top (all sheets) |
-| **Window insets**  | Bottom padding = navigation bar height + 8dp                       |
+| Property           | Value                                                                                           |
+| :----------------- | :---------------------------------------------------------------------------------------------- |
+| **Corner radius**  | 16dp (top-left + top-right only)                                                                |
+| **Background**     | surface-base                                                                                    |
+| **Elevation**      | 16dp                                                                                            |
+| **Scrim opacity**  | 40% (canvas dims behind the sheet)                                                              |
+| **Default height** | 60% of screen height (Search and History panels are 65% by default; expandable to 95% via drag) |
+| **Dismiss**        | Drag-down gesture · back button · tap outside scrim area                                        |
+| **Animation in**   | Slide up from bottom · 300ms ease-out                                                           |
+| **Animation out**  | Slide down · 250ms ease-in                                                                      |
+| **Handle**         | 32×3dp pill · border-subtle · centered · 8dp from top (all sheets)                              |
+| **Window insets**  | Bottom padding = navigation bar height + 8dp                                                    |
 
 ---
 
@@ -437,8 +437,8 @@ wallpaper bitmap and asserts the "© Mapbox" string is not present in the image 
 
 ### 5.1 State 1 — Idle Canvas (Default)
 
-**Description:** The app's resting state after onboarding completes or after 4 seconds of user
-inactivity in any other state. Maximum canvas immersion.
+**Description:** The app's resting state after onboarding completes or after 5 seconds of user
+inactivity in any other state (when Auto-hide Controls enabled — PA-03). Maximum canvas immersion.
 
 | Element               | Visible? | Value                                                                                               |
 | :-------------------- | :------- | :-------------------------------------------------------------------------------------------------- |
@@ -450,11 +450,12 @@ inactivity in any other state. Maximum canvas immersion.
 | Filter strip          | ❌       | alpha = 0 (a 4dp colored line at bottom edge may remain visible — CDO discretion at implementation) |
 | Panel peek row        | ❌       | alpha = 0                                                                                           |
 
-**Trigger:** App launch after onboarding · 4-second inactivity timer fires · back-gesture dismisses
-any overlay.
+**Trigger:** App launch after onboarding · 5-second auto-hide timer fires (when Auto-hide Controls
+enabled, PA-03) · back-gesture dismisses any overlay.
 
 **Auto-hide timer:** Starts on any state transition to Revealed. Resets on any user interaction.
-Fires after 4 seconds of inactivity → Idle Canvas transition (200ms fade-out for all chrome).
+Fires after 5 seconds of inactivity → Idle Canvas transition (200ms fade-out for all chrome).
+When Auto-hide Controls disabled (PA-03), the timer does not run — controls remain visible.
 
 **Back gesture:** No effect in Idle state (system back not intercepted — exits app per Android
 convention).
@@ -462,7 +463,7 @@ convention).
 ### 5.2 State 2 — Revealed Controls
 
 **Description:** Full control set visible over the canvas. Tap anywhere on canvas (not on a FAB or
-filter chip) to enter. Auto-hides after 4 seconds of inactivity.
+filter chip) to enter. Auto-hides after 5 seconds of inactivity when Auto-hide Controls enabled (PA-03).
 
 | Element              | Visible? | Value                                                    |
 | :------------------- | :------- | :------------------------------------------------------- |
@@ -477,7 +478,7 @@ filter chip) to enter. Auto-hides after 4 seconds of inactivity.
 
 **Trigger:** Single tap anywhere on canvas (not on an interactive element).
 
-**Auto-hide:** 4-second inactivity timer → fade all chrome to Idle Canvas (200ms ease-out).
+**Auto-hide:** 5-second inactivity timer → fade all chrome to Idle Canvas (200ms ease-out). Timer only active when Auto-hide Controls enabled (PA-03 Settings toggle, default ON).
 
 **Back gesture:** If no overlay is open, back gesture exits app per Android convention (Idle Canvas
 does not intercept back).
@@ -593,7 +594,7 @@ applies live to the canvas.
 | :--------------- | :------- | :--------------------------------------------- |
 | Mapbox 3D canvas | ✅       | Full-screen with active filter applied         |
 | Filter strip     | ✅       | Active chip highlighted with warm/cool accent  |
-| FAB stack        | ✅       | Remains visible (user stays in Revealed state) |
+| Action dock      | ✅       | Remains visible (user stays in Revealed state) |
 | "Now" pill       | ✅       | 100% alpha                                     |
 | Attribution chip | ✅       | 100% alpha                                     |
 
@@ -602,7 +603,7 @@ applies live to the canvas.
 **Transition:** Selected chip highlights (150ms ease-in); AGSL shader applies within 100ms of tap
 (PRD AC §4.4, criterion 2).
 
-**Auto-hide:** Filter interaction resets the 4-second auto-hide timer. User can browse filters and
+**Auto-hide:** Filter interaction resets the 5-second auto-hide timer (when enabled, PA-03). User can browse filters and
 the controls remain visible throughout.
 
 **Canvas dimming:** None. The canvas is at full brightness while filters are being evaluated — the
@@ -654,7 +655,7 @@ requirement). Accessible via the Settings FAB (gear icon).
 | FAB stack        | ❌       | alpha = 0                    |
 | Filter strip     | ✅       | Below sheet                  |
 
-**Settings content (v1.1 — expanded):**
+**Settings content (v1.2 — expanded):**
 
 ```
 Settings
@@ -673,6 +674,9 @@ Auto Light Preset          [◉ ON]
 3D Buildings               [◉ ON]
   Show 3D building geometry in the surrounding city.
 
+Auto-hide Controls         [◉ ON]
+  Hide control panel after 5 s of inactivity. When OFF, panel stays visible.
+
 MAP LABELS
 ────────────────────────────
 Place Labels               [○ OFF]
@@ -687,6 +691,11 @@ Mapbox Telemetry           [◉ ON]
   Allow Mapbox to collect usage data to improve map services.
   [Mapbox Privacy Policy ↗]
 
+HELP
+────────────────────────────
+Replay Tutorial
+  Show the newcomer tutorial again.
+
 MAPAPER v1.0.0
 ════════════════════════════
 ```
@@ -697,13 +706,52 @@ MAPAPER v1.0.0
 - Manual preset buttons: sets `lightPreset` immediately when Auto is OFF
 - 3D Landmarks: `show3dLandmarks: boolean`
 - 3D Buildings: `show3dObjects: boolean`
+- Auto-hide Controls: `state.autoHideEnabled: boolean` — runtime only, resets to `true` each session (not persisted)
 
 **Map Labels** (via `setConfigProperty("basemap", …)`):
 
 - `showPlaceLabels`, `showRoadLabels`, `showPointOfInterestLabels`, `showTransitLabels`
 - All default `false` — labels clutter the wallpaper aesthetic; user opt-in
 
-All toggle states persist in DataStore across restarts (SRD SR-015, NFR-TEL-01).
+Map Display (except Auto-hide Controls), Map Labels, and Privacy toggle states persist in DataStore
+across restarts (SRD SR-015, NFR-TEL-01). Auto-hide Controls is runtime-only.
+
+### 5.9 State 9 — Newcomer Tutorial Overlay (PA-02)
+
+**Description:** A 3-step modal overlay introducing core app features. Auto-shows 600 ms after
+`launchMainApp()` on first launch (`mp_tutorial_seen` not set). Accessible at any time via
+Settings → Help → Replay Tutorial (closes settings sheet → 300 ms delay → `openTutorial()`).
+
+| Element         | Visible? | Value                                                                                                                 |
+| :-------------- | :------- | :-------------------------------------------------------------------------------------------------------------------- |
+| Tutorial dialog | ✅       | Centered modal · surface-glass card (28dp radius, glassmorphism blur)                                                 |
+| Backdrop scrim  | ✅       | 65% opacity overlay over 3D canvas and all chrome                                                                     |
+| 3D canvas       | ✅       | Visible beneath scrim (map continues rendering)                                                                       |
+| Dot pager       | ✅       | 3 dots — active dot: amber · inactive: `--mp-border`                                                                  |
+| Step icon       | ✅       | 48px emoji icon per step                                                                                              |
+| Step title      | ✅       | Google Sans Flex 700                                                                                                  |
+| Step body       | ✅       | Google Sans Flex 400 · `--mp-c2` color                                                                                |
+| Back button     | ✅       | Glassmorphic outlined · 48dp height · 12dp radius · `hidden` on step 1                                                |
+| Next button     | ✅       | Amber gradient filled · 48dp height · 12dp radius · glow shadow · label "Next →" on steps 1–2 · "Got it! ✓" on step 3 |
+| Skip Tutorial   | ✅       | Text link with hover background tint · `visibility: hidden` on step 3                                                 |
+| ✕ close button  | ✅       | Top-right of dialog · circular glass button (32dp, 12px close icon) · always visible                                  |
+
+**3 Tutorial Steps:**
+
+| Step | Icon | Title             | Body                                                                       |
+| :--- | :--- | :---------------- | :------------------------------------------------------------------------- |
+| 1    | 🎨   | Cinematic Filters | Swipe through 14 studio-grade color filters in the reel at the bottom      |
+| 2    | 🗺️   | Explore Landmarks | Tap "Browse landmarks" or hit Random for 350+ iconic locations             |
+| 3    | 📱   | Set as Wallpaper  | Tap the amber Save button to capture and set as home/lock screen wallpaper |
+
+**Dismiss logic:**
+
+- ✕ · Skip Tutorial · scrim tap: dismiss + write `mp_tutorial_seen = true`
+- "Got it! ✓" (step 3): dismiss + write `mp_tutorial_seen = true`
+- On dismiss: auto-hide timer resumes if controls are revealed and Auto-hide Controls enabled
+
+**Storage:** `mp_tutorial_seen` key in localStorage (prototype) / DataStore (production). Once set,
+the tutorial no longer auto-shows on launch. Replay resets in-session but does not clear the key.
 
 ---
 
@@ -834,7 +882,7 @@ App Launch
                   writes mapaper_onboarding_completed = true
                   [Start Exploring]
                     └─> MainActivity launches (Mapbox GL initializes)
-                         └─> Revealed Controls (4s auto-hide timer starts)
+                         └─> Revealed Controls (5s auto-hide timer starts when enabled)
                               └─> Camera flies to selected landmark
                                    └─> User taps Save (action dock)
                                         └─> PixelCopy capture (chrome alpha=0)
@@ -850,7 +898,7 @@ App Launch
 ```
 App opens → MainActivity
   └─> Last landmark shown at current lightPreset
-       └─> Revealed Controls → auto-hide after 4s → Idle Canvas
+       └─> Revealed Controls → auto-hide after 5s (when enabled) → Idle Canvas
             └─> User taps canvas → Revealed Controls
                  └─> User taps Landmark Panel FAB
                       └─> State 3: Landmark Panel Open
@@ -978,6 +1026,8 @@ All interactive elements meet the Android Material 3 minimum touch target of **4
 | Panel peek row        | 56dp H       | 56dp H       | Already meets minimum                        |
 | ModalBottomSheet rows | 48dp H min   | 48dp H       | PRD AC §4.2, criterion 9                     |
 | Onboarding hero tiles | 80dp H min   | Native       | Grid cell size ensures compliance            |
+| Tutorial dialog btns  | 48dp H       | 48dp H       | Native sizing meets M3 minimum               |
+| Tutorial close button | 32×32dp      | 48×48dp      | Extended touch target in Compose layer       |
 
 ### 9.2 Content Descriptions
 
@@ -1028,20 +1078,21 @@ and WCAG 2.1 AA Large contrast simultaneously.
 The following design decisions are CDO authority and are locked at Stage 2. The CTO and CIO must not
 alter them in Stage 3 ADRs without CDO sign-off and a formal design change request.
 
-| Decision                            | Locked Value                                                                      |
-| :---------------------------------- | :-------------------------------------------------------------------------------- |
-| Idle state chrome level             | Attribution chip at 40% + "Now" pill at 60% + 4dp edge indicator only             |
-| Revealed state trigger              | Single tap anywhere on canvas                                                     |
-| Auto-hide timeout                   | 4 seconds of inactivity (no large-screen override)                                |
-| Action dock order (left→right)      | Random · Search · Save · History · Settings (Save = amber primary center)         |
-| Filter reel ordering                | Original first · Warm group (2–5) · contrast/mono/cool/creative (6–14)            |
-| Attribution chip opacity (idle)     | 40% (minimum ToS-compliant value)                                                 |
-| ModalBottomSheet corner radius      | 16dp top corners                                                                  |
-| Onboarding hero tiles (9 landmarks) | Per §6 Screen 3 table                                                             |
-| Filter count (v1.0)                 | 14 filters — no additions without CDO + CPO sign-off                              |
-| Primary color system                | Cartographic Luxe v2.0 — Amber Bronze `#E8A74B` primary                           |
-| Nameplate typeface                  | Bonheur Royale Normal display serif — CDO authority, see §2.2 for APK weight note |
-| Settings sections                   | Map Display (lightPreset + 3D) + Map Labels + Privacy (telemetry)                 |
+| Decision                            | Locked Value                                                                                                                                                                          |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Idle state chrome level             | Attribution chip at 40% + "Now" pill at 60% + 4dp edge indicator only                                                                                                                 |
+| Revealed state trigger              | Single tap anywhere on canvas                                                                                                                                                         |
+| Auto-hide timeout                   | 5 seconds of inactivity (default ON; user-configurable via Auto-hide Controls toggle — PA-03)                                                                                         |
+| Action dock order (left→right)      | Random · Search · Save · History · Settings (Save = amber primary center)                                                                                                             |
+| Filter reel ordering                | Original first · Warm group (2–5) · contrast/mono/cool/creative (6–14)                                                                                                                |
+| Attribution chip opacity (idle)     | 40% (minimum ToS-compliant value)                                                                                                                                                     |
+| ModalBottomSheet corner radius      | 16dp top corners                                                                                                                                                                      |
+| Onboarding hero tiles (9 landmarks) | Per §6 Screen 3 table                                                                                                                                                                 |
+| Filter count (v1.0)                 | 14 filters — no additions without CDO + CPO sign-off                                                                                                                                  |
+| Primary color system                | Cartographic Luxe v2.0 — Amber Bronze `#E8A74B` primary                                                                                                                               |
+| Nameplate typeface                  | Bonheur Royale Normal display serif — CDO authority, see §2.2 for APK weight note                                                                                                     |
+| Settings sections                   | Map Display (lightPreset + 3D + Auto-hide Controls) + Map Labels + Privacy (telemetry) + Help (Replay Tutorial)                                                                       |
+| Newcomer Tutorial overlay           | 3-step modal (Cinematic Filters · Explore Landmarks · Set as Wallpaper); auto-shows on first launch (600 ms); replayable from Settings → Help; tracked via `mp_tutorial_seen` — PA-02 |
 
 ### 10.2 Open Decisions for Stage 3 (CTO / CIO Authority)
 
@@ -1080,7 +1131,8 @@ _Filter guide: `stage-2-prototype-ids/filter-style-guide.md`_
 
 **Version History:**
 
-| Version | Date       | Author               | Changes                                                                                                                                                                |
-| :------ | :--------- | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial Stage 2 IDS                                                                                                                                                    |
-| 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Cartographic Luxe v2.0 palette; FAB stack → action dock; filter reel spec; expanded settings (v1.1); onboarding 5→4 screens; Bonheur Royale nameplate; status approved |
+| Version | Date       | Author               | Changes                                                                                                                                                                                                                                                                                                                                                                                             |
+| :------ | :--------- | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial Stage 2 IDS                                                                                                                                                                                                                                                                                                                                                                                 |
+| 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Cartographic Luxe v2.0 palette; FAB stack → action dock; filter reel spec; expanded settings (v1.1); onboarding 5→4 screens; Bonheur Royale nameplate; status approved                                                                                                                                                                                                                              |
+| 1.2     | 2026-06-05 | CDO Yuki Tanaka-Chen | PA-01: onboarding grid fixed to ONBOARDING_IDS 9-landmark editorial list; PA-02: Newcomer Tutorial overlay (§5.9); PA-03: Auto-hide Controls Settings toggle; auto-hide timer corrected 4 s → 5 s throughout; PA-04: Apply landmark thumbnail images to onboarding grid, details UI, and list swatches where available (49/350); PA-05: Expand history panel by default on mobile (min-height 65vh) |
