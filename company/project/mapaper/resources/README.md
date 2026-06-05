@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 49     |
-| Images pending             | 301    |
-| Completion                 | ~14.0% |
+| Images generated           | 64     |
+| Images pending             | 286    |
+| Completion                 | ~18.2% |
 
 ### Generated Images
 
@@ -102,6 +102,21 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-074.png | Schlossplatz (New Palace)      | Stuttgart     | Germany |
 | images/CL-075.png | Stuttgart TV Tower             | Stuttgart     | Germany |
 | images/CL-076.png | Wilhelma                       | Stuttgart     | Germany |
+| images/CL-163.png | Helsinki Cathedral             | Helsinki      | Finland |
+| images/CL-164.png | Temppeliaukio Church           | Helsinki      | Finland |
+| images/CL-165.png | Uspenski Cathedral             | Helsinki      | Finland |
+| images/CL-166.png | Suomenlinna                    | Helsinki      | Finland |
+| images/CL-167.png | Sibelius Monument              | Helsinki      | Finland |
+| images/CL-168.png | Oodi Helsinki Central Library  | Helsinki      | Finland |
+| images/CL-169.png | Senate Square                  | Helsinki      | Finland |
+| images/CL-170.png | Kamppi Chapel                  | Helsinki      | Finland |
+| images/CL-215.png | Tokyo Tower                    | Tokyo         | Japan   |
+| images/CL-216.png | Tokyo Skytree                  | Tokyo         | Japan   |
+| images/CL-217.png | Sensō-ji                       | Tokyo         | Japan   |
+| images/CL-218.png | Meiji Shrine                   | Tokyo         | Japan   |
+| images/CL-219.png | Shibuya Crossing               | Tokyo         | Japan   |
+| images/CL-220.png | Tokyo Imperial Palace          | Tokyo         | Japan   |
+| images/CL-221.png | Rainbow Bridge                 | Tokyo         | Japan   |
 | images/CL-143.png | Sagrada Família ★              | Barcelona     | Spain   |
 
 ★ CL-143 is also the canonical style reference image (see above).
