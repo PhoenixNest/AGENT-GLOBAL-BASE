@@ -255,6 +255,38 @@ object DataModule {
 }
 ```
 
+### Landmark Data Internationalization Strategy
+
+The landmark dataset is content data — it must not be converted to `strings.xml`. Android's
+`strings.xml` system is designed for UI strings (labels, buttons, system messages) governed by
+ADR-005 (String Key Taxonomy). Landmark names, city names, and geographic data are content assets
+that belong in the `assets/` directory.
+
+The `landmarks.json` schema already supports bilingual display through two name fields:
+
+- `name_en` — English name (always present)
+- `name` — Native/local name (e.g., Chinese characters for Beijing landmarks)
+
+For future Stage 9 internationalization of landmark data, the `LandmarkDataSource` adopts a
+**locale-aware asset loading** strategy:
+
+1. Attempt to load `assets/landmarks_<language-tag>.json` (e.g., `landmarks_zh.json`,
+   `landmarks_fr.json`)
+2. Fall back to `assets/landmarks.json` (English default) if locale-specific file is absent
+3. The `Landmark` data class schema remains identical across all locale files — only string fields
+   (`name_en`, `name`, `country`, `city`) are translated
+
+This strategy requires no architecture change at Stage 5. The `LandmarkRepository` interface
+(`:domain` module) exposes `List<Landmark>` — the locale selection is an implementation detail in
+the `:data` module's `LandmarkDataSource`. Stage 9 (Translation Production) is the correct stage
+to produce locale-specific `landmarks_*.json` files.
+
+**Note:** Party A must provide translated landmark name data at Stage 9. The `mapboxIconId`,
+`lat`, `lng`, `zoom`, `pitch`, `bearing`, `cameraMode`, `type`, and `featured` fields are
+locale-invariant and need not be repeated in locale files if a delta-merge strategy is adopted.
+
+---
+
 ## Immutability Note
 
 This ADR is locked on CEO gate approval at Stage 3. Any change to the decisions herein after CEO
