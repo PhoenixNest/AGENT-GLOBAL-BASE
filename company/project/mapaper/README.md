@@ -1,17 +1,19 @@
 # MAPAPER — Project Index
 
-| Field              | Value                                                                                         |
-| :----------------- | :-------------------------------------------------------------------------------------------- |
-| **Project ID**     | MAPAPER-001                                                                                   |
-| **Project Name**   | MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)                                 |
-| **Package**        | `io.dev.mapaper`                                                                              |
-| **Client**         | Party A (Client #1)                                                                           |
-| **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)                                     |
-| **Branch**         | `company/dev/mapaper`                                                                         |
-| **Stage 1 Entry**  | 2026-05-29                                                                                    |
-| **Current Stage**  | Stage 2 — PRD → Web Prototype + IDS · **Gate Review (Verification Phase — approval pending)** |
-| **Stage Owner**    | CPO Marcus Tran-Yoshida (PRD) · CSO Dr. Sarah Chen (SRD)                                      |
-| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`                                    |
+| Field              | Value                                                           |
+| :----------------- | :-------------------------------------------------------------- |
+| **Project ID**     | MAPAPER-001                                                     |
+| **Project Name**   | MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)   |
+| **Package**        | `io.dev.mapaper`                                                |
+| **Client**         | Party A (Client #1)                                             |
+| **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)       |
+| **Branch**         | `company/dev/mapaper`                                           |
+| **Stage 1 Entry**  | 2026-05-29                                                      |
+| **Current Stage**  | Stage 3 — Prototype → UML Engineering Package · **In Progress** |
+| **Stage 2 Exit**   | 2026-06-05 — Party A + CEO approved                             |
+| **Stage 3 Entry**  | 2026-06-05                                                      |
+| **Stage Owner**    | CTO Dr. Kenji Nakamura (UML) · CIO Dr. Priya Mehta (ADRs + TSD) |
+| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`      |
 
 ---
 
@@ -27,26 +29,51 @@
 | 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md`     | ✅ Approved — CEO gate cleared 2026-05-31 |
 | 1     | CTO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CTO.md`  | ✅ APPROVED WITH REVISIONS — applied      |
 | 1     | CIO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CIO.md`  | ✅ APPROVED WITH REVISIONS — applied      |
-| 2     | Web Prototype (Cartographic Luxe)   | `stage-2-prototype-ids/prototype.html`        | 🟠 Gate Review — awaiting Party A + CEO   |
-| 2     | Prototype Wireframes + Annotations  | `stage-2-prototype-ids/prototype.md`          | 🟠 Gate Review                            |
-| 2     | Interaction Design Specification    | `stage-2-prototype-ids/IDS.md`                | 🟠 Gate Review                            |
-| 2     | Filter Style Guide                  | `stage-2-prototype-ids/filter-style-guide.md` | 🟠 Gate Review                            |
+| 2     | Web Prototype (Cartographic Luxe)   | `stage-2-prototype-ids/prototype.html`        | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Prototype Wireframes + Annotations  | `stage-2-prototype-ids/prototype.md`          | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Interaction Design Specification    | `stage-2-prototype-ids/IDS.md`                | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Filter Style Guide                  | `stage-2-prototype-ids/filter-style-guide.md` | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Landmark Images (49 / 350)          | `resources/images/`                           | 🟡 Partial — parallel generation ongoing  |
+| 3     | Platform Strategy ADR               | `stage-3-architecture/adrs/`                  | 🟡 In Progress                            |
+| 3     | Architecture ADRs (AGSL, Data, Sec) | `stage-3-architecture/adrs/`                  | 🟡 In Progress                            |
+| 3     | String Key Taxonomy ADR             | `stage-3-architecture/adrs/`                  | 🟡 In Progress                            |
+| 3     | UML Engineering Package             | `stage-3-architecture/uml/`                   | 🟡 In Progress                            |
+| 3     | Technology Selection Document (TSD) | `stage-3-architecture/tsd.md`                 | 🟡 In Progress                            |
+
+---
+
+## Stage 3 Gate Criteria
+
+| Criterion                                                                | Status         |
+| :----------------------------------------------------------------------- | :------------- |
+| Platform Strategy ADR authored and CTO/CIO approved                      | 🟡 In Progress |
+| Architecture Pattern ADR authored and CTO/CIO approved                   | 🟡 In Progress |
+| AGSL Filter Engine ADR authored                                          | 🟡 In Progress |
+| Data Layer ADR authored                                                  | 🟡 In Progress |
+| String Key Taxonomy ADR authored                                         | 🟡 In Progress |
+| Security Architecture ADRs authored and CSO reviewed                     | 🟡 In Progress |
+| UML Class Diagram complete                                               | 🟡 In Progress |
+| UML Component Diagram complete                                           | 🟡 In Progress |
+| UML Sequence Diagrams complete (landmark nav · filter apply · save flow) | 🟡 In Progress |
+| Technology Selection Document (TSD) complete                             | 🟡 In Progress |
+| CTO + CIO joint review complete                                          | ⏳ Pending     |
+| User (CEO) gate approval                                                 | ⏳ Pending     |
 
 ---
 
 ## Stage 2 Gate Criteria
 
-| Criterion                                                          | Status      |
-| :----------------------------------------------------------------- | :---------- |
-| Web prototype (Cartographic Luxe v2.0) built and delivered         | ✅ Complete |
-| Prototype wireframes and annotations complete                      | ✅ Complete |
-| Interaction Design Specification (IDS) complete                    | ✅ Complete |
-| Filter Style Guide complete                                        | ✅ Complete |
-| Spike Q-VP-1: optimal viewing angles for all 350 landmarks curated | ✅ Complete |
-| Verification Mode overlay (Shift+Alt+V) implemented and tested     | ✅ Complete |
-| All verification-phase bugs resolved                               | ✅ Complete |
-| Party A gate approval                                              | ⏳ Pending  |
-| CEO gate approval                                                  | ⏳ Pending  |
+| Criterion                                                          | Status                 |
+| :----------------------------------------------------------------- | :--------------------- |
+| Web prototype (Cartographic Luxe v2.0) built and delivered         | ✅ Complete            |
+| Prototype wireframes and annotations complete                      | ✅ Complete            |
+| Interaction Design Specification (IDS) complete                    | ✅ Complete            |
+| Filter Style Guide complete                                        | ✅ Complete            |
+| Spike Q-VP-1: optimal viewing angles for all 350 landmarks curated | ✅ Complete            |
+| Verification Mode overlay (Shift+Alt+V) implemented and tested     | ✅ Complete            |
+| All verification-phase bugs resolved                               | ✅ Complete            |
+| Party A gate approval                                              | ✅ Approved 2026-06-05 |
+| CEO gate approval                                                  | ✅ Approved 2026-06-05 |
 
 ---
 
@@ -67,6 +94,13 @@
 ```
 mapaper/
 ├── README.md                              ← This file — project index
+├── resources/                             ← Shared project assets
+│   ├── README.md                          ← Asset inventory + generation status
+│   ├── user-image-generation-prompt.txt   ← Gemini generation prompt + style reference
+│   ├── images/                            ← Landmark thumbnail images (AI-generated)
+│   │   └── CL-{id}.png                   ← Named by landmark ID (49 generated / 350 total)
+│   └── data/                              ← Landmark dataset
+│       └── landmarks.json                 ← 350-entry landmark dataset (DRAFT)
 ├── monitoring/                            ← Progress Monitoring & Recovery System
 │   ├── progress.md                        ← Layer 1: real-time pipeline state
 │   ├── sessions/                          ← Layer 2: session audit trails
@@ -74,23 +108,41 @@ mapaper/
 ├── stage-1-requirements/                  ← Stage 1 deliverables
 │   ├── PRD.md · SRD.md · SOW-attribution.md
 │   └── reviews/REVIEW-CTO.md · REVIEW-CIO.md
-└── stage-2-prototype-ids/                 ← Stage 2 deliverables
-    ├── prototype.html · prototype.md      ← Interactive prototype + wireframes
-    ├── IDS.md · filter-style-guide.md     ← Interaction Design Spec + Filter Guide
-    ├── data/landmarks.json                ← 350-entry landmark dataset (DRAFT)
-    └── spikes/spike-qvp1-landmark-params.md ← Q-VP-1 validation spike
+├── stage-2-prototype-ids/                 ← Stage 2 deliverables (approved)
+│   ├── prototype.html · prototype.md      ← Interactive prototype + wireframes
+│   ├── IDS.md · filter-style-guide.md     ← Interaction Design Spec + Filter Guide
+│   └── spikes/spike-qvp1-landmark-params.md ← Q-VP-1 validation spike
+└── stage-3-architecture/                  ← Stage 3 deliverables (in progress)
+    ├── adrs/                              ← Architecture Decision Records
+    │   ├── ADR-001-platform-strategy.md
+    │   ├── ADR-002-architecture-pattern.md
+    │   ├── ADR-003-agsl-filter-engine.md
+    │   ├── ADR-004-data-layer.md
+    │   ├── ADR-005-string-key-taxonomy.md
+    │   ├── ADR-006-security-crypto.md
+    │   ├── ADR-007-security-storage.md
+    │   ├── ADR-008-security-api-key.md
+    │   └── ADR-009-security-pinning.md
+    ├── uml/                               ← UML Engineering Package
+    │   ├── class-diagram.md
+    │   ├── component-diagram.md
+    │   ├── sequence-landmark-navigation.md
+    │   ├── sequence-filter-application.md
+    │   └── sequence-wallpaper-save.md
+    └── tsd.md                             ← Technology Selection Document
 ```
 
 ## Monitoring System
 
 Progress Monitoring & Recovery System (three-layer) — mandatory from Stage 4; initialized 2026-06-02.
 
-| Layer | File                                               | Purpose                                   |
-| :---- | :------------------------------------------------- | :---------------------------------------- |
-| 1     | `monitoring/progress.md`                           | Real-time pipeline state (working memory) |
-| 2     | `monitoring/sessions/session-20260602-120000.md`   | Session audit trail (episodic memory)     |
-| 3     | `monitoring/checkpoints/stage1-gate-approved.json` | Stage 1 gate approval record              |
-| 3     | `monitoring/checkpoints/stage2-gate-review.json`   | Stage 2 verification-phase snapshot       |
+| Layer | File                                                    | Purpose                                   |
+| :---- | :------------------------------------------------------ | :---------------------------------------- |
+| 1     | `monitoring/progress.md`                                | Real-time pipeline state (working memory) |
+| 2     | `monitoring/sessions/session-20260602-120000.md`        | Session audit trail (episodic memory)     |
+| 3     | `monitoring/checkpoints/stage1-gate-approved.json`      | Stage 1 gate approval record              |
+| 3     | `monitoring/checkpoints/stage2-gate-review.json`        | Stage 2 gate approval record (updated)    |
+| 3     | `monitoring/checkpoints/stage3-architecture-start.json` | Stage 3 entry checkpoint                  |
 
 **Spec:** `company/pipeline/mobile-development/monitoring.md`
 

@@ -1,0 +1,133 @@
+{
+  "checkpoint_id": "stage3-architecture-start",
+  "stage": 3,
+  "milestone": "Stage 3 Architecture begun — multi-agent swarm provisioned for UML Package + ADRs + TSD",
+  "timestamp": "2026-06-05T00:00:00Z",
+  "session_id": "session-20260605-000000",
+  "platform_strategy": "Android-only",
+  "platform_breakdown": {
+    "track_a_android": {
+      "status": "FULL",
+      "progress_percent": 0,
+      "lead": "CTO Dr. Kenji Nakamura",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    },
+    "track_b_ios": {
+      "status": "N/A",
+      "progress_percent": 0,
+      "lead": "N/A",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    },
+    "track_c_cross_platform": {
+      "status": "N/A",
+      "technology": "N/A",
+      "progress_percent": 0,
+      "lead": "N/A",
+      "engineers_assigned": 0,
+      "engineers_active": 0,
+      "blockers": []
+    }
+  },
+  "stage3_agents": {
+    "agent_cto": {
+      "branch": "agent/cto/stage3-uml",
+      "role": "CTO Dr. Kenji Nakamura",
+      "deliverables": [
+        "ADR-001-platform-strategy.md",
+        "ADR-002-architecture-pattern.md",
+        "uml/class-diagram.md",
+        "uml/component-diagram.md",
+        "uml/sequence-landmark-navigation.md",
+        "uml/sequence-filter-application.md",
+        "uml/sequence-wallpaper-save.md"
+      ]
+    },
+    "agent_cio": {
+      "branch": "agent/cio/stage3-adr",
+      "role": "CIO Dr. Priya Mehta",
+      "deliverables": [
+        "ADR-003-agsl-filter-engine.md",
+        "ADR-004-data-layer.md",
+        "ADR-005-string-key-taxonomy.md",
+        "ADR-006-security-crypto.md",
+        "ADR-007-security-storage.md",
+        "ADR-008-security-api-key.md",
+        "ADR-009-security-pinning.md",
+        "tsd.md"
+      ]
+    }
+  },
+  "artifacts_in": [
+    "company/project/mapaper/stage-1-requirements/PRD.md",
+    "company/project/mapaper/stage-1-requirements/SRD.md",
+    "company/project/mapaper/stage-1-requirements/SOW-attribution.md",
+    "company/project/mapaper/stage-2-prototype-ids/prototype.html",
+    "company/project/mapaper/stage-2-prototype-ids/IDS.md",
+    "company/project/mapaper/stage-2-prototype-ids/filter-style-guide.md",
+    "company/project/mapaper/resources/data/landmarks.json"
+  ],
+  "artifacts_out": [
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-001-platform-strategy.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-002-architecture-pattern.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-003-agsl-filter-engine.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-004-data-layer.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-005-string-key-taxonomy.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-006-security-crypto.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-007-security-storage.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-008-security-api-key.md",
+    "company/project/mapaper/stage-3-architecture/adrs/ADR-009-security-pinning.md",
+    "company/project/mapaper/stage-3-architecture/uml/class-diagram.md",
+    "company/project/mapaper/stage-3-architecture/uml/component-diagram.md",
+    "company/project/mapaper/stage-3-architecture/uml/sequence-landmark-navigation.md",
+    "company/project/mapaper/stage-3-architecture/uml/sequence-filter-application.md",
+    "company/project/mapaper/stage-3-architecture/uml/sequence-wallpaper-save.md",
+    "company/project/mapaper/stage-3-architecture/tsd.md"
+  ],
+  "gate_criteria": {
+    "platform_strategy_adr_authored": false,
+    "architecture_pattern_adr_authored": false,
+    "agsl_filter_engine_adr_authored": false,
+    "data_layer_adr_authored": false,
+    "string_key_taxonomy_adr_authored": false,
+    "security_architecture_adrs_authored": false,
+    "uml_class_diagram_complete": false,
+    "uml_component_diagram_complete": false,
+    "uml_sequence_diagrams_complete": false,
+    "tsd_complete": false,
+    "cto_cio_joint_review_complete": false,
+    "ceo_gate_approval": false
+  },
+  "resume_point": {
+    "next_task": "Execute Stage 3 multi-agent swarm — CTO (UML) + CIO (ADRs + TSD) in parallel worktrees",
+    "file_to_open": "company/project/mapaper/stage-3-architecture/",
+    "section": "Stage 3 Architecture — UML Engineering Package",
+    "context": "Stage 2 approved. Stage 3 begun. Two parallel worktrees: agent/cto/stage3-uml for UML Package + Platform ADR; agent/cio/stage3-adr for architecture ADRs + TSD. After both complete, CTO+CIO joint review, then submit to CEO for gate approval."
+  },
+  "metrics": {
+    "stage_progress_percent": 0,
+    "total_time_spent_min": 0,
+    "tasks_completed": 0,
+    "tasks_remaining": 15
+  },
+  "risks": [
+    {
+      "description": "Mapbox Standard SDK v11.24.3 — breaking API changes before Stage 3 ADR lock",
+      "severity": "Low",
+      "mitigation": "Verify SDK version at TSD authoring; pin version in ADR once confirmed."
+    },
+    {
+      "description": "landmarks.json 350-entry dataset still DRAFT — needs formal approval in Stage 3 data layer ADR",
+      "severity": "Medium",
+      "mitigation": "CIO data layer ADR to formally promote landmarks.json to production status with schema lock."
+    },
+    {
+      "description": "Landmark image generation (Gemini) incomplete — 301/350 pending",
+      "severity": "Low",
+      "mitigation": "Image generation is parallel work; does not block Stage 3 architecture decisions."
+    }
+  ]
+}

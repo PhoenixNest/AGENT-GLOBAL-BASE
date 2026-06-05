@@ -2,41 +2,41 @@
 
 ## Current State
 
-- **Stage:** 2 (Prototype + IDS)
-- **Stage Progress:** 100% technical (CEO gate approval pending)
+- **Stage:** 3 (Architecture — UML Engineering Package)
+- **Stage Progress:** 0% (architecture phase begun — multi-agent swarm active)
 - **Platform Strategy:** Android-only
-- **Status:** Gate Review
-- **Last Updated:** 2026-06-03 10:00:00 UTC
-- **Session ID:** session-20260603-020000
+- **Status:** In Progress
+- **Last Updated:** 2026-06-05 00:00:00 UTC
+- **Session ID:** session-20260605-000000
 
 ## Stage Status
 
-| Stage | Name                       | Status         | Entry Date | Exit Date  | Artifacts Produced                                                                                                  | User Approval? |
-| ----- | -------------------------- | -------------- | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------- | -------------- |
-| 0     | Problem Validation         | ✅ Complete    | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                                                 | ❌ No          |
-| 1     | Requirements               | ✅ Complete    | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                                                    | ✅ Yes         |
-| 2     | Prototype + IDS            | 🟠 Gate Review | 2026-05-31 | —          | prototype.html (Cartographic Luxe v2.0), prototype.md, IDS.md, filter-style-guide.md, spike-qvp1-landmark-params.md | ✅ Pending     |
-| 3     | Architecture               | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
-| 4     | Implementation Plan        | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
-| 5     | Development                | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
-| 6     | Arch. & Conformance Review | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
-| 7     | Automated Testing          | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
-| 8     | Integrity Verification     | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
-| 9     | Translation Production     | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
-| 9.5   | Internal Dogfood           | ⚪ Pending     | —          | —          | —                                                                                                                   | ❌ No          |
-| 10    | Release Readiness          | ⚪ Pending     | —          | —          | —                                                                                                                   | ✅ Yes         |
-| 11    | Live Operations            | —              | —          | —          | —                                                                                                                   | ⚠️ QBR         |
+| Stage | Name                       | Status         | Entry Date | Exit Date  | Artifacts Produced                                                                                                                                           | User Approval?         |
+| ----- | -------------------------- | -------------- | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- |
+| 0     | Problem Validation         | ✅ Complete    | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                                                                                          | ❌ No                  |
+| 1     | Requirements               | ✅ Complete    | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                                                                                             | ✅ Yes                 |
+| 2     | Prototype + IDS            | ✅ Complete    | 2026-05-31 | 2026-06-05 | prototype.html (Cartographic Luxe v2.0), prototype.md, IDS.md, filter-style-guide.md, spike-qvp1-landmark-params.md, resources/ (49 images + landmarks.json) | ✅ Approved 2026-06-05 |
+| 3     | Architecture               | 🟡 In Progress | 2026-06-05 | —          | —                                                                                                                                                            | ✅ Yes                 |
+| 4     | Implementation Plan        | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ✅ Yes                 |
+| 5     | Development                | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ❌ No                  |
+| 6     | Arch. & Conformance Review | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ✅ Yes                 |
+| 7     | Automated Testing          | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ✅ Yes                 |
+| 8     | Integrity Verification     | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ❌ No                  |
+| 9     | Translation Production     | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ❌ No                  |
+| 9.5   | Internal Dogfood           | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ❌ No                  |
+| 10    | Release Readiness          | ⚪ Pending     | —          | —          | —                                                                                                                                                            | ✅ Yes                 |
+| 11    | Live Operations            | —              | —          | —          | —                                                                                                                                                            | ⚠️ QBR                 |
 
-## Current Stage Details (Stage 2 — Prototype + IDS)
+## Current Stage Details (Stage 3 — Architecture)
 
 ### Platform Progress (Stage 5 only)
 
 > N/A — Stage 5 not active.
 
 ```
-Stage 2: Prototype + IDS (Gate Review)
-Overall: 95%
-├── Track A Android — Gate Review (verification phase)
+Stage 3: Architecture — UML Engineering Package (In Progress)
+Overall: 0%
+├── Track A Android — Architecture phase (multi-agent: CTO + CIO)
 ├── Track B iOS — N/A (Android-only project)
 └── Track C Cross-Platform — N/A (Android-only project)
 ```
@@ -45,7 +45,7 @@ Overall: 95%
 
 > N/A — Stage 5 not active.
 
-### Completed
+### Stage 2 Completed Artifacts
 
 - [x] Web prototype (Cartographic Luxe v2.0) built and delivered (`prototype.html`)
 - [x] Prototype wireframes and annotations documented (`prototype.md`)
@@ -87,44 +87,60 @@ Overall: 95%
 - [x] Party A S3-round-3 (three-agent swarm): "Ambient Editorial" brief panel — bottom-left anchor (`left: 0, bottom: 0, width: min(520px, 100vw-424px)`), radial gradient from corner, `blur(10px) saturate(1.15)`, full unclamped text, amber tag (`agent/ui/brief-r3`)
 - [x] Party A S3-round-3 (three-agent swarm): Day-mode adaptive text — `applyCanvasPreset()` toggles `map-light` on `#main-app`; nameplate-name → `#1c1208` dark brown + white glow; city/coords/facts dark tones (`agent/ui/daymode-text`)
 - [x] Bug fix: `#main-app:not(.revealed)` → `#main-app.active:not(.revealed)` — prevents brief panel from blocking onboarding clicks at 840px+
+- [x] Landmark image integration: loaded generated images (49/350) into prototype onboarding, details UI, and row swatches; history panel expanded by default
 
-### In Progress
+### Stage 3 In Progress
 
-- [ ] Stage 2 gate review verification (Party A + CEO approval pending)
+- [ ] Platform Strategy ADR (CTO Dr. Kenji Nakamura — agent/cto/stage3-uml)
+- [ ] Architecture Pattern ADR (CTO — agent/cto/stage3-uml)
+- [ ] AGSL Filter Engine ADR (CIO Dr. Priya Mehta — agent/cio/stage3-adr)
+- [ ] Data Layer ADR (CIO — agent/cio/stage3-adr)
+- [ ] String Key Taxonomy ADR (CIO — agent/cio/stage3-adr)
+- [ ] Security Architecture ADRs (CIO + CSO — agent/cio/stage3-adr)
+- [ ] UML Class Diagram (CTO — agent/cto/stage3-uml)
+- [ ] UML Component Diagram (CTO — agent/cto/stage3-uml)
+- [ ] UML Sequence Diagrams (CTO — agent/cto/stage3-uml)
+- [ ] Technology Selection Document (TSD) (CIO — agent/cio/stage3-adr)
 
-### Pending
+### Stage 3 Pending
 
-- [ ] Party A Stage 2 gate sign-off
-- [ ] CEO Stage 2 gate sign-off
-- [ ] Stage 3 entry (Architecture — UML Engineering Package, ADRs, TSD)
+- [ ] CTO + CIO joint review of all deliverables
+- [ ] CEO Stage 3 gate approval
+- [ ] Stage 4 entry (Implementation Plan + Gantt)
+- [ ] Generate remaining 301/350 landmark images using Gemini (currently 49/350 generated, ~14.0% complete — parallel work)
 
 ## Resume Instructions
 
 **If interrupted, resume here:**
 
-1. Open `company/project/mapaper/stage-2-prototype-ids/prototype.html` — verify all verification fixes are in place
-2. Confirm the four verification issues are resolved: Verification Mode null-ref, canvas-tap, script tag JS breakage, viewing angle curation
-3. Await Party A and CEO formal Stage 2 gate approval before proceeding to Stage 3 Architecture
+1. Open `company/project/mapaper/stage-3-architecture/` — review in-progress ADRs and UML diagrams
+2. CTO agent (`agent/cto/stage3-uml`): Platform Strategy ADR + UML Package (class, component, sequence diagrams)
+3. CIO agent (`agent/cio/stage3-adr`): Architecture ADRs (AGSL, Data Layer, String Key, Security) + TSD
+4. After both agents complete: CTO + CIO joint review → integrate to `company/dev/mapaper`
+5. Submit UML Engineering Package to CEO for Stage 3 gate approval before proceeding to Stage 4
 
 ## Session Log
 
-| Session ID              | Date       | Duration | Accomplishments                                                                                                                         | Next Steps                                     |
-| ----------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                                         | Client prototype verification                  |
-| session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete | Await Stage 2 gate approval from Party A + CEO |
-| session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation        | CEO gate approval                              |
-| session-20260602-180000 | 2026-06-02 | —        | Fly → 1.5s; brief info (350 entries); directory restructure; SPIKE-BRIEF-001 plan authored                                              | CEO gate approval                              |
-| session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                      | CEO gate approval                              |
-| session-20260603-010000 | 2026-06-03 | —        | Token validation fix (localStorage CORS bug); Party A S3-round-1: brief card redesign, DM Sans font, pointer-events fix, panel spacing  | Party A + CEO gate approval                    |
-| session-20260603-020000 | 2026-06-03 | —        | Party A S3-round-2 (three-agent swarm): brief panel map overlay; shadow gradient; detail sheet → left side panel at 840px+              | Party A + CEO gate approval                    |
-| session-20260603-030000 | 2026-06-03 | —        | Party A S3-round-3 (three-agent swarm): radial shadow; Ambient Editorial brief; day-mode dark text; onboarding pointer-events bug fix   | Party A + CEO gate approval                    |
+| Session ID              | Date       | Duration | Accomplishments                                                                                                                              | Next Steps                                           |
+| ----------------------- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                                              | Client prototype verification                        |
+| session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete      | Await Stage 2 gate approval from Party A + CEO       |
+| session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation             | CEO gate approval                                    |
+| session-20260602-180000 | 2026-06-02 | —        | Fly → 1.5s; brief info (350 entries); directory restructure; SPIKE-BRIEF-001 plan authored                                                   | CEO gate approval                                    |
+| session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                           | CEO gate approval                                    |
+| session-20260603-010000 | 2026-06-03 | —        | Token validation fix (localStorage CORS bug); Party A S3-round-1: brief card redesign, DM Sans font, pointer-events fix, panel spacing       | Party A + CEO gate approval                          |
+| session-20260603-020000 | 2026-06-03 | —        | Party A S3-round-2 (three-agent swarm): brief panel map overlay; shadow gradient; detail sheet → left side panel at 840px+                   | Party A + CEO gate approval                          |
+| session-20260603-030000 | 2026-06-03 | —        | Party A S3-round-3 (three-agent swarm): radial shadow; Ambient Editorial brief; day-mode dark text; onboarding pointer-events bug fix        | Party A + CEO gate approval                          |
+| session-20260605-164600 | 2026-06-05 | —        | Loaded landmark images (49/350) into prototype; expanded history panel; updated progress monitoring with incomplete Gemini image status      | Await Stage 2 gate approval from Party A + CEO       |
+| session-20260605-000000 | 2026-06-05 | —        | Stage 2 gate APPROVED (Party A + CEO); documents updated; resources/ committed; Stage 3 begun — multi-agent swarm provisioned for UML + ADRs | Stage 3 Architecture deliverables (CTO + CIO agents) |
 
 ## Risk Flags
 
-| Risk                                                          | Severity | Mitigation                                                                   | Owner                   |
-| ------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------- | ----------------------- |
-| Stage 2 gate approval pending from Party A and CEO            | Medium   | Verification fixes applied; schedule review session with Party A             | CPO Marcus Tran-Yoshida |
-| landmarks.json (350 entries) is DRAFT — not formally approved | Medium   | Spike Q-VP-1 viewing angles validated; formal approval pending Stage 3 entry | CTO Dr. Kenji Nakamura  |
+| Risk                                                          | Severity | Mitigation                                                                                          | Owner                   |
+| ------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- | ----------------------- |
+| Stage 2 gate approval — RESOLVED                              | —        | Approved by Party A and CEO on 2026-06-05                                                           | CPO Marcus Tran-Yoshida |
+| landmarks.json (350 entries) is DRAFT — not formally approved | Medium   | Spike Q-VP-1 viewing angles validated; formal approval pending Stage 3 entry                        | CTO Dr. Kenji Nakamura  |
+| Landmark image generation (Gemini) is incomplete              | High     | Gemini per-session limits capped generation at 49/350 images (~14.0%); remaining 301 images pending | CDO Yuki Tanaka-Chen    |
 
 ## Security Gate Failures
 
