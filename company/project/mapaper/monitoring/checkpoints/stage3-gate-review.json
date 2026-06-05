@@ -85,6 +85,31 @@
         "TSD.md (renamed from tsd.md, targetSdk 37, multi-module ref, MapaperApplication fix)",
         "ADR-004-data-layer.md (i18n strategy note added)"
       ]
+    },
+    "agent_cto_version_pins": {
+      "branch": "worktree-agent-a4ea3e887de3913b7",
+      "commit": "a16903f",
+      "role": "CTO Dr. Kenji Nakamura",
+      "status": "COMPLETE",
+      "session": "2026-06-06 client dependency version + KSP feedback",
+      "deliverables_revised": [
+        "TSD.md Section 1: Kotlin 2.0.x→2.4.0; AGP 8.7+→9.2.0; Gradle 8.10+→9.4.1; targetSdk API 35→API 37",
+        "TSD.md Section 9 prod: compose-bom→2026.06.00; activity-compose→1.13.0; lifecycle-viewmodel/runtime-compose→2.10.0"
+      ]
+    },
+    "agent_cio_version_pins": {
+      "branch": "worktree-agent-a467b57ea156e12ea",
+      "commit": "045d520",
+      "role": "CIO Dr. Priya Mehta",
+      "status": "COMPLETE",
+      "session": "2026-06-06 client dependency version + KSP feedback",
+      "deliverables_revised": [
+        "TSD.md Section 7: MAPAPERApplication→MapaperApplication (carryover fix)",
+        "TSD.md Section 9 prod: hilt-android→2.59.2 (KSP mandatory); hilt-nav-compose→1.3.0; datastore→1.2.1; coroutines→1.11.0; serialization→1.11.0",
+        "TSD.md Section 9 test: restructured table with Version column; all 8 test deps pinned",
+        "TSD.md Section 10: KSP mandatory policy blockquote with Google official citation",
+        "ADR-002: explicit KSP annotation processing note added"
+      ]
     }
   },
   "artifacts": [
@@ -122,6 +147,7 @@
     "prettier_format_applied": true,
     "both_branches_merged_to_dev": true,
     "client_feedback_revisions_applied": true,
+    "client_feedback_round2_applied": true,
     "ceo_gate_approval": false
   },
   "technology_lock_summary": {
@@ -286,6 +312,12 @@
       "timestamp": "2026-06-05T16:46:00Z",
       "progress_percent": 95,
       "session_id": "session-20260605-164600"
+    },
+    {
+      "milestone": "Client round-2 revisions: TSD complete dependency table fully pinned (no 'Latest stable' entries); KSP mandatory policy added; AGP 9.2.0 / Gradle 9.4.1 / Kotlin 2.4.0 toolchain updated; ADR-002 KSP note — 2 parallel agent worktrees merged",
+      "timestamp": "2026-06-06T00:00:00Z",
+      "progress_percent": 95,
+      "session_id": "session-20260606-000000"
     }
   ]
 }
