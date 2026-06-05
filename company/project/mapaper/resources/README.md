@@ -46,80 +46,95 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 66     |
-| Images pending             | 284    |
-| Completion                 | ~18.9% |
+| Images generated           | 81     |
+| Images pending             | 269    |
+| Completion                 | ~23.1% |
 
 ### Generated Images
 
-| File              | Landmark Name                          | City          | Country |
-| :---------------- | :------------------------------------- | :------------ | :------ |
-| images/CL-001.png | Statue of Liberty                      | New York City | USA     |
-| images/CL-002.png | Empire State Building                  | New York City | USA     |
-| images/CL-003.png | Brooklyn Bridge                        | New York City | USA     |
-| images/CL-004.png | One World Trade Center                 | New York City | USA     |
-| images/CL-005.png | Chrysler Building                      | New York City | USA     |
-| images/CL-006.png | Flatiron Building                      | New York City | USA     |
-| images/CL-007.png | Rockefeller Center                     | New York City | USA     |
-| images/CL-008.png | Times Square                           | New York City | USA     |
-| images/CL-009.png | The Vessel                             | New York City | USA     |
-| images/CL-010.png | Washington Square Arch                 | New York City | USA     |
-| images/CL-011.png | Solomon R. Guggenheim Museum           | New York City | USA     |
-| images/CL-012.png | St. Patrick's Cathedral                | New York City | USA     |
-| images/CL-013.png | Golden Gate Bridge                     | San Francisco | USA     |
-| images/CL-014.png | Transamerica Pyramid                   | San Francisco | USA     |
-| images/CL-015.png | Coit Tower                             | San Francisco | USA     |
-| images/CL-016.png | Painted Ladies                         | San Francisco | USA     |
-| images/CL-017.png | Alcatraz Island                        | San Francisco | USA     |
-| images/CL-018.png | Ferry Building                         | San Francisco | USA     |
-| images/CL-019.png | Salesforce Tower                       | San Francisco | USA     |
-| images/CL-020.png | Palace of Fine Arts                    | San Francisco | USA     |
-| images/CL-021.png | Bellagio                               | Las Vegas     | USA     |
-| images/CL-022.png | The Venetian                           | Las Vegas     | USA     |
-| images/CL-023.png | Luxor Hotel                            | Las Vegas     | USA     |
-| images/CL-024.png | Caesars Palace                         | Las Vegas     | USA     |
-| images/CL-025.png | The STRAT Tower                        | Las Vegas     | USA     |
-| images/CL-026.png | Sphere                                 | Las Vegas     | USA     |
-| images/CL-055.png | Brandenburg Gate                       | Berlin        | Germany |
-| images/CL-056.png | Reichstag Building                     | Berlin        | Germany |
-| images/CL-057.png | Berlin Cathedral                       | Berlin        | Germany |
-| images/CL-058.png | Berlin Television Tower                | Berlin        | Germany |
-| images/CL-059.png | Victory Column                         | Berlin        | Germany |
-| images/CL-060.png | Checkpoint Charlie                     | Berlin        | Germany |
-| images/CL-061.png | East Side Gallery                      | Berlin        | Germany |
-| images/CL-062.png | Charlottenburg Palace                  | Berlin        | Germany |
-| images/CL-063.png | Berlin Wall Memorial                   | Berlin        | Germany |
-| images/CL-064.png | Marienplatz                            | Munich        | Germany |
-| images/CL-065.png | Frauenkirche                           | Munich        | Germany |
-| images/CL-066.png | Nymphenburg Palace                     | Munich        | Germany |
-| images/CL-067.png | BMW Welt                               | Munich        | Germany |
-| images/CL-068.png | Allianz Arena                          | Munich        | Germany |
-| images/CL-069.png | English Garden (Chinese Tower)         | Munich        | Germany |
-| images/CL-070.png | Olympic Tower                          | Munich        | Germany |
-| images/CL-071.png | Hofbräuhaus                            | Munich        | Germany |
-| images/CL-072.png | Mercedes-Benz Museum                   | Stuttgart     | Germany |
-| images/CL-073.png | Porsche Museum                         | Stuttgart     | Germany |
-| images/CL-074.png | Schlossplatz (New Palace)              | Stuttgart     | Germany |
-| images/CL-075.png | Stuttgart TV Tower                     | Stuttgart     | Germany |
-| images/CL-076.png | Wilhelma                               | Stuttgart     | Germany |
-| images/CL-163.png | Helsinki Cathedral                     | Helsinki      | Finland |
-| images/CL-164.png | Temppeliaukio Church                   | Helsinki      | Finland |
-| images/CL-165.png | Uspenski Cathedral                     | Helsinki      | Finland |
-| images/CL-166.png | Suomenlinna                            | Helsinki      | Finland |
-| images/CL-167.png | Sibelius Monument                      | Helsinki      | Finland |
-| images/CL-168.png | Oodi Helsinki Central Library          | Helsinki      | Finland |
-| images/CL-169.png | Senate Square                          | Helsinki      | Finland |
-| images/CL-170.png | Kamppi Chapel                          | Helsinki      | Finland |
-| images/CL-215.png | Tokyo Tower                            | Tokyo         | Japan   |
-| images/CL-216.png | Tokyo Skytree                          | Tokyo         | Japan   |
-| images/CL-217.png | Sensō-ji                               | Tokyo         | Japan   |
-| images/CL-218.png | Meiji Shrine                           | Tokyo         | Japan   |
-| images/CL-219.png | Shibuya Crossing                       | Tokyo         | Japan   |
-| images/CL-220.png | Tokyo Imperial Palace                  | Tokyo         | Japan   |
-| images/CL-221.png | Rainbow Bridge                         | Tokyo         | Japan   |
-| images/CL-222.png | Tokyo Metropolitan Government Building | Tokyo         | Japan   |
-| images/CL-223.png | Zōjō-ji                                | Tokyo         | Japan   |
-| images/CL-143.png | Sagrada Família ★                      | Barcelona     | Spain   |
+| File              | Landmark Name                          | City             | Country |
+| :---------------- | :------------------------------------- | :--------------- | :------ |
+| images/CL-001.png | Statue of Liberty                      | New York City    | USA     |
+| images/CL-002.png | Empire State Building                  | New York City    | USA     |
+| images/CL-003.png | Brooklyn Bridge                        | New York City    | USA     |
+| images/CL-004.png | One World Trade Center                 | New York City    | USA     |
+| images/CL-005.png | Chrysler Building                      | New York City    | USA     |
+| images/CL-006.png | Flatiron Building                      | New York City    | USA     |
+| images/CL-007.png | Rockefeller Center                     | New York City    | USA     |
+| images/CL-008.png | Times Square                           | New York City    | USA     |
+| images/CL-009.png | The Vessel                             | New York City    | USA     |
+| images/CL-010.png | Washington Square Arch                 | New York City    | USA     |
+| images/CL-011.png | Solomon R. Guggenheim Museum           | New York City    | USA     |
+| images/CL-012.png | St. Patrick's Cathedral                | New York City    | USA     |
+| images/CL-013.png | Golden Gate Bridge                     | San Francisco    | USA     |
+| images/CL-014.png | Transamerica Pyramid                   | San Francisco    | USA     |
+| images/CL-015.png | Coit Tower                             | San Francisco    | USA     |
+| images/CL-016.png | Painted Ladies                         | San Francisco    | USA     |
+| images/CL-017.png | Alcatraz Island                        | San Francisco    | USA     |
+| images/CL-018.png | Ferry Building                         | San Francisco    | USA     |
+| images/CL-019.png | Salesforce Tower                       | San Francisco    | USA     |
+| images/CL-020.png | Palace of Fine Arts                    | San Francisco    | USA     |
+| images/CL-021.png | Bellagio                               | Las Vegas        | USA     |
+| images/CL-022.png | The Venetian                           | Las Vegas        | USA     |
+| images/CL-023.png | Luxor Hotel                            | Las Vegas        | USA     |
+| images/CL-024.png | Caesars Palace                         | Las Vegas        | USA     |
+| images/CL-025.png | The STRAT Tower                        | Las Vegas        | USA     |
+| images/CL-026.png | Sphere                                 | Las Vegas        | USA     |
+| images/CL-027.png | Hollywood Sign                         | Los Angeles      | USA     |
+| images/CL-028.png | Griffith Observatory                   | Los Angeles      | USA     |
+| images/CL-029.png | Walt Disney Concert Hall               | Los Angeles      | USA     |
+| images/CL-030.png | Getty Center                           | Los Angeles      | USA     |
+| images/CL-031.png | U.S. Bank Tower                        | Los Angeles      | USA     |
+| images/CL-032.png | White House                            | Washington, D.C. | USA     |
+| images/CL-033.png | United States Capitol                  | Washington, D.C. | USA     |
+| images/CL-034.png | Washington Monument                    | Washington, D.C. | USA     |
+| images/CL-035.png | Lincoln Memorial                       | Washington, D.C. | USA     |
+| images/CL-036.png | Jefferson Memorial                     | Washington, D.C. | USA     |
+| images/CL-037.png | Willis Tower                           | Chicago          | USA     |
+| images/CL-038.png | Cloud Gate                             | Chicago          | USA     |
+| images/CL-039.png | Tribune Tower                          | Chicago          | USA     |
+| images/CL-040.png | 875 North Michigan Avenue              | Chicago          | USA     |
+| images/CL-041.png | CN Tower                               | Toronto          | CAN     |
+| images/CL-055.png | Brandenburg Gate                       | Berlin           | Germany |
+| images/CL-056.png | Reichstag Building                     | Berlin           | Germany |
+| images/CL-057.png | Berlin Cathedral                       | Berlin           | Germany |
+| images/CL-058.png | Berlin Television Tower                | Berlin           | Germany |
+| images/CL-059.png | Victory Column                         | Berlin           | Germany |
+| images/CL-060.png | Checkpoint Charlie                     | Berlin           | Germany |
+| images/CL-061.png | East Side Gallery                      | Berlin           | Germany |
+| images/CL-062.png | Charlottenburg Palace                  | Berlin           | Germany |
+| images/CL-063.png | Berlin Wall Memorial                   | Berlin           | Germany |
+| images/CL-064.png | Marienplatz                            | Munich           | Germany |
+| images/CL-065.png | Frauenkirche                           | Munich           | Germany |
+| images/CL-066.png | Nymphenburg Palace                     | Munich           | Germany |
+| images/CL-067.png | BMW Welt                               | Munich           | Germany |
+| images/CL-068.png | Allianz Arena                          | Munich           | Germany |
+| images/CL-069.png | English Garden (Chinese Tower)         | Munich           | Germany |
+| images/CL-070.png | Olympic Tower                          | Munich           | Germany |
+| images/CL-071.png | Hofbräuhaus                            | Munich           | Germany |
+| images/CL-072.png | Mercedes-Benz Museum                   | Stuttgart        | Germany |
+| images/CL-073.png | Porsche Museum                         | Stuttgart        | Germany |
+| images/CL-074.png | Schlossplatz (New Palace)              | Stuttgart        | Germany |
+| images/CL-075.png | Stuttgart TV Tower                     | Stuttgart        | Germany |
+| images/CL-076.png | Wilhelma                               | Stuttgart        | Germany |
+| images/CL-163.png | Helsinki Cathedral                     | Helsinki         | Finland |
+| images/CL-164.png | Temppeliaukio Church                   | Helsinki         | Finland |
+| images/CL-165.png | Uspenski Cathedral                     | Helsinki         | Finland |
+| images/CL-166.png | Suomenlinna                            | Helsinki         | Finland |
+| images/CL-167.png | Sibelius Monument                      | Helsinki         | Finland |
+| images/CL-168.png | Oodi Helsinki Central Library          | Helsinki         | Finland |
+| images/CL-169.png | Senate Square                          | Helsinki         | Finland |
+| images/CL-170.png | Kamppi Chapel                          | Helsinki         | Finland |
+| images/CL-215.png | Tokyo Tower                            | Tokyo            | Japan   |
+| images/CL-216.png | Tokyo Skytree                          | Tokyo            | Japan   |
+| images/CL-217.png | Sensō-ji                               | Tokyo            | Japan   |
+| images/CL-218.png | Meiji Shrine                           | Tokyo            | Japan   |
+| images/CL-219.png | Shibuya Crossing                       | Tokyo            | Japan   |
+| images/CL-220.png | Tokyo Imperial Palace                  | Tokyo            | Japan   |
+| images/CL-221.png | Rainbow Bridge                         | Tokyo            | Japan   |
+| images/CL-222.png | Tokyo Metropolitan Government Building | Tokyo            | Japan   |
+| images/CL-223.png | Zōjō-ji                                | Tokyo            | Japan   |
+| images/CL-143.png | Sagrada Família ★                      | Barcelona        | Spain   |
 
 ★ CL-143 is also the canonical style reference image (see above).
 
