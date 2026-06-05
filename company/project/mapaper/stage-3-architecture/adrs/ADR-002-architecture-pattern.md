@@ -54,32 +54,48 @@ pure Kotlin. The Presentation layer depends on Domain only, never directly on Da
 
 ### Module Structure
 
-For v1.0 (single-team, fixed Stage 5 timeline), the project uses a **single Gradle module** (`:app`)
-containing all four logical layers in separate Kotlin packages:
+MAPAPER uses a **multi-module Gradle structure** — approved by the client at Stage 3. The four
+Clean Architecture layers map directly to four Gradle modules, enforcing dependency boundaries at
+compile time rather than via package conventions alone.
 
 ```
-io.dev.mapaper/
-├── presentation/     ← Compose screens, ViewModels
-│   ├── map/          ← MapScreen, MapViewModel
-│   ├── panel/        ← LandmarkPanelSheet, LandmarkPanelViewModel
-│   ├── filter/       ← FilterStrip, FilterViewModel
-│   ├── history/      ← HistorySheet, HistoryViewModel
-│   ├── search/       ← SearchSheet, SearchViewModel
-│   ├── save/         ← SaveWallpaperFlow composable
-│   ├── settings/     ← SettingsSheet, SettingsViewModel
-│   └── onboarding/   ← OnboardingActivity, OnboardingViewModel
-├── domain/
-│   ├── model/        ← Landmark, Filter, LightPreset, HistoryEntry, etc.
-│   ├── repository/   ← LandmarkRepository, HistoryRepository, PreferencesRepository (interfaces)
-│   └── usecase/      ← GetLandmarksUseCase, NavigateToLandmarkUseCase, etc.
-├── data/
-│   ├── source/       ← LandmarkDataSource (AssetManager), HistoryDataStore, PreferencesDataStore
-│   └── repository/   ← LandmarkRepositoryImpl, HistoryRepositoryImpl, PreferencesRepositoryImpl
-└── di/               ← Hilt modules (@Module / @InstallIn)
+Gradle Modules:
+├── :app                      ← Application entry point
+│   ├── MapaperApplication    ← @HiltAndroidApp
+│   ├── MainActivity          ← @AndroidEntryPoint (launcher)
+│   ├── OnboardingActivity    ← @AndroidEntryPoint (first-launch only)
+│   └── di/AppModule          ← Root Hilt module binding
+├── :domain                   ← Pure Kotlin (zero Android deps)
+│   ├── model/                ← Landmark, Filter, LightPreset, HistoryEntry, etc.
+│   ├── repository/           ← LandmarkRepository, HistoryRepository, PreferencesRepository (interfaces)
+│   └── usecase/              ← GetLandmarksUseCase, NavigateToLandmarkUseCase, etc.
+├── :data                     ← Data layer
+│   ├── source/               ← LandmarkDataSource, HistoryDataStore, PreferencesDataStore
+│   ├── repository/           ← LandmarkRepositoryImpl, HistoryRepositoryImpl, PreferencesRepositoryImpl
+│   └── di/DataModule         ← @Module @InstallIn(SingletonComponent::class)
+└── :presentation             ← UI layer (Compose + ViewModels)
+    ├── map/                  ← MapScreen, MapViewModel
+    ├── panel/                ← LandmarkPanelSheet, LandmarkPanelViewModel
+    ├── filter/               ← FilterStrip, FilterViewModel
+    ├── history/              ← HistorySheet, HistoryViewModel
+    ├── search/               ← SearchSheet, SearchViewModel
+    ├── save/                 ← SaveWallpaperFlow composable
+    ├── settings/             ← SettingsSheet, SettingsViewModel
+    ├── onboarding/           ← OnboardingViewModel
+    └── di/PresentationModule ← @Module @InstallIn(ViewModelComponent::class)
 ```
 
-Multi-module refactoring (`:domain`, `:data`, `:ui`) is deferred to a post-v1.0 ADR if team size
-or build-time pressure warrants it.
+**Module dependency graph:**
+
+```
+:app → :presentation, :data, :domain
+:presentation → :domain
+:data → :domain
+:domain (no external Gradle dependencies)
+```
+
+**The dependency rule is enforced at build time.** Any import of `:data` classes from `:presentation`,
+or any import of Android framework types from `:domain`, is a compile error — not a lint warning.
 
 ### MVVM State Management
 
@@ -104,7 +120,7 @@ They may reference Domain models directly (Landmark, Filter, LightPreset).
 
 ### Hilt Dependency Injection
 
-- `@HiltAndroidApp` on `MahaperApplication`
+- `@HiltAndroidApp` on `MapaperApplication`
 - `@AndroidEntryPoint` on `MainActivity` and `OnboardingActivity`
 - `@HiltViewModel` on all ViewModels
 - Constructor injection on all UseCases, Repositories, and DataSources
@@ -166,15 +182,25 @@ alternative but uses runtime reflection and has historically produced harder-to-
 errors in larger dependency graphs. Hilt's compile-time validation is the correct tradeoff for a
 production project with a Stage 6 architecture review gate.
 
-### Why single-module for v1.0
+### Why multi-module
 
-Multi-module Gradle projects reduce incremental build times in large team environments by enabling
-parallel module compilation. For a 2–3 developer Stage 5 team working in a single repository on a
-tight timeline, the module scaffolding overhead (BuildSrc/version catalog alignment, inter-module
-API surface definitions, `implementation` vs `api` dependency management) costs more time than it
-saves. The single-module layout with strict package boundaries provides equivalent logical
-separation, and the package structure is designed for clean extraction into modules post-v1.0 if
-needed.
+Multi-module Gradle structure is the approved and adopted approach for MAPAPER, confirmed by the
+client at Stage 3. It provides three decisive benefits over a single-module layout:
+
+1. **Compile-time boundary enforcement.** Import violations between layers (e.g., `:presentation`
+   importing from `:data`, or `:domain` importing Android framework types) are build errors, not
+   lint warnings. This eliminates an entire class of architectural drift that is otherwise invisible
+   until code review or Stage 6.
+
+2. **Incremental build performance.** Parallel module compilation (supported by Gradle's
+   configuration cache and AGP 8.7+) means a change in `:presentation` does not retrigger
+   compilation of `:domain` or `:data`. Build time savings compound as the codebase grows through
+   Stage 5.
+
+3. **Pure JVM testability of `:domain`.** The `:domain` module carries zero Android dependencies.
+   Its UseCases, domain models, and repository interfaces are testable with pure JUnit + MockK on
+   any JVM — no Robolectric, no instrumented test runner, no emulator. This is the primary enabler
+   for Stage 7's ≥80% unit coverage requirement on business logic.
 
 ### Why `ModalBottomSheet` over `NavController` for panels
 
@@ -202,11 +228,12 @@ Hilt's compile-time code generation is the correct choice for a production proje
 architecture review gate. Hilt's Android Jetpack integration (`@HiltViewModel`) also eliminates
 significant boilerplate.
 
-### Multi-module at v1.0
+### Multi-module architecture
 
-**Rejected for v1.0.** Module boundaries enforced via package conventions provide equivalent logical
-separation at lower toolchain complexity cost. Multi-module extraction is captured as a post-v1.0
-option in §Implementation Notes.
+**Accepted — client-approved at Stage 3.** The multi-module structure (`:app`, `:domain`, `:data`,
+`:presentation`) is the primary module layout for MAPAPER. It provides compile-time boundary
+enforcement, incremental build performance, and pure JVM testability of the domain layer. See
+§Rationale — Why multi-module and §Module Structure above.
 
 ### Multi-Activity navigation (separate Activities per screen)
 
@@ -225,19 +252,22 @@ programming, fully supported by Compose via `collectAsStateWithLifecycle()`. RxJ
 
 ### Positive
 
-- Domain layer is 100% pure Kotlin — no Android framework imports — maximising unit test coverage
+- `:domain` module is 100% pure Kotlin — no Android framework imports — enabling full JUnit unit
+  test coverage with no emulator or Robolectric dependency
+- Multi-module compile-time boundary enforcement eliminates `:presentation` → `:data` import violations
+  at build time, not only at code review
+- Incremental builds: a change to `:presentation` does not retrigger `:domain` or `:data` compilation
 - Hilt compile-time DI eliminates runtime injection errors; integrates seamlessly with `@HiltViewModel`
 - `StateFlow` + immutable `UiState` enables Compose to use `collectAsStateWithLifecycle()` with
   lifecycle-aware collection — prevents leaks on backgrounding
-- Single-module layout minimises build configuration overhead at Stage 5 start
 - `ModalBottomSheet` navigation preserves `MapboxMap` lifecycle across all panel open/close operations
 - Architecture is production-standard Android — familiar to any Android engineer joining at Stage 5
 
 ### Negative / Trade-offs
 
-- **Single-module build times:** As the codebase grows post-v1.0, full recompilation on class
-  changes becomes slower. This is acceptable for v1.0 scope (estimated ~15K LOC) and documented
-  as a post-v1.0 refactor trigger.
+- **Multi-module build setup:** The initial Gradle multi-module scaffolding (version catalog alignment,
+  `implementation` vs `api` dependency declarations, Hilt component bridging across modules) requires
+  careful one-time setup at Stage 5 start. This cost is front-loaded and does not recur.
 - **`ModalBottomSheet` state complexity:** Hoisting multiple `show*` boolean flags through
   `MapUiState` can become unwieldy if surfaces multiply post-v1.0. A `BottomSheetManager` abstraction
   is recommended if >6 distinct sheet surfaces are added.
@@ -296,9 +326,12 @@ For Stage 5 Android Lead:
    Use `collectAsStateWithLifecycle()` (not `collectAsState()`) in all composables to prevent
    coroutine collection when the app is backgrounded.
 
-6. **Multi-module extraction (post-v1.0):** When extracting modules, expose only interfaces at the
-   `:domain` module boundary. `:data` and `:ui` modules depend on `:domain`. `:app` coordinates
-   Hilt module installation. The existing package structure maps 1:1 to this future module layout.
+6. **Multi-module Gradle setup (Stage 5 Week 1):** Each module has its own `build.gradle.kts`.
+   `:domain` declares no Android or Hilt dependencies — pure Kotlin only. `:data` and `:presentation`
+   depend on `:domain` via `implementation(project(":domain"))`. `:app` depends on all three modules
+   and hosts the root Hilt `@HiltAndroidApp` entry point (`MapaperApplication`). Use `api` vs
+   `implementation` carefully: `:domain` interfaces should be exposed via `api` from `:data` and
+   `:presentation` only where necessary for `:app` to wire Hilt bindings.
 
 ---
 

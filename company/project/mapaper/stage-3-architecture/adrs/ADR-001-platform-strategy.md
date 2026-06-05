@@ -32,7 +32,7 @@ Three forces shape this decision:
    composite for wallpaper saving (R5) is available from API 26, but the version that correctly
    captures hardware-accelerated `RenderEffect` compositions is stable from API 34. The Stage 2
    prototype validated `PixelCopy` + AGSL capture (PRD §4.4 CTO-05 validation gate — passed).
-   Targeting API 35 gives us the latest stable `PixelCopy` behavior across the widest set of
+   Targeting API 37 gives us the latest stable `PixelCopy` behavior across the widest set of
    production devices.
 
 3. **Market coverage:** As of 2026, Android 13 (API 33) has >68% market share among active Android
@@ -48,7 +48,7 @@ Android versions. This further reduces the market cost of the API 33 floor.
 ## Decision
 
 **MAPAPER targets Android exclusively. The minimum SDK is locked at API 33 (Android 13). The target
-SDK is API 35 (Android 15).**
+SDK is API 37 (Android 17).**
 
 Full toolchain lock:
 
@@ -56,8 +56,8 @@ Full toolchain lock:
 | :------------------------ | :--------------------------------------------------- |
 | **Platform**              | Android only (iOS out of scope — Q-MIN-1)            |
 | **`minSdk`**              | 33 (Android 13) — locked by AGSL `RuntimeShader`     |
-| **`targetSdk`**           | 35 (Android 15)                                      |
-| **`compileSdk`**          | 35                                                   |
+| **`targetSdk`**           | 37 (Android 17)                                      |
+| **`compileSdk`**          | 37                                                   |
 | **Package / namespace**   | `io.dev.mapaper`                                     |
 | **applicationId**         | `io.dev.mapaper`                                     |
 | **Kotlin**                | 2.0.x (K2 compiler)                                  |
@@ -110,19 +110,25 @@ Additionally, `PixelCopy.request()` for GPU-composited surfaces and the modern J
 stability profile both improve significantly at API 33+. There is no meaningful benefit to a lower
 floor.
 
-### Why `targetSdk = 35`
+### Why `targetSdk = 37`
 
-Targeting Android 15 (API 35) enables:
+Targeting Android 17 (API 37) — the latest stable release confirmed by the client via Android
+Studio's SDK Manager — ensures MAPAPER covers the current Android platform ceiling while maintaining
+`minSdk = 33` (Android 13) for broad coverage of the premium Android segment.
+
+Targeting API 37 enables:
 
 - **Predictive back gesture compliance** (mandatory for Play Store certification on new submissions
-  as of late 2024).
+  as of late 2024; continued and enforced in Android 17).
 - **Foreground service type declarations** — required if any background processing is introduced
   post-v1.0.
-- **Edge-to-edge enforcement** — Android 15 enforces edge-to-edge by default for `targetSdk = 35`.
-  MAPAPER's full-screen immersive map canvas (R5) benefits directly from this; the implementation
-  must handle insets correctly via `WindowInsetsCompat`.
+- **Edge-to-edge enforcement** — first mandated at Android 15 for `targetSdk = 35`; continued at
+  API 37. MAPAPER's full-screen immersive map canvas (R5) benefits directly from this; the
+  implementation must handle insets correctly via `WindowInsetsCompat`.
 - **Latest `PixelCopy` behavior** for high-resolution AGSL-composited captures.
 - **Full Material Design 3 and Compose compatibility** without deprecated shim requirements.
+- **Guaranteed coverage of all Play Store behavioral changes** introduced between API 35 and API 37,
+  including any new intent flag restrictions or security hardening for `targetSdk ≥ 36`.
 
 ### Why Kotlin 2.0.x (K2 Compiler)
 
@@ -197,7 +203,7 @@ via a Flutter PlatformView wrapper. Native Kotlin/Compose is the only correct pa
 - Full native AGSL `RuntimeShader` performance — R4 filter switch ≤100ms is achievable
 - `PixelCopy` + AGSL composite capture behavior is well-defined and tested at API 33+
 - Modern Kotlin 2.0.x K2 compiler provides fastest incremental builds for the Compose-heavy UI
-- `targetSdk = 35` ensures Play Store compliance and edge-to-edge enforcement
+- `targetSdk = 37` ensures Play Store compliance, edge-to-edge enforcement, and coverage of all API 35–37 behavioral changes
 - Clean, single-platform codebase — no cross-platform abstraction overhead
 - Mapbox Maps SDK `v11.24.3` has API 33 as its recommended minimum for all 3D features
 
@@ -209,9 +215,9 @@ via a Flutter PlatformView wrapper. Native Kotlin/Compose is the only correct pa
 - **No graceful degradation path:** If Party A wishes to expand to API 26–32 devices post-v1.0, a
   significant architecture revision is required (not an incremental delta). This should be
   communicated clearly to Party A at the CEO gate.
-- **Edge-to-edge enforcement at `targetSdk = 35`:** The UI implementation (Stage 5) must correctly
+- **Edge-to-edge enforcement at `targetSdk = 37`:** The UI implementation (Stage 5) must correctly
   handle `WindowInsetsCompat` for the filter strip, FAB stack, and attribution chip. Failure to do
-  so produces visual regression on Android 15 devices. This is a Stage 5 implementation
+  so produces visual regression on Android 15+ devices. This is a Stage 5 implementation
   responsibility.
 
 ---
@@ -225,11 +231,11 @@ For Stage 5 Android Lead:
    ```kotlin
    android {
        namespace = "io.dev.mapaper"
-       compileSdk = 35
+       compileSdk = 37
        defaultConfig {
            applicationId = "io.dev.mapaper"
            minSdk = 33
-           targetSdk = 35
+           targetSdk = 37
            // versionCode and versionName set at Stage 9/10
        }
        kotlinOptions { jvmTarget = "17" }
