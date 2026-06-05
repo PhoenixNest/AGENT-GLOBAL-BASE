@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 81     |
-| Images pending             | 269    |
-| Completion                 | ~23.1% |
+| Images generated           | 97     |
+| Images pending             | 253    |
+| Completion                 | ~27.7% |
 
 ### Generated Images
 
@@ -95,6 +95,19 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-039.png | Tribune Tower                          | Chicago          | USA     |
 | images/CL-040.png | 875 North Michigan Avenue              | Chicago          | USA     |
 | images/CL-041.png | CN Tower                               | Toronto          | CAN     |
+| images/CL-042.png | Royal Ontario Museum                   | Toronto          | CAN     |
+| images/CL-043.png | Casa Loma                              | Toronto          | CAN     |
+| images/CL-044.png | Canada Place                           | Vancouver        | CAN     |
+| images/CL-045.png | Capilano Suspension Bridge             | Vancouver        | CAN     |
+| images/CL-046.png | Notre-Dame Basilica                    | Montreal         | CAN     |
+| images/CL-047.png | Olympic Stadium                        | Montreal         | CAN     |
+| images/CL-048.png | Parliament Hill                        | Ottawa           | CAN     |
+| images/CL-049.png | Angel of Independence                  | Mexico City      | MEX     |
+| images/CL-050.png | Palace of Fine Arts                    | Mexico City      | MEX     |
+| images/CL-051.png | Mexico City Metropolitan Cathedral     | Mexico City      | MEX     |
+| images/CL-052.png | Chapultepec Castle                     | Mexico City      | MEX     |
+| images/CL-053.png | Pyramid of the Sun                     | Teotihuacan      | MEX     |
+| images/CL-054.png | El Castillo, Chichén Itzá              | Chichén Itzá     | MEX     |
 | images/CL-055.png | Brandenburg Gate                       | Berlin           | Germany |
 | images/CL-056.png | Reichstag Building                     | Berlin           | Germany |
 | images/CL-057.png | Berlin Cathedral                       | Berlin           | Germany |
@@ -117,6 +130,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-074.png | Schlossplatz (New Palace)              | Stuttgart        | Germany |
 | images/CL-075.png | Stuttgart TV Tower                     | Stuttgart        | Germany |
 | images/CL-076.png | Wilhelma                               | Stuttgart        | Germany |
+| images/CL-077.png | Cologne Cathedral                      | Cologne          | Germany |
+| images/CL-078.png | Hohenzollern Bridge                    | Cologne          | Germany |
+| images/CL-079.png | Neuschwanstein Castle                  | Schwangau        | Germany |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki         | Finland |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki         | Finland |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki         | Finland |
