@@ -17,19 +17,19 @@
 
 ## 1. Platform
 
-| Dimension                  | Selection                               | Locked By        |
-| :------------------------- | :-------------------------------------- | :--------------- |
-| Platform                   | Android-only                            | ADR-001, Q-MIN-1 |
-| Minimum SDK                | API 33 (Android 13)                     | ADR-001          |
-| Target SDK                 | API 35 (Android 15)                     | ADR-001          |
-| Min supported width        | 360dp                                   | PRD §3           |
-| Max supported width (v1.0) | 600dp (tablets deferred to Stage 11)    | PRD §11, CTO-02  |
-| Language                   | Kotlin 2.0.x (K2 compiler)              | ADR-001          |
-| Compile JDK                | JDK 17 (AGP 8.7 baseline)               | ADR-001          |
-| Android Gradle Plugin      | 8.7+                                    | ADR-001          |
-| Gradle Wrapper             | 8.10+                                   | ADR-001          |
-| iOS support                | None — Android-only (Party A confirmed) | ADR-001, Q-MIN-1 |
-| Tablet support             | None at v1.0 — Stage 11 deferred        | PRD §11          |
+| Dimension                  | Selection                                            | Locked By        |
+| :------------------------- | :--------------------------------------------------- | :--------------- |
+| Platform                   | Android-only                                         | ADR-001, Q-MIN-1 |
+| Minimum SDK                | API 33 (Android 13)                                  | ADR-001          |
+| Target SDK                 | API 37 (Android 17)                                  | ADR-001          |
+| Min supported width        | 360dp                                                | PRD §3           |
+| Max supported width (v1.0) | 600dp (tablets deferred to Stage 11)                 | PRD §11, CTO-02  |
+| Language                   | Kotlin 2.4.0 (K2 compiler, latest stable 2026-06-03) | ADR-001          |
+| Compile JDK                | JDK 17 (AGP 9.2.0 baseline)                          | ADR-001          |
+| Android Gradle Plugin      | 9.2.0 (April 2026 stable)                            | ADR-001          |
+| Gradle Wrapper             | 9.4.1 (required by AGP 9.2.0)                        | ADR-001          |
+| iOS support                | None — Android-only (Party A confirmed)              | ADR-001, Q-MIN-1 |
+| Tablet support             | None at v1.0 — Stage 11 deferred                     | PRD §11          |
 
 ---
 
@@ -217,13 +217,13 @@
 | :------------------------------------------------- | :----------------------- | :------------------------------------------------- |
 | `com.mapbox.maps:android`                          | `11.24.3` (exact pin)    | Mapbox Maps SDK                                    |
 | `com.mapbox.maps:android-compose`                  | `11.24.3` (exact pin)    | Mapbox Compose Extension                           |
-| `androidx.compose:compose-bom`                     | Latest stable BOM        | Compose BOM — pins all Compose library versions    |
+| `androidx.compose:compose-bom`                     | `2026.06.00`             | Compose BOM — pins all Compose library versions    |
 | `androidx.compose.ui:ui`                           | From BOM                 | Core Compose UI                                    |
 | `androidx.compose.ui:ui-tooling-preview`           | From BOM                 | Compose Preview support                            |
 | `androidx.compose.material3:material3`             | From BOM                 | Material 3 components                              |
-| `androidx.activity:activity-compose`               | Latest stable            | `ComponentActivity` + Compose integration          |
-| `androidx.lifecycle:lifecycle-viewmodel-compose`   | Latest stable            | `viewModel()` Compose integration                  |
-| `androidx.lifecycle:lifecycle-runtime-compose`     | Latest stable            | `collectAsStateWithLifecycle`                      |
+| `androidx.activity:activity-compose`               | `1.13.0`                 | `ComponentActivity` + Compose integration          |
+| `androidx.lifecycle:lifecycle-viewmodel-compose`   | `2.10.0`                 | `viewModel()` Compose integration                  |
+| `androidx.lifecycle:lifecycle-runtime-compose`     | `2.10.0`                 | `collectAsStateWithLifecycle`                      |
 | `com.google.dagger:hilt-android`                   | Latest stable            | Hilt DI runtime                                    |
 | `com.google.dagger:hilt-android-compiler`          | Latest stable (kapt/ksp) | Hilt annotation processor                          |
 | `androidx.hilt:hilt-navigation-compose`            | Latest stable            | Hilt ViewModel injection in Compose                |
