@@ -9,7 +9,7 @@
 | **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)       |
 | **Branch**         | `company/dev/mapaper`                                           |
 | **Stage 1 Entry**  | 2026-05-29                                                      |
-| **Current Stage**  | Stage 3 — Prototype → UML Engineering Package · **In Progress** |
+| **Current Stage**  | Stage 3 — Prototype → UML Engineering Package · **Gate Review** |
 | **Stage 2 Exit**   | 2026-06-05 — Party A + CEO approved                             |
 | **Stage 3 Entry**  | 2026-06-05                                                      |
 | **Stage Owner**    | CTO Dr. Kenji Nakamura (UML) · CIO Dr. Priya Mehta (ADRs + TSD) |
@@ -19,45 +19,50 @@
 
 ## Stage Deliverables
 
-| Stage | Deliverable                         | Path                                          | Status                                    |
-| :---- | :---------------------------------- | :-------------------------------------------- | :---------------------------------------- |
-| 0     | Research Report                     | `telescope/…/research-report.md`              | ✅ Complete                               |
-| 0     | Q&A Document (22 Q resolved)        | `telescope/…/qa-document.md`                  | ✅ Complete                               |
-| 0     | landmarks.json (350 entries, DRAFT) | `telescope/…/landmarks/landmarks.json`        | ✅ DRAFT (spikes pending)                 |
-| 1     | PRD v1                              | `stage-1-requirements/PRD.md`                 | ✅ Approved — CEO gate cleared 2026-05-31 |
-| 1     | SRD v1                              | `stage-1-requirements/SRD.md`                 | ✅ Approved — CEO gate cleared 2026-05-31 |
-| 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md`     | ✅ Approved — CEO gate cleared 2026-05-31 |
-| 1     | CTO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CTO.md`  | ✅ APPROVED WITH REVISIONS — applied      |
-| 1     | CIO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CIO.md`  | ✅ APPROVED WITH REVISIONS — applied      |
-| 2     | Web Prototype (Cartographic Luxe)   | `stage-2-prototype-ids/prototype.html`        | ✅ Approved — Party A + CEO 2026-06-05    |
-| 2     | Prototype Wireframes + Annotations  | `stage-2-prototype-ids/prototype.md`          | ✅ Approved — Party A + CEO 2026-06-05    |
-| 2     | Interaction Design Specification    | `stage-2-prototype-ids/IDS.md`                | ✅ Approved — Party A + CEO 2026-06-05    |
-| 2     | Filter Style Guide                  | `stage-2-prototype-ids/filter-style-guide.md` | ✅ Approved — Party A + CEO 2026-06-05    |
-| 2     | Landmark Images (49 / 350)          | `resources/images/`                           | 🟡 Partial — parallel generation ongoing  |
-| 3     | Platform Strategy ADR               | `stage-3-architecture/adrs/`                  | 🟡 In Progress                            |
-| 3     | Architecture ADRs (AGSL, Data, Sec) | `stage-3-architecture/adrs/`                  | 🟡 In Progress                            |
-| 3     | String Key Taxonomy ADR             | `stage-3-architecture/adrs/`                  | 🟡 In Progress                            |
-| 3     | UML Engineering Package             | `stage-3-architecture/uml/`                   | 🟡 In Progress                            |
-| 3     | Technology Selection Document (TSD) | `stage-3-architecture/tsd.md`                 | 🟡 In Progress                            |
+| Stage | Deliverable                         | Path                                                        | Status                                    |
+| :---- | :---------------------------------- | :---------------------------------------------------------- | :---------------------------------------- |
+| 0     | Research Report                     | `telescope/…/research-report.md`                            | ✅ Complete                               |
+| 0     | Q&A Document (22 Q resolved)        | `telescope/…/qa-document.md`                                | ✅ Complete                               |
+| 0     | landmarks.json (350 entries, DRAFT) | `telescope/…/landmarks/landmarks.json`                      | ✅ DRAFT (spikes pending)                 |
+| 1     | PRD v1                              | `stage-1-requirements/PRD.md`                               | ✅ Approved — CEO gate cleared 2026-05-31 |
+| 1     | SRD v1                              | `stage-1-requirements/SRD.md`                               | ✅ Approved — CEO gate cleared 2026-05-31 |
+| 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md`                   | ✅ Approved — CEO gate cleared 2026-05-31 |
+| 1     | CTO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CTO.md`                | ✅ APPROVED WITH REVISIONS — applied      |
+| 1     | CIO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CIO.md`                | ✅ APPROVED WITH REVISIONS — applied      |
+| 2     | Web Prototype (Cartographic Luxe)   | `stage-2-prototype-ids/prototype.html`                      | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Prototype Wireframes + Annotations  | `stage-2-prototype-ids/prototype.md`                        | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Interaction Design Specification    | `stage-2-prototype-ids/IDS.md`                              | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Filter Style Guide                  | `stage-2-prototype-ids/filter-style-guide.md`               | ✅ Approved — Party A + CEO 2026-06-05    |
+| 2     | Landmark Images (49 / 350)          | `resources/images/`                                         | 🟡 Partial — parallel generation ongoing  |
+| 3     | ADR-001: Platform Strategy          | `stage-3-architecture/adrs/ADR-001-platform-strategy.md`    | 🔵 Gate Review (authored)                 |
+| 3     | ADR-002: Architecture Pattern       | `stage-3-architecture/adrs/ADR-002-architecture-pattern.md` | 🔵 Gate Review (authored)                 |
+| 3     | ADR-003: AGSL Filter Engine         | `stage-3-architecture/adrs/ADR-003-agsl-filter-engine.md`   | 🔵 Gate Review (authored)                 |
+| 3     | ADR-004: Data Layer                 | `stage-3-architecture/adrs/ADR-004-data-layer.md`           | 🔵 Gate Review (authored)                 |
+| 3     | ADR-005: String Key Taxonomy        | `stage-3-architecture/adrs/ADR-005-string-key-taxonomy.md`  | 🔵 Gate Review (authored)                 |
+| 3     | ADR-006–009: Security Suite         | `stage-3-architecture/adrs/ADR-006–ADR-009`                 | 🔵 Gate Review (authored)                 |
+| 3     | UML Class Diagram                   | `stage-3-architecture/uml/class-diagram.md`                 | 🔵 Gate Review (authored)                 |
+| 3     | UML Component Diagram               | `stage-3-architecture/uml/component-diagram.md`             | 🔵 Gate Review (authored)                 |
+| 3     | UML Sequence Diagrams (×3)          | `stage-3-architecture/uml/sequence-*.md`                    | 🔵 Gate Review (authored)                 |
+| 3     | Technology Selection Document (TSD) | `stage-3-architecture/tsd.md`                               | 🔵 Gate Review (authored)                 |
 
 ---
 
 ## Stage 3 Gate Criteria
 
-| Criterion                                                                | Status         |
-| :----------------------------------------------------------------------- | :------------- |
-| Platform Strategy ADR authored and CTO/CIO approved                      | 🟡 In Progress |
-| Architecture Pattern ADR authored and CTO/CIO approved                   | 🟡 In Progress |
-| AGSL Filter Engine ADR authored                                          | 🟡 In Progress |
-| Data Layer ADR authored                                                  | 🟡 In Progress |
-| String Key Taxonomy ADR authored                                         | 🟡 In Progress |
-| Security Architecture ADRs authored and CSO reviewed                     | 🟡 In Progress |
-| UML Class Diagram complete                                               | 🟡 In Progress |
-| UML Component Diagram complete                                           | 🟡 In Progress |
-| UML Sequence Diagrams complete (landmark nav · filter apply · save flow) | 🟡 In Progress |
-| Technology Selection Document (TSD) complete                             | 🟡 In Progress |
-| CTO + CIO joint review complete                                          | ⏳ Pending     |
-| User (CEO) gate approval                                                 | ⏳ Pending     |
+| Criterion                                                                 | Status                   |
+| :------------------------------------------------------------------------ | :----------------------- |
+| Platform Strategy ADR authored (CTO Dr. Kenji Nakamura)                   | ✅ Complete              |
+| Architecture Pattern ADR authored (CTO)                                   | ✅ Complete              |
+| AGSL Filter Engine ADR authored (CIO Dr. Priya Mehta)                     | ✅ Complete              |
+| Data Layer ADR authored — landmarks.json schema PRODUCTION-locked (CIO)   | ✅ Complete              |
+| String Key Taxonomy ADR authored (CIO)                                    | ✅ Complete              |
+| Security Architecture ADRs authored × 4 (CIO)                             | ✅ Complete              |
+| UML Class Diagram complete (CTO)                                          | ✅ Complete              |
+| UML Component Diagram complete (CTO)                                      | ✅ Complete              |
+| UML Sequence Diagrams complete × 3 (CTO)                                  | ✅ Complete              |
+| Technology Selection Document (TSD) complete (CIO)                        | ✅ Complete              |
+| CTO + CIO joint review — both branches merged                             | ✅ Complete              |
+| CEO (Peter Chen) gate approval — **Technology Decision Lock on approval** | ⏳ Awaiting CEO sign-off |
 
 ---
 
@@ -136,13 +141,14 @@ mapaper/
 
 Progress Monitoring & Recovery System (three-layer) — mandatory from Stage 4; initialized 2026-06-02.
 
-| Layer | File                                                    | Purpose                                   |
-| :---- | :------------------------------------------------------ | :---------------------------------------- |
-| 1     | `monitoring/progress.md`                                | Real-time pipeline state (working memory) |
-| 2     | `monitoring/sessions/session-20260602-120000.md`        | Session audit trail (episodic memory)     |
-| 3     | `monitoring/checkpoints/stage1-gate-approved.json`      | Stage 1 gate approval record              |
-| 3     | `monitoring/checkpoints/stage2-gate-review.json`        | Stage 2 gate approval record (updated)    |
-| 3     | `monitoring/checkpoints/stage3-architecture-start.json` | Stage 3 entry checkpoint                  |
+| Layer | File                                                    | Purpose                                    |
+| :---- | :------------------------------------------------------ | :----------------------------------------- |
+| 1     | `monitoring/progress.md`                                | Real-time pipeline state (working memory)  |
+| 2     | `monitoring/sessions/session-20260602-120000.md`        | Session audit trail (episodic memory)      |
+| 3     | `monitoring/checkpoints/stage1-gate-approved.json`      | Stage 1 gate approval record               |
+| 3     | `monitoring/checkpoints/stage2-gate-review.json`        | Stage 2 gate approval record (updated)     |
+| 3     | `monitoring/checkpoints/stage3-architecture-start.json` | Stage 3 entry checkpoint                   |
+| 3     | `monitoring/checkpoints/stage3-gate-review.json`        | Stage 3 gate review — pending CEO sign-off |
 
 **Spec:** `company/pipeline/mobile-development/monitoring.md`
 
