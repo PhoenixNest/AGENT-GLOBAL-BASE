@@ -60,7 +60,7 @@
 | Dimension               | Selection                                                                                                    | Locked By |
 | :---------------------- | :----------------------------------------------------------------------------------------------------------- | :-------- |
 | UI toolkit              | Jetpack Compose                                                                                              | ADR-002   |
-| Compose BOM             | Latest stable (single coordinated upgrade unit)                                                              | ADR-002   |
+| Compose BOM             | `2026.06.00` (single coordinated upgrade unit)                                                               | ADR-002   |
 | Design system           | Material Design 3 (Material3)                                                                                | ADR-002   |
 | Design language         | Cartographic Luxe v2.0 (CDO, Stage 2-approved)                                                               | IDS v1.1  |
 | Primary accent          | Amber Bronze `#E8A74B`                                                                                       | IDS v1.1  |
@@ -151,7 +151,7 @@
 | Mapbox Access Token storage (dev) | `local.properties` — never committed to git                                                      | ADR-006, ADR-008, SR-001, SR-002 |
 | Mapbox Access Token injection     | Gradle `buildConfigField("String", "MAPBOX_ACCESS_TOKEN", ...)`                                  | ADR-006, ADR-008, SR-003         |
 | Mapbox Downloads Token storage    | `local.properties` + CI secret; never in `BuildConfig`                                           | ADR-008                          |
-| SDK initialization                | `MapboxOptions.accessToken = BuildConfig.MAPBOX_ACCESS_TOKEN` in `MAPAPERApplication.onCreate()` | ADR-008                          |
+| SDK initialization                | `MapboxOptions.accessToken = BuildConfig.MAPBOX_ACCESS_TOKEN` in `MapaperApplication.onCreate()` | ADR-008                          |
 | R8 obfuscation (release builds)   | `minifyEnabled = true`, `shrinkResources = true`                                                 | ADR-006, SR-008                  |
 | ProGuard rules                    | Mapbox SDK keep rules (verify consumer rules at Stage 5)                                         | ADR-006                          |
 | Pre-commit hook                   | Blocks `pk.eyJ…` and `sk.eyJ…` patterns in staged files                                          | ADR-006, ADR-008, SR-001         |
@@ -213,35 +213,36 @@
 
 ### Production Dependencies
 
-| Dependency                                         | Version / Constraint     | Notes                                              |
-| :------------------------------------------------- | :----------------------- | :------------------------------------------------- |
-| `com.mapbox.maps:android`                          | `11.24.3` (exact pin)    | Mapbox Maps SDK                                    |
-| `com.mapbox.maps:android-compose`                  | `11.24.3` (exact pin)    | Mapbox Compose Extension                           |
-| `androidx.compose:compose-bom`                     | `2026.06.00`             | Compose BOM — pins all Compose library versions    |
-| `androidx.compose.ui:ui`                           | From BOM                 | Core Compose UI                                    |
-| `androidx.compose.ui:ui-tooling-preview`           | From BOM                 | Compose Preview support                            |
-| `androidx.compose.material3:material3`             | From BOM                 | Material 3 components                              |
-| `androidx.activity:activity-compose`               | `1.13.0`                 | `ComponentActivity` + Compose integration          |
-| `androidx.lifecycle:lifecycle-viewmodel-compose`   | `2.10.0`                 | `viewModel()` Compose integration                  |
-| `androidx.lifecycle:lifecycle-runtime-compose`     | `2.10.0`                 | `collectAsStateWithLifecycle`                      |
-| `com.google.dagger:hilt-android`                   | Latest stable            | Hilt DI runtime                                    |
-| `com.google.dagger:hilt-android-compiler`          | Latest stable (kapt/ksp) | Hilt annotation processor                          |
-| `androidx.hilt:hilt-navigation-compose`            | Latest stable            | Hilt ViewModel injection in Compose                |
-| `androidx.datastore:datastore-preferences`         | Latest stable            | Jetpack Preferences DataStore                      |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-android` | Latest stable            | Coroutines for Android                             |
-| `org.jetbrains.kotlinx:kotlinx-serialization-json` | Latest stable            | JSON serialization for landmarks + DataStore blobs |
+| Dependency                                         | Version / Constraint                                    | Notes                                                    |
+| :------------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------- |
+| `com.mapbox.maps:android`                          | `11.24.3` (exact pin)                                   | Mapbox Maps SDK                                          |
+| `com.mapbox.maps:android-compose`                  | `11.24.3` (exact pin)                                   | Mapbox Compose Extension                                 |
+| `androidx.compose:compose-bom`                     | `2026.06.00`                                            | Compose BOM — pins all Compose library versions          |
+| `androidx.compose.ui:ui`                           | From BOM (1.11.2)                                       | Core Compose UI                                          |
+| `androidx.compose.ui:ui-tooling-preview`           | From BOM (1.11.2)                                       | Compose Preview support                                  |
+| `androidx.compose.material3:material3`             | From BOM (1.4.0)                                        | Material 3 components                                    |
+| `androidx.activity:activity-compose`               | `1.13.0`                                                | `ComponentActivity` + Compose integration                |
+| `androidx.lifecycle:lifecycle-viewmodel-compose`   | `2.10.0`                                                | `viewModel()` Compose integration                        |
+| `androidx.lifecycle:lifecycle-runtime-compose`     | `2.10.0`                                                | `collectAsStateWithLifecycle`                            |
+| `com.google.dagger:hilt-android`                   | `2.59.2`                                                | Hilt DI runtime                                          |
+| `com.google.dagger:hilt-android-compiler`          | `2.59.2` (KSP — mandatory; kapt is in maintenance mode) | Hilt annotation processor (use `ksp(...)` configuration) |
+| `androidx.hilt:hilt-navigation-compose`            | `1.3.0`                                                 | Hilt ViewModel injection in Compose                      |
+| `androidx.datastore:datastore-preferences`         | `1.2.1`                                                 | Jetpack Preferences DataStore                            |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-android` | `1.11.0`                                                | Coroutines for Android                                   |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json` | `1.11.0`                                                | JSON serialization for landmarks + DataStore blobs       |
 
 ### Test Dependencies
 
-| Dependency                                        | Scope       | Notes                       |
-| :------------------------------------------------ | :---------- | :-------------------------- |
-| `junit:junit` / `org.junit.jupiter:junit-jupiter` | test        | JUnit 5 unit tests          |
-| `io.mockk:mockk`                                  | test        | Kotlin mocking              |
-| `app.cash.turbine:turbine`                        | test        | Flow / StateFlow testing    |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-test`   | test        | Coroutine test dispatcher   |
-| `androidx.compose.ui:ui-test-junit4`              | androidTest | Compose UI testing          |
-| `androidx.test.espresso:espresso-core`            | androidTest | Android UI testing          |
-| `androidx.test:rules` + `androidx.test:runner`    | androidTest | Android test infrastructure |
+| Dependency                                      | Version / Constraint  | Scope       | Notes                                          |
+| :---------------------------------------------- | :-------------------- | :---------- | :--------------------------------------------- |
+| `junit:junit`                                   | `4.13.2`              | test        | JUnit 4 (Android test runner compat)           |
+| `org.junit.jupiter:junit-jupiter`               | `6.1.0`               | test        | JUnit 6 unit tests (latest stable, 2026-05-19) |
+| `io.mockk:mockk`                                | `1.14.9`              | test        | Kotlin mocking (2026-01-26)                    |
+| `app.cash.turbine:turbine`                      | `1.2.1`               | test        | Flow / StateFlow testing                       |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-test` | `1.11.0`              | test        | Coroutine test dispatcher                      |
+| `androidx.compose.ui:ui-test-junit4`            | From BOM `2026.06.00` | androidTest | Compose UI testing (1.11.2)                    |
+| `androidx.test.espresso:espresso-core`          | `3.7.0`               | androidTest | Android UI testing (2025-07-30)                |
+| `androidx.test:rules` + `androidx.test:runner`  | `1.7.0`               | androidTest | Android test infrastructure (2025-07-30)       |
 
 ---
 
@@ -255,6 +256,8 @@
 | DataStore / Lifecycle             | **Latest stable** at Stage 5. Compatible with Compose BOM version. Pin after first production build.                                                   |
 | kotlinx.serialization             | **Latest stable** at Stage 5. Pin after first production build.                                                                                        |
 | Third-party libs (MockK, Turbine) | **Latest stable** at Stage 5. Test-only dependencies; no production impact.                                                                            |
+
+> **KSP (Kotlin Symbol Processing) is mandatory for Hilt annotation processing.** KAPT (`kotlin-kapt` plugin) is in official maintenance mode — Google's migration guide states: _"Kapt is now in maintenance mode, and we recommend that you migrate from kapt to KSP for all processors that support it."_ Hilt has supported KSP since version 2.48. All annotation processing in this project MUST use `ksp(...)` configuration, never `kapt(...)`. Reference: [Migrate from kapt to KSP](https://developer.android.com/build/migrate-to-ksp).
 
 **Pinning policy:** All dependency versions are pinned in the version catalog (`libs.versions.toml`)
 after Stage 5 build initialization. No wildcard or `+` version constraints in production code.

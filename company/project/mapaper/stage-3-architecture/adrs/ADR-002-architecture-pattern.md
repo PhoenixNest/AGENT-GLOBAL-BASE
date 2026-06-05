@@ -128,6 +128,10 @@ They may reference Domain models directly (Landmark, Filter, LightPreset).
 - `@ViewModelScoped` for UseCase instances that hold transient state (e.g., `GetRandomLandmarkUseCase`
   which owns the sliding-window state)
 
+> **Annotation Processing — KSP (mandatory):** This project uses KSP (`com.google.devtools.ksp` plugin)
+> for Hilt annotation processing. KAPT is in maintenance mode (Google official). Configure with
+> `ksp("com.google.dagger:hilt-compiler:2.59.2")` and `ksp("androidx.hilt:hilt-compiler:1.3.0")`.
+
 ### Coroutines + Flow
 
 - ViewModels launch coroutines in `viewModelScope`
