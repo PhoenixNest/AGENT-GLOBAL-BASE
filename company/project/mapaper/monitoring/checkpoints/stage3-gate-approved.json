@@ -194,7 +194,7 @@
       "blocking": false,
       "status": "open — two-pass plan agreed",
       "client_response_date": "2026-06-06",
-      "resolution_note": "queryRenderedFeatures not viable for Standard Style. Two-pass: (1) Mapbox Standard Style API reference for published landmarkId values; (2) Phase 2 prototype featureset interaction for remaining. Null values valid for landmarks not in Standard Style."
+      "resolution_note": "queryRenderedFeatures not viable for Standard Style. Two-pass: (1) Mapbox Standard Style API reference for published landmarkId values; (2) Phase 2 prototype featureset interaction for remaining. Empty string \"\" is the ADR-004-compliant value for landmarks not in Standard Style (not null — field is non-nullable per locked schema). See REVIEW-01."
     },
     {
       "id": "SR-007",
@@ -225,6 +225,16 @@
       "status": "Party A committed",
       "client_response_date": "2026-06-06",
       "resolution_note": "Party A confirmed will handle. No engineering team action until Party A confirms configuration."
+    },
+    {
+      "id": "REVIEW-01",
+      "description": "mapboxIconId schema clarification: empty string is correct for unmatched entries (not null)",
+      "owner": "CTO Dr. Kenji Nakamura",
+      "deadline": "Stage 5 data bundling",
+      "blocking": false,
+      "status": "corrected",
+      "client_response_date": "2026-06-06",
+      "resolution_note": "Post-gate comprehensive review found that Transition Summary §Q-LM-1 incorrectly stated null was valid. ADR-004 declares mapboxIconId: String = \"\" (non-null). Empty string is ADR-compliant. Transition summary corrected. Android Lead must use \"\" not null during Q-LM-1 execution. No ADR change required."
     }
   ],
   "resume_point": {
@@ -246,7 +256,9 @@
     "open_items_answered": 2,
     "open_items_party_a_committed": 2,
     "open_items_draft_initiated": 1,
-    "open_items_closed": 1
+    "open_items_closed": 1,
+    "open_items_corrected": 1,
+    "post_gate_review_complete": true
   },
   "security_state": {
     "srd_compliance_percent": 0,
@@ -358,6 +370,12 @@
       "timestamp": "2026-06-06T14:00:00Z",
       "progress_percent": 100,
       "session_id": "session-20260606-140000"
+    },
+    {
+      "milestone": "Post-gate comprehensive review by Party A: all 17 artifacts verified; REVIEW-01 schema clarification (mapboxIconId empty string vs null) corrected in transition summary and checkpoint; Stage 3 fully confirmed",
+      "timestamp": "2026-06-06T16:00:00Z",
+      "progress_percent": 100,
+      "session_id": "session-20260606-160000"
     }
   ]
 }

@@ -88,14 +88,15 @@
 
 ## Open Questions / Risks for Stage 4
 
-|  #  | Question or Risk                                                                               | Impact | Owner                  | Action                                               | Status                                                            |
-| :-: | :--------------------------------------------------------------------------------------------- | :----- | :--------------------- | :--------------------------------------------------- | :---------------------------------------------------------------- |
-|  1  | **CTO-09:** `MapboxTelemetry` v11.24.3 telemetry-disable API method name unverified (SR-015)   | Medium | CTO Dr. Kenji Nakamura | Verify against Mapbox CHANGELOG before Stage 5 entry | ⏳ See §Client Responses                                          |
-|  2  | **Q-LM-1:** `mapboxIconId` not yet populated for 350 `landmarks.json` entries                  | Medium | CTO Dr. Kenji Nakamura | Populate all 350 values before Stage 5 data bundling | ⏳ See §Client Responses                                          |
-|  3  | **SR-007:** Token-handling runbook not yet delivered (CSO + Android Lead)                      | Medium | CSO Dr. Sarah Chen     | Deliver before Stage 5 entry gate                    | ✅ Draft initiated — `gate/sr-007-token-runbook.md`               |
-|  4  | **PARTY-A-1:** Development Mapbox token not yet rotated by Party A                             | Low    | Party A                | Rotate before Stage 5 entry                          | ✅ Party A committed (2026-06-06)                                 |
-|  5  | **PARTY-A-2:** `android:io.dev.mapaper` URL restriction not yet configured in Mapbox dashboard | Low    | Party A                | Configure before Stage 5 entry                       | ✅ Party A committed (2026-06-06)                                 |
-|  6  | **Image generation:** 301/350 landmark thumbnails still pending (parallel, non-blocking)       | Low    | CDO Yuki Tanaka-Chen   | Continue Gemini generation in parallel with Stage 4  | ✅ Closed — Gemini pipeline active (Party A confirmed 2026-06-06) |
+|  #  | Question or Risk                                                                                                                                                                                             | Impact | Owner                  | Action                                                                                     | Status                                                            |
+| :-: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :--------------------- | :----------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
+|  1  | **CTO-09:** `MapboxTelemetry` v11.24.3 telemetry-disable API method name unverified (SR-015)                                                                                                                 | Medium | CTO Dr. Kenji Nakamura | Verify against Mapbox CHANGELOG before Stage 5 entry                                       | ⏳ See §Client Responses                                          |
+|  2  | **Q-LM-1:** `mapboxIconId` not yet populated for 350 `landmarks.json` entries                                                                                                                                | Medium | CTO Dr. Kenji Nakamura | Populate all 350 values before Stage 5 data bundling                                       | ⏳ See §Client Responses                                          |
+|  3  | **SR-007:** Token-handling runbook not yet delivered (CSO + Android Lead)                                                                                                                                    | Medium | CSO Dr. Sarah Chen     | Deliver before Stage 5 entry gate                                                          | ✅ Draft initiated — `gate/sr-007-token-runbook.md`               |
+|  4  | **PARTY-A-1:** Development Mapbox token not yet rotated by Party A                                                                                                                                           | Low    | Party A                | Rotate before Stage 5 entry                                                                | ✅ Party A committed (2026-06-06)                                 |
+|  5  | **PARTY-A-2:** `android:io.dev.mapaper` URL restriction not yet configured in Mapbox dashboard                                                                                                               | Low    | Party A                | Configure before Stage 5 entry                                                             | ✅ Party A committed (2026-06-06)                                 |
+|  6  | **Image generation:** 301/350 landmark thumbnails still pending (parallel, non-blocking)                                                                                                                     | Low    | CDO Yuki Tanaka-Chen   | Continue Gemini generation in parallel with Stage 4                                        | ✅ Closed — Gemini pipeline active (Party A confirmed 2026-06-06) |
+|  7  | **REVIEW-01:** `mapboxIconId` empty-string clarification — earlier draft incorrectly said `null` is valid; ADR-004 schema is `String = ""` (non-null); `""` is the ADR-compliant value for unmatched entries | Low    | CTO Dr. Kenji Nakamura | Android Lead to use `""` for unmatched entries in Q-LM-1 execution; no ADR change required | ✅ Corrected 2026-06-06 post-gate review                          |
 
 ---
 
@@ -167,8 +168,16 @@ explicitly includes in Standard Style.
 
 **For unmatched entries:** Landmarks not listed in the Standard Style specification will not
 have a `landmarkId`. This is expected — not all 350 MAPAPER entries may appear in Standard
-Style. These entries should have `null` for the field (valid per ADR-004 schema, which allows
-nullable values for data not yet confirmed).
+Style. These entries must use **`""` (empty string)** for the `mapboxIconId` field — consistent
+with ADR-004's PRODUCTION-locked schema, which declares `val mapboxIconId: String = ""` (non-null,
+empty-string placeholder). The field is **non-nullable** per the locked schema; using `null` would
+require a formal ADR-004 addendum and a full Stage 3 re-entry under the Technology Decision Lock.
+The Android Lead must use `""` (not `null`) for all entries with no Standard Style `landmarkId`.
+
+> **Schema clarification (added 2026-06-06 post-gate review):** An earlier draft of this section
+> incorrectly stated that `null` was valid for unmatched entries. ADR-004 is the authoritative
+> source: the `mapboxIconId` field is declared `String = ""` (non-null). Empty string is the
+> correct placeholder. See open item REVIEW-01 in the open items table above.
 
 **Two-pass resolution plan:**
 
@@ -176,7 +185,7 @@ nullable values for data not yet confirmed).
    for all landmarks Mapbox explicitly includes in the featureset
 2. **Pass 2:** For remaining entries, open the Phase 2 prototype at each landmark's
    coordinates, click the map location, and record the `landmarkId` from the featureset
-   interaction event; entries with no Mapbox Standard Style representation → `null`
+   interaction event; entries with no Mapbox Standard Style representation → `""` (empty string)
 
 **Resolution:** Q-LM-1 remains open. Two-pass plan above is the agreed approach. Android Lead
 to complete before Stage 5 data bundling. CTO Dr. Kenji Nakamura owns execution.
