@@ -47,7 +47,7 @@
 | 3     | UML Sequence Diagrams (×3)          | `stage-3-architecture/uml/sequence-*.md`                    | ✅ Approved — CEO gate 2026-06-06               |
 | 3     | Technology Selection Document (TSD) | `stage-3-architecture/TSD.md`                               | ✅ Approved — CEO gate 2026-06-06 · Locked      |
 | 3     | Stage Transition Summary            | `stage-3-architecture/gate/STAGE-3-TRANSITION-SUMMARY.md`   | ✅ Updated with client responses 2026-06-06     |
-| 3     | SR-007 Token-Handling Runbook       | `stage-3-architecture/gate/sr-007-token-runbook.md`         | 🔵 Draft initiated 2026-06-06 · CSO to finalize |
+| 3     | SR-007 Token-Handling Policy        | `stage-3-architecture/security/sr-007-token-policy.md`      | 🔵 Draft initiated 2026-06-06 · CSO to finalize |
 
 ---
 
@@ -139,9 +139,10 @@ mapaper/
     │   ├── sequence-filter-application.md
     │   └── sequence-wallpaper-save.md
     ├── TSD.md                             ← Technology Selection Document (CEO-approved, locked)
-    └── gate/                              ← Stage 3 gate artifacts
-        ├── STAGE-3-TRANSITION-SUMMARY.md ← Stage gate record + client responses
-        └── sr-007-token-runbook.md        ← Mapbox token-handling runbook (SR-007 draft)
+    ├── gate/                              ← Stage 3 gate artifacts
+    │   └── STAGE-3-TRANSITION-SUMMARY.md ← Stage gate record + client responses
+    └── security/                          ← Security policy documents
+        └── sr-007-token-policy.md         ← Mapbox token-handling policy (SR-007 draft)
 ```
 
 ## Monitoring System

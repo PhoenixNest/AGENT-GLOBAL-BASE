@@ -1,4 +1,4 @@
-# SR-007 — Mapbox Token-Handling Runbook
+# SR-007 — Mapbox Token-Handling Policy
 
 | Field           | Value                                                           |
 | :-------------- | :-------------------------------------------------------------- |

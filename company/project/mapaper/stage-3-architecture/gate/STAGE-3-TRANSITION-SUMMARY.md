@@ -92,7 +92,7 @@
 | :-: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :--------------------- | :----------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
 |  1  | **CTO-09:** `MapboxTelemetry` v11.24.3 telemetry-disable API method name unverified (SR-015)                                                                                                                 | Medium | CTO Dr. Kenji Nakamura | Verify against Mapbox CHANGELOG before Stage 5 entry                                       | ⏳ See §Client Responses                                          |
 |  2  | **Q-LM-1:** `mapboxIconId` not yet populated for 350 `landmarks.json` entries                                                                                                                                | Medium | CTO Dr. Kenji Nakamura | Populate all 350 values before Stage 5 data bundling                                       | ⏳ See §Client Responses                                          |
-|  3  | **SR-007:** Token-handling runbook not yet delivered (CSO + Android Lead)                                                                                                                                    | Medium | CSO Dr. Sarah Chen     | Deliver before Stage 5 entry gate                                                          | ✅ Draft initiated — `gate/sr-007-token-runbook.md`               |
+|  3  | **SR-007:** Token-handling runbook not yet delivered (CSO + Android Lead)                                                                                                                                    | Medium | CSO Dr. Sarah Chen     | Deliver before Stage 5 entry gate                                                          | ✅ Draft initiated — `security/sr-007-token-policy.md`            |
 |  4  | **PARTY-A-1:** Development Mapbox token not yet rotated by Party A                                                                                                                                           | Low    | Party A                | Rotate before Stage 5 entry                                                                | ✅ Party A committed (2026-06-06)                                 |
 |  5  | **PARTY-A-2:** `android:io.dev.mapaper` URL restriction not yet configured in Mapbox dashboard                                                                                                               | Low    | Party A                | Configure before Stage 5 entry                                                             | ✅ Party A committed (2026-06-06)                                 |
 |  6  | **Image generation:** 301/350 landmark thumbnails still pending (parallel, non-blocking)                                                                                                                     | Low    | CDO Yuki Tanaka-Chen   | Continue Gemini generation in parallel with Stage 4                                        | ✅ Closed — Gemini pipeline active (Party A confirmed 2026-06-06) |
@@ -192,12 +192,12 @@ to complete before Stage 5 data bundling. CTO Dr. Kenji Nakamura owns execution.
 
 ---
 
-### Item 3 — SR-007: Token-Handling Runbook
+### Item 3 — SR-007: Token-Handling Policy
 
 **Client directive:** "Start supplementing the manual."
 
-**Action taken:** SR-007 token-handling runbook **draft initiated** on 2026-06-06. Stored at:
-`stage-3-architecture/gate/sr-007-token-runbook.md`
+**Action taken:** SR-007 token-handling policy **draft initiated** on 2026-06-06. Stored at:
+`stage-3-architecture/security/sr-007-token-policy.md`
 
 Covers: token overview (two-token protocol), developer local setup, `.gitignore` verification,
 pre-commit hook behavior, build injection flow, CI/CD secret configuration, token rotation
@@ -259,7 +259,7 @@ _None — P0/P1 defect count is 0. No defects carried forward from Stage 3._
 - [x] Official documentation references embedded in TSD §13 for Stage 4/5 developer onboarding
 - [x] Stage 4 is now unblocked — CTO Dr. Kenji Nakamura is sole producer (Implementation Plan + Gantt)
 - [x] Client responses to all 6 open items recorded (2026-06-06)
-- [x] SR-007 token-handling runbook draft initiated
+- [x] SR-007 token-handling policy draft initiated
 
 ---
 

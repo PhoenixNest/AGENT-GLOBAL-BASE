@@ -129,7 +129,7 @@
     "company/project/mapaper/stage-3-architecture/uml/sequence-wallpaper-save.md",
     "company/project/mapaper/stage-3-architecture/TSD.md",
     "company/project/mapaper/stage-3-architecture/gate/STAGE-3-TRANSITION-SUMMARY.md",
-    "company/project/mapaper/stage-3-architecture/gate/sr-007-token-runbook.md"
+    "company/project/mapaper/stage-3-architecture/security/sr-007-token-policy.md"
   ],
   "gate_criteria": {
     "platform_strategy_adr_authored": true,
@@ -204,7 +204,7 @@
       "blocking": false,
       "status": "draft initiated",
       "client_response_date": "2026-06-06",
-      "resolution_note": "Draft created at stage-3-architecture/gate/sr-007-token-runbook.md. CSO to review and finalize before Stage 5."
+      "resolution_note": "Draft created at stage-3-architecture/security/sr-007-token-policy.md. CSO to review and finalize before Stage 5."
     },
     {
       "id": "PARTY-A-1",
