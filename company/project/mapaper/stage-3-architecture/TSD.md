@@ -1,13 +1,13 @@
 # Technology Selection Document (TSD)
 
-| Field              | Value                                         |
-| :----------------- | :-------------------------------------------- |
-| **Version**        | v1.0                                          |
-| **Status**         | Draft — Stage 3 · Awaiting CEO Gate           |
-| **Authors**        | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta  |
-| **Date**           | 2026-06-05                                    |
-| **Project**        | MAPAPER (`io.dev.mapaper`)                    |
-| **Pipeline Stage** | Stage 3 — Prototype → UML Engineering Package |
+| Field              | Value                                                             |
+| :----------------- | :---------------------------------------------------------------- |
+| **Version**        | v1.0                                                              |
+| **Status**         | Approved — Stage 3 · CEO Gate Passed · Technology Decision Locked |
+| **Authors**        | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta                      |
+| **Date**           | 2026-06-05                                                        |
+| **Project**        | MAPAPER (`io.dev.mapaper`)                                        |
+| **Pipeline Stage** | Stage 3 — Prototype → UML Engineering Package                     |
 
 > This document locks all technology choices for MAPAPER v1.0. After CEO gate approval at Stage 3,
 > these selections are immutable. Any change requires a new ADR and a full Stage 3 re-entry.
@@ -113,14 +113,14 @@
 
 ## 6. Data Layer
 
-| Component            | Selection                                            | Version       | Locked By                |
-| :------------------- | :--------------------------------------------------- | :------------ | :----------------------- |
-| Landmark data source | Bundled `assets/landmarks.json` + `AssetManager`     | N/A (static)  | ADR-004                  |
-| JSON serialization   | `org.jetbrains.kotlinx:kotlinx-serialization-json`   | Latest stable | ADR-004                  |
-| Persistent storage   | Jetpack Preferences DataStore                        | Latest stable | ADR-004, ADR-007         |
-| Database / ORM       | None at v1.0                                         | N/A           | ADR-004                  |
-| In-memory search     | Local `String.contains()` filter on `List<Landmark>` | N/A           | ADR-004, PRD §4.5        |
-| History cap          | 200 combined entries (FIFO-evicted)                  | N/A           | PRD NFR-DATA-01, CIO-003 |
+| Component            | Selection                                            | Version      | Locked By                |
+| :------------------- | :--------------------------------------------------- | :----------- | :----------------------- |
+| Landmark data source | Bundled `assets/landmarks.json` + `AssetManager`     | N/A (static) | ADR-004                  |
+| JSON serialization   | `org.jetbrains.kotlinx:kotlinx-serialization-json`   | `1.11.0`     | ADR-004                  |
+| Persistent storage   | Jetpack Preferences DataStore                        | `1.2.1`      | ADR-004, ADR-007         |
+| Database / ORM       | None at v1.0                                         | N/A          | ADR-004                  |
+| In-memory search     | Local `String.contains()` filter on `List<Landmark>` | N/A          | ADR-004, PRD §4.5        |
+| History cap          | 200 combined entries (FIFO-evicted)                  | N/A          | PRD NFR-DATA-01, CIO-003 |
 
 ### DataStore Keys Summary
 
@@ -301,6 +301,91 @@ By signing this TSD at Stage 3 gate, the CTO and CIO jointly certify that:
 **CIO Dr. Priya Mehta** — Technology Selection, Security Architecture, ADRs
 
 _Joint review complete. Submitted for CEO gate approval — Stage 3._
+
+---
+
+## 13. Official Documentation & Reference Links
+
+> Developer onboarding reference — official documentation for every MAPAPER v1.0 technology,
+> organized by TSD section. Links point to release pages where version verification matters and
+> to guide pages where conceptual onboarding is the priority.
+
+### Build Toolchain
+
+| Technology                  | Guide / Overview                                                              | Release / Changelog                                                             |
+| :-------------------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| Kotlin 2.4.0                | [Kotlin language docs](https://kotlinlang.org/docs/home.html)                 | [Kotlin releases](https://kotlinlang.org/docs/releases.html)                    |
+| Android Gradle Plugin 9.2.0 | [Android build overview](https://developer.android.com/build)                 | [AGP release notes](https://developer.android.com/build/releases/gradle-plugin) |
+| Gradle 9.4.1                | [Gradle user guide](https://docs.gradle.org/current/userguide/userguide.html) | [Gradle releases](https://gradle.org/releases/)                                 |
+| JDK 17                      | [Oracle JDK 17 documentation](https://docs.oracle.com/en/java/javase/17/)     | —                                                                               |
+
+### Architecture & Dependency Injection
+
+| Technology                       | Guide / Overview                                                                                      | Release / Reference                                                                                                                                   |
+| :------------------------------- | :---------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MVVM + Clean Architecture        | [Guide to app architecture](https://developer.android.com/topic/architecture)                         | —                                                                                                                                                     |
+| Hilt (Dagger 2) `2.59.2`         | [Hilt dependency injection](https://developer.android.com/training/dependency-injection/hilt-android) | [Hilt releases (AndroidX)](https://developer.android.com/jetpack/androidx/releases/hilt) · [Dagger GitHub](https://github.com/google/dagger/releases) |
+| KSP — mandatory; KAPT deprecated | [Migrate from kapt to KSP](https://developer.android.com/build/migrate-to-ksp)                        | —                                                                                                                                                     |
+| ViewModel                        | [ViewModel overview](https://developer.android.com/topic/libraries/architecture/viewmodel)            | [Lifecycle releases](https://developer.android.com/jetpack/androidx/releases/lifecycle)                                                               |
+| StateFlow / SharedFlow           | [StateFlow and SharedFlow](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow)        | —                                                                                                                                                     |
+| Kotlin Coroutines `1.11.0`       | [Coroutines overview](https://kotlinlang.org/docs/coroutines-overview.html)                           | [kotlinx.coroutines releases](https://github.com/Kotlin/kotlinx.coroutines/releases)                                                                  |
+
+### UI Framework
+
+| Technology                      | Guide / Overview                                                                                      | Release / Version Map                                                                   |
+| :------------------------------ | :---------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| Jetpack Compose                 | [Compose overview](https://developer.android.com/jetpack/compose)                                     | —                                                                                       |
+| Compose BOM `2026.06.00`        | [Compose BOM overview](https://developer.android.com/jetpack/compose/bom)                             | [BOM version mapping](https://developer.android.com/jetpack/compose/bom/bom-mapping)    |
+| Material Design 3               | [Material 3 for Compose](https://developer.android.com/jetpack/compose/designsystems/material3)       | —                                                                                       |
+| Activity Compose `1.13.0`       | [Activity releases](https://developer.android.com/jetpack/androidx/releases/activity)                 | [Activity releases](https://developer.android.com/jetpack/androidx/releases/activity)   |
+| Lifecycle `2.10.0`              | [Lifecycle overview](https://developer.android.com/topic/libraries/architecture/lifecycle)            | [Lifecycle releases](https://developer.android.com/jetpack/androidx/releases/lifecycle) |
+| Hilt Navigation Compose `1.3.0` | [Hilt dependency injection](https://developer.android.com/training/dependency-injection/hilt-android) | [Hilt releases](https://developer.android.com/jetpack/androidx/releases/hilt)           |
+
+### Map SDK
+
+| Technology                            | Guide / Overview                                                                          |
+| :------------------------------------ | :---------------------------------------------------------------------------------------- |
+| Mapbox Maps SDK for Android `11.24.3` | [Android Maps SDK guide](https://docs.mapbox.com/android/maps/guides/)                    |
+| Mapbox Compose Extension `11.24.3`    | [Compose extension guide](https://docs.mapbox.com/android/maps/guides/compose-extension/) |
+| Mapbox Maven / credentials setup      | [Install Maps SDK for Android](https://docs.mapbox.com/android/maps/guides/install/)      |
+
+### Filter Engine
+
+| Technology                          | API Reference                                                                                     |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------ |
+| AGSL (Android GPU Shading Language) | [AGSL overview](https://developer.android.com/develop/ui/views/graphics/agsl)                     |
+| `RuntimeShader` (API 33+)           | [RuntimeShader reference](https://developer.android.com/reference/android/graphics/RuntimeShader) |
+| `RenderEffect` (API 31+)            | [RenderEffect reference](https://developer.android.com/reference/android/graphics/RenderEffect)   |
+| `PixelCopy.request()` (API 26+)     | [PixelCopy reference](https://developer.android.com/reference/android/view/PixelCopy)             |
+
+### Data Layer
+
+| Technology                     | Guide / Overview                                                                                   | Release                                                                                 |
+| :----------------------------- | :------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| Jetpack DataStore `1.2.1`      | [DataStore overview](https://developer.android.com/topic/libraries/architecture/datastore)         | [DataStore releases](https://developer.android.com/jetpack/androidx/releases/datastore) |
+| kotlinx.serialization `1.11.0` | [Kotlin serialization guide](https://kotlinlang.org/docs/serialization.html)                       | [serialization releases](https://github.com/Kotlin/kotlinx.serialization/releases)      |
+| `AssetManager`                 | [AssetManager reference](https://developer.android.com/reference/android/content/res/AssetManager) | —                                                                                       |
+
+### Build & Security
+
+| Technology                    | Guide / Reference                                                                                         |
+| :---------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| R8 / code shrinking           | [Shrink, obfuscate, and optimize your app](https://developer.android.com/build/shrink-code)               |
+| Network Security Config       | [Network security configuration](https://developer.android.com/privacy-and-security/security-config)      |
+| OWASP MASVS L1                | [OWASP Mobile Application Security Verification Standard](https://mas.owasp.org/MASVS/)                   |
+| `BuildConfig` field injection | [Add build variables](https://developer.android.com/build/build-variants#add-build-variables-to-manifest) |
+
+### Testing Stack
+
+| Technology                           | Guide / Overview                                                                       | Release                                                                                |
+| :----------------------------------- | :------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| JUnit 6 / Jupiter `6.1.0`            | [JUnit 5 user guide](https://junit.org/junit5/docs/current/user-guide/)                | [JUnit releases](https://github.com/junit-team/junit-framework/releases)               |
+| MockK `1.14.9`                       | [MockK documentation](https://mockk.io/)                                               | [MockK releases](https://github.com/mockk/mockk/releases)                              |
+| Turbine `1.2.1`                      | [Turbine GitHub](https://github.com/cashapp/turbine)                                   | [Turbine releases](https://github.com/cashapp/turbine/releases)                        |
+| Compose Testing                      | [Compose testing overview](https://developer.android.com/jetpack/compose/testing)      | —                                                                                      |
+| Espresso `3.7.0`                     | [Espresso overview](https://developer.android.com/training/testing/espresso)           | [AndroidX Test releases](https://developer.android.com/jetpack/androidx/releases/test) |
+| kotlinx-coroutines-test `1.11.0`     | [Coroutines testing](https://kotlinlang.org/docs/coroutines-testing.html)              | [Coroutines releases](https://github.com/Kotlin/kotlinx.coroutines/releases)           |
+| AndroidX Test runner / rules `1.7.0` | [AndroidX Test releases](https://developer.android.com/jetpack/androidx/releases/test) | [AndroidX Test releases](https://developer.android.com/jetpack/androidx/releases/test) |
 
 ---
 

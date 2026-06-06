@@ -1,12 +1,12 @@
 # ADR-005 — String Key Taxonomy
 
-| Field       | Value                                        |
-| :---------- | :------------------------------------------- |
-| **ID**      | ADR-005                                      |
-| **Status**  | Accepted — Stage 3 · Awaiting CEO Gate       |
-| **Authors** | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta |
-| **Date**    | 2026-06-05                                   |
-| **Project** | MAPAPER (`io.dev.mapaper`)                   |
+| Field       | Value                                                               |
+| :---------- | :------------------------------------------------------------------ |
+| **ID**      | ADR-005                                                             |
+| **Status**  | Accepted — Stage 3 · CEO Gate Approved · Technology Decision Locked |
+| **Authors** | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta                        |
+| **Date**    | 2026-06-05                                                          |
+| **Project** | MAPAPER (`io.dev.mapaper`)                                          |
 
 ## Context
 

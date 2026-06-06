@@ -1,12 +1,12 @@
 # ADR-001 — Platform Strategy
 
-| Field       | Value                                        |
-| :---------- | :------------------------------------------- |
-| **ID**      | ADR-001                                      |
-| **Status**  | Accepted — Stage 3 · Awaiting CEO Gate       |
-| **Authors** | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta |
-| **Date**    | 2026-06-05                                   |
-| **Project** | MAPAPER (`io.dev.mapaper`)                   |
+| Field       | Value                                                               |
+| :---------- | :------------------------------------------------------------------ |
+| **ID**      | ADR-001                                                             |
+| **Status**  | Accepted — Stage 3 · CEO Gate Approved · Technology Decision Locked |
+| **Authors** | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta                        |
+| **Date**    | 2026-06-05                                                          |
+| **Project** | MAPAPER (`io.dev.mapaper`)                                          |
 
 ## Context
 
