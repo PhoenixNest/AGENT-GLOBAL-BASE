@@ -3,3 +3,7 @@
 *.json text=crlf
 *.py text=crlf
 *.html text=crlf
+
+
+# Agent worktree isolation — always keep our version of harness config on merge
+.claude/settings.json merge=ours
