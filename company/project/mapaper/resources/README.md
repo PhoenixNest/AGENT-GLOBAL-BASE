@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 97     |
-| Images pending             | 253    |
-| Completion                 | ~27.7% |
+| Images generated           | 111    |
+| Images pending             | 239    |
+| Completion                 | ~31.7% |
 
 ### Generated Images
 
@@ -133,6 +133,20 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-077.png | Cologne Cathedral                      | Cologne          | Germany |
 | images/CL-078.png | Hohenzollern Bridge                    | Cologne          | Germany |
 | images/CL-079.png | Neuschwanstein Castle                  | Schwangau        | Germany |
+| images/CL-080.png | Römer                                  | Frankfurt        | Germany |
+| images/CL-081.png | Elbphilharmonie                        | Hamburg          | Germany |
+| images/CL-082.png | Dresden Frauenkirche                   | Dresden          | Germany |
+| images/CL-083.png | Heidelberg Castle                      | Heidelberg       | Germany |
+| images/CL-084.png | Holstentor                             | Lübeck           | Germany |
+| images/CL-085.png | Eiffel Tower                           | Paris            | France  |
+| images/CL-086.png | Arc de Triomphe                        | Paris            | France  |
+| images/CL-087.png | Notre-Dame de Paris                    | Paris            | France  |
+| images/CL-088.png | Louvre Museum                          | Paris            | France  |
+| images/CL-089.png | Sacré-Cœur                             | Paris            | France  |
+| images/CL-090.png | Panthéon                               | Paris            | France  |
+| images/CL-091.png | Sainte-Chapelle                        | Paris            | France  |
+| images/CL-092.png | Palais Garnier                         | Paris            | France  |
+| images/CL-093.png | Centre Pompidou                        | Paris            | France  |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki         | Finland |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki         | Finland |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki         | Finland |
