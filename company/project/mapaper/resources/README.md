@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 126    |
-| Images pending             | 224    |
-| Completion                 | ~36.0% |
+| Images generated           | 136    |
+| Images pending             | 214    |
+| Completion                 | ~38.8% |
 
 ### Generated Images
 
@@ -162,6 +162,16 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-106.png | Trevi Fountain                         | Rome              | Italy   |
 | images/CL-107.png | Pantheon                               | Rome              | Italy   |
 | images/CL-108.png | St. Peter's Basilica                   | Vatican City      | Italy   |
+| images/CL-109.png | Roman Forum                            | Rome              | Italy   |
+| images/CL-110.png | Spanish Steps                          | Rome              | Italy   |
+| images/CL-111.png | Castel Sant'Angelo                     | Rome              | Italy   |
+| images/CL-112.png | Sistine Chapel                         | Vatican City      | Italy   |
+| images/CL-113.png | Florence Cathedral                     | Florence          | Italy   |
+| images/CL-114.png | Ponte Vecchio                          | Florence          | Italy   |
+| images/CL-115.png | Palazzo Vecchio                        | Florence          | Italy   |
+| images/CL-116.png | Uffizi Gallery                         | Florence          | Italy   |
+| images/CL-117.png | St. Mark's Basilica                    | Venice            | Italy   |
+| images/CL-118.png | Doge's Palace                          | Venice            | Italy   |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland |
