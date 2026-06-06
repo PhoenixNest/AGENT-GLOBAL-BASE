@@ -21,32 +21,33 @@
 
 ## Stage Deliverables
 
-| Stage | Deliverable                         | Path                                                        | Status                                     |
-| :---- | :---------------------------------- | :---------------------------------------------------------- | :----------------------------------------- |
-| 0     | Research Report                     | `telescope/…/research-report.md`                            | ✅ Complete                                |
-| 0     | Q&A Document (22 Q resolved)        | `telescope/…/qa-document.md`                                | ✅ Complete                                |
-| 0     | landmarks.json (350 entries, DRAFT) | `telescope/…/landmarks/landmarks.json`                      | ✅ DRAFT (spikes pending)                  |
-| 1     | PRD v1                              | `stage-1-requirements/PRD.md`                               | ✅ Approved — CEO gate cleared 2026-05-31  |
-| 1     | SRD v1                              | `stage-1-requirements/SRD.md`                               | ✅ Approved — CEO gate cleared 2026-05-31  |
-| 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md`                   | ✅ Approved — CEO gate cleared 2026-05-31  |
-| 1     | CTO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CTO.md`                | ✅ APPROVED WITH REVISIONS — applied       |
-| 1     | CIO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CIO.md`                | ✅ APPROVED WITH REVISIONS — applied       |
-| 2     | Web Prototype (Cartographic Luxe)   | `stage-2-prototype-ids/prototype.html`                      | ✅ Approved — Party A + CEO 2026-06-05     |
-| 2     | Prototype Wireframes + Annotations  | `stage-2-prototype-ids/prototype.md`                        | ✅ Approved — Party A + CEO 2026-06-05     |
-| 2     | Interaction Design Specification    | `stage-2-prototype-ids/IDS.md`                              | ✅ Approved — Party A + CEO 2026-06-05     |
-| 2     | Filter Style Guide                  | `stage-2-prototype-ids/filter-style-guide.md`               | ✅ Approved — Party A + CEO 2026-06-05     |
-| 2     | Landmark Images (49 / 350)          | `resources/images/`                                         | 🟡 Partial — parallel generation ongoing   |
-| 3     | ADR-001: Platform Strategy          | `stage-3-architecture/adrs/ADR-001-platform-strategy.md`    | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | ADR-002: Architecture Pattern       | `stage-3-architecture/adrs/ADR-002-architecture-pattern.md` | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | ADR-003: AGSL Filter Engine         | `stage-3-architecture/adrs/ADR-003-agsl-filter-engine.md`   | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | ADR-004: Data Layer                 | `stage-3-architecture/adrs/ADR-004-data-layer.md`           | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | ADR-005: String Key Taxonomy        | `stage-3-architecture/adrs/ADR-005-string-key-taxonomy.md`  | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | ADR-006–009: Security Suite         | `stage-3-architecture/adrs/ADR-006–ADR-009`                 | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | UML Class Diagram                   | `stage-3-architecture/uml/class-diagram.md`                 | ✅ Approved — CEO gate 2026-06-06          |
-| 3     | UML Component Diagram               | `stage-3-architecture/uml/component-diagram.md`             | ✅ Approved — CEO gate 2026-06-06          |
-| 3     | UML Sequence Diagrams (×3)          | `stage-3-architecture/uml/sequence-*.md`                    | ✅ Approved — CEO gate 2026-06-06          |
-| 3     | Technology Selection Document (TSD) | `stage-3-architecture/TSD.md`                               | ✅ Approved — CEO gate 2026-06-06 · Locked |
-| 3     | Stage Transition Summary            | `stage-3-architecture/STAGE-3-TRANSITION-SUMMARY.md`        | ✅ Produced on gate approval 2026-06-06    |
+| Stage | Deliverable                         | Path                                                        | Status                                          |
+| :---- | :---------------------------------- | :---------------------------------------------------------- | :---------------------------------------------- |
+| 0     | Research Report                     | `telescope/…/research-report.md`                            | ✅ Complete                                     |
+| 0     | Q&A Document (22 Q resolved)        | `telescope/…/qa-document.md`                                | ✅ Complete                                     |
+| 0     | landmarks.json (350 entries, DRAFT) | `telescope/…/landmarks/landmarks.json`                      | ✅ DRAFT (spikes pending)                       |
+| 1     | PRD v1                              | `stage-1-requirements/PRD.md`                               | ✅ Approved — CEO gate cleared 2026-05-31       |
+| 1     | SRD v1                              | `stage-1-requirements/SRD.md`                               | ✅ Approved — CEO gate cleared 2026-05-31       |
+| 1     | SOW + Mapbox Attribution Checklist  | `stage-1-requirements/SOW-attribution.md`                   | ✅ Approved — CEO gate cleared 2026-05-31       |
+| 1     | CTO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CTO.md`                | ✅ APPROVED WITH REVISIONS — applied            |
+| 1     | CIO Stage 1 Review                  | `stage-1-requirements/reviews/REVIEW-CIO.md`                | ✅ APPROVED WITH REVISIONS — applied            |
+| 2     | Web Prototype (Cartographic Luxe)   | `stage-2-prototype-ids/prototype.html`                      | ✅ Approved — Party A + CEO 2026-06-05          |
+| 2     | Prototype Wireframes + Annotations  | `stage-2-prototype-ids/prototype.md`                        | ✅ Approved — Party A + CEO 2026-06-05          |
+| 2     | Interaction Design Specification    | `stage-2-prototype-ids/IDS.md`                              | ✅ Approved — Party A + CEO 2026-06-05          |
+| 2     | Filter Style Guide                  | `stage-2-prototype-ids/filter-style-guide.md`               | ✅ Approved — Party A + CEO 2026-06-05          |
+| 2     | Landmark Images (49 / 350)          | `resources/images/`                                         | 🟡 Partial — parallel generation ongoing        |
+| 3     | ADR-001: Platform Strategy          | `stage-3-architecture/adrs/ADR-001-platform-strategy.md`    | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | ADR-002: Architecture Pattern       | `stage-3-architecture/adrs/ADR-002-architecture-pattern.md` | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | ADR-003: AGSL Filter Engine         | `stage-3-architecture/adrs/ADR-003-agsl-filter-engine.md`   | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | ADR-004: Data Layer                 | `stage-3-architecture/adrs/ADR-004-data-layer.md`           | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | ADR-005: String Key Taxonomy        | `stage-3-architecture/adrs/ADR-005-string-key-taxonomy.md`  | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | ADR-006–009: Security Suite         | `stage-3-architecture/adrs/ADR-006–ADR-009`                 | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | UML Class Diagram                   | `stage-3-architecture/uml/class-diagram.md`                 | ✅ Approved — CEO gate 2026-06-06               |
+| 3     | UML Component Diagram               | `stage-3-architecture/uml/component-diagram.md`             | ✅ Approved — CEO gate 2026-06-06               |
+| 3     | UML Sequence Diagrams (×3)          | `stage-3-architecture/uml/sequence-*.md`                    | ✅ Approved — CEO gate 2026-06-06               |
+| 3     | Technology Selection Document (TSD) | `stage-3-architecture/TSD.md`                               | ✅ Approved — CEO gate 2026-06-06 · Locked      |
+| 3     | Stage Transition Summary            | `stage-3-architecture/gate/STAGE-3-TRANSITION-SUMMARY.md`   | ✅ Updated with client responses 2026-06-06     |
+| 3     | SR-007 Token-Handling Runbook       | `stage-3-architecture/gate/sr-007-token-runbook.md`         | 🔵 Draft initiated 2026-06-06 · CSO to finalize |
 
 ---
 
@@ -138,7 +139,9 @@ mapaper/
     │   ├── sequence-filter-application.md
     │   └── sequence-wallpaper-save.md
     ├── TSD.md                             ← Technology Selection Document (CEO-approved, locked)
-    └── STAGE-3-TRANSITION-SUMMARY.md     ← Stage gate transition summary
+    └── gate/                              ← Stage 3 gate artifacts
+        ├── STAGE-3-TRANSITION-SUMMARY.md ← Stage gate record + client responses
+        └── sr-007-token-runbook.md        ← Mapbox token-handling runbook (SR-007 draft)
 ```
 
 ## Monitoring System

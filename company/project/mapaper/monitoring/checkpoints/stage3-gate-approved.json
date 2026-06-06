@@ -128,7 +128,8 @@
     "company/project/mapaper/stage-3-architecture/uml/sequence-landmark-navigation.md",
     "company/project/mapaper/stage-3-architecture/uml/sequence-wallpaper-save.md",
     "company/project/mapaper/stage-3-architecture/TSD.md",
-    "company/project/mapaper/stage-3-architecture/STAGE-3-TRANSITION-SUMMARY.md"
+    "company/project/mapaper/stage-3-architecture/gate/STAGE-3-TRANSITION-SUMMARY.md",
+    "company/project/mapaper/stage-3-architecture/gate/sr-007-token-runbook.md"
   ],
   "gate_criteria": {
     "platform_strategy_adr_authored": true,
@@ -180,35 +181,50 @@
       "description": "MapboxTelemetry v11.24.3 telemetry-disable API method name unverified",
       "owner": "CTO Dr. Kenji Nakamura",
       "deadline": "Stage 5 entry gate",
-      "blocking": false
+      "blocking": false,
+      "status": "answered",
+      "client_response_date": "2026-06-06",
+      "resolution_note": "API verified: MapTelemetry.setUserTelemetryRequestState(false) via mapView.attribution.getMapAttributionDelegate().telemetry(). Android Lead to confirm v11.24.3 signature and update ADR-008 stub + SR-015 before Stage 5."
     },
     {
       "id": "Q-LM-1",
-      "description": "Populate mapboxIconId for all 350 landmark entries",
+      "description": "Populate mapboxIconId (mapboxLandmarkId) for all 350 landmark entries",
       "owner": "CTO Dr. Kenji Nakamura",
       "deadline": "Stage 5 data bundling",
-      "blocking": false
+      "blocking": false,
+      "status": "open — two-pass plan agreed",
+      "client_response_date": "2026-06-06",
+      "resolution_note": "queryRenderedFeatures not viable for Standard Style. Two-pass: (1) Mapbox Standard Style API reference for published landmarkId values; (2) Phase 2 prototype featureset interaction for remaining. Null values valid for landmarks not in Standard Style."
     },
     {
       "id": "SR-007",
       "description": "Token-handling runbook delivery (CSO + Android Lead)",
       "owner": "CSO Dr. Sarah Chen",
       "deadline": "Stage 5 entry gate",
-      "blocking": false
+      "blocking": false,
+      "status": "draft initiated",
+      "client_response_date": "2026-06-06",
+      "resolution_note": "Draft created at stage-3-architecture/gate/sr-007-token-runbook.md. CSO to review and finalize before Stage 5."
     },
     {
       "id": "PARTY-A-1",
       "description": "Party A to rotate development Mapbox token",
       "owner": "Party A (Client #1)",
       "deadline": "Stage 5 entry",
-      "blocking": false
+      "blocking": false,
+      "status": "Party A committed",
+      "client_response_date": "2026-06-06",
+      "resolution_note": "Party A confirmed will handle. No engineering team action until Party A delivers new token."
     },
     {
       "id": "PARTY-A-2",
       "description": "Party A to configure android:io.dev.mapaper URL restriction in Mapbox dashboard",
       "owner": "Party A (Client #1)",
       "deadline": "Stage 5 entry",
-      "blocking": false
+      "blocking": false,
+      "status": "Party A committed",
+      "client_response_date": "2026-06-06",
+      "resolution_note": "Party A confirmed will handle. No engineering team action until Party A confirms configuration."
     }
   ],
   "resume_point": {
@@ -220,13 +236,17 @@
   "metrics": {
     "stage_progress_percent": 100,
     "total_time_spent_min": 0,
-    "tasks_completed": 16,
+    "tasks_completed": 18,
     "tasks_remaining": 0,
     "adrs_authored": 9,
     "uml_diagrams_produced": 5,
     "tsd_sections_complete": 13,
     "open_items_count": 5,
-    "open_items_blocking": 0
+    "open_items_blocking": 0,
+    "open_items_answered": 2,
+    "open_items_party_a_committed": 2,
+    "open_items_draft_initiated": 1,
+    "open_items_closed": 1
   },
   "security_state": {
     "srd_compliance_percent": 0,
@@ -332,6 +352,12 @@
       "timestamp": "2026-06-06T12:00:00Z",
       "progress_percent": 100,
       "session_id": "session-20260606-120000"
+    },
+    {
+      "milestone": "Client responses to all 6 open items recorded; SR-007 runbook draft initiated; transition summary relocated to gate/ subdirectory; CTO-09 API verified; Q-LM-1 two-pass plan agreed",
+      "timestamp": "2026-06-06T14:00:00Z",
+      "progress_percent": 100,
+      "session_id": "session-20260606-140000"
     }
   ]
 }
