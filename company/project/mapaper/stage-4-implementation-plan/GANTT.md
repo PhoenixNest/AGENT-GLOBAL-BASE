@@ -12,49 +12,48 @@
 
 ## Gantt Chart
 
-```
-MAPAPER Stage 5 — Implementation Schedule (11 Weeks)
-=====================================================
+> **Note:** W1 start date (`2026-07-07`) is a **notional placeholder** — Stage 5 cannot begin
+> until the CEO Stage 4 gate is approved and all pre-Stage-5 entry gates are cleared (see §
+> Pre-Stage-5 Entry Gates below). Dates will be confirmed and updated upon gate approval.
 
-                   W1    W2    W3    W4    W5    W6    W7    W8    W9    W10   W11
-                   ──    ──    ──    ──    ──    ──    ──    ──    ──    ──    ──
+```mermaid
+gantt
+    title MAPAPER Stage 5 — Implementation Schedule (11 Weeks)
+    dateFormat  YYYY-MM-DD
+    axisFormat  %m/%d
 
-Phase 1            ████  ████
-Foundation
-(14 tasks)
+    section Phase 1 — Foundation (W1–W2, 14 tasks)
+    Gradle multi-module setup · build config · Hilt · security controls   :p1a, 2026-07-07, 7d
+    strings.xml scaffold · SingleActivity · CI/CD · SAST integration      :p1b, after p1a, 7d
 
-                               ✦ P1 COMPLETE (end W2)
+    section Phase 2 — Data + Domain (W3–W4, 16 tasks)
+    Domain models · repository interfaces · UseCases                      :p2a, after p1b, 7d
+    LightPresetSelector · DataSources · AGSL engine · unit tests ≥80%     :p2b, after p2a, 7d
 
-Phase 2                  ████  ████
-Data + Domain
-(16 tasks)
+    section Phase 3 — Presentation Layer (W5–W7, 16 tasks)
+    ViewModels · MapScreen · camera integration (flyTo/easeTo ≤2s)        :p3a, after p2b, 7d
+    FilterStrip · ModalBottomSheets · FAB stack · connectivity detection   :p3b, after p3a, 7d
+    SettingsSheet · IDS typefaces · ViewModel tests ≥80%                  :p3c, after p3b, 7d
 
-                                           ✦ P2 COMPLETE (end W4)
+    section Phase 4 — Save+Set + Onboarding (W8–W9, 8 tasks)
+    SaveCaptureUseCase · PreviewCropScreen · WallpaperManager · MediaStore :p4a, after p3c, 7d
+    Full save+set flow (≤1.5s) · OnboardingActivity · instrumented tests  :p4b, after p4a, 7d
 
-Phase 3                              ████  ████  ████
-Presentation
-(16 tasks)
+    section Phase 5 — Integration + Polish (W10–W11, 13 tasks)
+    Accessibility · zero-PII check · CTO-09 · performance profiling       :p5a, after p4b, 7d
+    String audit · smoke tests (3× devices) · APK size · handoff package  :p5b, after p5a, 7d
 
-                                                 ✦ P3 COMPLETE (end W7)
-                                                 ★ DESIGN FIDELITY CHECKPOINT (W7)
+    section Parallel Tracks — Phase 5 (W10–W11)
+    Q-LM-1 spike — mapboxIconId audit and population                      :crit, qlm1, after p4b, 14d
+    SR-007 runbook + Security Implementation Specification signing         :crit, sr007, after p4b, 14d
+    CTO internal review — diff vs Stage 3 UML package                     :crit, ctoreview, after p4b, 14d
 
-Phase 4                                                ████  ████
-Save+Set + Onboarding
-(8 tasks)
-
-                                                             ✦ P4 COMPLETE (end W9)
-
-Phase 5                                                      ████  ████  ████
-Integration + Polish
-(13 tasks)
-
-  ↳ Q-LM-1 spike                                                   ████  ████
-  ↳ SR-007 runbook                                                  ████  ████
-  ↳ CTO internal review                                                   ████  ████
-
-                                                                         ★ CTO REVIEW (W10–W11)
-                                                                               ✦ P5 COMPLETE (end W11)
-                                                                               ★ STAGE 5 → 6 HANDOFF (W11)
+    section Milestones
+    M1 — Phase 1 Complete (CI green · pre-commit hook active)             :milestone, m1, after p1b, 0d
+    M2 — Phase 2 Complete (domain + AGSL engine · ≥80% unit tests)        :milestone, m2, after p2b, 0d
+    M3 — Phase 3 Complete + Design Fidelity Checkpoint (CDO sign-off)     :milestone, m3, after p3c, 0d
+    M4 — Phase 4 Complete (save+set ≤1.5s · FLAG_SECURE verified)         :milestone, m4, after p4b, 0d
+    M5 — Phase 5 Complete + Stage 5 → Stage 6 Handoff                    :milestone, m5, after p5b, 0d
 ```
 
 ---
