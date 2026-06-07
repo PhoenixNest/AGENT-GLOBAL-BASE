@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 136    |
-| Images pending             | 214    |
-| Completion                 | ~38.8% |
+| Images generated           | 137    |
+| Images pending             | 213    |
+| Completion                 | ~39.1% |
 
 ### Generated Images
 
@@ -172,6 +172,7 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-116.png | Uffizi Gallery                         | Florence          | Italy   |
 | images/CL-117.png | St. Mark's Basilica                    | Venice            | Italy   |
 | images/CL-118.png | Doge's Palace                          | Venice            | Italy   |
+| images/CL-119.png | Rialto Bridge                          | Venice            | Italy   |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland |
