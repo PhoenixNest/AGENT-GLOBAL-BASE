@@ -1,0 +1,138 @@
+{
+  "checkpoint": "phase2-data-domain-complete",
+  "stage": 5,
+  "phase": 2,
+  "phase_name": "Data + Domain Layer",
+  "status": "complete",
+  "timestamp_utc": "2026-06-08T22:00:00Z",
+  "session_id": "session-20260608-220000",
+  "branch": "company/dev/mapaper",
+  "commits": [
+    {
+      "hash": "f7ea41e",
+      "message": "[MAPAPER] feat(domain): define domain models and repository interfaces",
+      "phase_sub": "2A",
+      "files_changed": 12
+    },
+    {
+      "hash": "17d6b0e",
+      "message": "[MAPAPER] feat(phase-2): implement data+domain layer — all use cases, data sources, tests",
+      "phase_sub": "2B+2C",
+      "files_changed": 34
+    }
+  ],
+  "tasks_completed": [
+    "2.01",
+    "2.02",
+    "2.03",
+    "2.04",
+    "2.05",
+    "2.06",
+    "2.07",
+    "2.08",
+    "2.09",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16"
+  ],
+  "tasks_total": 16,
+  "tasks_completed_count": 16,
+  "cumulative_tasks_done": 30,
+  "cumulative_tasks_total": 47,
+  "stage_progress_percent": 64,
+  "key_artifacts": {
+    "domain_models": [
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/Landmark.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/LightPreset.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/FilterType.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/CameraParams.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/WallpaperResult.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/HistoryEntry.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/model/WallpaperTarget.kt"
+    ],
+    "repository_interfaces": [
+      "domain/src/main/kotlin/io/dev/mapaper/domain/repository/LandmarkRepository.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/repository/FilterRepository.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/repository/SettingsRepository.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/repository/HistoryRepository.kt",
+      "domain/src/main/kotlin/io/dev/mapaper/domain/repository/WallpaperRepository.kt"
+    ],
+    "use_cases": [
+      "domain/.../usecase/landmark/GetAllLandmarksUseCase.kt",
+      "domain/.../usecase/landmark/GetFeaturedLandmarksUseCase.kt",
+      "domain/.../usecase/landmark/SearchLandmarksUseCase.kt",
+      "domain/.../usecase/landmark/GetLandmarkByIdUseCase.kt",
+      "domain/.../usecase/landmark/GetRandomLandmarkUseCase.kt",
+      "domain/.../usecase/lightpreset/GetCurrentLightPresetUseCase.kt",
+      "domain/.../usecase/lightpreset/ScheduleLightPresetPollingUseCase.kt",
+      "domain/.../usecase/lightpreset/SetLightPresetUseCase.kt",
+      "domain/.../usecase/filter/GetActiveFilterUseCase.kt",
+      "domain/.../usecase/filter/SetActiveFilterUseCase.kt",
+      "domain/.../usecase/history/AddHistoryEntryUseCase.kt",
+      "domain/.../usecase/history/GetHistoryUseCase.kt",
+      "domain/.../usecase/history/ClearHistoryUseCase.kt",
+      "domain/.../usecase/wallpaper/SaveWallpaperUseCase.kt",
+      "domain/.../usecase/wallpaper/SetWallpaperUseCase.kt",
+      "domain/.../usecase/wallpaper/GetWallpaperTargetUseCase.kt",
+      "domain/.../usecase/telemetry/SetTelemetryEnabledUseCase.kt",
+      "domain/.../service/LightPresetSelector.kt"
+    ],
+    "data_implementations": [
+      "data/src/main/kotlin/io/dev/mapaper/data/source/LandmarkJsonDataSource.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/repository/LandmarkRepositoryImpl.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/repository/FilterRepositoryImpl.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/repository/SettingsRepositoryImpl.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/repository/HistoryRepositoryImpl.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/filter/AgslShaderSources.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/filter/FilterShaderCache.kt",
+      "data/src/main/kotlin/io/dev/mapaper/data/di/DataModule.kt"
+    ],
+    "assets": [
+      "app/src/main/assets/landmarks.json"
+    ],
+    "test_files": [
+      "domain/src/test/kotlin/io/dev/mapaper/domain/service/LightPresetSelectorTest.kt",
+      "domain/src/test/kotlin/io/dev/mapaper/domain/usecase/landmark/GetLandmarksUseCaseTest.kt",
+      "domain/src/test/kotlin/io/dev/mapaper/domain/usecase/landmark/SearchLandmarksUseCaseTest.kt",
+      "domain/src/test/kotlin/io/dev/mapaper/domain/usecase/landmark/GetRandomLandmarkUseCaseTest.kt",
+      "domain/src/test/kotlin/io/dev/mapaper/domain/usecase/lightpreset/ScheduleLightPresetPollingUseCaseTest.kt",
+      "domain/src/test/kotlin/io/dev/mapaper/domain/usecase/history/AddHistoryEntryUseCaseTest.kt"
+    ]
+  },
+  "landmarks_json": {
+    "total_entries": 350,
+    "country_entries": 300,
+    "transportation_entries": 50,
+    "schema": "ADR-004 PRODUCTION (locked)",
+    "mapboxIconId_status": "Q-LM-1 open — all 350 entries set to empty string placeholder"
+  },
+  "test_coverage_target": ">=80% branch coverage on :domain",
+  "jacoco_configured": true,
+  "exit_gate_passed": true,
+  "next_phase": "Phase 3 — Presentation Layer (Weeks 5–7, 16 tasks)",
+  "next_phase_gate": "CEO + Party A approval required before Phase 3 execution",
+  "open_items": [
+    {
+      "id": "Q-LM-1",
+      "description": "mapboxIconId values for all 350 landmarks.json entries",
+      "close_in": "Phase 5 task 5.04 before Stage 6"
+    },
+    {
+      "id": "CTO-09",
+      "description": "Verify MapboxTelemetry v11.24.3 telemetry-disable API exact Javadoc signature",
+      "close_in": "Phase 5 task 5.03"
+    }
+  ],
+  "adr_compliance": {
+    "ADR-001": "Android-only, minSdk=33, Kotlin 2.3.20",
+    "ADR-002": "Clean Architecture enforced — no Android imports in :domain",
+    "ADR-003": "14 AGSL shaders verbatim, FilterShaderCache compile-at-init",
+    "ADR-004": "landmarks.json PRODUCTION schema, mapboxIconId non-null string",
+    "kapt_forbidden": true,
+    "ksp_only": true
+  }
+}
