@@ -5,9 +5,9 @@
 - **Stage:** 5 (Development)
 - **Stage Progress:** Stage 5 — 64% (Phase 2 Data+Domain COMPLETE — 30/47 tasks ✅)
 - **Platform Strategy:** Android-only
-- **Status:** Stage 5 Active — Phase 2 Data+Domain complete ✅; Phase 3 Presentation Layer NEXT
-- **Last Updated:** 2026-06-08 23:00:00 UTC
-- **Session ID:** session-20260608-230000
+- **Status:** Stage 5 Active — Phase 2 complete ✅ + Phase 2 compile verified ✅; Phase 3 Presentation Layer NEXT
+- **Last Updated:** 2026-06-09 06:30:00 UTC
+- **Session ID:** session-20260609-063000
 
 ## Stage Status
 
@@ -223,6 +223,7 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 | session-20260608-210000 | 2026-06-08 | —        | Phase 1 assembleDebug BUILD SUCCESSFUL (2m 38s, 105 tasks): resolved D8 OOM (gradle.properties 4 GB heap), MDC theme missing (material:1.12.0 → :app), Compose transitive scope (BOM → :app), MapboxOptions wrong package (common not maps), Hilt metadata ceiling (Kotlin 2.4.0 → 2.3.20); TSD.md + CLAUDE.md corrected              | Phase 2 Data+Domain Layer (tasks 2.01–2.16)              |
 | session-20260608-220000 | 2026-06-08 | —        | Phase 2 Data+Domain COMPLETE: 7 domain models, 5 repository interfaces (f7ea41e); 12 use cases, LightPresetSelector, LandmarkJsonDataSource, 4 RepositoryImpl, AgslShaderSources (14 AGSL shaders), FilterShaderCache, DataModule (3 Hilt modules), 350-entry landmarks.json PRODUCTION schema, 6 unit test files + JaCoCo (17d6b0e)  | Phase 3 Presentation Layer (gate approval required)      |
 | session-20260608-230000 | 2026-06-08 | —        | Phase 2 multi-agent branch topology retroactively established: 5 agent branches created from f7ea41e, each with correct per-agent file scope and commit body; all 4 Phase 2B branches + Phase 2C branch merged --no-ff into company/dev/mapaper; all 5 merged branches deleted post-merge per lifecycle spec (AGENTS.md §8.5 Phase 5) | Phase 3 Presentation Layer (CEO + Party A gate required) |
+| session-20260609-063000 | 2026-06-09 | —        | CEO + Client Phase 2 compile verification: assembleDebug BUILD SUCCESSFUL in 3m 5s (109 tasks). Fix applied: javax.inject:1 added to :domain build.gradle.kts — all 18 use cases/services use @Inject/@Singleton; pure JVM module needs explicit JSR-330 dep (ADR-002). Commit: e63bff4. Warning recorded: @ApplicationContext annotation target (non-blocking). | Phase 3 Presentation Layer (CEO + Party A gate required) |
 
 ## Risk Flags
 
