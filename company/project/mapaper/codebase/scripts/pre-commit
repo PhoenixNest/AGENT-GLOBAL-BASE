@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Pre-commit hook: block staged files containing Mapbox token patterns (ADR-008, SR-001).
+#
+# Install:
+#   cp scripts/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+#
+# CI validates this hook is present on every build (android-ci.yml Task 1.11).
+# The hook runs in Git's bash environment on all platforms (Unix, Git Bash on Windows).
+
+set -euo pipefail
+
+FORBIDDEN_PATTERNS=("pk\.eyJ" "sk\.eyJ")
+
+for pattern in "${FORBIDDEN_PATTERNS[@]}"; do
+    # Collect staged file names, filter any that match the token pattern
+    MATCHED=$(git diff --cached --name-only | xargs grep -rEl "$pattern" 2>/dev/null || true)
+    if [ -n "$MATCHED" ]; then
+        echo "BLOCKED: staged file(s) contain a Mapbox token pattern matching '$pattern'."
+        echo "Files: $MATCHED"
+        echo "Remove token from staged files. Tokens belong in local.properties only (ADR-008, SR-001)."
+        exit 1
+    fi
+done
+
+exit 0
