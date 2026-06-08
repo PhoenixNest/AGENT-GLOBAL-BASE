@@ -1,0 +1,75 @@
+name: Android CI
+
+on:
+  push:
+    branches: [company/dev/mapaper, master]
+  pull_request:
+    branches: [company/dev/mapaper, master]
+
+# Cancel in-progress runs on the same branch to save CI minutes
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-lint-test:
+    name: Build · Lint · Unit Tests
+    runs-on: ubuntu-latest
+
+    env:
+      # Mapbox tokens injected from CI repository secrets (ADR-008, SR-001)
+      MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+      MAPBOX_SECRET_TOKEN: ${{ secrets.MAPBOX_SECRET_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: wrapper
+
+      - name: Verify pre-commit hook is present (ADR-008)
+        run: |
+          if [ ! -f company/project/mapaper/codebase/scripts/pre-commit ]; then
+            echo "ERROR: scripts/pre-commit hook missing — ADR-008 violation" && exit 1
+          fi
+
+      - name: Verify key-index.csv is present (ADR-006)
+        run: |
+          if [ ! -f company/project/mapaper/codebase/key-index.csv ]; then
+            echo "ERROR: key-index.csv missing — ADR-006 violation" && exit 1
+          fi
+
+      - name: Write local.properties with CI tokens
+        working-directory: company/project/mapaper/codebase
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" >> local.properties
+          echo "MAPBOX_PUBLIC_TOKEN=$MAPBOX_PUBLIC_TOKEN" >> local.properties
+          echo "MAPBOX_SECRET_TOKEN=$MAPBOX_SECRET_TOKEN" >> local.properties
+
+      - name: Build (debug)
+        working-directory: company/project/mapaper/codebase
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Lint
+        working-directory: company/project/mapaper/codebase
+        run: ./gradlew lint --stacktrace
+
+      - name: Unit Tests
+        working-directory: company/project/mapaper/codebase
+        run: ./gradlew test --stacktrace
+
+      - name: Upload lint results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-results
+          path: "company/project/mapaper/codebase/**/build/reports/lint-results*.html"
