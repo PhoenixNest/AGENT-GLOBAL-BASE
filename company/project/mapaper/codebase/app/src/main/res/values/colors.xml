@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cartographic Luxe v2.0 palette (IDS v1.1) — locked by CDO Yuki Tanaka-Chen -->
+    <color name="amber_bronze">#E8A74B</color>
+    <color name="amber_bronze_dark">#C4882A</color>
+    <color name="on_primary">#1C1208</color>
+    <color name="surface_dark">#121212</color>
+    <color name="on_surface">#E0D8CC</color>
+    <color name="background_dark">#0A0A0A</color>
+    <color name="map_overlay_scrim">#80000000</color>
+</resources>
