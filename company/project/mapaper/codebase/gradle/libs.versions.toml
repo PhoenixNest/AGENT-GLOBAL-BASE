@@ -44,6 +44,7 @@ hilt-compiler-androidx  = { group = "androidx.hilt", name = "hilt-compiler", ver
 datastore-prefs     = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 
 # Coroutines (ADR-002, TSD §2)
+coroutines-core     = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-android  = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 
 # Serialization — for landmarks.json parsing (ADR-004, TSD §6)
@@ -65,6 +66,7 @@ test-runner         = { group = "androidx.test", name = "runner", version.ref = 
 android-application     = { id = "com.android.application", version.ref = "agp" }
 android-library         = { id = "com.android.library", version.ref = "agp" }
 kotlin-android          = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-jvm              = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose          = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp                     = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt                    = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

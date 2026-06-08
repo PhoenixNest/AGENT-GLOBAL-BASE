@@ -1,15 +1,9 @@
-// :domain — pure Kotlin module, zero Android dependencies (ADR-002, CC-00 Context Engineering L2).
+// :domain — pure Kotlin/JVM module, zero Android dependencies (ADR-002, CC-00 Context Engineering L2).
 // This module defines all domain contracts: models, repository interfaces, and use cases.
-// Nothing in :domain may import an Android class — enforced by the absence of android.library plugin.
+// Nothing in :domain may import an Android class — enforced by kotlin.jvm (not android.library).
 plugins {
-    alias(libs.plugins.kotlin.android) apply false
-    id("java-library")
+    alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
 }
 
 kotlin {
@@ -19,7 +13,8 @@ kotlin {
 dependencies {
     // Serialization for domain model annotations (ADR-004)
     implementation(libs.serialization.json)
-    implementation(libs.coroutines.android)
+    // coroutines-core only — coroutines-android pulls in Android framework classes (ADR-002)
+    implementation(libs.coroutines.core)
 
     // JUnit 5 for domain unit tests (TAD §3)
     testImplementation(libs.test.junit5.api)
