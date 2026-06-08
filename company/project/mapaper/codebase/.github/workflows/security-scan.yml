@@ -1,0 +1,61 @@
+name: Security Scan — Semgrep + CodeQL
+
+on:
+  push:
+    branches: [company/dev/mapaper, master]
+  pull_request:
+    branches: [company/dev/mapaper, master]
+  schedule:
+    # Weekly Sunday 02:00 UTC baseline scan (ADR-009 §5 monitoring requirement)
+    - cron: "0 2 * * 0"
+
+jobs:
+  semgrep:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Semgrep (fail on high severity)
+        # --error exits non-zero on any finding at or above --severity level (ADR harness policy)
+        run: semgrep --config=auto --error --severity=ERROR .
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      matrix:
+        language: [java-kotlin]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Build for CodeQL (demo token — no real credentials needed for static analysis)
+        working-directory: company/project/mapaper/codebase
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" >> local.properties
+          echo "MAPBOX_PUBLIC_TOKEN=demo" >> local.properties
+          echo "MAPBOX_SECRET_TOKEN=demo" >> local.properties
+          ./gradlew assembleDebug
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Config: HTTPS-only, system CA trust (ADR-009, SR-006).
+    Certificate pinning deferred to v1.1 (ADR-009 — risk accepted, documented).
+    No cleartext traffic permitted under any build configuration.
+    Referenced from AndroidManifest.xml android:networkSecurityConfig attribute.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

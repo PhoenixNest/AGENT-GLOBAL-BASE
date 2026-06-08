@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Project-level lint configuration.
+    HardcodedText severity=error enforces ADR-005 zero-hardcoded-strings policy.
+    This rule is a CI blocker from Stage 5 onward (android-ci.yml runs ./gradlew lint).
+-->
+<lint>
+    <!-- Escalate hardcoded strings to build error — ADR-005, NFR-LOC-01 -->
+    <issue id="HardcodedText" severity="error" />
+
+    <!--
+        Suppress HardcodedText in non-UI contexts where string literals are technical identifiers,
+        not user-visible text (package names, DI qualifiers, Intent actions).
+    -->
+    <issue id="HardcodedText">
+        <ignore path="**/di/**" />
+        <ignore path="**/AndroidManifest.xml" />
+    </issue>
+</lint>
