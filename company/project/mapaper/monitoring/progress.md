@@ -64,7 +64,7 @@ Phase 1 — Foundation (Weeks 1–2, 14 tasks): ✅ COMPLETE + VERIFIED
         MapaperApplication.kt: MapboxOptions import corrected (mapbox.maps → mapbox.common)
         TSD.md + CLAUDE.md updated to reflect Kotlin 2.3.20 correction
         BUILD SUCCESSFUL in 2m 38s — 105 actionable tasks: 99 executed, 5 cache, 1 up-to-date
-        Commit: Pending (this session)
+        Commit: 1842338
 
 Phase 2 — Data + Domain Layer (Weeks 3–4, 16 tasks): NEXT
 Phase 3 — Presentation Layer (Weeks 5–7, 16 tasks): NOT STARTED
