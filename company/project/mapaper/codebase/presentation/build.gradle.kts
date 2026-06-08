@@ -2,7 +2,7 @@
 // Depends on :domain for models and repository interfaces. No :data dependency — data flows up via DI.
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    // kotlin-android removed: built into AGP 9.0+ (applied automatically)
     alias(libs.plugins.kotlin.compose)
     // KSP for Hilt ViewModel injection — kapt FORBIDDEN (ADR-002, TSD §10)
     alias(libs.plugins.ksp)
@@ -22,10 +22,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions { jvmTarget = "17" }
-
     buildFeatures { compose = true }
 }
+
+kotlin { jvmToolchain(17) }
 
 dependencies {
     implementation(project(":domain"))
@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.mapbox.maps.compose)
 
     // Hilt ViewModel injection — KSP only (ADR-002, TSD §10)
+    implementation(libs.hilt.android)
     implementation(libs.hilt.nav.compose)
     ksp(libs.hilt.compiler)
     ksp(libs.hilt.compiler.androidx)

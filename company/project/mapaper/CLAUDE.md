@@ -81,12 +81,12 @@ the technology stack — at Stage 4, Stage 5, or any subsequent stage — requir
 | Component          | Locked Value                                                                                  | Authority        |
 | :----------------- | :-------------------------------------------------------------------------------------------- | :--------------- |
 | Platform           | Android-only · minSdk=33 · targetSdk=37                                                       | ADR-001          |
-| Language           | Kotlin 2.4.0 (K2 compiler)                                                                    | ADR-001          |
+| Language           | Kotlin 2.3.20 (K2 compiler)                                                                   | ADR-001          |
 | Build              | AGP 9.2.0 · Gradle 9.4.1 · JDK 17                                                             | ADR-001          |
 | Architecture       | MVVM + Clean Architecture · 4 modules (`:app`, `:domain`, `:data`, `:presentation`) · Hilt DI | ADR-002          |
 | Annotation proc    | KSP mandatory — `kapt(...)` is **FORBIDDEN**                                                  | ADR-002, TSD §10 |
 | Navigation         | Single `MainActivity` + Compose · no NavController for sheets                                 | ADR-002          |
-| UI                 | Jetpack Compose · Compose BOM 2026.06.00 · Material 3                                         | ADR-002          |
+| UI                 | Jetpack Compose · Compose BOM 2026.05.00 · Material 3                                         | ADR-002          |
 | Design language    | Cartographic Luxe v2.0 — amber bronze `#E8A74B` accent                                        | IDS v1.1         |
 | Map SDK            | Mapbox Maps SDK `11.24.3` (**exact pin**)                                                     | ADR-001, TSD §4  |
 | Map Compose ext    | Mapbox Compose Extension `11.24.3` (exact pin)                                                | ADR-001          |

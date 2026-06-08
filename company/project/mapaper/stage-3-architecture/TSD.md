@@ -24,7 +24,7 @@
 | Target SDK                 | API 37 (Android 17)                                  | ADR-001          |
 | Min supported width        | 360dp                                                | PRD §3           |
 | Max supported width (v1.0) | 600dp (tablets deferred to Stage 11)                 | PRD §11, CTO-02  |
-| Language                   | Kotlin 2.4.0 (K2 compiler, latest stable 2026-06-03) | ADR-001          |
+| Language                   | Kotlin 2.3.20 (K2 compiler, latest 2.3.x stable)     | ADR-001          |
 | Compile JDK                | JDK 17 (AGP 9.2.0 baseline)                          | ADR-001          |
 | Android Gradle Plugin      | 9.2.0 (April 2026 stable)                            | ADR-001          |
 | Gradle Wrapper             | 9.4.1 (required by AGP 9.2.0)                        | ADR-001          |
@@ -60,7 +60,7 @@
 | Dimension               | Selection                                                                                                    | Locked By |
 | :---------------------- | :----------------------------------------------------------------------------------------------------------- | :-------- |
 | UI toolkit              | Jetpack Compose                                                                                              | ADR-002   |
-| Compose BOM             | `2026.06.00` (single coordinated upgrade unit)                                                               | ADR-002   |
+| Compose BOM             | `2026.05.00` (single coordinated upgrade unit)                                                               | ADR-002   |
 | Design system           | Material Design 3 (Material3)                                                                                | ADR-002   |
 | Design language         | Cartographic Luxe v2.0 (CDO, Stage 2-approved)                                                               | IDS v1.1  |
 | Primary accent          | Amber Bronze `#E8A74B`                                                                                       | IDS v1.1  |
@@ -75,7 +75,7 @@
 | Dependency                  | Version | Maven Coordinates                         | Source       | Locked By |
 | :-------------------------- | :------ | :---------------------------------------- | :----------- | :-------- |
 | Mapbox Maps SDK for Android | 11.24.3 | `com.mapbox.maps:android:11.24.3`         | Mapbox Maven | ADR-001   |
-| Mapbox Compose Extension    | 11.24.3 | `com.mapbox.maps:android-compose:11.24.3` | Mapbox Maven | ADR-001   |
+| Mapbox Compose Extension    | 11.24.3 | `com.mapbox.extension:maps-compose:11.24.3` | Mapbox Maven | ADR-001   |
 
 ### Mapbox Configuration
 
@@ -217,7 +217,7 @@
 | :------------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------- |
 | `com.mapbox.maps:android`                          | `11.24.3` (exact pin)                                   | Mapbox Maps SDK                                          |
 | `com.mapbox.maps:android-compose`                  | `11.24.3` (exact pin)                                   | Mapbox Compose Extension                                 |
-| `androidx.compose:compose-bom`                     | `2026.06.00`                                            | Compose BOM — pins all Compose library versions          |
+| `androidx.compose:compose-bom`                     | `2026.05.00`                                            | Compose BOM — pins all Compose library versions          |
 | `androidx.compose.ui:ui`                           | From BOM (1.11.2)                                       | Core Compose UI                                          |
 | `androidx.compose.ui:ui-tooling-preview`           | From BOM (1.11.2)                                       | Compose Preview support                                  |
 | `androidx.compose.material3:material3`             | From BOM (1.4.0)                                        | Material 3 components                                    |
@@ -240,7 +240,7 @@
 | `io.mockk:mockk`                                | `1.14.9`              | test        | Kotlin mocking (2026-01-26)                    |
 | `app.cash.turbine:turbine`                      | `1.2.1`               | test        | Flow / StateFlow testing                       |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-test` | `1.11.0`              | test        | Coroutine test dispatcher                      |
-| `androidx.compose.ui:ui-test-junit4`            | From BOM `2026.06.00` | androidTest | Compose UI testing (1.11.2)                    |
+| `androidx.compose.ui:ui-test-junit4`            | From BOM `2026.05.00` | androidTest | Compose UI testing (1.11.2)                    |
 | `androidx.test.espresso:espresso-core`          | `3.7.0`               | androidTest | Android UI testing (2025-07-30)                |
 | `androidx.test:rules` + `androidx.test:runner`  | `1.7.0`               | androidTest | Android test infrastructure (2025-07-30)       |
 
@@ -314,7 +314,7 @@ _Joint review complete. Submitted for CEO gate approval — Stage 3._
 
 | Technology                  | Guide / Overview                                                              | Release / Changelog                                                             |
 | :-------------------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| Kotlin 2.4.0                | [Kotlin language docs](https://kotlinlang.org/docs/home.html)                 | [Kotlin releases](https://kotlinlang.org/docs/releases.html)                    |
+| Kotlin 2.3.20                | [Kotlin language docs](https://kotlinlang.org/docs/home.html)                 | [Kotlin releases](https://kotlinlang.org/docs/releases.html)                    |
 | Android Gradle Plugin 9.2.0 | [Android build overview](https://developer.android.com/build)                 | [AGP release notes](https://developer.android.com/build/releases/gradle-plugin) |
 | Gradle 9.4.1                | [Gradle user guide](https://docs.gradle.org/current/userguide/userguide.html) | [Gradle releases](https://gradle.org/releases/)                                 |
 | JDK 17                      | [Oracle JDK 17 documentation](https://docs.oracle.com/en/java/javase/17/)     | —                                                                               |
@@ -335,7 +335,7 @@ _Joint review complete. Submitted for CEO gate approval — Stage 3._
 | Technology                      | Guide / Overview                                                                                      | Release / Version Map                                                                   |
 | :------------------------------ | :---------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
 | Jetpack Compose                 | [Compose overview](https://developer.android.com/jetpack/compose)                                     | —                                                                                       |
-| Compose BOM `2026.06.00`        | [Compose BOM overview](https://developer.android.com/jetpack/compose/bom)                             | [BOM version mapping](https://developer.android.com/jetpack/compose/bom/bom-mapping)    |
+| Compose BOM `2026.05.00`        | [Compose BOM overview](https://developer.android.com/jetpack/compose/bom)                             | [BOM version mapping](https://developer.android.com/jetpack/compose/bom/bom-mapping)    |
 | Material Design 3               | [Material 3 for Compose](https://developer.android.com/jetpack/compose/designsystems/material3)       | —                                                                                       |
 | Activity Compose `1.13.0`       | [Activity releases](https://developer.android.com/jetpack/androidx/releases/activity)                 | [Activity releases](https://developer.android.com/jetpack/androidx/releases/activity)   |
 | Lifecycle `2.10.0`              | [Lifecycle overview](https://developer.android.com/topic/libraries/architecture/lifecycle)            | [Lifecycle releases](https://developer.android.com/jetpack/androidx/releases/lifecycle) |

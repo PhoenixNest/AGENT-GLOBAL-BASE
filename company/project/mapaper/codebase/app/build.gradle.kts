@@ -2,7 +2,7 @@
 // Assembled from Agents A, B, C per §8 Phase 1C integration (PHASE-1-IMPLEMENTATION-PLAN.md).
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
+    // kotlin-android removed: built into AGP 9.0+ (applied automatically)
     alias(libs.plugins.kotlin.compose)
     // KSP mandatory for Hilt — kapt(...) is FORBIDDEN (ADR-002, TSD §10)
     alias(libs.plugins.ksp)
@@ -54,21 +54,33 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions { jvmTarget = "17" }
-
     buildFeatures {
         compose = true
         buildConfig = true
     }
 }
 
+kotlin { jvmToolchain(17) }
+
 dependencies {
     implementation(project(":presentation"))
     implementation(project(":domain"))
     implementation(project(":data"))
 
+    // MDC — provides Theme.Material3.Dark.NoActionBar for the Activity XML theme (ADR-002, TSD §3)
+    implementation(libs.material)
+
     // Activity Compose entry point
     implementation(libs.activity.compose)
+
+    // Compose BOM + APIs used directly in MainActivity (Surface, Modifier.fillMaxSize)
+    val composeBom = platform(libs.compose.bom)
+    implementation(composeBom)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.material3)
+
+    // Mapbox SDK — MapboxOptions.accessToken initialised in MapaperApplication (ADR-001, TSD §4)
+    implementation(libs.mapbox.maps)
 
     // Hilt DI — KSP only, kapt FORBIDDEN (ADR-002, TSD §10)
     implementation(libs.hilt.android)

@@ -1,16 +1,17 @@
 [versions]
 agp                 = "9.2.0"
-kotlin              = "2.4.0"
-ksp                 = "2.4.0-1.0.30"
+kotlin              = "2.3.20"
+ksp                 = "2.3.9"
 hilt                = "2.59.2"
 hilt-androidx       = "1.3.0"
-compose-bom         = "2026.06.00"
+compose-bom         = "2026.05.00"
 activity-compose    = "1.13.0"
 lifecycle           = "2.10.0"
 datastore           = "1.2.1"
 coroutines          = "1.11.0"
 serialization       = "1.11.0"
 mapbox              = "11.24.3"
+material             = "1.12.0"
 junit4              = "4.13.2"
 junit5              = "6.1.0"
 mockk               = "1.14.9"
@@ -21,13 +22,16 @@ androidx-test       = "1.7.0"
 [libraries]
 # Mapbox Maps SDK — exact pin (ADR-001, TSD §4). Do not bump without new ADR + Stage 3 re-entry.
 mapbox-maps         = { group = "com.mapbox.maps", name = "android", version.ref = "mapbox" }
-mapbox-maps-compose = { group = "com.mapbox.maps", name = "android-compose", version.ref = "mapbox" }
+mapbox-maps-compose = { group = "com.mapbox.extension", name = "maps-compose", version.ref = "mapbox" }
 
 # Compose BOM (ADR-002, TSD §3) — all compose versions pinned by BOM
 compose-bom                 = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 compose-ui                  = { group = "androidx.compose.ui", name = "ui" }
 compose-ui-preview          = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 compose-material3           = { group = "androidx.compose.material3", name = "material3" }
+
+# Material Design Components — provides Theme.Material3.* XML themes for Activity (ADR-002, TSD §3)
+material                        = { group = "com.google.android.material", name = "material", version.ref = "material" }
 
 # Activity + Lifecycle (ADR-002)
 activity-compose                = { group = "androidx.activity", name = "activity-compose", version.ref = "activity-compose" }

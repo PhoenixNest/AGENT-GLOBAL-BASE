@@ -1,7 +1,7 @@
 package io.dev.mapaper
 
 import android.app.Application
-import com.mapbox.maps.MapboxOptions
+import com.mapbox.common.MapboxOptions
 import dagger.hilt.android.HiltAndroidApp
 
 /**

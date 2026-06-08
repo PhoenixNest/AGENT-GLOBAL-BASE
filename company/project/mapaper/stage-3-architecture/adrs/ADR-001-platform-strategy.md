@@ -66,7 +66,7 @@ Full toolchain lock:
 | **JDK Toolchain**         | JDK 17 (AGP 8.7 baseline requirement)                |
 | **Compose BOM**           | Latest stable at Stage 5 start (single upgrade unit) |
 | **Mapbox Maps SDK**       | `com.mapbox.maps:android:11.24.3`                    |
-| **Mapbox Compose**        | `com.mapbox.maps:android-compose:11.24.3`            |
+| **Mapbox Compose**        | `com.mapbox.extension:maps-compose:11.24.3`          |
 | **Hilt**                  | Latest stable at Stage 5 start                       |
 
 **Device families:**
