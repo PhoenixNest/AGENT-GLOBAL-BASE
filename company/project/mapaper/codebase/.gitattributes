@@ -1,0 +1,22 @@
+# Normalize line endings (AGENTS.md §8.5 — CRLF/LF alignment on Windows)
+* text=auto
+*.md text=crlf
+*.kts text=lf
+*.kt text=lf
+*.gradle text=lf
+*.properties text=lf
+*.toml text=lf
+*.xml text=lf
+*.yaml text=lf
+*.yml text=lf
+*.sh text=lf eol=lf
+*.bash text=lf eol=lf
+scripts/pre-commit text=lf eol=lf
+
+# Binary files — never mangle
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.keystore binary
+*.jks binary

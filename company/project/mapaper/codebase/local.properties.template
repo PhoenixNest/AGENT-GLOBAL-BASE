@@ -1,0 +1,13 @@
+# MAPAPER local.properties — TEMPLATE ONLY
+# 1. Copy this file to local.properties in the same directory.
+# 2. Fill in your real token values below.
+# 3. local.properties is gitignored and MUST NEVER be committed (ADR-008, SR-001, SR-002).
+# 4. See key-index.csv for rotation ownership and ADR references.
+
+sdk.dir=/path/to/android/sdk
+
+# Mapbox public token (pk.eyJ…) — injected into BuildConfig.MAPBOX_ACCESS_TOKEN
+MAPBOX_PUBLIC_TOKEN=pk.eyJ<REPLACE_WITH_YOUR_PUBLIC_TOKEN>
+
+# Mapbox secret token (sk.eyJ…) — used for SDK Maven downloads only, never in BuildConfig
+MAPBOX_SECRET_TOKEN=sk.eyJ<REPLACE_WITH_YOUR_SECRET_TOKEN>

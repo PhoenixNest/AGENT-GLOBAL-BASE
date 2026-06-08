@@ -1,0 +1,53 @@
+// :data — Android library implementing repository interfaces from :domain (ADR-002, ADR-004).
+// Owns: AssetManager landmark loader, Preferences DataStore, repository implementations.
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+android {
+    namespace = "io.dev.mapaper.data"
+    compileSdk = 37
+
+    defaultConfig {
+        minSdk = 33
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions { jvmTarget = "17" }
+}
+
+dependencies {
+    implementation(project(":domain"))
+
+    // DataStore Preferences — persistent user state (ADR-004)
+    implementation(libs.datastore.prefs)
+
+    // Serialization — landmarks.json parsing (ADR-004)
+    implementation(libs.serialization.json)
+
+    // Coroutines for repository Flow (ADR-002)
+    implementation(libs.coroutines.android)
+
+    // Hilt — KSP only, kapt FORBIDDEN (ADR-002, TSD §10)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    ksp(libs.hilt.compiler.androidx)
+
+    // Test
+    testImplementation(libs.test.junit5.api)
+    testRuntimeOnly(libs.test.junit5.engine)
+    testImplementation(libs.test.mockk)
+    testImplementation(libs.test.coroutines)
+}
+
+tasks.withType<Test> {
+    useJUnitPlatform()
+}

@@ -1,0 +1,86 @@
+// :app — Application module. Entry point, DI root, Activity. Depends on :presentation, :domain, :data.
+// Assembled from Agents A, B, C per §8 Phase 1C integration (PHASE-1-IMPLEMENTATION-PLAN.md).
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    // KSP mandatory for Hilt — kapt(...) is FORBIDDEN (ADR-002, TSD §10)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+android {
+    namespace = "io.dev.mapaper"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "io.dev.mapaper"
+        minSdk = 33
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0.0"
+
+        // Inject Mapbox public token from local.properties or CI secret → BuildConfig (ADR-006, ADR-008).
+        // The token is obfuscated by R8 in release builds. Never hardcode here.
+        buildConfigField(
+            "String",
+            "MAPBOX_ACCESS_TOKEN",
+            "\"${
+                (properties["MAPBOX_PUBLIC_TOKEN"]
+                    ?: System.getenv("MAPBOX_PUBLIC_TOKEN")
+                    ?: "").toString()
+            }\"",
+        )
+    }
+
+    buildTypes {
+        release {
+            // R8 full-mode obfuscation and resource shrinking (ADR-006)
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+        }
+        debug {
+            isMinifyEnabled = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions { jvmTarget = "17" }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+}
+
+dependencies {
+    implementation(project(":presentation"))
+    implementation(project(":domain"))
+    implementation(project(":data"))
+
+    // Activity Compose entry point
+    implementation(libs.activity.compose)
+
+    // Hilt DI — KSP only, kapt FORBIDDEN (ADR-002, TSD §10)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    ksp(libs.hilt.compiler.androidx)
+
+    // Coroutines runtime
+    implementation(libs.coroutines.android)
+
+    // Test
+    testImplementation(libs.test.junit4)
+    androidTestImplementation(libs.test.espresso)
+    androidTestImplementation(libs.test.runner)
+    androidTestImplementation(libs.test.rules)
+}
