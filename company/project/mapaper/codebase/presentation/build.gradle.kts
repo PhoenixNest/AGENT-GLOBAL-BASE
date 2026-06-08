@@ -1,0 +1,64 @@
+// :presentation — Android library owning all Compose UI, ViewModels, and Mapbox MapView (ADR-002).
+// Depends on :domain for models and repository interfaces. No :data dependency — data flows up via DI.
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    // KSP for Hilt ViewModel injection — kapt FORBIDDEN (ADR-002, TSD §10)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+}
+
+android {
+    namespace = "io.dev.mapaper.presentation"
+    compileSdk = 37
+
+    defaultConfig {
+        minSdk = 33
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions { jvmTarget = "17" }
+
+    buildFeatures { compose = true }
+}
+
+dependencies {
+    implementation(project(":domain"))
+
+    // Compose BOM — all Compose versions pinned by BOM (ADR-002, TSD §3)
+    val composeBom = platform(libs.compose.bom)
+    implementation(composeBom)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.preview)
+    implementation(libs.compose.material3)
+
+    // Lifecycle + ViewModel Compose integration (ADR-002)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.runtime.compose)
+
+    // Mapbox Maps SDK + Compose Extension — exact pin 11.24.3 (ADR-001, TSD §4)
+    implementation(libs.mapbox.maps)
+    implementation(libs.mapbox.maps.compose)
+
+    // Hilt ViewModel injection — KSP only (ADR-002, TSD §10)
+    implementation(libs.hilt.nav.compose)
+    ksp(libs.hilt.compiler)
+    ksp(libs.hilt.compiler.androidx)
+
+    // Test
+    testImplementation(libs.test.junit5.api)
+    testRuntimeOnly(libs.test.junit5.engine)
+    testImplementation(libs.test.mockk)
+    testImplementation(libs.test.turbine)
+    testImplementation(libs.test.coroutines)
+    androidTestImplementation(composeBom)
+    androidTestImplementation(libs.test.compose.ui)
+    androidTestImplementation(libs.test.espresso)
+    androidTestImplementation(libs.test.runner)
+    androidTestImplementation(libs.test.rules)
+}
