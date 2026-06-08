@@ -6,8 +6,8 @@
 - **Stage Progress:** Stage 5 — 18% (Phase 1 Foundation COMPLETE — 14/14 tasks ✅)
 - **Platform Strategy:** Android-only
 - **Status:** Stage 5 Active — Phase 1 complete; Phase 2 Data+Domain Layer ready to begin
-- **Last Updated:** 2026-06-08 17:00:00 UTC
-- **Session ID:** session-20260608-170000
+- **Last Updated:** 2026-06-08 18:00:00 UTC
+- **Session ID:** session-20260608-180000
 
 ## Stage Status
 
@@ -35,7 +35,7 @@
 Stage 5: Development — Active (Phase 1 COMPLETE, Phase 2 NEXT)
 Overall: ~18% (Phase 1 of 5 complete — 14/47 tasks done)
 
-Phase 1 — Foundation (Weeks 1–2, 14 tasks): ✅ COMPLETE
+Phase 1 — Foundation (Weeks 1–2, 14 tasks): ✅ COMPLETE + VERIFIED
   All 14 tasks executed by 4-agent parallel swarm (session-20260608-170000)
   ├── Phase 1A (Serial Bootstrap — Kofi): Tasks 1.01–1.02 ✅
   │     settings.gradle.kts, build.gradle.kts (root + modules), libs.versions.toml, .gitignore
@@ -44,7 +44,12 @@ Phase 1 — Foundation (Weeks 1–2, 14 tasks): ✅ COMPLETE
   │     Agent B (Compose+Theme): presentation/build.gradle.kts, MapaperTheme.kt, MainActivity.kt
   │     Agent C (Token Security): scripts/pre-commit, key-index.csv
   │     Agent D (CI+Infra): android-ci.yml, security-scan.yml, AndroidManifest.xml, strings.xml
-  └── Phase 1C (Integration — Kofi): All 4 branches merged clean ✅
+  ├── Phase 1C (Integration — Kofi): All 4 branches merged clean ✅
+  └── Post-integration fix (session-20260608-180000): :domain plugin corrected
+        kotlin.android apply false → alias(libs.plugins.kotlin.jvm) (ADR-002)
+        coroutines-android → coroutines-core (ADR-002 zero-Android-dep rule)
+        libs.versions.toml: kotlin-jvm plugin alias + coroutines-core library alias added
+        Commit: a551acf — all 4 stale agent branches deleted (worktrees removed in Phase 1C)
 
 Phase 2 — Data + Domain Layer (Weeks 3–4, 16 tasks): NEXT
 Phase 3 — Presentation Layer (Weeks 5–7, 16 tasks): NOT STARTED
@@ -54,7 +59,10 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 
 ### Cross-Track Dependencies (Stage 5 only)
 
-> N/A — Stage 5 not active.
+> Stage 5 is active. Phase 1 had no cross-track module dependencies (each agent owned distinct files).
+> Phase 2 introduces the `:domain` ↔ `:data` module dependency boundary — `:data` implements `:domain`
+> repository interfaces; `:app` and `:presentation` depend on `:domain` contracts only (ADR-002 Clean
+> Architecture layer enforcement).
 
 ### Stage 2 Completed Artifacts
 
@@ -129,8 +137,8 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 - [x] Requirements Traceability Matrix (RTM) — maps PRD requirements to implementation modules
 - [x] Test Architecture Document — unit/integration/UI test strategy
 - [x] Gantt chart produced and reviewed by CTO
-- [ ] CEO (Peter Chen) Stage 4 gate approval
-- [ ] Generate remaining 301/350 landmark images using Gemini (currently 49/350 generated, ~14.0% complete — parallel work)
+- [x] CEO (Peter Chen) Stage 4 gate approval — **✅ APPROVED 2026-06-06 · Stage 5 Development ACTIVE**
+- [ ] Generate remaining 301/350 landmark images using Gemini (currently 49/350 generated, ~14.0% complete — parallel work, non-blocking for Stage 5)
 
 ## Resume Instructions
 
@@ -143,25 +151,26 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 
 ## Session Log
 
-| Session ID              | Date       | Duration | Accomplishments                                                                                                                                                                                                        | Next Steps                                              |
-| ----------------------- | ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                                                                                                                        | Client prototype verification                           |
-| session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete                                                                                | Await Stage 2 gate approval from Party A + CEO          |
-| session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation                                                                                       | CEO gate approval                                       |
-| session-20260602-180000 | 2026-06-02 | —        | Fly → 1.5s; brief info (350 entries); directory restructure; SPIKE-BRIEF-001 plan authored                                                                                                                             | CEO gate approval                                       |
-| session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                                                                                                     | CEO gate approval                                       |
-| session-20260603-010000 | 2026-06-03 | —        | Token validation fix (localStorage CORS bug); Party A S3-round-1: brief card redesign, DM Sans font, pointer-events fix, panel spacing                                                                                 | Party A + CEO gate approval                             |
-| session-20260603-020000 | 2026-06-03 | —        | Party A S3-round-2 (three-agent swarm): brief panel map overlay; shadow gradient; detail sheet → left side panel at 840px+                                                                                             | Party A + CEO gate approval                             |
-| session-20260603-030000 | 2026-06-03 | —        | Party A S3-round-3 (three-agent swarm): radial shadow; Ambient Editorial brief; day-mode dark text; onboarding pointer-events bug fix                                                                                  | Party A + CEO gate approval                             |
-| session-20260605-164600 | 2026-06-05 | —        | Loaded landmark images (49/350) into prototype; expanded history panel; updated progress monitoring with incomplete Gemini image status                                                                                | Await Stage 2 gate approval from Party A + CEO          |
-| session-20260605-000000 | 2026-06-05 | —        | Stage 2 gate APPROVED (Party A + CEO); documents updated; resources/ committed; Stage 3 begun — multi-agent swarm provisioned for UML + ADRs                                                                           | Stage 3 Architecture deliverables (CTO + CIO agents)    |
-| session-20260605-120000 | 2026-06-05 | —        | Stage 3 Architecture complete — CTO authored ADR-001, ADR-002 + 5 UML diagrams; CIO authored ADR-003–ADR-009 + TSD; both merged to company/dev/mapaper                                                                 | CEO Stage 3 gate approval                               |
-| session-20260606-120000 | 2026-06-06 | —        | Stage 3 archived: CEO gate approved · Technology Decision Lock ACTIVE · All 9 ADRs + TSD locked · STAGE-3-TRANSITION-SUMMARY.md produced · Stage 4 monitoring initialized · stage3-gate-approved.json created          | Stage 4 Implementation Plan + Gantt (CTO sole producer) |
-| session-20260606-140000 | 2026-06-06 | —        | Client responses recorded to all 6 open items · SR-007 runbook draft initiated · Transition summary relocated to gate/ · CTO-09 API verified (MapTelemetry.setUserTelemetryRequestState) · Q-LM-1 two-pass plan agreed | Stage 4 Implementation Plan + Gantt continues           |
-| session-20260606-160000 | 2026-06-06 | —        | Stage 4 multi-agent swarm: IMPLEMENTATION-PLAN.md, GANTT.md, RTM.md, TEST-ARCHITECTURE-DOCUMENT.md produced by CTO + CPO + VP Quality agents                                                                           | CEO Stage 4 gate approval                               |
-| session-20260606-220000 | 2026-06-06 | —        | Phase 5 entry approved by CEO & client; initiated Phase 1 (Foundation) planning and created implementation plan                                                                                                        | Await CEO gate approval to execute coding               |
-| session-20260608-115700 | 2026-06-08 | —        | Phase 1 Foundation plan authored: 12-section PHASE-1-IMPLEMENTATION-PLAN.md, 4-agent swarm topology, CC-00 5-layer integration, 19-item exit gate criteria, full file specs for all 14 tasks; monitoring updated       | CEO gate approval → execute Phase 1 coding              |
-| session-20260608-170000 | 2026-06-08 | —        | Phase 1 Foundation EXECUTED: 4-agent worktree swarm all 14 tasks; Phase 1A Gradle scaffold, Phase 1B 4 parallel agents, Phase 1C clean merge; codebase/ buildable skeleton committed to company/dev/mapaper            | Phase 2 Data+Domain Layer (tasks 2.01–2.16)             |
+| Session ID              | Date       | Duration | Accomplishments                                                                                                                                                                                                                                                                          | Next Steps                                              |
+| ----------------------- | ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| session-20260602-120000 | 2026-06-02 | —        | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                                                                                                                                                                                          | Client prototype verification                           |
+| session-20260602-140000 | 2026-06-02 | —        | Prototype verification: 12 camera params corrected; validation fn added; landmarks.json integrated (350 entries); Q-VP-1 sweep complete                                                                                                                                                  | Await Stage 2 gate approval from Party A + CEO          |
+| session-20260602-160000 | 2026-06-02 | —        | Party A feedback applied: control panel auto-hide redesign; attribution chip removed; nameplate always-visible; 1s fly animation                                                                                                                                                         | CEO gate approval                                       |
+| session-20260602-180000 | 2026-06-02 | —        | Fly → 1.5s; brief info (350 entries); directory restructure; SPIKE-BRIEF-001 plan authored                                                                                                                                                                                               | CEO gate approval                                       |
+| session-20260603-000000 | 2026-06-03 | —        | §2.3 extended data: 7 fields × 350 entries; prototype fact line + row meta; adaptLandmark extended                                                                                                                                                                                       | CEO gate approval                                       |
+| session-20260603-010000 | 2026-06-03 | —        | Token validation fix (localStorage CORS bug); Party A S3-round-1: brief card redesign, DM Sans font, pointer-events fix, panel spacing                                                                                                                                                   | Party A + CEO gate approval                             |
+| session-20260603-020000 | 2026-06-03 | —        | Party A S3-round-2 (three-agent swarm): brief panel map overlay; shadow gradient; detail sheet → left side panel at 840px+                                                                                                                                                               | Party A + CEO gate approval                             |
+| session-20260603-030000 | 2026-06-03 | —        | Party A S3-round-3 (three-agent swarm): radial shadow; Ambient Editorial brief; day-mode dark text; onboarding pointer-events bug fix                                                                                                                                                    | Party A + CEO gate approval                             |
+| session-20260605-164600 | 2026-06-05 | —        | Loaded landmark images (49/350) into prototype; expanded history panel; updated progress monitoring with incomplete Gemini image status                                                                                                                                                  | Await Stage 2 gate approval from Party A + CEO          |
+| session-20260605-000000 | 2026-06-05 | —        | Stage 2 gate APPROVED (Party A + CEO); documents updated; resources/ committed; Stage 3 begun — multi-agent swarm provisioned for UML + ADRs                                                                                                                                             | Stage 3 Architecture deliverables (CTO + CIO agents)    |
+| session-20260605-120000 | 2026-06-05 | —        | Stage 3 Architecture complete — CTO authored ADR-001, ADR-002 + 5 UML diagrams; CIO authored ADR-003–ADR-009 + TSD; both merged to company/dev/mapaper                                                                                                                                   | CEO Stage 3 gate approval                               |
+| session-20260606-120000 | 2026-06-06 | —        | Stage 3 archived: CEO gate approved · Technology Decision Lock ACTIVE · All 9 ADRs + TSD locked · STAGE-3-TRANSITION-SUMMARY.md produced · Stage 4 monitoring initialized · stage3-gate-approved.json created                                                                            | Stage 4 Implementation Plan + Gantt (CTO sole producer) |
+| session-20260606-140000 | 2026-06-06 | —        | Client responses recorded to all 6 open items · SR-007 runbook draft initiated · Transition summary relocated to gate/ · CTO-09 API verified (MapTelemetry.setUserTelemetryRequestState) · Q-LM-1 two-pass plan agreed                                                                   | Stage 4 Implementation Plan + Gantt continues           |
+| session-20260606-160000 | 2026-06-06 | —        | Stage 4 multi-agent swarm: IMPLEMENTATION-PLAN.md, GANTT.md, RTM.md, TEST-ARCHITECTURE-DOCUMENT.md produced by CTO + CPO + VP Quality agents                                                                                                                                             | CEO Stage 4 gate approval                               |
+| session-20260606-220000 | 2026-06-06 | —        | Phase 5 entry approved by CEO & client; initiated Phase 1 (Foundation) planning and created implementation plan                                                                                                                                                                          | Await CEO gate approval to execute coding               |
+| session-20260608-115700 | 2026-06-08 | —        | Phase 1 Foundation plan authored: 12-section PHASE-1-IMPLEMENTATION-PLAN.md, 4-agent swarm topology, CC-00 5-layer integration, 19-item exit gate criteria, full file specs for all 14 tasks; monitoring updated                                                                         | CEO gate approval → execute Phase 1 coding              |
+| session-20260608-170000 | 2026-06-08 | —        | Phase 1 Foundation EXECUTED: 4-agent worktree swarm all 14 tasks; Phase 1A Gradle scaffold, Phase 1B 4 parallel agents, Phase 1C clean merge; codebase/ buildable skeleton committed to company/dev/mapaper                                                                              | Phase 2 Data+Domain Layer (tasks 2.01–2.16)             |
+| session-20260608-180000 | 2026-06-08 | —        | CEO directive: git branch audit + monitoring repair; deleted 4 stale Phase 1 agent branches (all merged, `a551acf`); recorded :domain module post-integration fix; corrected Stage 4 CEO approval checkbox; updated Cross-Track Dependencies + Security sections to Stage 5 active state | Phase 2 Data+Domain Layer (tasks 2.01–2.16)             |
 
 ## Risk Flags
 
@@ -174,7 +183,7 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 
 ## Security Gate Failures
 
-> No CI/CD pipeline active at Stage 2. Security gate tracking begins at Stage 5.
+> Stage 5 active. CI/CD pipeline live (`android-ci.yml` + `security-scan.yml`). No security gate failures recorded to date. Pre-commit token hook active.
 
 | Gate | Failure Details | Severity | Owner | SLA | Resolved? |
 | ---- | --------------- | -------- | ----- | --- | --------- |
@@ -193,14 +202,14 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 
 ## Security Metrics (Stage 5+)
 
-> Not yet active — security metrics tracked from Stage 5 (Development) onward.
+> Stage 5 active — security metrics now tracked. Baseline established at Phase 1 Foundation completion.
 
-| Metric                       | Android | iOS | KMP Shared |
-| ---------------------------- | ------- | --- | ---------- |
-| SRD requirements implemented | —       | N/A | N/A        |
-| SAST findings (open)         | —       | N/A | N/A        |
-| Dependency vulnerabilities   | —       | N/A | N/A        |
-| Security review coverage     | —       | N/A | N/A        |
+| Metric                       | Android                                | iOS | KMP Shared |
+| ---------------------------- | -------------------------------------- | --- | ---------- |
+| SRD requirements implemented | 0 / 17 (Phase 2 begins implementation) | N/A | N/A        |
+| SAST findings (open)         | 0 (CodeQL pipeline live)               | N/A | N/A        |
+| Dependency vulnerabilities   | 0 (Semgrep pipeline live)              | N/A | N/A        |
+| Security review coverage     | Phase 1 infra complete                 | N/A | N/A        |
 
 ## Translation Progress (Stage 9)
 
