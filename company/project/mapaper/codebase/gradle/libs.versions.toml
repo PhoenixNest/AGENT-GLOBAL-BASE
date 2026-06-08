@@ -32,6 +32,8 @@ compose-material3           = { group = "androidx.compose.material3", name = "ma
 
 # Material Design Components — provides Theme.Material3.* XML themes for Activity (ADR-002, TSD §3)
 material                        = { group = "com.google.android.material", name = "material", version.ref = "material" }
+# JSR-330 DI annotations — @Inject, @Singleton (framework-agnostic; required by :domain pure JVM module)
+javax-inject                    = { group = "javax.inject", name = "javax.inject", version = "1" }
 
 # Activity + Lifecycle (ADR-002)
 activity-compose                = { group = "androidx.activity", name = "activity-compose", version.ref = "activity-compose" }
