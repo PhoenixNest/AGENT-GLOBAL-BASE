@@ -1,5 +1,6 @@
 // :presentation — Android library owning all Compose UI, ViewModels, and Mapbox MapView (ADR-002).
-// Depends on :domain for models and repository interfaces. No :data dependency — data flows up via DI.
+// Depends on :domain for models and use-cases. :data is added here to give FilterViewModel direct
+// access to FilterShaderCache — a pragmatic compromise approved by CTO (P3-RISK-07, ADR-002 §Note).
 plugins {
     alias(libs.plugins.android.library)
     // kotlin-android removed: built into AGP 9.0+ (applied automatically)
@@ -29,6 +30,10 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     implementation(project(":domain"))
+    // FilterShaderCache lives in :data — needed by FilterViewModel (P3-RISK-07, CTO-approved)
+    implementation(project(":data"))
+    // Downloadable Google Fonts for Google Sans Flex + Roboto Mono (Phase 3 typography)
+    implementation(libs.androidx.ui.text.google.fonts)
 
     // Compose BOM — all Compose versions pinned by BOM (ADR-002, TSD §3)
     val composeBom = platform(libs.compose.bom)
@@ -62,4 +67,12 @@ dependencies {
     androidTestImplementation(libs.test.espresso)
     androidTestImplementation(libs.test.runner)
     androidTestImplementation(libs.test.rules)
+}
+
+// JaCoCo ViewModel branch-coverage reporting — mirrors :domain pattern from Phase 2
+tasks.withType<Test> {
+    configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
 }
