@@ -12,18 +12,39 @@
     <string name="map_fab_random_description">Random Landmark</string>
     <string name="map_fab_save_description">Save Wallpaper</string>
     <string name="map_fab_settings_description">Settings</string>
+    <string name="map_fab_search_description">Search Landmarks</string>
+    <string name="map_fab_history_description">View History</string>
+    <string name="map_fab_peek_description">Browse Landmarks</string>
     <string name="map_attribution_chip">© Mapbox · © OpenStreetMap</string>
     <string name="map_connectivity_error">No internet connection. Map tiles may not load.</string>
+
+    <!-- NowPill + nameplate (Phase 3) -->
+    <string name="map_nameplate_coordinates_format">%1$.4f, %2$.4f</string>
 
     <!-- Landmark browser panel (Phase 3) -->
     <string name="panel_landmark_title">Landmarks</string>
     <string name="panel_landmark_featured_heading">Featured</string>
     <string name="panel_landmark_country_heading">Country Landmarks</string>
     <string name="panel_landmark_transport_heading">Transportation Hubs</string>
+    <string name="panel_landmark_tabs_landmarks">Landmarks</string>
+    <string name="panel_landmark_tabs_transport">Transport</string>
+    <string name="panel_landmark_all_countries_chip">All</string>
     <string name="panel_landmark_search_hint">Search landmarks…</string>
     <string name="panel_landmark_history_heading">Recently Viewed</string>
     <string name="panel_landmark_history_clear_action">Clear History</string>
     <string name="panel_landmark_history_empty">No landmarks visited yet.</string>
+
+    <!-- Landmark detail sheet (Phase 3) -->
+    <string name="panel_landmark_detail_year_built">Built</string>
+    <string name="panel_landmark_detail_architect">Architect</string>
+    <string name="panel_landmark_detail_height_m">Height (m)</string>
+    <string name="panel_landmark_detail_visitors">Visitors / year</string>
+    <string name="panel_landmark_detail_unesco">UNESCO World Heritage Site</string>
+    <string name="panel_landmark_navigate_action">Navigate Here</string>
+
+    <!-- Search sheet (Phase 3) -->
+    <string name="search_title">Search</string>
+    <string name="search_results_header">RESULTS (%1$d)</string>
 
     <!-- Filter strip — CDO-locked canonical order (filter-style-guide.md v1.1) -->
     <string name="filter_original_label">Original</string>
@@ -41,12 +62,41 @@
     <string name="filter_noir_label">Noir</string>
     <string name="filter_cool_label">Cool</string>
 
-    <!-- Settings sheet (Phase 3) -->
+    <!-- Settings sheet — Map Display section (Phase 3) -->
     <string name="settings_title">Settings</string>
+    <string name="settings_map_display_heading">Map Display</string>
+    <string name="settings_auto_light_preset_label">Auto Light Preset</string>
+    <string name="settings_auto_light_preset_body">Match map lighting to time of day automatically</string>
+    <string name="settings_manual_light_preset_label">Light Preset</string>
+    <string name="settings_light_preset_dawn">Dawn</string>
+    <string name="settings_light_preset_day">Day</string>
+    <string name="settings_light_preset_dusk">Dusk</string>
+    <string name="settings_light_preset_night">Night</string>
+    <string name="settings_show_3d_landmarks_label">Show 3D Landmarks</string>
+    <string name="settings_show_3d_buildings_label">Show 3D Buildings</string>
+    <string name="settings_auto_hide_controls_label">Auto-Hide Controls</string>
+    <string name="settings_auto_hide_controls_body">Controls fade after 5 seconds of inactivity</string>
+
+    <!-- Settings sheet — Map Labels section (Phase 3) -->
+    <string name="settings_map_labels_heading">Map Labels</string>
+    <string name="settings_show_place_labels_label">Place Names</string>
+    <string name="settings_show_road_labels_label">Road Names</string>
+    <string name="settings_show_poi_labels_label">Points of Interest</string>
+    <string name="settings_show_transit_labels_label">Transit</string>
+
+    <!-- Settings sheet — Privacy section (Phase 3) -->
+    <string name="settings_privacy_heading">Privacy</string>
     <string name="settings_telemetry_label">Share Anonymous Usage Data</string>
     <string name="settings_telemetry_body">Help improve Mapbox by sharing anonymous usage statistics.</string>
+
+    <!-- Settings sheet — Help section (Phase 3) -->
+    <string name="settings_help_heading">Help</string>
+    <string name="settings_replay_tutorial_label">Replay Tutorial</string>
+
+    <!-- Settings sheet — Attribution + version (Phase 3) -->
     <string name="settings_attribution_label">© Mapbox · © OpenStreetMap</string>
     <string name="settings_version_label">Version</string>
+    <string name="settings_version_value">1.0.0</string>
 
     <!-- Onboarding screen strings (Phase 4) -->
     <string name="onboarding_welcome_title">Discover the World</string>

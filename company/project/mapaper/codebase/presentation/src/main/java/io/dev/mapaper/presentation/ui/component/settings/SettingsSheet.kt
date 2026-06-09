@@ -1,17 +1,29 @@
 package io.dev.mapaper.presentation.ui.component.settings
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -19,17 +31,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.AmberBronze
 import io.dev.mapaper.presentation.theme.ContentSecondary
+import io.dev.mapaper.presentation.theme.OnAmberBronze
 import io.dev.mapaper.presentation.theme.SurfaceS1
 import io.dev.mapaper.presentation.theme.SurfaceS2
 import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
 
 /**
- * Settings ModalBottomSheet — telemetry consent toggle, Mapbox attribution, app version.
- * Telemetry toggle persists via SetTelemetryConsentUseCase → SettingsRepositoryImpl → DataStore.
- * Attribution row satisfies Mapbox Terms of Service §2.4 (mandatory display).
+ * Settings sheet — four IDS §5.8 sections: Map Display (DF-006), Map Labels, Privacy, Help.
+ * Light preset chips animate in when Auto is disabled.
+ * All strings via stringResource (ADR-005).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,69 +52,202 @@ fun SettingsSheet(
     onDismiss: () -> Unit,
 ) {
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = SurfaceS1) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = SurfaceS1,
+    ) {
         Text(
             text = stringResource(R.string.settings_title),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         )
 
-        // Telemetry toggle row (NFR-TEL-01, SR-015)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(SurfaceS2)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+
+            // ── Map Display ────────────────────────────────────────────────────────────
+            SectionHeading(R.string.settings_map_display_heading)
+
+            SettingsToggleRow(
+                labelResId = R.string.settings_auto_light_preset_label,
+                bodyResId = R.string.settings_auto_light_preset_body,
+                checked = settingsState.autoLightPreset,
+                onCheckedChange = settingsViewModel::setAutoLightPreset,
+            )
+
+            // Manual preset chips — visible when auto is off
+            AnimatedVisibility(visible = !settingsState.autoLightPreset) {
+                val presets = listOf(
+                    LightPreset.DAWN  to R.string.settings_light_preset_dawn,
+                    LightPreset.DAY   to R.string.settings_light_preset_day,
+                    LightPreset.DUSK  to R.string.settings_light_preset_dusk,
+                    LightPreset.NIGHT to R.string.settings_light_preset_night,
+                )
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth().background(SurfaceS2),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(presets, key = { it.first.name }) { (preset, labelRes) ->
+                        FilterChip(
+                            selected = settingsState.manualLightPreset == preset,
+                            onClick = { settingsViewModel.setManualLightPreset(preset) },
+                            label = { Text(stringResource(labelRes)) },
+                        )
+                    }
+                }
+            }
+
+            SettingsToggleRow(
+                labelResId = R.string.settings_show_3d_landmarks_label,
+                checked = settingsState.show3dLandmarks,
+                onCheckedChange = settingsViewModel::setShow3dLandmarks,
+            )
+            SettingsToggleRow(
+                labelResId = R.string.settings_show_3d_buildings_label,
+                checked = settingsState.show3dBuildings,
+                onCheckedChange = settingsViewModel::setShow3dBuildings,
+            )
+            SettingsToggleRow(
+                labelResId = R.string.settings_auto_hide_controls_label,
+                bodyResId = R.string.settings_auto_hide_controls_body,
+                checked = settingsState.autoHideControls,
+                onCheckedChange = settingsViewModel::setAutoHideControls,
+            )
+
+            // ── Map Labels ────────────────────────────────────────────────────────────
+            SectionHeading(R.string.settings_map_labels_heading)
+
+            SettingsToggleRow(
+                labelResId = R.string.settings_show_place_labels_label,
+                checked = settingsState.showPlaceLabels,
+                onCheckedChange = settingsViewModel::setShowPlaceLabels,
+            )
+            SettingsToggleRow(
+                labelResId = R.string.settings_show_road_labels_label,
+                checked = settingsState.showRoadLabels,
+                onCheckedChange = settingsViewModel::setShowRoadLabels,
+            )
+            SettingsToggleRow(
+                labelResId = R.string.settings_show_poi_labels_label,
+                checked = settingsState.showPoiLabels,
+                onCheckedChange = settingsViewModel::setShowPoiLabels,
+            )
+            SettingsToggleRow(
+                labelResId = R.string.settings_show_transit_labels_label,
+                checked = settingsState.showTransitLabels,
+                onCheckedChange = settingsViewModel::setShowTransitLabels,
+            )
+
+            // ── Privacy ───────────────────────────────────────────────────────────────
+            SectionHeading(R.string.settings_privacy_heading)
+
+            SettingsToggleRow(
+                labelResId = R.string.settings_telemetry_label,
+                bodyResId = R.string.settings_telemetry_body,
+                checked = settingsState.telemetryEnabled,
+                onCheckedChange = settingsViewModel::setTelemetryEnabled,
+            )
+
+            // ── Help ──────────────────────────────────────────────────────────────────
+            SectionHeading(R.string.settings_help_heading)
+
+            // Replay Tutorial — placeholder for Phase 4 onboarding flow
+            Button(
+                onClick = {},
+                enabled = false,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = SurfaceS2,
+                    disabledContainerColor = SurfaceS2,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+            ) {
                 Text(
-                    text = stringResource(R.string.settings_telemetry_label),
+                    text = stringResource(R.string.settings_replay_tutorial_label),
+                    color = ContentSecondary,
+                )
+            }
+
+            // ── Attribution + Version ─────────────────────────────────────────────────
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.settings_attribution_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = ContentSecondary,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp),
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_version_label),
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 Text(
-                    text = stringResource(R.string.settings_telemetry_body),
+                    text = stringResource(R.string.settings_version_value),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ContentSecondary,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionHeading(textResId: Int) {
+    Text(
+        text = stringResource(textResId),
+        style = MaterialTheme.typography.titleSmall,
+        color = ContentSecondary,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
+    )
+}
+
+@Composable
+private fun SettingsToggleRow(
+    labelResId: Int,
+    bodyResId: Int? = null,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(SurfaceS2)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(
+                text = stringResource(labelResId),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            if (bodyResId != null) {
+                Text(
+                    text = stringResource(bodyResId),
                     style = MaterialTheme.typography.bodyMedium,
                     color = ContentSecondary,
                 )
             }
-            Switch(
-                checked = settingsState.telemetryEnabled,
-                onCheckedChange = settingsViewModel::setTelemetryEnabled,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = AmberBronze,
-                    checkedTrackColor = SurfaceS2,
-                ),
-            )
         }
-
-        // Mapbox attribution — mandatory under Mapbox ToS §2.4
-        Text(
-            text = stringResource(R.string.settings_attribution_label),
-            style = MaterialTheme.typography.labelSmall,
-            color = ContentSecondary,
-            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = AmberBronze,
+                checkedTrackColor = SurfaceS2,
+            ),
         )
-
-        // App version row (version literal is a Phase 3 placeholder; Phase 4 wires BuildConfig.VERSION_NAME)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.settings_version_label),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Text(
-                text = "1.0.0",
-                style = MaterialTheme.typography.labelSmall,
-                color = ContentSecondary,
-            )
-        }
     }
 }
