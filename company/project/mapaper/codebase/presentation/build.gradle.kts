@@ -48,6 +48,8 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.preview)
     implementation(libs.compose.material3)
+    debugImplementation(platform(libs.compose.bom))
+    debugImplementation(libs.compose.ui.tooling)
 
     // Lifecycle + ViewModel Compose integration (ADR-002)
     implementation(libs.lifecycle.viewmodel.compose)

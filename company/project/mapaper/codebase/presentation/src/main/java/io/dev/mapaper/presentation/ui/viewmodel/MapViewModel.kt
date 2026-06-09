@@ -10,28 +10,33 @@ import io.dev.mapaper.domain.usecase.filter.GetActiveFilterUseCase
 import io.dev.mapaper.domain.usecase.history.AddHistoryEntryUseCase
 import io.dev.mapaper.domain.usecase.landmark.GetRandomLandmarkUseCase
 import io.dev.mapaper.domain.usecase.lightpreset.ScheduleLightPresetPollingUseCase
+import io.dev.mapaper.domain.repository.SettingsRepository
 import io.dev.mapaper.presentation.ui.state.MapUiState
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Orchestrates map canvas state: current landmark, active filter, time-of-day light preset,
- * chrome visibility, and wallpaper save initiation. All business logic runs through domain UseCases.
- */
+/** Orchestrates map canvas state: landmark, filter, light preset, chrome visibility, wallpaper save. */
 @HiltViewModel
 class MapViewModel @Inject constructor(
     private val getRandomLandmarkUseCase: GetRandomLandmarkUseCase,
     private val getActiveFilterUseCase: GetActiveFilterUseCase,
     private val scheduleLightPresetPollingUseCase: ScheduleLightPresetPollingUseCase,
     private val addHistoryEntryUseCase: AddHistoryEntryUseCase,
+    private val settingsRepository: SettingsRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MapUiState())
     val uiState: StateFlow<MapUiState> = _uiState.asStateFlow()
+
+    // 5-second auto-hide job; cancelled and restarted on each showChrome() call
+    private var hideJob: Job? = null
 
     init {
         collectActiveFilter()
@@ -46,16 +51,24 @@ class MapViewModel @Inject constructor(
         }
     }
 
-    /** Starts the 60-second polling loop defined in ScheduleLightPresetPollingUseCase. */
+    /**
+     * Switches between time-based polling and the manual preset according to the
+     * autoLightPreset setting (IDS §5.8 — Auto Light Preset toggle).
+     * Uses flatMapLatest so a settings change immediately cancels the previous subscription.
+     */
     private fun collectLightPreset() {
         viewModelScope.launch {
-            scheduleLightPresetPollingUseCase().collect { preset ->
-                _uiState.update { it.copy(lightPreset = preset) }
-            }
+            settingsRepository.isAutoLightPresetEnabled()
+                .flatMapLatest { auto ->
+                    if (auto) scheduleLightPresetPollingUseCase()
+                    else settingsRepository.getManualLightPreset()
+                }
+                .collect { preset ->
+                    _uiState.update { it.copy(lightPreset = preset) }
+                }
         }
     }
 
-    /** Navigates the map to the given landmark and records a VIEW history entry. */
     fun navigateToLandmark(landmark: Landmark) {
         _uiState.update { it.copy(currentLandmark = landmark, isLoading = false) }
         viewModelScope.launch {
@@ -65,12 +78,12 @@ class MapViewModel @Inject constructor(
                     filterIndex = _uiState.value.selectedFilter.ordinal,
                     timestamp = System.currentTimeMillis(),
                     entryType = HistoryEntryType.VIEW,
+                    lightPreset = _uiState.value.lightPreset,
                 )
             )
         }
     }
 
-    /** Picks a random landmark using the sliding-window no-repeat strategy (GetRandomLandmarkUseCase). */
     fun randomLandmark() {
         viewModelScope.launch {
             val landmark = getRandomLandmarkUseCase()
@@ -78,30 +91,40 @@ class MapViewModel @Inject constructor(
         }
     }
 
-    /** Toggles chrome (FAB stack + FilterStrip) visibility on map long-press. */
-    fun toggleChrome() {
-        _uiState.update { it.copy(isChromeVisible = !it.isChromeVisible) }
-    }
-
-    /** Makes chrome visible on single map tap. */
-    fun showChrome() {
-        _uiState.update { it.copy(isChromeVisible = true) }
-    }
-
     /**
-     * Begins the wallpaper save+set flow — isSaving = true triggers PreviewCropScreen in Phase 4.
-     * Phase 3 does not implement the crop or set steps; those belong to Phase 4.
+     * Shows chrome and optionally starts the 5-second auto-hide timer (IDS §5.1/§5.2).
+     * Each call cancels any running timer and resets the 5s window.
      */
+    fun showChrome(autoHide: Boolean = true) {
+        hideJob?.cancel()
+        _uiState.update { it.copy(isChromeVisible = true) }
+        if (autoHide) {
+            hideJob = viewModelScope.launch {
+                delay(5_000L)
+                _uiState.update { it.copy(isChromeVisible = false) }
+            }
+        }
+    }
+
+    /** Immediately hides chrome — called by Settings toggle or user tap-to-dismiss. */
+    fun hideChrome() {
+        hideJob?.cancel()
+        _uiState.update { it.copy(isChromeVisible = false) }
+    }
+
+    fun toggleChrome(autoHide: Boolean = true) {
+        if (_uiState.value.isChromeVisible) hideChrome() else showChrome(autoHide)
+    }
+
+    /** Phase 4: begins wallpaper save+set flow. */
     fun startSave() {
         _uiState.update { it.copy(isSaving = true) }
     }
 
-    /** Cancels the in-progress save+set flow. */
     fun cancelSave() {
         _uiState.update { it.copy(isSaving = false) }
     }
 
-    /** Signals that the MapboxMap surface is ready and initial loading is complete. */
     fun onMapReady() {
         _uiState.update { it.copy(isLoading = false) }
     }

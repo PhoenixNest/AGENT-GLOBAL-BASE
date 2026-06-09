@@ -13,3 +13,11 @@ data class MapUiState(
     val isSaving: Boolean = false,
     val isLoading: Boolean = true,
 )
+
+/** Emoji representation of a light preset for the NowPill ambient display. */
+fun LightPreset.toEmoji(): String = when (this) {
+    LightPreset.DAWN  -> "🌅"
+    LightPreset.DAY   -> "☀️"
+    LightPreset.DUSK  -> "🌆"
+    LightPreset.NIGHT -> "🌙"
+}

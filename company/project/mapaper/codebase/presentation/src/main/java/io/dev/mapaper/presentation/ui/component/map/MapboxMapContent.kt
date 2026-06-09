@@ -5,24 +5,31 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import com.mapbox.bindgen.Value
 import com.mapbox.geojson.Point
 import com.mapbox.maps.dsl.cameraOptions
+import com.mapbox.maps.extension.compose.MapEffect
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.plugin.animation.MapAnimationOptions
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.ui.state.MapUiState
+import io.dev.mapaper.presentation.ui.state.SettingsUiState
 
 /**
- * Isolates all direct Mapbox SDK interaction from MapScreen business logic (ADR-002).
- * Handles camera flyTo animation and the landmark nameplate overlay.
+ * Isolates all Mapbox SDK interaction from MapScreen business logic (ADR-002).
+ * Applies map style config for 3D objects + labels from SettingsUiState (DF-010).
+ * Passes isChromeVisible to chrome-gate the nameplate overlay (DF-022).
  */
 @Composable
 fun MapboxMapContent(
     mapUiState: MapUiState,
+    settingsUiState: SettingsUiState,
+    isChromeVisible: Boolean,
     onMapReady: () -> Unit,
     onMapTap: () -> Unit,
     onLandmarkSelected: (Landmark) -> Unit,
+    onNameplateTap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val viewportState = rememberMapViewportState {
@@ -34,7 +41,6 @@ fun MapboxMapContent(
         }
     }
 
-    // Fly to landmark when currentLandmark changes — animation duration ≤ 2 s (R3)
     LaunchedEffect(mapUiState.currentLandmark) {
         mapUiState.currentLandmark?.let { landmark ->
             viewportState.flyTo(
@@ -56,14 +62,47 @@ fun MapboxMapContent(
             onMapClickListener = { onMapTap(); true },
         ) {
             LightingEffect(lightPreset = mapUiState.lightPreset)
+
+            // DF-010: Apply 3D object visibility — landmarks + buildings share show3dObjects
+            MapEffect(settingsUiState.show3dLandmarks, settingsUiState.show3dBuildings) { mapView ->
+                mapView.getMapboxMap().getStyle { style ->
+                    val show3d = settingsUiState.show3dLandmarks || settingsUiState.show3dBuildings
+                    style.setStyleImportConfigProperty("basemap", "show3dObjects", Value.valueOf(show3d))
+                }
+            }
+
+            // DF-010: Apply map label settings independently
+            MapEffect(settingsUiState.showPlaceLabels) { mapView ->
+                mapView.getMapboxMap().getStyle { style ->
+                    style.setStyleImportConfigProperty("basemap", "showPlaceLabels", Value.valueOf(settingsUiState.showPlaceLabels))
+                }
+            }
+            MapEffect(settingsUiState.showRoadLabels) { mapView ->
+                mapView.getMapboxMap().getStyle { style ->
+                    style.setStyleImportConfigProperty("basemap", "showRoadLabels", Value.valueOf(settingsUiState.showRoadLabels))
+                }
+            }
+            MapEffect(settingsUiState.showPoiLabels) { mapView ->
+                mapView.getMapboxMap().getStyle { style ->
+                    style.setStyleImportConfigProperty("basemap", "showPointOfInterestLabels", Value.valueOf(settingsUiState.showPoiLabels))
+                }
+            }
+            MapEffect(settingsUiState.showTransitLabels) { mapView ->
+                mapView.getMapboxMap().getStyle { style ->
+                    style.setStyleImportConfigProperty("basemap", "showTransitLabels", Value.valueOf(settingsUiState.showTransitLabels))
+                }
+            }
         }
 
-        // Nameplate overlay positioned atop the map canvas (IDS v1.1 §3.1)
+        // Nameplate chrome-gated via LandmarkNameplate's own AnimatedVisibility (DF-022)
         mapUiState.currentLandmark?.let { landmark ->
-            LandmarkNameplate(landmark = landmark)
+            LandmarkNameplate(
+                landmark = landmark,
+                isChromeVisible = isChromeVisible,
+                onTap = onNameplateTap,
+            )
         }
     }
 
-    // Signal readiness once the composition is committed
     LaunchedEffect(Unit) { onMapReady() }
 }

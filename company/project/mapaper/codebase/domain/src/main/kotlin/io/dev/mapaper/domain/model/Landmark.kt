@@ -19,6 +19,13 @@ data class Landmark(
     val cameraMode: CameraMode,
     val featured: Boolean,
     val mapboxIconId: String = "", // Q-LM-1: populate in Phase 5 spike
+    // Extended fields sourced from the JSON (§2.3 data expansion, Stage 2)
+    val brief: String? = null,
+    val yearBuilt: Int? = null,
+    val architect: String? = null,
+    val height: Double? = null,
+    val visitorsPerYear: Double? = null,
+    val unescoSite: Boolean = false,
 )
 
 @Serializable

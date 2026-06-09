@@ -3,12 +3,16 @@ package io.dev.mapaper.presentation.ui.component.filter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -17,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -24,16 +29,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.FilterType
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.AmberBronze
+import io.dev.mapaper.presentation.theme.ChipSelectedBackground
 import io.dev.mapaper.presentation.theme.ContentSecondary
 import io.dev.mapaper.presentation.theme.GlassOverlay
-import io.dev.mapaper.presentation.theme.SurfaceS2
+import io.dev.mapaper.presentation.theme.filterSwatchColor
 import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
 
 /**
- * Horizontal filter reel — 14 chips in the CDO-locked canonical order (Filter Style Guide v1.1).
- * Active chip: Amber Bronze accent on dark brown surface.
- * Inactive chips: SurfaceS2 with ContentSecondary label.
- * Chip tap dispatches to FilterViewModel.selectFilter() — target latency ≤ 100 ms (R4).
+ * Horizontal filter reel — 14 chips in CDO-locked canonical order (Filter Style Guide v1.1).
+ * Active chip: semi-transparent amber BG + amber label (DF-023).
+ * Each chip has an 8dp color swatch dot before the label (DF-011).
+ * Chip corner radius: 8dp (DF-012). Container height: 48dp (DF-013).
  */
 @Composable
 fun FilterStrip(
@@ -49,7 +55,7 @@ fun FilterStrip(
                 color = GlassOverlay,
                 shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
             )
-            .height(56.dp),
+            .height(48.dp),
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -70,24 +76,34 @@ private fun FilterChip(
     isSelected: Boolean,
     onSelect: () -> Unit,
 ) {
-    val backgroundColor = if (isSelected) Color(0xFF3D2500) else SurfaceS2
+    val backgroundColor = if (isSelected) ChipSelectedBackground else Color.Transparent
     val labelColor = if (isSelected) AmberBronze else ContentSecondary
 
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(8.dp),
         color = backgroundColor,
         modifier = Modifier.clickable(onClick = onSelect),
     ) {
-        Text(
-            text = stringResource(id = filterLabelRes(filter)),
-            style = MaterialTheme.typography.labelMedium,
-            color = labelColor,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-        )
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(filterSwatchColor(filter)),
+            )
+            Text(
+                text = stringResource(id = filterLabelRes(filter)),
+                style = MaterialTheme.typography.labelMedium,
+                color = labelColor,
+            )
+        }
     }
 }
 
-/** Maps each FilterType to its string resource key (ADR-005 zero-hardcoded-strings rule). */
 private fun filterLabelRes(filter: FilterType): Int = when (filter) {
     FilterType.ORIGINAL      -> R.string.filter_original_label
     FilterType.WARM          -> R.string.filter_warm_label

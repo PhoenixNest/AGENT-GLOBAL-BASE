@@ -3,9 +3,19 @@ package io.dev.mapaper.data.repository
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import io.dev.mapaper.data.di.DataModule.AUTO_HIDE_CONTROLS
+import io.dev.mapaper.data.di.DataModule.AUTO_LIGHT_PRESET
+import io.dev.mapaper.data.di.DataModule.MANUAL_LIGHT_PRESET
 import io.dev.mapaper.data.di.DataModule.ONBOARDING_COMPLETED
+import io.dev.mapaper.data.di.DataModule.SHOW_3D_BUILDINGS
+import io.dev.mapaper.data.di.DataModule.SHOW_3D_LANDMARKS
+import io.dev.mapaper.data.di.DataModule.SHOW_PLACE_LABELS
+import io.dev.mapaper.data.di.DataModule.SHOW_POI_LABELS
+import io.dev.mapaper.data.di.DataModule.SHOW_ROAD_LABELS
+import io.dev.mapaper.data.di.DataModule.SHOW_TRANSIT_LABELS
 import io.dev.mapaper.data.di.DataModule.TELEMETRY_ENABLED
 import io.dev.mapaper.data.di.DataModule.WALLPAPER_TARGET
+import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.domain.model.WallpaperTarget
 import io.dev.mapaper.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
@@ -19,7 +29,7 @@ class SettingsRepositoryImpl @Inject constructor(
 ) : SettingsRepository {
 
     override fun isTelemetryEnabled(): Flow<Boolean> =
-        dataStore.data.map { it[TELEMETRY_ENABLED] ?: true } // default: opt-in per ADR-008
+        dataStore.data.map { it[TELEMETRY_ENABLED] ?: true }
 
     override suspend fun setTelemetryEnabled(enabled: Boolean) {
         dataStore.edit { it[TELEMETRY_ENABLED] = enabled }
@@ -39,5 +49,70 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun setWallpaperTarget(target: WallpaperTarget) {
         dataStore.edit { it[WALLPAPER_TARGET] = target.name }
+    }
+
+    override fun isAutoLightPresetEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[AUTO_LIGHT_PRESET] ?: true }
+
+    override suspend fun setAutoLightPresetEnabled(enabled: Boolean) {
+        dataStore.edit { it[AUTO_LIGHT_PRESET] = enabled }
+    }
+
+    override fun getManualLightPreset(): Flow<LightPreset> =
+        dataStore.data.map { prefs ->
+            LightPreset.valueOf(prefs[MANUAL_LIGHT_PRESET] ?: LightPreset.DAY.name)
+        }
+
+    override suspend fun setManualLightPreset(preset: LightPreset) {
+        dataStore.edit { it[MANUAL_LIGHT_PRESET] = preset.name }
+    }
+
+    override fun isShow3dLandmarksEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[SHOW_3D_LANDMARKS] ?: true }
+
+    override suspend fun setShow3dLandmarksEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHOW_3D_LANDMARKS] = enabled }
+    }
+
+    override fun isShow3dBuildingsEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[SHOW_3D_BUILDINGS] ?: true }
+
+    override suspend fun setShow3dBuildingsEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHOW_3D_BUILDINGS] = enabled }
+    }
+
+    override fun isAutoHideControlsEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[AUTO_HIDE_CONTROLS] ?: true }
+
+    override suspend fun setAutoHideControlsEnabled(enabled: Boolean) {
+        dataStore.edit { it[AUTO_HIDE_CONTROLS] = enabled }
+    }
+
+    override fun isShowPlaceLabelsEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[SHOW_PLACE_LABELS] ?: true }
+
+    override suspend fun setShowPlaceLabelsEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHOW_PLACE_LABELS] = enabled }
+    }
+
+    override fun isShowRoadLabelsEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[SHOW_ROAD_LABELS] ?: true }
+
+    override suspend fun setShowRoadLabelsEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHOW_ROAD_LABELS] = enabled }
+    }
+
+    override fun isShowPoiLabelsEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[SHOW_POI_LABELS] ?: true }
+
+    override suspend fun setShowPoiLabelsEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHOW_POI_LABELS] = enabled }
+    }
+
+    override fun isShowTransitLabelsEnabled(): Flow<Boolean> =
+        dataStore.data.map { it[SHOW_TRANSIT_LABELS] ?: true }
+
+    override suspend fun setShowTransitLabelsEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHOW_TRANSIT_LABELS] = enabled }
     }
 }

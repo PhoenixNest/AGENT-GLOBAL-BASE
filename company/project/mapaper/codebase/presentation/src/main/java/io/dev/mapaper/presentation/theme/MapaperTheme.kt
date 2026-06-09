@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 /** Cartographic Luxe v2.0 Material 3 dark color scheme (IDS v1.1 §2.1, ADR-002). */
 internal val MapaperColorScheme = darkColorScheme(
     primary = AmberBronze,
-    primaryContainer = AmberBronzeDark,
+    primaryContainer = PrimaryContainer,
     onPrimary = OnAmberBronze,
     onPrimaryContainer = OnAmberBronze,
     surface = SurfaceS1,
