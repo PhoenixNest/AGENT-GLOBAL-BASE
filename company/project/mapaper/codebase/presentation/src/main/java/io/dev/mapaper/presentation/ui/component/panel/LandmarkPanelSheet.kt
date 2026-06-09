@@ -62,7 +62,7 @@ fun LandmarkPanelSheet(
             Text(
                 text = stringResource(R.string.panel_landmark_featured_heading),
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 16.dp, bottom = 8.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
             )
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
@@ -85,7 +85,7 @@ fun LandmarkPanelSheet(
                     Text(
                         text = stringResource(R.string.panel_landmark_country_heading),
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 16.dp, top = 16.dp, bottom = 8.dp),
+                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
                     )
                 }
                 items(countryItems, key = { it.id }) { landmark ->
@@ -99,7 +99,7 @@ fun LandmarkPanelSheet(
                     Text(
                         text = stringResource(R.string.panel_landmark_transport_heading),
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 16.dp, top = 16.dp, bottom = 8.dp),
+                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
                     )
                 }
                 items(transportItems, key = { it.id }) { landmark ->

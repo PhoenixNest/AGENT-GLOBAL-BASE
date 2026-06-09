@@ -12,7 +12,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.android.scopes.ViewModelScoped
 import dagger.hilt.components.SingletonComponent
 import io.dev.mapaper.data.repository.FilterRepositoryImpl
 import io.dev.mapaper.data.repository.HistoryRepositoryImpl
@@ -22,7 +21,6 @@ import io.dev.mapaper.domain.repository.FilterRepository
 import io.dev.mapaper.domain.repository.HistoryRepository
 import io.dev.mapaper.domain.repository.LandmarkRepository
 import io.dev.mapaper.domain.repository.SettingsRepository
-import io.dev.mapaper.domain.usecase.landmark.GetRandomLandmarkUseCase
 import kotlinx.serialization.json.Json
 import javax.inject.Singleton
 
@@ -71,13 +69,3 @@ abstract class DataBindingsModule {
     abstract fun bindHistoryRepository(impl: HistoryRepositoryImpl): HistoryRepository
 }
 
-// GetRandomLandmarkUseCase is @ViewModelScoped to preserve its N=60 sliding window
-// per ViewModel lifecycle. This scope cannot be declared in :domain (Android-free module).
-@Module
-@InstallIn(dagger.hilt.android.components.ViewModelComponent::class)
-abstract class ViewModelScopedModule {
-
-    @Binds
-    @ViewModelScoped
-    abstract fun bindGetRandomLandmarkUseCase(impl: GetRandomLandmarkUseCase): GetRandomLandmarkUseCase
-}

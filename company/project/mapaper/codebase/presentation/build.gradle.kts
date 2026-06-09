@@ -24,6 +24,13 @@ android {
     }
 
     buildFeatures { compose = true }
+
+    buildTypes {
+        debug {
+            // Enable JaCoCo branch-coverage collection for ViewModel unit tests (Phase 3 exit gate)
+            enableUnitTestCoverage = true
+        }
+    }
 }
 
 kotlin { jvmToolchain(17) }
@@ -59,6 +66,7 @@ dependencies {
     // Test
     testImplementation(libs.test.junit5.api)
     testRuntimeOnly(libs.test.junit5.engine)
+    testRuntimeOnly(libs.test.junit5.launcher)
     testImplementation(libs.test.mockk)
     testImplementation(libs.test.turbine)
     testImplementation(libs.test.coroutines)
@@ -69,11 +77,7 @@ dependencies {
     androidTestImplementation(libs.test.rules)
 }
 
-// JUnit 5 platform + JaCoCo branch-coverage reporting
+// JUnit 5 platform activation — AGP 9.x handles JaCoCo via enableUnitTestCoverage (above)
 tasks.withType<Test> {
     useJUnitPlatform()
-    configure<JacocoTaskExtension> {
-        isIncludeNoLocationClasses = true
-        excludes = listOf("jdk.internal.*")
-    }
 }

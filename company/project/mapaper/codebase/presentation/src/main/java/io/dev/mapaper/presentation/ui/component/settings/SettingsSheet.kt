@@ -81,7 +81,7 @@ fun SettingsSheet(
             text = stringResource(R.string.settings_attribution_label),
             style = MaterialTheme.typography.labelSmall,
             color = ContentSecondary,
-            modifier = Modifier.padding(horizontal = 16.dp, top = 16.dp),
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
         )
 
         // App version row (version literal is a Phase 3 placeholder; Phase 4 wires BuildConfig.VERSION_NAME)
