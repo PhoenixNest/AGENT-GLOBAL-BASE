@@ -69,8 +69,9 @@ dependencies {
     androidTestImplementation(libs.test.rules)
 }
 
-// JaCoCo ViewModel branch-coverage reporting — mirrors :domain pattern from Phase 2
+// JUnit 5 platform + JaCoCo branch-coverage reporting
 tasks.withType<Test> {
+    useJUnitPlatform()
     configure<JacocoTaskExtension> {
         isIncludeNoLocationClasses = true
         excludes = listOf("jdk.internal.*")

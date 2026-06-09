@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Presentation module string resources (ADR-005, NFR-LOC-01).
+    String taxonomy: <feature>.<screen>.<element> dot-notation.
+    ALL user-visible text in :presentation composables must be declared here.
+    Stage 9: English-only at v1.0 — this file is the source for CTO-L translation extraction.
+-->
+<resources>
+
+    <!-- Map screen FAB content descriptions (Phase 3) -->
+    <string name="map_fab_landmarks_description">Browse Landmarks</string>
+    <string name="map_fab_random_description">Random Landmark</string>
+    <string name="map_fab_save_description">Save Wallpaper</string>
+    <string name="map_fab_settings_description">Settings</string>
+    <string name="map_attribution_chip">© Mapbox · © OpenStreetMap</string>
+    <string name="map_connectivity_error">No internet connection. Map tiles may not load.</string>
+
+    <!-- Landmark browser panel (Phase 3) -->
+    <string name="panel_landmark_title">Landmarks</string>
+    <string name="panel_landmark_featured_heading">Featured</string>
+    <string name="panel_landmark_country_heading">Country Landmarks</string>
+    <string name="panel_landmark_transport_heading">Transportation Hubs</string>
+    <string name="panel_landmark_search_hint">Search landmarks…</string>
+    <string name="panel_landmark_history_heading">Recently Viewed</string>
+    <string name="panel_landmark_history_clear_action">Clear History</string>
+    <string name="panel_landmark_history_empty">No landmarks visited yet.</string>
+
+    <!-- Filter strip — CDO-locked canonical order (filter-style-guide.md v1.1) -->
+    <string name="filter_original_label">Original</string>
+    <string name="filter_warm_label">Warm</string>
+    <string name="filter_cinematic_label">Cinematic</string>
+    <string name="filter_cross_process_label">Cross-Process</string>
+    <string name="filter_faded_label">Faded</string>
+    <string name="filter_vivid_label">Vivid</string>
+    <string name="filter_drama_label">Drama</string>
+    <string name="filter_sepia_label">Sepia</string>
+    <string name="filter_bleach_bypass_label">Bleach Bypass</string>
+    <string name="filter_tilt_shift_label">Tilt-Shift</string>
+    <string name="filter_vignette_label">Vignette</string>
+    <string name="filter_mono_label">Mono</string>
+    <string name="filter_noir_label">Noir</string>
+    <string name="filter_cool_label">Cool</string>
+
+    <!-- Settings sheet (Phase 3) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_telemetry_label">Share Anonymous Usage Data</string>
+    <string name="settings_telemetry_body">Help improve Mapbox by sharing anonymous usage statistics.</string>
+    <string name="settings_attribution_label">© Mapbox · © OpenStreetMap</string>
+    <string name="settings_version_label">Version</string>
+
+    <!-- Onboarding screen strings (Phase 4) -->
+    <string name="onboarding_welcome_title">Discover the World</string>
+    <string name="onboarding_welcome_body">350 landmarks. 14 filters. One tap to set your wallpaper.</string>
+    <string name="onboarding_terms_prompt">By continuing, you agree to the Mapbox Terms of Service.</string>
+    <string name="onboarding_terms_action">Review Terms</string>
+    <string name="onboarding_telemetry_title">Help Improve Mapbox</string>
+    <string name="onboarding_telemetry_body">Mapbox may collect anonymous usage data to improve the map experience.</string>
+    <string name="onboarding_telemetry_accept">Allow</string>
+    <string name="onboarding_telemetry_decline">Decline</string>
+    <string name="onboarding_continue_action">Get Started</string>
+
+    <!-- Save wallpaper flow (Phase 4) -->
+    <string name="save_preview_title">Preview Wallpaper</string>
+    <string name="save_confirm_action">Set Wallpaper</string>
+    <string name="save_cancel_action">Cancel</string>
+    <string name="save_target_home">Home Screen</string>
+    <string name="save_target_lock">Lock Screen</string>
+    <string name="save_target_both">Home + Lock</string>
+    <string name="save_success_message">Wallpaper set successfully.</string>
+    <string name="save_error_message">Could not save wallpaper. Please try again.</string>
+
+</resources>
