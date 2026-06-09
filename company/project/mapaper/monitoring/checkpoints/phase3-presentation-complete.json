@@ -1,0 +1,104 @@
+{
+  "checkpoint_id": "phase3-presentation-complete",
+  "project": "MAPAPER-001",
+  "stage": 5,
+  "phase": 3,
+  "phase_name": "Presentation Layer",
+  "status": "COMPLETE",
+  "timestamp": "2026-06-09T18:00:00Z",
+  "session_id": "session-20260609-180000",
+  "branch": "company/dev/mapaper",
+
+  "tasks_completed": [
+    "3.01 - MapaperTheme.kt (Cartographic Luxe v2.0 tokens: AmberBronze, SurfaceS1/S2, GlassOverlay, ContentPrimary/Secondary)",
+    "3.02 - Typography.kt (BonheurRoyale displayLarge, GoogleSansFlex body/title, RobotoMono label)",
+    "3.03 - ViewModels: MapViewModel, FilterViewModel, LandmarkPanelViewModel, SettingsViewModel",
+    "3.04 - MapScreen.kt (root screen, fullscreen Mapbox canvas, AGSL filter via applyFilterEffect, 4 ModalBottomSheet hosts)",
+    "3.05 - MapboxMapContent.kt (MapEffect, rememberMapViewportState, flyTo ≤2s, hosts LightingEffect + LandmarkNameplate)",
+    "3.06 - LandmarkNameplate.kt (BonheurRoyale name, bodyMedium city/country, labelSmall Roboto Mono coords)",
+    "3.07 - LightingEffect.kt (Mapbox Standard style lightPreset via setStyleImportConfigProperty, MapEffect key = lightPreset)",
+    "3.08 - FilterStrip.kt (LazyRow 14 chips, GlassOverlay bg, AmberBronze active, filterLabelRes ADR-005)",
+    "3.09 - LandmarkPanelSheet.kt (Featured LazyRow + full LazyColumn by type, LandmarkCard, LandmarkRow)",
+    "3.10 - SearchSheet.kt (300ms debounce via LaunchedEffect + delay)",
+    "3.11 - HistorySheet.kt (.take(200) guard, HistoryEntryRow with Roboto Mono timestamp)",
+    "3.12 - MapFabStack.kt (4 circular FABs, AmberBronze/OnAmberBronze, CircleShape, io.dev.mapaper.presentation.R.drawable.*)",
+    "3.13 - SettingsSheet.kt (telemetry toggle AmberBronze, Mapbox ToS §2.4 attribution, version placeholder)",
+    "3.14 - ConnectivityOverlay.kt (DisposableEffect NetworkCallback, AnimatedVisibility, always-active)",
+    "3.15 - Resources: 46 strings in :presentation strings.xml; 4 icons + font_certs.xml relocated to :presentation/res",
+    "3.16 - 4 ViewModel unit test files (33 tests, 0 failures); MainActivity.kt wired to MapScreen()"
+  ],
+
+  "build_results": {
+    "app_assembleDebug": {
+      "status": "BUILD SUCCESSFUL",
+      "duration_seconds": 63,
+      "tasks": 88
+    },
+    "presentation_testDebugUnitTest": {
+      "status": "BUILD SUCCESSFUL",
+      "duration_seconds": 166,
+      "tests_run": 33,
+      "tests_passed": 33,
+      "tests_failed": 0
+    },
+    "app_installDebug": {
+      "status": "BUILD SUCCESSFUL",
+      "duration_seconds": 192,
+      "target_device": "Pixel_Fold(AVD) - 16",
+      "adb_serial": "emulator-5554"
+    }
+  },
+
+  "commits": [
+    {
+      "hash": "1539dc6",
+      "subject": "agent/kofi: integrate Phase 3 presentation layer — all 16 tasks complete",
+      "session": "session-20260609-pre-compaction"
+    },
+    {
+      "hash": "daf7827",
+      "subject": "agent/kofi: fix phase-3 build blockers — tests green, APK deployed",
+      "session": "session-20260609-180000",
+      "files_changed": 7
+    }
+  ],
+
+  "worktrees_cleaned": [
+    "mapaper-p3-map-screen  → stage5/phase3/agent/kofi/map-screen  (eea9d89) DELETED",
+    "mapaper-p3-filter-design → stage5/phase3/agent/eng2-6/filter-design (5f8ba50) DELETED",
+    "mapaper-p3-panels → stage5/phase3/agent/eng3-4/landmark-panels (88872b3) DELETED",
+    "mapaper-p3-fab-settings → stage5/phase3/agent/eng5-6/fab-settings (394b40c) DELETED"
+  ],
+
+  "security_constraints_verified": {
+    "no_hardcoded_strings": true,
+    "no_kapt": true,
+    "no_mapbox_token_in_git": true,
+    "no_location_permissions": true,
+    "presentation_r_used_for_presentation_resources": true
+  },
+
+  "open_items": [
+    {
+      "id": "P3-OPEN-01",
+      "description": "CDO Yuki Tanaka-Chen Design Fidelity Checkpoint sign-off (Cartographic Luxe v2.0 compliance)",
+      "severity": "P2",
+      "blocks": "Phase 3 formal gate closure"
+    },
+    {
+      "id": "P3-OPEN-02",
+      "description": "BonheurRoyale TTF placeholder (1 byte) must be replaced with real OFL-licensed TTF from Party A",
+      "severity": "P2",
+      "blocks": "Phase 5 polish / production build"
+    }
+  ],
+
+  "next_phase": {
+    "phase": 4,
+    "name": "Save+Set Flow + Onboarding",
+    "weeks": "8-9",
+    "tasks": 8,
+    "gate_required": true,
+    "gate_approvers": ["CEO Peter Chen", "Party A"]
+  }
+}
