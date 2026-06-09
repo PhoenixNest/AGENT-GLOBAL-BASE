@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.FilterType
 import io.dev.mapaper.presentation.R
@@ -34,6 +35,7 @@ import io.dev.mapaper.presentation.theme.ContentSecondary
 import io.dev.mapaper.presentation.theme.GlassOverlay
 import io.dev.mapaper.presentation.theme.filterSwatchColor
 import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
+import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
  * Horizontal filter reel — 14 chips in CDO-locked canonical order (Filter Style Guide v1.1).
@@ -119,4 +121,34 @@ private fun filterLabelRes(filter: FilterType): Int = when (filter) {
     FilterType.MONO          -> R.string.filter_mono_label
     FilterType.NOIR          -> R.string.filter_noir_label
     FilterType.COOL          -> R.string.filter_cool_label
+}
+
+// ─── Previews ─────────────────────────────────────────────────────────────────
+
+/**
+ * Static preview: renders the chip reel with WARM pre-selected.
+ * FilterStrip normally depends on FilterViewModel, so we render the chip row directly.
+ */
+@Preview(name = "FilterChip — unselected", showBackground = true, backgroundColor = 0xFF0D0D11)
+@Composable
+private fun PreviewFilterChipUnselected() {
+    MapaperTheme {
+        FilterChip(
+            filter = FilterType.WARM,
+            isSelected = false,
+            onSelect = {},
+        )
+    }
+}
+
+@Preview(name = "FilterChip — selected", showBackground = true, backgroundColor = 0xFF0D0D11)
+@Composable
+private fun PreviewFilterChipSelected() {
+    MapaperTheme {
+        FilterChip(
+            filter = FilterType.CINEMATIC,
+            isSelected = true,
+            onSelect = {},
+        )
+    }
 }

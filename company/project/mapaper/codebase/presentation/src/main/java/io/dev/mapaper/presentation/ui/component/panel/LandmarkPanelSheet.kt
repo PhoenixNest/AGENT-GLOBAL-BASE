@@ -54,6 +54,10 @@ import io.dev.mapaper.presentation.theme.SurfaceS3
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.tooling.preview.Preview
+import io.dev.mapaper.presentation.theme.MapaperTheme
+import io.dev.mapaper.domain.model.CameraMode
+import io.dev.mapaper.domain.model.LandmarkType
 
 /**
  * Primary landmark browser — tabs (DF-008), country filter chips (DF-009),
@@ -291,5 +295,22 @@ internal fun LandmarkRow(
                 color = ContentSecondary,
             )
         }
+    }
+}
+
+// ─── Previews ─────────────────────────────────────────────────────────────────
+
+private fun previewLandmark() = io.dev.mapaper.domain.model.Landmark(
+    id = "CL-001", nameEn = "Eiffel Tower", name = "Tour Eiffel",
+    type = LandmarkType.country, country = "France", city = "Paris",
+    lat = 48.8584, lng = 2.2945, zoom = 16.0, pitch = 60.0, bearing = 0.0,
+    cameraMode = CameraMode.outdoor, featured = true,
+)
+
+@Preview(name = "LandmarkRow", showBackground = true, backgroundColor = 0xFF131316, widthDp = 390)
+@Composable
+private fun PreviewLandmarkRow() {
+    MapaperTheme {
+        LandmarkRow(landmark = previewLandmark(), onClick = {})
     }
 }

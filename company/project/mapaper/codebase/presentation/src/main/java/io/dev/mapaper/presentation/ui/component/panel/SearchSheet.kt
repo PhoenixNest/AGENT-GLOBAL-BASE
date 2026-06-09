@@ -32,6 +32,12 @@ import io.dev.mapaper.presentation.theme.ContentSecondary
 import io.dev.mapaper.presentation.theme.SurfaceS1
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.delay
+import androidx.compose.ui.tooling.preview.Preview
+import io.dev.mapaper.presentation.theme.MapaperTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
 
 /**
  * Search sheet — title + ✕ close (DF-014), RESULTS(N) header (DF-015),
@@ -102,6 +108,49 @@ fun SearchSheet(
                 LandmarkRow(
                     landmark = landmark,
                     onClick = { onLandmarkSelected(landmark) },
+                )
+            }
+        }
+    }
+}
+
+// ─── Previews ─────────────────────────────────────────────────────────────────
+
+/** Static preview of the Search sheet header + input field (no ViewModel required). */
+@Preview(name = "SearchSheet — empty", showBackground = true, backgroundColor = 0xFF131316, widthDp = 390)
+@Composable
+private fun PreviewSearchSheetEmpty() {
+    MapaperTheme {
+        Surface(color = SurfaceS1) {
+            Column {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "Search",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = ContentPrimary,
+                    )
+                    IconButton(onClick = {}) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_close),
+                            contentDescription = null,
+                            tint = ContentPrimary,
+                        )
+                    }
+                }
+                OutlinedTextField(
+                    value = "",
+                    onValueChange = {},
+                    placeholder = { Text("Search landmarks…") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    singleLine = true,
                 )
             }
         }

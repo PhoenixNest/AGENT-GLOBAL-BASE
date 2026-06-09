@@ -39,6 +39,8 @@ import io.dev.mapaper.presentation.theme.OnAmberBronze
 import io.dev.mapaper.presentation.theme.SurfaceS1
 import io.dev.mapaper.presentation.theme.SurfaceS2
 import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
+import androidx.compose.ui.tooling.preview.Preview
+import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
  * Settings sheet — four IDS §5.8 sections: Map Display (DF-006), Map Labels, Privacy, Help.
@@ -248,6 +250,34 @@ private fun SettingsToggleRow(
                 checkedThumbColor = AmberBronze,
                 checkedTrackColor = SurfaceS2,
             ),
+        )
+    }
+}
+
+// ─── Previews ─────────────────────────────────────────────────────────────────
+
+@Preview(name = "SettingsToggleRow — on", showBackground = true, backgroundColor = 0xFF131316, widthDp = 390)
+@Composable
+private fun PreviewSettingsToggleRowOn() {
+    MapaperTheme {
+        SettingsToggleRow(
+            labelResId = R.string.settings_auto_light_preset_label,
+            bodyResId = R.string.settings_auto_light_preset_body,
+            checked = true,
+            onCheckedChange = {},
+        )
+    }
+}
+
+@Preview(name = "SettingsToggleRow — off", showBackground = true, backgroundColor = 0xFF131316, widthDp = 390)
+@Composable
+private fun PreviewSettingsToggleRowOff() {
+    MapaperTheme {
+        SettingsToggleRow(
+            labelResId = R.string.settings_telemetry_label,
+            bodyResId = R.string.settings_telemetry_body,
+            checked = false,
+            onCheckedChange = {},
         )
     }
 }

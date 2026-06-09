@@ -42,6 +42,13 @@ import io.dev.mapaper.presentation.ui.state.HistoryEntryEnriched
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.tooling.preview.Preview
+import io.dev.mapaper.presentation.theme.MapaperTheme
+import io.dev.mapaper.domain.model.CameraMode
+import io.dev.mapaper.domain.model.LandmarkType
+import io.dev.mapaper.domain.model.LightPreset
+import io.dev.mapaper.domain.model.HistoryEntryType
+import io.dev.mapaper.domain.model.HistoryEntry
 
 /**
  * History sheet — uses enrichedEntries for landmark names + relative times (DF-007),
@@ -166,5 +173,37 @@ private fun EnrichedHistoryRow(
                 color = ContentSecondary,
             )
         }
+    }
+}
+
+// ─── Previews ─────────────────────────────────────────────────────────────────
+
+private fun previewEnrichedEntry() = HistoryEntryEnriched(
+    entry = HistoryEntry(
+        landmarkId = "CL-001",
+        filterIndex = 1,
+        timestamp = System.currentTimeMillis() - 120_000L,
+        entryType = HistoryEntryType.VIEW,
+        lightPreset = LightPreset.DUSK,
+    ),
+    landmark = io.dev.mapaper.domain.model.Landmark(
+        id = "CL-001", nameEn = "Eiffel Tower", name = "Tour Eiffel",
+        type = LandmarkType.country, country = "France", city = "Paris",
+        lat = 48.8584, lng = 2.2945, zoom = 16.0, pitch = 60.0, bearing = 0.0,
+        cameraMode = CameraMode.outdoor, featured = true,
+    ),
+    landmarkName = "Tour Eiffel",
+    landmarkCity = "Paris",
+    landmarkCountry = "France",
+    filterLabel = "Warm",
+    lightPresetEmoji = "🌆",
+    relativeTime = "2 min ago",
+)
+
+@Preview(name = "HistoryRow — sample entry", showBackground = true, backgroundColor = 0xFF131316, widthDp = 390)
+@Composable
+private fun PreviewEnrichedHistoryRow() {
+    MapaperTheme {
+        EnrichedHistoryRow(enriched = previewEnrichedEntry(), onClick = {})
     }
 }
