@@ -5,9 +5,9 @@
 - **Stage:** 5 (Development)
 - **Stage Progress:** Stage 5 — 98% (Phase 3 Presentation COMPLETE — 46/47 tasks ✅)
 - **Platform Strategy:** Android-only
-- **Status:** Stage 5 Active — Phase 3 Presentation Layer COMPLETE — APK deployed to Pixel_Fold(AVD)-16 — Phase 4 Save+Set Flow NEXT
-- **Last Updated:** 2026-06-09 18:00:00 UTC
-- **Session ID:** session-20260609-180000
+- **Status:** Stage 5 Active — Phase 3 Presentation Layer COMPLETE — Runtime bugs fixed — APK running on Pixel_Fold(AVD)-16 — Phase 4 Save+Set Flow NEXT
+- **Last Updated:** 2026-06-09 19:00:00 UTC
+- **Session ID:** session-20260609-190000
 
 ## Stage Status
 
@@ -117,6 +117,13 @@ Phase 3 — Presentation Layer (Weeks 5–7, 16 tasks): ✅ COMPLETE
   │       Hilt ViewModelScopedModule self-cycle removed, junit-platform-launcher added, gradle-wrapper.jar
   └── Deploy: app:assembleDebug BUILD SUCCESSFUL; :presentation:testDebugUnitTest BUILD SUCCESSFUL (33 tests)
         APK installed on Pixel_Fold(AVD) - 16 emulator
+        Post-deploy runtime debug (session-20260609-190000): 2 crashes found and fixed
+          BUG-1 P0: landmarks.json had UTF-8 BOM → JsonDecodingException on launch
+            Fix: stripped BOM from app/src/main/assets/landmarks.json; added trimStart guard in LandmarkJsonDataSource.kt
+          BUG-2 P0: BuildConfig.MAPBOX_ACCESS_TOKEN was "" → MapboxConfigurationException on map inflate
+            Fix: app/build.gradle.kts switched from properties["..."] (Gradle proj props, doesn't read local.properties)
+              to explicit java.util.Properties load of local.properties — consistent with ADR-006/ADR-008 intent
+          Verification: app launched cleanly — Mapbox GL renderer initialized, MainActivity displayed in 6.27s, no crash
 
 Phase 4 — Save+Set Flow + Onboarding (Weeks 8–9, 8 tasks): NOT STARTED
 Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED

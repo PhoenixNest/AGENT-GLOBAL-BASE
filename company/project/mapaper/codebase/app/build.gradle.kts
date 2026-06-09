@@ -1,3 +1,5 @@
+import java.util.Properties
+
 // :app — Application module. Entry point, DI root, Activity. Depends on :presentation, :domain, :data.
 // Assembled from Agents A, B, C per §8 Phase 1C integration (PHASE-1-IMPLEMENTATION-PLAN.md).
 plugins {
@@ -9,6 +11,12 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
+
+// Read local.properties explicitly — providers.gradleProperty() does not read local.properties
+// in Kotlin DSL builds with AGP 9.x. java.util.Properties is the canonical approach.
+val localProps = Properties()
+val localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) localPropsFile.inputStream().use { localProps.load(it) }
 
 android {
     namespace = "io.dev.mapaper"
@@ -27,9 +35,9 @@ android {
             "String",
             "MAPBOX_ACCESS_TOKEN",
             "\"${
-                (properties["MAPBOX_PUBLIC_TOKEN"]
+                localProps.getProperty("MAPBOX_PUBLIC_TOKEN")
                     ?: System.getenv("MAPBOX_PUBLIC_TOKEN")
-                    ?: "").toString()
+                    ?: ""
             }\"",
         )
     }
