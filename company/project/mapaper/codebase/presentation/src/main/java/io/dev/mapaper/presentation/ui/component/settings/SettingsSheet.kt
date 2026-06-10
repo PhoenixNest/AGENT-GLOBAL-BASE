@@ -53,6 +53,7 @@ import io.dev.mapaper.presentation.theme.MapaperTheme
 fun SettingsSheet(
     settingsViewModel: SettingsViewModel,
     onDismiss: () -> Unit,
+    onReplayTutorial: () -> Unit = {},
 ) {
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -172,21 +173,18 @@ fun SettingsSheet(
             // ── Help ──────────────────────────────────────────────────────────────────
             SectionHeading(R.string.settings_help_heading)
 
-            // Replay Tutorial — placeholder for Phase 4 onboarding flow
-            Button(
-                onClick = {},
-                enabled = false,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = SurfaceS2,
-                    disabledContainerColor = SurfaceS2,
-                ),
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                    .background(SurfaceS2)
+                    .clickable(onClick = onReplayTutorial)
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(R.string.settings_replay_tutorial_label),
-                    color = ContentSecondary,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = AmberBronze,
                 )
             }
 
