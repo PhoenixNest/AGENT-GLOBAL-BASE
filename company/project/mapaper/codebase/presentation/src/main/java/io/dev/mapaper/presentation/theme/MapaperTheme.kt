@@ -10,6 +10,10 @@ internal val MapaperColorScheme = darkColorScheme(
     primaryContainer = PrimaryContainer,
     onPrimary = OnAmberBronze,
     onPrimaryContainer = OnAmberBronze,
+    // MTR-08: selected FilterChip state (country + light-preset chips) must read as the amber
+    // accent, not the default M3 lavender. M3 FilterChip selected colors derive from these.
+    secondaryContainer = ChipSelectedBackground,
+    onSecondaryContainer = AmberBronze,
     surface = SurfaceS1,
     onSurface = ContentPrimary,
     background = BgDeep,

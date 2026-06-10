@@ -18,7 +18,7 @@ class ScheduleLightPresetPollingUseCaseTest {
 
     @Test
     fun `emits initial preset immediately`() = runTest {
-        every { selector.selectPreset() } returns LightPreset.DAY
+        every { selector.selectPreset(any()) } returns LightPreset.DAY
 
         useCase().test {
             assertEquals(LightPreset.DAY, awaitItem())
@@ -29,7 +29,7 @@ class ScheduleLightPresetPollingUseCaseTest {
     @Test
     fun `emits preset again after 60 seconds`() = runTest {
         var callCount = 0
-        every { selector.selectPreset() } answers {
+        every { selector.selectPreset(any()) } answers {
             callCount++
             if (callCount == 1) LightPreset.DAY else LightPreset.DUSK
         }

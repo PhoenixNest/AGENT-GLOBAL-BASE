@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.mapbox.bindgen.Value
 import com.mapbox.geojson.Point
 import com.mapbox.maps.dsl.cameraOptions
@@ -31,6 +33,7 @@ fun MapboxMapContent(
     onLandmarkSelected: (Landmark) -> Unit,
     onNameplateTap: () -> Unit,
     modifier: Modifier = Modifier,
+    nameplateEndInset: Dp = 0.dp,
 ) {
     val viewportState = rememberMapViewportState {
         setCameraOptions {
@@ -60,6 +63,10 @@ fun MapboxMapContent(
             modifier = Modifier.fillMaxSize(),
             mapViewportState = viewportState,
             onMapClickListener = { onMapTap(); true },
+            scaleBar = {},
+            compass = {},
+            logo = {},
+            attribution = {},
         ) {
             LightingEffect(lightPreset = mapUiState.lightPreset)
 
@@ -100,6 +107,8 @@ fun MapboxMapContent(
                 landmark = landmark,
                 isChromeVisible = isChromeVisible,
                 onTap = onNameplateTap,
+                lightPreset = mapUiState.lightPreset,
+                endInset = nameplateEndInset,
             )
         }
     }

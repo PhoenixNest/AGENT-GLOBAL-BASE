@@ -1,5 +1,6 @@
 package io.dev.mapaper.presentation.viewmodel
 
+import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.domain.model.WallpaperTarget
 import io.dev.mapaper.domain.repository.SettingsRepository
 import io.dev.mapaper.domain.usecase.wallpaper.GetTelemetryConsentUseCase
@@ -39,6 +40,16 @@ class SettingsViewModelTest {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         every { getTelemetryConsentUseCase() } returns flowOf(true)
         every { settingsRepository.getWallpaperTarget() } returns flowOf(WallpaperTarget.HOME)
+        // Stub the remaining IDS §5.8 settings flows collected in SettingsViewModel.init
+        every { settingsRepository.isAutoLightPresetEnabled() } returns flowOf(true)
+        every { settingsRepository.getManualLightPreset() } returns flowOf(LightPreset.DAY)
+        every { settingsRepository.isShow3dLandmarksEnabled() } returns flowOf(true)
+        every { settingsRepository.isShow3dBuildingsEnabled() } returns flowOf(true)
+        every { settingsRepository.isAutoHideControlsEnabled() } returns flowOf(true)
+        every { settingsRepository.isShowPlaceLabelsEnabled() } returns flowOf(true)
+        every { settingsRepository.isShowRoadLabelsEnabled() } returns flowOf(true)
+        every { settingsRepository.isShowPoiLabelsEnabled() } returns flowOf(false)
+        every { settingsRepository.isShowTransitLabelsEnabled() } returns flowOf(false)
         viewModel = SettingsViewModel(getTelemetryConsentUseCase, setTelemetryConsentUseCase, settingsRepository)
     }
 

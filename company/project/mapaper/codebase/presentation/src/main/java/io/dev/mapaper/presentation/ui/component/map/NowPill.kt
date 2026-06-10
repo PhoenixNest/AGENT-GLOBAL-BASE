@@ -53,7 +53,7 @@ fun NowPill(
     }
 
     val alpha by animateFloatAsState(
-        targetValue = if (isChromeVisible) 1f else 0.6f,
+        targetValue = if (isChromeVisible) 0f else 0.6f,
         label = "now_pill_alpha",
     )
 

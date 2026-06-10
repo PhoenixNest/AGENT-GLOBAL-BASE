@@ -22,6 +22,23 @@ val ContentDisabled = Color(0xFF5C5A58)    // mp-c3 — empty-state placeholder
 // Derived token: semi-transparent amber for selected-chip state (IDS §3.4 state-selected)
 val ChipSelectedBackground = Color(0x33E8A74B) // rgba(232,167,75,0.20)
 
+// Section-header divider rule (IDS .section-header::after — --mp-primary-border)
+val PrimaryBorder = Color(0x59E8A74B)       // rgba(232,167,75,0.35)
+
+// Active filter-chip fill (IDS .filter-chip.active — --mp-primary-dim)
+val PrimaryDim = Color(0x2EE8A74B)          // rgba(232,167,75,0.18)
+
+// Neutral hairline borders (IDS --mp-border / --mp-border-2) — chips, dock, sheets, toggles
+val BorderSubtle = Color(0x1AEAE8E3)        // rgba(234,232,227,0.10)
+val BorderStrong = Color(0x33EAE8E3)        // rgba(234,232,227,0.20)
+
+// Cool accent for cool-temperature filter chips (IDS .filter-chip.active-cool — --mp-blue)
+val Blue = Color(0xFF7EB8D4)                // mp-blue
+val BlueDim = Color(0x267EB8D4)             // rgba(126,184,212,0.15)
+
+// Deep glass (bg-based, 88% opacity) — peek pill / ambient overlays (IDS --mp-glass)
+val GlassDeep = Color(0xE10B0B0D)           // rgba(11,11,13,0.88)
+
 /** Dominant swatch color for each filter chip dot (IDS §3.4 — 8dp circle per chip). */
 fun filterSwatchColor(filter: FilterType): Color = when (filter) {
     FilterType.ORIGINAL      -> Color(0xFFEAE8E3) // neutral / identity

@@ -19,15 +19,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,13 +39,23 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.R
+import io.dev.mapaper.presentation.theme.AmberBronze
+import io.dev.mapaper.presentation.theme.ContentDisabled
 import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
+import io.dev.mapaper.presentation.theme.PrimaryBorder
 import io.dev.mapaper.presentation.theme.SurfaceS1
 import io.dev.mapaper.presentation.theme.SurfaceS2
-import io.dev.mapaper.presentation.theme.SurfaceS3
+import io.dev.mapaper.presentation.ui.component.common.MapaperChip
+import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
+import io.dev.mapaper.presentation.ui.util.countryDisplayName
+import io.dev.mapaper.presentation.ui.util.countryFlagEmoji
+import io.dev.mapaper.presentation.ui.util.formatMillions
+import io.dev.mapaper.presentation.ui.util.landmarkGradient
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -60,11 +65,11 @@ import io.dev.mapaper.domain.model.CameraMode
 import io.dev.mapaper.domain.model.LandmarkType
 
 /**
- * Primary landmark browser — tabs (DF-008), country filter chips (DF-009),
- * country-grouped sticky headers (DF-016), thumbnails (DF-017).
- * Featured horizontal strip on the Landmarks tab shows thumbnails.
+ * Primary landmark browser — cursive "Landmarks" header, tabs (DF-008), country filter chips
+ * (DF-009), country-grouped sticky headers (DF-016), thumbnails (DF-017). Featured horizontal strip
+ * on the Landmarks tab shows thumbnails. Compact bottom sheet on phones, left side-panel on the
+ * foldable inner screen via [ResponsiveSheet].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LandmarkPanelSheet(
     panelViewModel: LandmarkPanelViewModel,
@@ -72,7 +77,6 @@ fun LandmarkPanelSheet(
     onDismiss: () -> Unit,
 ) {
     val panelState by panelViewModel.panelState.collectAsStateWithLifecycle()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
 
     var selectedTabIndex by remember { mutableStateOf(0) }
 
@@ -85,7 +89,7 @@ fun LandmarkPanelSheet(
     val displayedLandmarks = if (selectedTabIndex == 0) countryLandmarks else transportLandmarks
 
     val countries = remember(displayedLandmarks) {
-        listOf("") + displayedLandmarks.map { it.country }.distinct().sorted()
+        listOf("") + displayedLandmarks.map { it.country }.distinct().sortedBy { countryDisplayName(it) }
     }
     var selectedCountry by remember { mutableStateOf("") }
     LaunchedEffect(selectedTabIndex) { selectedCountry = "" }
@@ -97,12 +101,11 @@ fun LandmarkPanelSheet(
         filteredLandmarks.groupBy { it.country }.entries.sortedBy { it.key }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = SurfaceS1,
-        contentColor = ContentPrimary,
-        dragHandle = { BottomSheetDefaults.DragHandle() },
+    ResponsiveSheet(
+        title = stringResource(R.string.panel_landmark_title),
+        closeContentDescription = stringResource(R.string.panel_landmark_detail_close),
+        onDismiss = onDismiss,
+        skipPartiallyExpanded = false,
     ) {
         // Tabs: Landmarks / Transport (DF-008)
         TabRow(selectedTabIndex = selectedTabIndex, containerColor = SurfaceS1) {
@@ -125,43 +128,33 @@ fun LandmarkPanelSheet(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 items(countries, key = { it.ifEmpty { "ALL" } }) { country ->
-                    FilterChip(
+                    MapaperChip(
+                        label = if (country.isEmpty()) {
+                            stringResource(R.string.panel_landmark_all_countries_chip)
+                        } else {
+                            "${countryFlagEmoji(country)} ${countryDisplayName(country)}"
+                        },
                         selected = selectedCountry == country,
                         onClick = { selectedCountry = country },
-                        label = {
-                            Text(
-                                if (country.isEmpty()) stringResource(R.string.panel_landmark_all_countries_chip)
-                                else country,
-                            )
-                        },
                     )
                 }
             }
         }
 
         LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
-            // Featured horizontal strip — Landmarks tab only (DF-017: thumbnails)
+            // Featured vertical list rows — Landmarks tab only (DF-016)
             if (selectedTabIndex == 0 && panelState.featured.isNotEmpty()) {
                 item(key = "featured_heading") {
-                    Text(
-                        text = stringResource(R.string.panel_landmark_featured_heading),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 4.dp),
-                    )
+                    SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
                 }
-                item(key = "featured_strip") {
-                    LazyRow(
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        items(panelState.featured, key = { "featured_${it.id}" }) { landmark ->
-                            LandmarkCard(
-                                landmark = landmark,
-                                onClick = { onLandmarkSelected(landmark) },
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(8.dp))
+                items(panelState.featured, key = { "featured_${it.id}" }) { landmark ->
+                    val isPremium = landmark.city in PremiumBadgeCities
+                    LandmarkRow(
+                        landmark = landmark,
+                        onClick = { onLandmarkSelected(landmark) },
+                        showStar = true,
+                        showBadge = isPremium,
+                    )
                 }
             }
 
@@ -169,15 +162,7 @@ fun LandmarkPanelSheet(
             groupedLandmarks.forEach { (country, landmarks) ->
                 if (selectedCountry.isEmpty()) {
                     stickyHeader(key = "header_$country") {
-                        Text(
-                            text = country,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = ContentSecondary,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(SurfaceS1)
-                                .padding(horizontal = 16.dp, vertical = 6.dp),
-                        )
+                        SectionHeaderAmber(text = "${countryFlagEmoji(country)} ${countryDisplayName(country)}")
                     }
                 }
                 items(landmarks, key = { it.id }) { landmark ->
@@ -224,7 +209,7 @@ private fun LandmarkCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(72.dp)
-                    .background(SurfaceS3),
+                    .background(landmarkGradient(landmark.id)),
             )
         }
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
@@ -235,7 +220,7 @@ private fun LandmarkCard(
                 maxLines = 2,
             )
             Text(
-                text = landmark.country,
+                text = countryDisplayName(landmark.country),
                 style = MaterialTheme.typography.labelSmall,
                 color = ContentSecondary,
             )
@@ -243,11 +228,13 @@ private fun LandmarkCard(
     }
 }
 
-/** Row item with thumbnail on left for the grouped list (DF-017). */
+/** Row item with thumbnail on left for the grouped list (DF-017) and Featured list (DF-016). */
 @Composable
 internal fun LandmarkRow(
     landmark: Landmark,
     onClick: () -> Unit,
+    showStar: Boolean = false,
+    showBadge: Boolean = false,
 ) {
     val context = LocalContext.current
     val bitmap by produceState<android.graphics.Bitmap?>(null, landmark.id) {
@@ -280,21 +267,105 @@ internal fun LandmarkRow(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(SurfaceS3),
+                    .background(landmarkGradient(landmark.id)),
             )
         }
         Column(modifier = Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (showStar) {
+                    Text(
+                        text = "⭐ ",
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(end = 2.dp),
+                    )
+                }
+                Text(
+                    text = landmark.name,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = ContentPrimary,
+                )
+            }
             Text(
-                text = landmark.name,
-                style = MaterialTheme.typography.bodyLarge,
-                color = ContentPrimary,
-            )
-            Text(
-                text = "${landmark.city}, ${landmark.country}",
+                text = "${landmark.city}, ${countryDisplayName(landmark.country)}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = ContentSecondary,
             )
+
+            // Metadata line: "1886 · 3.5M visitors/yr" (MTR-06)
+            val yearPart = landmark.yearBuilt?.let {
+                if (it < 0) "${kotlin.math.abs(it)} BC" else it.toString()
+            }
+            val visitors = landmark.visitorsPerYear
+            val visitorsPart = if (visitors != null) {
+                val resId = if (landmark.type == LandmarkType.transportation) {
+                    R.string.panel_landmark_pax_format
+                } else {
+                    R.string.panel_landmark_visitors_format
+                }
+                stringResource(resId, formatMillions(visitors))
+            } else {
+                null
+            }
+            val metaText = listOfNotNull(yearPart, visitorsPart).joinToString(" · ")
+            if (metaText.isNotEmpty()) {
+                Text(
+                    text = metaText,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ContentDisabled,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
         }
+        if (showBadge) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(AmberBronze.copy(alpha = 0.2f))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.panel_landmark_premium_badge),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AmberBronze,
+                )
+            }
+        }
+        Text(
+            text = "›",
+            style = MaterialTheme.typography.bodyLarge,
+            color = ContentSecondary,
+            modifier = Modifier.padding(start = 4.dp),
+        )
+    }
+}
+
+/**
+ * Amber, uppercase, letter-spaced section header with a trailing divider rule
+ * (MTR-09, prototype `.section-header` + `::after`). Used for "FEATURED" and country groups.
+ */
+@Composable
+private fun SectionHeaderAmber(text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(SurfaceS1)
+            .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = text.uppercase(),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 2.sp,
+            color = AmberBronze,
+        )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(PrimaryBorder),
+        )
     }
 }
 
@@ -314,3 +385,9 @@ private fun PreviewLandmarkRow() {
         LandmarkRow(landmark = previewLandmark(), onClick = {})
     }
 }
+
+// Country display-name + flag helpers now live in ui/util/LandmarkVisuals.kt (single source of truth).
+
+private val PremiumBadgeCities = setOf(
+    "Munich", "Berlin", "Stuttgart", "San Francisco", "New York City", "Las Vegas", "Helsinki", "Tokyo"
+)

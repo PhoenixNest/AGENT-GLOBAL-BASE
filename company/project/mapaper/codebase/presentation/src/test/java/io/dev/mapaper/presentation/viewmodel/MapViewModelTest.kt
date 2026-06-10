@@ -10,6 +10,7 @@ import io.dev.mapaper.domain.usecase.filter.GetActiveFilterUseCase
 import io.dev.mapaper.domain.usecase.history.AddHistoryEntryUseCase
 import io.dev.mapaper.domain.usecase.landmark.GetRandomLandmarkUseCase
 import io.dev.mapaper.domain.usecase.lightpreset.ScheduleLightPresetPollingUseCase
+import io.dev.mapaper.domain.repository.SettingsRepository
 import io.dev.mapaper.presentation.ui.viewmodel.MapViewModel
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -40,6 +41,7 @@ class MapViewModelTest {
     private val getActiveFilterUseCase: GetActiveFilterUseCase = mockk()
     private val scheduleLightPresetPollingUseCase: ScheduleLightPresetPollingUseCase = mockk()
     private val addHistoryEntryUseCase: AddHistoryEntryUseCase = mockk()
+    private val settingsRepository: SettingsRepository = mockk()
 
     private lateinit var viewModel: MapViewModel
 
@@ -48,11 +50,15 @@ class MapViewModelTest {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         every { getActiveFilterUseCase() } returns flowOf(FilterType.ORIGINAL)
         every { scheduleLightPresetPollingUseCase() } returns flowOf(LightPreset.DAY)
+        // Auto preset enabled → light preset is sourced from the polling use case (DAY).
+        every { settingsRepository.isAutoLightPresetEnabled() } returns flowOf(true)
+        every { settingsRepository.getManualLightPreset() } returns flowOf(LightPreset.DAY)
         viewModel = MapViewModel(
             getRandomLandmarkUseCase,
             getActiveFilterUseCase,
             scheduleLightPresetPollingUseCase,
             addHistoryEntryUseCase,
+            settingsRepository,
         )
     }
 

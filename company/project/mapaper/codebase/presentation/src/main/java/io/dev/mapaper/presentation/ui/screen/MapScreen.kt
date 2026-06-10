@@ -4,13 +4,17 @@ import android.graphics.RenderEffect
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,25 +22,38 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.FilterType
 import io.dev.mapaper.domain.model.Landmark
+import io.dev.mapaper.presentation.theme.BgDeep
 import io.dev.mapaper.presentation.ui.component.connectivity.ConnectivityOverlay
 import io.dev.mapaper.presentation.ui.component.fab.MapFabStack
+import io.dev.mapaper.presentation.ui.component.filter.FilterGrid
 import io.dev.mapaper.presentation.ui.component.filter.FilterStrip
 import io.dev.mapaper.presentation.ui.component.map.AttributionChip
+import io.dev.mapaper.presentation.ui.component.map.LandmarkBriefCard
 import io.dev.mapaper.presentation.ui.component.map.MapboxMapContent
 import io.dev.mapaper.presentation.ui.component.map.NowPill
+import io.dev.mapaper.presentation.ui.component.map.PeekPill
 import io.dev.mapaper.presentation.ui.component.panel.HistorySheet
 import io.dev.mapaper.presentation.ui.component.panel.LandmarkDetailSheet
 import io.dev.mapaper.presentation.ui.component.panel.LandmarkPanelSheet
 import io.dev.mapaper.presentation.ui.component.panel.SearchSheet
 import io.dev.mapaper.presentation.ui.component.settings.SettingsSheet
 import io.dev.mapaper.presentation.ui.state.toEmoji
+import io.dev.mapaper.presentation.ui.util.WindowWidthClass
+import io.dev.mapaper.presentation.ui.util.isExpanded
+import io.dev.mapaper.presentation.ui.util.rememberWindowWidthClass
 import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import io.dev.mapaper.presentation.ui.viewmodel.MapViewModel
@@ -46,6 +63,10 @@ import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
  * Root screen composable (ADR-002 Single Activity — no NavController).
  * Hosts the fullscreen Mapbox canvas, AGSL filter overlay, chrome layer (DF-001 to DF-005),
  * and all ModalBottomSheet panels. All chrome visibility is hoisted here.
+ *
+ * Responsive (Phase 2): below 840dp the chrome is bottom-centered (phone / Pixel Fold cover);
+ * at >=840dp (foldable inner screen / tablet) it moves to a right control rail and the sheets
+ * become left side-panels, mirroring the prototype's `@media (min-width: 840px)` layout.
  */
 @Composable
 fun MapScreen(
@@ -57,6 +78,17 @@ fun MapScreen(
     val mapUiState by mapViewModel.uiState.collectAsStateWithLifecycle()
     val filterUiState by filterViewModel.uiState.collectAsStateWithLifecycle()
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+
+    // Window-size adaptation (prototype breakpoints: 600 / 840 / 1200dp). No new dependency.
+    val widthClass = rememberWindowWidthClass()
+    val expanded = widthClass.isExpanded
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val railWidth = if (screenWidthDp >= 1200) 400.dp else 360.dp
+    val nameplateInset = when {
+        !expanded -> 0.dp
+        screenWidthDp >= 1200 -> 424.dp
+        else -> 384.dp
+    }
 
     // One sheet open at a time (P3-RISK-04)
     var showLandmarkPanel by remember { mutableStateOf(false) }
@@ -87,10 +119,12 @@ fun MapScreen(
                         showLandmarkDetail = true
                     }
                 },
+                nameplateEndInset = nameplateInset,
             )
         }
 
-        // Chrome: FilterStrip stacked above FAB dock (DF-001..DF-005 chrome layer)
+        // Chrome layer (DF-001..DF-005): bottom-centered dock on phones, right control rail on
+        // the foldable inner screen / tablet (prototype `.bottom-chrome` @840dp).
         AnimatedVisibility(
             visible = mapUiState.isChromeVisible,
             enter = fadeIn(),
@@ -98,25 +132,35 @@ fun MapScreen(
             modifier = Modifier.fillMaxSize(),
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(bottom = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    FilterStrip(
+                if (expanded) {
+                    ControlRail(
+                        railWidth = railWidth,
                         filterViewModel = filterViewModel,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    MapFabStack(
+                        onOpenPanel = { showLandmarkPanel = true },
                         onRandomLandmark = mapViewModel::randomLandmark,
                         onSearchLandmarks = { showSearch = true },
                         onSaveWallpaper = mapViewModel::startSave,
                         onHistoryLandmarks = { showHistory = true },
                         onOpenSettings = { showSettings = true },
-                        onPeekPill = { showLandmarkPanel = true },
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .fillMaxHeight()
+                            .width(railWidth),
+                    )
+                } else {
+                    BottomChrome(
+                        medium = widthClass == WindowWidthClass.Medium,
+                        filterViewModel = filterViewModel,
+                        onOpenPanel = { showLandmarkPanel = true },
+                        onRandomLandmark = mapViewModel::randomLandmark,
+                        onSearchLandmarks = { showSearch = true },
+                        onSaveWallpaper = mapViewModel::startSave,
+                        onHistoryLandmarks = { showHistory = true },
+                        onOpenSettings = { showSettings = true },
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(bottom = 12.dp),
                     )
                 }
             }
@@ -134,12 +178,46 @@ fun MapScreen(
             )
         }
 
+        // Idle "Landmark Brief" card — shown when chrome is hidden (MTR-01). Full-width bottom on
+        // phones; bottom-left constrained panel on the foldable inner screen (prototype @840dp).
+        mapUiState.currentLandmark?.let { landmark ->
+            val brief = landmark.brief
+            if (!brief.isNullOrBlank()) {
+                val briefModifier = if (expanded) {
+                    Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = 20.dp, bottom = 28.dp)
+                        .width(minOf(420.dp, (screenWidthDp - 424).dp))
+                } else {
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 28.dp)
+                }
+                AnimatedVisibility(
+                    visible = !mapUiState.isChromeVisible,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
+                    modifier = briefModifier,
+                ) {
+                    LandmarkBriefCard(
+                        brief = brief,
+                        seed = landmark.id,
+                        onDetailsClick = {
+                            selectedLandmarkForDetail = landmark
+                            showLandmarkDetail = true
+                        },
+                    )
+                }
+            }
+        }
+
         // AttributionChip — always present, bottom-left, Mapbox ToS §2.4 (DF-004)
         AttributionChip(
             isChromeVisible = mapUiState.isChromeVisible,
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 16.dp, bottom = 20.dp),
+                .padding(start = 16.dp, bottom = if (expanded) 12.dp else 20.dp),
         )
 
         // Connectivity banner — always active, not chrome-gated (NFR-NET-01)
@@ -204,6 +282,108 @@ fun MapScreen(
 }
 
 /**
+ * Phone / cover-screen chrome (`< 840dp`): peek pill, horizontal filter reel, and the dock,
+ * stacked bottom-center. On the Medium bucket (`600..839dp`) the reel is width-capped and the
+ * dock buttons bump up, matching the prototype's `@media (min-width: 600px)` rules.
+ */
+@Composable
+private fun BottomChrome(
+    medium: Boolean,
+    filterViewModel: FilterViewModel,
+    onOpenPanel: () -> Unit,
+    onRandomLandmark: () -> Unit,
+    onSearchLandmarks: () -> Unit,
+    onSaveWallpaper: () -> Unit,
+    onHistoryLandmarks: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        PeekPill(onClick = onOpenPanel)
+        Spacer(Modifier.height(8.dp))
+        FilterStrip(
+            filterViewModel = filterViewModel,
+            modifier = if (medium) Modifier.fillMaxWidth().widthIn(max = 560.dp) else Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        MapFabStack(
+            onRandomLandmark = onRandomLandmark,
+            onSearchLandmarks = onSearchLandmarks,
+            onSaveWallpaper = onSaveWallpaper,
+            onHistoryLandmarks = onHistoryLandmarks,
+            onOpenSettings = onOpenSettings,
+            large = medium,
+        )
+    }
+}
+
+/**
+ * Foldable inner-screen / tablet chrome (`>= 840dp`): a full-height right control rail with a
+ * radial scrim fading into the live map (prototype `.bottom-chrome` @840dp). Holds the left-aligned
+ * peek pill, a 2-column scrollable [FilterGrid], and the centered dock, bottom-anchored with 14dp gaps.
+ */
+@Composable
+private fun ControlRail(
+    railWidth: Dp,
+    filterViewModel: FilterViewModel,
+    onOpenPanel: () -> Unit,
+    onRandomLandmark: () -> Unit,
+    onSearchLandmarks: () -> Unit,
+    onSaveWallpaper: () -> Unit,
+    onHistoryLandmarks: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Peek pill + filter grid honour the prototype's 24/48dp rail insets; the dock spans the full
+    // rail width and centers (base 56/64dp buttons — the 64/72dp "large" dock is wider than the
+    // 360dp rail and would clip the 5th button, so base size is used here to keep all controls usable).
+    Column(
+        modifier = modifier
+            .drawBehind {
+                // radial-gradient(ellipse at 100% 100%) — anchored at the rail's bottom-right corner
+                drawRect(
+                    Brush.radialGradient(
+                        colorStops = arrayOf(
+                            0.00f to BgDeep.copy(alpha = 0.72f),
+                            0.28f to BgDeep.copy(alpha = 0.44f),
+                            0.56f to BgDeep.copy(alpha = 0.18f),
+                            0.80f to Color.Transparent,
+                        ),
+                        center = Offset(size.width, size.height),
+                        radius = maxOf(size.width, size.height) * 1.1f,
+                    ),
+                )
+            }
+            .padding(top = 48.dp, bottom = 40.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        PeekPill(
+            onClick = onOpenPanel,
+            modifier = Modifier
+                .align(Alignment.Start)
+                .padding(start = 24.dp),
+        )
+        FilterGrid(
+            filterViewModel = filterViewModel,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp, end = 48.dp),
+        )
+        MapFabStack(
+            onRandomLandmark = onRandomLandmark,
+            onSearchLandmarks = onSearchLandmarks,
+            onSaveWallpaper = onSaveWallpaper,
+            onHistoryLandmarks = onHistoryLandmarks,
+            onOpenSettings = onOpenSettings,
+        )
+    }
+}
+
+/**
  * Applies the AGSL RuntimeShader as a Compose RenderEffect wrapping the map canvas.
  * Returns an unmodified Modifier for ORIGINAL to avoid GPU compositing overhead.
  * RenderEffect requires API 31+ — always available since minSdk = 33 (ADR-001).
@@ -217,8 +397,15 @@ private fun Modifier.applyFilterEffect(
     val shader = filterViewModel.shaders[filter] ?: return this
     return this.then(
         Modifier.graphicsLayer {
+            if (filter == FilterType.DRAMA || filter == FilterType.TILT_SHIFT || filter == FilterType.VIGNETTE) {
+                try {
+                    shader.setFloatUniform("resolution", size.width, size.height)
+                } catch (e: Exception) {
+                    // Robust safety fallback (ADR-003)
+                }
+            }
             renderEffect = RenderEffect
-                .createRuntimeShaderEffect(shader, "image")
+                .createRuntimeShaderEffect(shader, "src")
                 .asComposeRenderEffect()
         },
     )

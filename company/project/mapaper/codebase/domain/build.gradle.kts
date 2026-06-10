@@ -24,6 +24,8 @@ dependencies {
     // JUnit 5 for domain unit tests (TAD §3)
     testImplementation(libs.test.junit5.api)
     testRuntimeOnly(libs.test.junit5.engine)
+    // Gradle 9.x no longer provides the JUnit Platform launcher implicitly for JVM `test` tasks
+    testRuntimeOnly(libs.test.junit5.launcher)
     testImplementation(libs.test.mockk)
     testImplementation(libs.test.turbine)
     testImplementation(libs.test.coroutines)

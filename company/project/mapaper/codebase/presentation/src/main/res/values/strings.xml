@@ -15,11 +15,25 @@
     <string name="map_fab_search_description">Search Landmarks</string>
     <string name="map_fab_history_description">View History</string>
     <string name="map_fab_peek_description">Browse Landmarks</string>
+    <string name="map_fab_peek_label">🗺 Browse landmarks ▲</string>
     <string name="map_attribution_chip">© Mapbox · © OpenStreetMap</string>
     <string name="map_connectivity_error">No internet connection. Map tiles may not load.</string>
 
+    <!-- Action dock button labels (MTR-17 — ADR-005 localizable) -->
+    <string name="map_fab_random_label">Random</string>
+    <string name="map_fab_search_label">Search</string>
+    <string name="map_fab_save_label">Save</string>
+    <string name="map_fab_history_label">History</string>
+    <string name="map_fab_settings_label">Settings</string>
+
     <!-- NowPill + nameplate (Phase 3) -->
     <string name="map_nameplate_coordinates_format">%1$.4f, %2$.4f</string>
+    <string name="map_nameplate_est_format">Est. %1$s</string>
+    <string name="map_nameplate_details_action">ⓘ Details</string>
+
+    <!-- Idle landmark brief card (MTR-01) -->
+    <string name="map_brief_tag">Landmark Brief</string>
+    <string name="map_brief_details_action">Details ›</string>
 
     <!-- Landmark browser panel (Phase 3) -->
     <string name="panel_landmark_title">Landmarks</string>
@@ -31,15 +45,27 @@
     <string name="panel_landmark_all_countries_chip">All</string>
     <string name="panel_landmark_search_hint">Search landmarks…</string>
     <string name="panel_landmark_history_heading">Recently Viewed</string>
+    <string name="panel_landmark_history_title">History</string>
     <string name="panel_landmark_history_clear_action">Clear History</string>
     <string name="panel_landmark_history_empty">No landmarks visited yet.</string>
+    <string name="panel_landmark_premium_badge">PREMIUM</string>
+
+    <!-- Landmark row / featured metadata line (MTR-06) -->
+    <string name="panel_landmark_visitors_format">%1$sM visitors/yr</string>
+    <string name="panel_landmark_pax_format">%1$sM pax/yr</string>
 
     <!-- Landmark detail sheet (Phase 3) -->
     <string name="panel_landmark_detail_year_built">Built</string>
     <string name="panel_landmark_detail_architect">Architect</string>
     <string name="panel_landmark_detail_height_m">Height (m)</string>
+    <string name="panel_landmark_detail_height">Height</string>
+    <string name="panel_landmark_detail_height_value">%1$s m</string>
     <string name="panel_landmark_detail_visitors">Visitors / year</string>
+    <string name="panel_landmark_detail_visitors_label">Visitors</string>
+    <string name="panel_landmark_detail_heritage_label">Heritage</string>
+    <string name="panel_landmark_detail_heritage_value">UNESCO WH</string>
     <string name="panel_landmark_detail_unesco">UNESCO World Heritage Site</string>
+    <string name="panel_landmark_detail_close">Close</string>
     <string name="panel_landmark_navigate_action">Navigate Here</string>
 
     <!-- Search sheet (Phase 3) -->
@@ -72,22 +98,25 @@
     <string name="settings_light_preset_day">Day</string>
     <string name="settings_light_preset_dusk">Dusk</string>
     <string name="settings_light_preset_night">Night</string>
-    <string name="settings_show_3d_landmarks_label">Show 3D Landmarks</string>
-    <string name="settings_show_3d_buildings_label">Show 3D Buildings</string>
+    <string name="settings_show_3d_landmarks_label">3D Landmarks</string>
+    <string name="settings_show_3d_buildings_label">3D Buildings</string>
     <string name="settings_auto_hide_controls_label">Auto-Hide Controls</string>
     <string name="settings_auto_hide_controls_body">Controls fade after 5 seconds of inactivity</string>
 
     <!-- Settings sheet — Map Labels section (Phase 3) -->
     <string name="settings_map_labels_heading">Map Labels</string>
-    <string name="settings_show_place_labels_label">Place Names</string>
-    <string name="settings_show_road_labels_label">Road Names</string>
-    <string name="settings_show_poi_labels_label">Points of Interest</string>
-    <string name="settings_show_transit_labels_label">Transit</string>
+    <string name="settings_show_place_labels_label">Place Labels</string>
+    <string name="settings_show_road_labels_label">Road Labels</string>
+    <string name="settings_show_poi_labels_label">POI Labels</string>
+    <string name="settings_show_transit_labels_label">Transit Labels</string>
 
     <!-- Settings sheet — Privacy section (Phase 3) -->
     <string name="settings_privacy_heading">Privacy</string>
-    <string name="settings_telemetry_label">Share Anonymous Usage Data</string>
+    <string name="settings_telemetry_label">Mapbox Telemetry</string>
     <string name="settings_telemetry_body">Help improve Mapbox by sharing anonymous usage statistics.</string>
+    <string name="settings_privacy_policy_label">Mapbox Privacy Policy ↗</string>
+    <string name="settings_privacy_policy_url" translatable="false">https://www.mapbox.com/legal/privacy</string>
+    <string name="settings_close">Close</string>
 
     <!-- Settings sheet — Help section (Phase 3) -->
     <string name="settings_help_heading">Help</string>

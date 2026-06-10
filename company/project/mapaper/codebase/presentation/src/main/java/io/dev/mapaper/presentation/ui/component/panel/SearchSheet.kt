@@ -1,17 +1,13 @@
 package io.dev.mapaper.presentation.ui.component.panel
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,31 +15,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.R
-import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
+import io.dev.mapaper.presentation.theme.MapaperTheme
 import io.dev.mapaper.presentation.theme.SurfaceS1
+import io.dev.mapaper.presentation.ui.component.common.MapaperSheetHeader
+import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.delay
-import androidx.compose.ui.tooling.preview.Preview
-import io.dev.mapaper.presentation.theme.MapaperTheme
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Surface
 
 /**
- * Search sheet — title + ✕ close (DF-014), RESULTS(N) header (DF-015),
- * thumbnails in results via LandmarkRow (DF-017), debounce 150 ms (DF-021).
+ * Search sheet — bespoke cursive title + circular close (DF-014), RESULTS(N) header (DF-015),
+ * thumbnails in results via LandmarkRow (DF-017), debounce 150 ms (DF-021). Renders as a compact
+ * bottom sheet on phones and a left side-panel on the foldable inner screen via [ResponsiveSheet].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchSheet(
     panelViewModel: LandmarkPanelViewModel,
@@ -59,29 +50,11 @@ fun SearchSheet(
         panelViewModel.onSearchQueryChanged(queryText)
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = SurfaceS1) {
-        // DF-014: Title row with ✕ close button
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.search_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = ContentPrimary,
-            )
-            IconButton(onClick = onDismiss) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_close),
-                    contentDescription = null,
-                    tint = ContentPrimary,
-                )
-            }
-        }
-
+    ResponsiveSheet(
+        title = stringResource(R.string.search_title),
+        closeContentDescription = stringResource(R.string.panel_landmark_detail_close),
+        onDismiss = onDismiss,
+    ) {
         OutlinedTextField(
             value = queryText,
             onValueChange = { queryText = it },
@@ -105,10 +78,7 @@ fun SearchSheet(
         // Results list — LandmarkRow loads its own thumbnail (DF-017, same package)
         LazyColumn {
             items(searchState.results, key = { it.id }) { landmark ->
-                LandmarkRow(
-                    landmark = landmark,
-                    onClick = { onLandmarkSelected(landmark) },
-                )
+                LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
             }
         }
     }
@@ -123,26 +93,7 @@ private fun PreviewSearchSheetEmpty() {
     MapaperTheme {
         Surface(color = SurfaceS1) {
             Column {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "Search",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = ContentPrimary,
-                    )
-                    IconButton(onClick = {}) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_close),
-                            contentDescription = null,
-                            tint = ContentPrimary,
-                        )
-                    }
-                }
+                MapaperSheetHeader(title = "Search", closeContentDescription = "Close", onClose = {})
                 OutlinedTextField(
                     value = "",
                     onValueChange = {},

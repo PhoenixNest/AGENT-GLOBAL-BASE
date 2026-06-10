@@ -3,27 +3,41 @@ package io.dev.mapaper.presentation.ui.component.map
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.dev.mapaper.domain.model.CameraMode
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.domain.model.LandmarkType
+import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.AmberBronze
 import io.dev.mapaper.presentation.theme.ContentSecondary
+import io.dev.mapaper.presentation.ui.state.toEmoji
+import io.dev.mapaper.presentation.ui.util.countryDisplayName
 import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * Top-left canvas overlay: landmark name (displayLarge), city/country subtitle (bodyMedium),
- * decimal-degree coordinates in AmberBronze (DF-020).
+ * Top-left canvas overlay: landmark name (displayLarge), and horizontal meta row containing
+ * city/country subtitle (bodyMedium), dynamic cardinal coordinates in AmberBronze (DF-020),
+ * and the glass-morphic light preset status badge.
  * Chrome-gated via AnimatedVisibility (DF-022) — invisible when controls are hidden.
  * Tapping the nameplate opens the LandmarkDetailSheet (wired in MapScreen).
  */
@@ -33,6 +47,8 @@ fun LandmarkNameplate(
     isChromeVisible: Boolean,
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
+    lightPreset: LightPreset = LightPreset.DAY,
+    endInset: Dp = 0.dp,
 ) {
     AnimatedVisibility(
         visible = isChromeVisible,
@@ -41,8 +57,10 @@ fun LandmarkNameplate(
         modifier = modifier,
     ) {
         Column(
+            // `endInset` bounds the nameplate's width so it clears the right control rail on the
+            // foldable inner screen (prototype `.nameplate { right: 384px }` @840dp / 424px @1200dp).
             modifier = Modifier
-                .padding(start = 20.dp, top = 56.dp)
+                .padding(start = 20.dp, top = 56.dp, end = endInset)
                 .clickable(onClick = onTap),
         ) {
             Text(
@@ -50,18 +68,84 @@ fun LandmarkNameplate(
                 style = MaterialTheme.typography.displayLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            Text(
-                text = "${landmark.city}, ${landmark.country}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = ContentSecondary,
-            )
-            Text(
-                text = stringResource(R.string.map_nameplate_coordinates_format, landmark.lat, landmark.lng),
-                style = MaterialTheme.typography.labelSmall,
-                color = AmberBronze,
-            )
+            
+            // Horizontal metadata row — matches Web Prototype's .nameplate-meta layout
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(top = 4.dp),
+            ) {
+                Text(
+                    text = "${landmark.city}, ${countryDisplayName(landmark.country)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ContentSecondary,
+                )
+                Text(
+                    text = formatCoordinates(landmark.lat, landmark.lng),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AmberBronze,
+                )
+                
+                // Nameplate light preset badge
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(AmberBronze.copy(alpha = 0.15f))
+                        .border(1.dp, AmberBronze.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                ) {
+                    Text(
+                        text = lightPreset.toEmoji(),
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                    Text(
+                        text = lightPreset.name,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AmberBronze,
+                    )
+                }
+            }
+
+            // Fact line: Est. {year} + optional UNESCO + Details affordance (MTR-02)
+            if (landmark.yearBuilt != null || landmark.unescoSite || landmark.architect != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.padding(top = 6.dp),
+                ) {
+                    landmark.yearBuilt?.let { yr ->
+                        val yearLabel = if (yr < 0) "${kotlin.math.abs(yr)} BC" else yr.toString()
+                        Text(
+                            text = stringResource(R.string.map_nameplate_est_format, yearLabel),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ContentSecondary,
+                        )
+                    }
+                    if (landmark.unescoSite) {
+                        Text(
+                            text = stringResource(R.string.panel_landmark_detail_heritage_value),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AmberBronze.copy(alpha = 0.75f),
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.map_nameplate_details_action),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AmberBronze,
+                        modifier = Modifier.clickable(onClick = onTap),
+                    )
+                }
+            }
         }
     }
+}
+
+private fun formatCoordinates(lat: Double, lng: Double): String {
+    val latDirection = if (lat >= 0) "N" else "S"
+    val lngDirection = if (lng >= 0) "E" else "W"
+    return "%.4f° %s, %.4f° %s".format(java.util.Locale.US, Math.abs(lat), latDirection, Math.abs(lng), lngDirection)
 }
 
 // ─── Previews ─────────────────────────────────────────────────────────────────
@@ -81,6 +165,7 @@ private fun PreviewLandmarkNameplate() {
             landmark = previewLandmark(),
             isChromeVisible = true,
             onTap = {},
+            lightPreset = LightPreset.DUSK,
         )
     }
 }

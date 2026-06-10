@@ -54,6 +54,7 @@ val RobotoMono = FontFamily(
  * Non-Latin landmark names degrade to Google Sans Flex — documented in P3-RISK-02.
  */
 val BonheurRoyale = FontFamily(
+    Font(googleFont = GoogleFont("Bonheur Royale"), fontProvider = GoogleFontProvider),
     Font(resId = R.font.bonheur_royale_regular, weight = FontWeight.Normal),
 )
 
@@ -64,6 +65,12 @@ val MapaperTypography = Typography(
         fontWeight = FontWeight.Normal,
         fontSize = 44.sp,
         lineHeight = 52.sp,
+    ),
+    displayMedium = TextStyle(          // Bottom-sheet titles (Bonheur Royale, IDS .sheet-title 28px)
+        fontFamily = BonheurRoyale,
+        fontWeight = FontWeight.Normal,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
     ),
     headlineMedium = TextStyle(         // Panel header / landmark name in list
         fontFamily = GoogleSansFlex,

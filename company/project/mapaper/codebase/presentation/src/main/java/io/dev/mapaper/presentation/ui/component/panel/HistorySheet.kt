@@ -14,11 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -36,9 +33,11 @@ import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.ContentDisabled
 import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
-import io.dev.mapaper.presentation.theme.SurfaceS1
-import io.dev.mapaper.presentation.theme.SurfaceS3
+import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
 import io.dev.mapaper.presentation.ui.state.HistoryEntryEnriched
+import io.dev.mapaper.presentation.ui.state.lightPresetLabel
+import io.dev.mapaper.presentation.ui.util.countryDisplayName
+import io.dev.mapaper.presentation.ui.util.landmarkGradient
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,10 +50,11 @@ import io.dev.mapaper.domain.model.HistoryEntryType
 import io.dev.mapaper.domain.model.HistoryEntry
 
 /**
- * History sheet — uses enrichedEntries for landmark names + relative times (DF-007),
- * thumbnails (DF-017), tappable rows with onLandmarkSelected callback (DF-019).
+ * History sheet (IDS §5.5, MTR-12/MTR-13). Header is the cursive "History" title + ✕ close,
+ * matching the prototype. Each row shows the landmark, its city/country, the **light preset** at
+ * view time (not the filter — IDS §5.5), and a relative timestamp. Compact bottom sheet on phones,
+ * left side-panel on the foldable inner screen via [ResponsiveSheet].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistorySheet(
     panelViewModel: LandmarkPanelViewModel,
@@ -63,25 +63,11 @@ fun HistorySheet(
 ) {
     val historyState by panelViewModel.historyState.collectAsStateWithLifecycle()
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = SurfaceS1) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.panel_landmark_history_heading),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            if (historyState.entries.isNotEmpty()) {
-                TextButton(onClick = panelViewModel::clearHistory) {
-                    Text(stringResource(R.string.panel_landmark_history_clear_action))
-                }
-            }
-        }
-
+    ResponsiveSheet(
+        title = stringResource(R.string.panel_landmark_history_title),
+        closeContentDescription = stringResource(R.string.panel_landmark_detail_close),
+        onDismiss = onDismiss,
+    ) {
         if (historyState.enrichedEntries.isEmpty()) {
             Text(
                 text = stringResource(R.string.panel_landmark_history_empty),
@@ -129,7 +115,7 @@ private fun EnrichedHistoryRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Thumbnail (DF-017)
+        // Thumbnail (DF-017) with gradient fallback (MTR-14)
         if (bitmap != null) {
             Image(
                 bitmap = bitmap!!.asImageBitmap(),
@@ -144,7 +130,7 @@ private fun EnrichedHistoryRow(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(SurfaceS3),
+                    .background(landmarkGradient(enriched.entry.landmarkId)),
             )
         }
 
@@ -156,14 +142,15 @@ private fun EnrichedHistoryRow(
                 color = ContentPrimary,
             )
             Text(
-                text = "${enriched.landmarkCity}, ${enriched.landmarkCountry}",
+                text = "${enriched.landmarkCity}, ${countryDisplayName(enriched.landmarkCountry)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = ContentSecondary,
             )
         }
         Column(horizontalAlignment = Alignment.End) {
+            // Light preset at view time — not the filter (MTR-12, IDS §5.5)
             Text(
-                text = "${enriched.lightPresetEmoji} ${enriched.filterLabel}",
+                text = "${enriched.lightPresetEmoji} ${enriched.entry.lightPresetLabel()}",
                 style = MaterialTheme.typography.labelSmall,
                 color = ContentSecondary,
             )

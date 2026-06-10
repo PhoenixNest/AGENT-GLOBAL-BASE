@@ -1,7 +1,10 @@
 package io.dev.mapaper.presentation.ui.component.settings
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,28 +19,26 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.AmberBronze
 import io.dev.mapaper.presentation.theme.ContentSecondary
-import io.dev.mapaper.presentation.theme.OnAmberBronze
-import io.dev.mapaper.presentation.theme.SurfaceS1
 import io.dev.mapaper.presentation.theme.SurfaceS2
+import io.dev.mapaper.presentation.ui.component.common.MapaperChip
+import io.dev.mapaper.presentation.ui.component.common.MapaperToggle
+import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
 import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
 import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
@@ -45,28 +46,23 @@ import io.dev.mapaper.presentation.theme.MapaperTheme
 /**
  * Settings sheet — four IDS §5.8 sections: Map Display (DF-006), Map Labels, Privacy, Help.
  * Light preset chips animate in when Auto is disabled.
- * All strings via stringResource (ADR-005).
+ * All strings via stringResource (ADR-005). Compact bottom sheet on phones, left side-panel on the
+ * foldable inner screen via [ResponsiveSheet].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsSheet(
     settingsViewModel: SettingsViewModel,
     onDismiss: () -> Unit,
 ) {
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = LocalContext.current
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = SurfaceS1,
+    ResponsiveSheet(
+        title = stringResource(R.string.settings_title),
+        closeContentDescription = stringResource(R.string.settings_close),
+        onDismiss = onDismiss,
+        skipPartiallyExpanded = true,
     ) {
-        Text(
-            text = stringResource(R.string.settings_title),
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-        )
-
         Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
 
             // ── Map Display ────────────────────────────────────────────────────────────
@@ -93,10 +89,10 @@ fun SettingsSheet(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(presets, key = { it.first.name }) { (preset, labelRes) ->
-                        FilterChip(
+                        MapaperChip(
+                            label = stringResource(labelRes),
                             selected = settingsState.manualLightPreset == preset,
                             onClick = { settingsViewModel.setManualLightPreset(preset) },
-                            label = { Text(stringResource(labelRes)) },
                         )
                     }
                 }
@@ -153,6 +149,26 @@ fun SettingsSheet(
                 onCheckedChange = settingsViewModel::setTelemetryEnabled,
             )
 
+            // Mapbox Privacy Policy link (MTR-16)
+            Text(
+                text = stringResource(R.string.settings_privacy_policy_label),
+                style = MaterialTheme.typography.bodyMedium,
+                color = AmberBronze,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        runCatching {
+                            context.startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(context.getString(R.string.settings_privacy_policy_url)),
+                                ),
+                            )
+                        }
+                    }
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            )
+
             // ── Help ──────────────────────────────────────────────────────────────────
             SectionHeading(R.string.settings_help_heading)
 
@@ -205,10 +221,13 @@ fun SettingsSheet(
 
 @Composable
 private fun SectionHeading(textResId: Int) {
+    // Amber, bold, uppercase, letter-spaced (MTR-09, prototype .settings-section-header)
     Text(
-        text = stringResource(textResId),
-        style = MaterialTheme.typography.titleSmall,
-        color = ContentSecondary,
+        text = stringResource(textResId).uppercase(),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.5.sp,
+        color = AmberBronze,
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
@@ -243,13 +262,9 @@ private fun SettingsToggleRow(
                 )
             }
         }
-        Switch(
+        MapaperToggle(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = AmberBronze,
-                checkedTrackColor = SurfaceS2,
-            ),
         )
     }
 }

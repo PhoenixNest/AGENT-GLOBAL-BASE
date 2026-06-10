@@ -1,47 +1,38 @@
 package io.dev.mapaper.presentation.ui.component.filter
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.FilterType
 import io.dev.mapaper.presentation.R
-import io.dev.mapaper.presentation.theme.AmberBronze
-import io.dev.mapaper.presentation.theme.ChipSelectedBackground
-import io.dev.mapaper.presentation.theme.ContentSecondary
-import io.dev.mapaper.presentation.theme.GlassOverlay
-import io.dev.mapaper.presentation.theme.filterSwatchColor
-import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
+import io.dev.mapaper.presentation.theme.CardShape
 import io.dev.mapaper.presentation.theme.MapaperTheme
+import io.dev.mapaper.presentation.theme.filterSwatchColor
+import io.dev.mapaper.presentation.ui.component.common.ChipAccent
+import io.dev.mapaper.presentation.ui.component.common.MapaperChip
+import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
+import androidx.compose.foundation.lazy.grid.items as gridItems
 
 /**
  * Horizontal filter reel — 14 chips in CDO-locked canonical order (Filter Style Guide v1.1).
- * Active chip: semi-transparent amber BG + amber label (DF-023).
- * Each chip has an 8dp color swatch dot before the label (DF-011).
- * Chip corner radius: 8dp (DF-012). Container height: 48dp (DF-013).
+ * Chips are bespoke [MapaperChip]s (full-pill, always-on border, 10dp color dot). Active chips
+ * read amber, except cool-temperature filters (Mono / Noir / Cool) which read blue
+ * (prototype `.filter-chip.active-cool`). The reel track itself is transparent — chips float
+ * over the map exactly as in the prototype `.filter-reel-track { background: none }`.
  */
 @Composable
 fun FilterStrip(
@@ -53,58 +44,60 @@ fun FilterStrip(
     LazyRow(
         modifier = modifier
             .fillMaxWidth()
-            .background(
-                color = GlassOverlay,
-                shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
-            )
-            .height(48.dp),
+            .height(56.dp),
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(items = filterUiState.availableFilters, key = { it.name }) { filter ->
-            FilterChip(
-                filter = filter,
-                isSelected = filter == filterUiState.selectedFilter,
-                onSelect = { filterViewModel.selectFilter(filter) },
+            MapaperChip(
+                label = stringResource(id = filterLabelRes(filter)),
+                selected = filter == filterUiState.selectedFilter,
+                onClick = { filterViewModel.selectFilter(filter) },
+                dotColor = filterSwatchColor(filter),
+                accent = if (filter in CoolFilters) ChipAccent.Cool else ChipAccent.Amber,
             )
         }
     }
 }
 
+/**
+ * Expanded-layout filter palette — the same 14 chips laid out as a 2-column grid inside the right
+ * control rail (prototype `@840dp .filter-reel-track { display: grid; grid-template-columns: repeat(2,1fr) }`).
+ * Chips become full-width, left-aligned, 16dp-radius ([CardShape]) cards; the grid scrolls within a
+ * 260dp cap (prototype `max-height: 260px; overflow-y: auto`).
+ */
 @Composable
-private fun FilterChip(
-    filter: FilterType,
-    isSelected: Boolean,
-    onSelect: () -> Unit,
+fun FilterGrid(
+    filterViewModel: FilterViewModel,
+    modifier: Modifier = Modifier,
 ) {
-    val backgroundColor = if (isSelected) ChipSelectedBackground else Color.Transparent
-    val labelColor = if (isSelected) AmberBronze else ContentSecondary
+    val filterUiState by filterViewModel.uiState.collectAsStateWithLifecycle()
 
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = backgroundColor,
-        modifier = Modifier.clickable(onClick = onSelect),
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(max = 260.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(filterSwatchColor(filter)),
-            )
-            Text(
-                text = stringResource(id = filterLabelRes(filter)),
-                style = MaterialTheme.typography.labelMedium,
-                color = labelColor,
+        gridItems(items = filterUiState.availableFilters, key = { it.name }) { filter ->
+            MapaperChip(
+                label = stringResource(id = filterLabelRes(filter)),
+                selected = filter == filterUiState.selectedFilter,
+                onClick = { filterViewModel.selectFilter(filter) },
+                dotColor = filterSwatchColor(filter),
+                accent = if (filter in CoolFilters) ChipAccent.Cool else ChipAccent.Amber,
+                shape = CardShape,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
 }
+
+/** Cool-temperature filters render the blue active accent (prototype `cool: true`). */
+private val CoolFilters = setOf(FilterType.MONO, FilterType.NOIR, FilterType.COOL)
 
 private fun filterLabelRes(filter: FilterType): Int = when (filter) {
     FilterType.ORIGINAL      -> R.string.filter_original_label
@@ -125,18 +118,15 @@ private fun filterLabelRes(filter: FilterType): Int = when (filter) {
 
 // ─── Previews ─────────────────────────────────────────────────────────────────
 
-/**
- * Static preview: renders the chip reel with WARM pre-selected.
- * FilterStrip normally depends on FilterViewModel, so we render the chip row directly.
- */
 @Preview(name = "FilterChip — unselected", showBackground = true, backgroundColor = 0xFF0D0D11)
 @Composable
 private fun PreviewFilterChipUnselected() {
     MapaperTheme {
-        FilterChip(
-            filter = FilterType.WARM,
-            isSelected = false,
-            onSelect = {},
+        MapaperChip(
+            label = stringResource(filterLabelRes(FilterType.WARM)),
+            selected = false,
+            onClick = {},
+            dotColor = filterSwatchColor(FilterType.WARM),
         )
     }
 }
@@ -145,10 +135,11 @@ private fun PreviewFilterChipUnselected() {
 @Composable
 private fun PreviewFilterChipSelected() {
     MapaperTheme {
-        FilterChip(
-            filter = FilterType.CINEMATIC,
-            isSelected = true,
-            onSelect = {},
+        MapaperChip(
+            label = stringResource(filterLabelRes(FilterType.CINEMATIC)),
+            selected = true,
+            onClick = {},
+            dotColor = filterSwatchColor(FilterType.CINEMATIC),
         )
     }
 }
