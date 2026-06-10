@@ -127,16 +127,33 @@
     <string name="settings_version_label">Version</string>
     <string name="settings_version_value">1.0.0</string>
 
-    <!-- Onboarding screen strings (Phase 4) -->
-    <string name="onboarding_welcome_title">Discover the World</string>
-    <string name="onboarding_welcome_body">350 landmarks. 14 filters. One tap to set your wallpaper.</string>
-    <string name="onboarding_terms_prompt">By continuing, you agree to the Mapbox Terms of Service.</string>
-    <string name="onboarding_terms_action">Review Terms</string>
-    <string name="onboarding_telemetry_title">Help Improve Mapbox</string>
-    <string name="onboarding_telemetry_body">Mapbox may collect anonymous usage data to improve the map experience.</string>
-    <string name="onboarding_telemetry_accept">Allow</string>
-    <string name="onboarding_telemetry_decline">Decline</string>
+    <!-- Onboarding flow strings (Phase 4, IDS §6, Cartographic Luxe v2.0) -->
+    <!-- Screen 1 — Welcome Splash -->
+    <string name="onboarding_wordmark">MAPAPER</string>
+    <string name="onboarding_welcome_sublabel">350 · Landmarks · Worldwide</string>
+    <string name="onboarding_welcome_tagline">The world\'s cities, on your screen.</string>
+    <string name="onboarding_welcome_subcopy">14 cinematic filters. One tap to set your wallpaper.</string>
     <string name="onboarding_continue_action">Get Started</string>
+    <string name="onboarding_skip">Skip</string>
+    <!-- Screen 2 — Features Overview -->
+    <string name="onboarding_features_eyebrow">What you\'ll get</string>
+    <string name="onboarding_features_title">A new kind of wallpaper experience.</string>
+    <string name="onboarding_features_f1_icon">🗺</string>
+    <string name="onboarding_features_f1_headline">350 Iconic Landmarks</string>
+    <string name="onboarding_features_f1_body">Explore cities, monuments, and transportation hubs from around the globe.</string>
+    <string name="onboarding_features_f2_icon">🌅</string>
+    <string name="onboarding_features_f2_headline">Live Time-of-Day Lighting</string>
+    <string name="onboarding_features_f2_body">Your map adapts — dawn, daylight, dusk, and night, automatically.</string>
+    <string name="onboarding_features_f3_icon">🎞</string>
+    <string name="onboarding_features_f3_headline">14 Cinematic Filters</string>
+    <string name="onboarding_features_f3_body">Photography-grade effects applied in real time. Warm, noir, drama, and more.</string>
+    <string name="onboarding_features_cta">Choose Your First Landmark</string>
+    <string name="onboarding_back_cd">Go back</string>
+    <!-- Screen 3 — Pick a Landmark -->
+    <string name="onboarding_pick_title">Your first landmark.</string>
+    <string name="onboarding_pick_subtitle">Tap one to begin.</string>
+    <string name="onboarding_pick_attribution">© Mapbox · © OpenStreetMap</string>
+    <string name="onboarding_pick_cta">Start Exploring</string>
 
     <!-- Save wallpaper flow — PreviewCropScreen (Phase 4, IDS §5.7) -->
     <!-- Title is stored uppercase per IDS §5.7; PreviewCropScreen also calls .uppercase() for safety. -->
