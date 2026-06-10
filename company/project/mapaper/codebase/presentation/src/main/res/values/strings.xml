@@ -139,13 +139,17 @@
     <string name="onboarding_continue_action">Get Started</string>
 
     <!-- Save wallpaper flow (Phase 4) -->
-    <string name="save_preview_title">Preview Wallpaper</string>
+    <string name="save_preview_title">Save as Wallpaper</string>
+    <string name="save_target_label">Set as wallpaper on:</string>
     <string name="save_confirm_action">Set Wallpaper</string>
+    <string name="save_to_gallery_action">Save to Gallery</string>
     <string name="save_cancel_action">Cancel</string>
     <string name="save_target_home">Home Screen</string>
     <string name="save_target_lock">Lock Screen</string>
     <string name="save_target_both">Home + Lock</string>
-    <string name="save_success_message">Wallpaper set successfully.</string>
-    <string name="save_error_message">Could not save wallpaper. Please try again.</string>
+    <string name="save_success_wallpaper">Wallpaper set successfully.</string>
+    <string name="save_success_gallery">Saved to gallery.</string>
+    <string name="save_error_message">Could not save. Please try again.</string>
+    <string name="save_capturing">Capturing map…</string>
 
 </resources>
