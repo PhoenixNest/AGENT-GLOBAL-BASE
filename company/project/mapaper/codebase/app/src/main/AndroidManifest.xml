@@ -29,6 +29,10 @@
             All other components must have android:exported="false".
             FLAG_SECURE applied in Phase 4 to Preview & Crop screen only (ADR-007).
         -->
+        <!--
+            MainActivity: launcher intent. The EXTRA_INITIAL_LANDMARK string extra is set by
+            OnboardingActivity after the user picks their first landmark (Task 4.07).
+        -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -38,6 +42,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+            OnboardingActivity: android:exported="false" — never a direct launcher entry point.
+            Shown once on first cold start; finishes itself and starts MainActivity when done.
+            FLAG_SECURE is NOT applied here; only PreviewCropScreen applies it (ADR-007).
+        -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 
