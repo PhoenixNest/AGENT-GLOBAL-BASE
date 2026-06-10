@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,8 +30,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.FilterType
@@ -57,6 +60,7 @@ import io.dev.mapaper.presentation.ui.util.rememberWindowWidthClass
 import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import io.dev.mapaper.presentation.ui.viewmodel.MapViewModel
+import io.dev.mapaper.presentation.ui.viewmodel.SaveViewModel
 import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
 
 /**
@@ -74,10 +78,36 @@ fun MapScreen(
     landmarkPanelViewModel: LandmarkPanelViewModel = hiltViewModel(),
     filterViewModel: FilterViewModel = hiltViewModel(),
     settingsViewModel: SettingsViewModel = hiltViewModel(),
+    saveViewModel: SaveViewModel = hiltViewModel(),
 ) {
     val mapUiState by mapViewModel.uiState.collectAsStateWithLifecycle()
     val filterUiState by filterViewModel.uiState.collectAsStateWithLifecycle()
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+    val saveUiState by saveViewModel.uiState.collectAsStateWithLifecycle()
+
+    // The Android View that hosts the entire Compose hierarchy — needed by PixelCopy to locate
+    // the Window surface when capturing the map frame (ADR-002, IDS §5.7 Step 7a).
+    val rootView = LocalView.current
+
+    // When the save flow begins: hide all chrome so PixelCopy captures only the bare map surface,
+    // then wait for the GPU frame to settle before firing the capture (L3 harness boundary —
+    // mirrors error_boundary timeout pattern from core-component-00/harness-engineering).
+    LaunchedEffect(mapUiState.isSaving) {
+        if (mapUiState.isSaving && saveUiState.capturedBitmap == null) {
+            mapViewModel.hideChrome()
+            // Allow the fadeOut animation to complete before capturing the surface
+            delay(200L)
+            val landmark = mapUiState.currentLandmark ?: run {
+                mapViewModel.cancelSave()
+                return@LaunchedEffect
+            }
+            saveViewModel.captureMap(
+                rootView = rootView,
+                landmark = landmark,
+                filterType = filterUiState.selectedFilter,
+            )
+        }
+    }
 
     // Window-size adaptation (prototype breakpoints: 600 / 840 / 1200dp). No new dependency.
     val widthClass = rememberWindowWidthClass()
@@ -222,6 +252,39 @@ fun MapScreen(
 
         // Connectivity banner — always active, not chrome-gated (NFR-NET-01)
         ConnectivityOverlay(modifier = Modifier.align(Alignment.TopCenter))
+
+        // Save+Set overlay — shown only after PixelCopy completes (capturedBitmap != null)
+        // to guarantee FLAG_SECURE and the preview UI are never present during the capture.
+        AnimatedVisibility(
+            visible = mapUiState.isSaving && saveUiState.capturedBitmap != null,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            PreviewCropScreen(
+                bitmap = saveUiState.capturedBitmap,
+                selectedTarget = saveUiState.wallpaperTarget,
+                isSaving = saveUiState.isSaving,
+                saveResult = saveUiState.saveResult,
+                onTargetSelected = saveViewModel::setWallpaperTarget,
+                onConfirm = {
+                    mapUiState.currentLandmark?.let { landmark ->
+                        saveViewModel.confirmSave(landmark, filterUiState.selectedFilter)
+                    }
+                },
+                onSaveToGallery = {
+                    mapUiState.currentLandmark?.let { landmark ->
+                        saveViewModel.saveToGalleryOnly(landmark, filterUiState.selectedFilter)
+                    }
+                },
+                onCancel = {
+                    saveViewModel.cancelSave()
+                    mapViewModel.cancelSave()
+                    mapViewModel.showChrome(settingsUiState.autoHideControls)
+                },
+                onResultConsumed = saveViewModel::clearResult,
+            )
+        }
     }
 
     // ModalBottomSheets rendered outside Box so they float above all content
