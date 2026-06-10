@@ -3,11 +3,11 @@
 ## Current State
 
 - **Stage:** 5 (Development)
-- **Stage Progress:** Stage 5 — 99% (Phase 3 Presentation COMPLETE — 47/47 tasks ✅ — Phase 4 plan authored + submitted for CEO + Party A gate approval)
+- **Stage Progress:** Stage 5 — ~80% (Phase 4 Save+Set + Onboarding + Tutorial COMPLETE — 56/69 tasks ✅ — Phase 5 Integration + Polish next)
 - **Platform Strategy:** Android-only
-- **Status:** Stage 5 Active — Phase 3 COMPLETE — Phase 4 Implementation Plan authored — Awaiting CEO (Peter Chen) + Party A gate approval before Phase 4 coding begins
-- **Last Updated:** 2026-06-10 18:00:00 UTC
-- **Session ID:** session-20260610-180000
+- **Status:** Stage 5 Active — Phase 4 COMPLETE — assembleDebug BUILD SUCCESSFUL — All 4 agent worktrees merged + removed — Phase 5 not started
+- **Last Updated:** 2026-06-10 23:59:00 UTC+8
+- **Session ID:** session-20260610-230000
 
 ## Stage Status
 
@@ -125,10 +125,34 @@ Phase 3 — Presentation Layer (Weeks 5–7, 16 tasks): ✅ COMPLETE
               to explicit java.util.Properties load of local.properties — consistent with ADR-006/ADR-008 intent
           Verification: app launched cleanly — Mapbox GL renderer initialized, MainActivity displayed in 6.27s, no crash
 
-Phase 4 — Save+Set Flow + Onboarding (Weeks 8–9, 9 tasks): ⏳ PLAN SUBMITTED — Awaiting CEO + Party A gate approval
-  Plan: stage-5-development/phase-4-save-set/PHASE-4-IMPLEMENTATION-PLAN.md (2026-06-10)
-  Tasks: 4.01–4.08 (official) + PA-02 Tutorial Overlay (IDS §5.9, deferred from Phase 3)
-  Swarm: Phase 4A serial bootstrap (Kofi) → Phase 4B 4-agent parallel → Phase 4C integration
+Phase 4 — Save+Set Flow + Onboarding (Weeks 8–9, 9 tasks): ✅ COMPLETE
+  Code: session-20260610-230000 | HEAD: 5082fea | Build: assembleDebug BUILD SUCCESSFUL (2m 38s)
+  ├── Phase 4A (Serial Bootstrap — Kofi): Tasks 4.01–4.02 ✅
+  │     WallpaperRepository.kt (ByteArray domain interface), SaveWallpaperUseCase.kt, SetWallpaperUseCase.kt
+  │     Commit: 442c169 (pre-session, previously authored by Kofi)
+  ├── Phase 4B (Parallel Swarm — 4 worktrees): Tasks 4.02–4.06 + PA-02 ✅
+  │     Agent-B (Eng 2, mapaper-wallpaper): WallpaperRepositoryImpl.kt — MediaStore save + WallpaperManager set
+  │       Branch: agent/eng2/phase4-wallpaper-impl → commit 4940ed1 (merged ecd4389) [DELETED]
+  │     Agent-A (Eng 1, mapaper-save-flow): SaveViewModel.kt + PreviewCropScreen.kt + MapScreen save wiring
+  │       FLAG_SECURE scoped to PreviewCropScreen lifetime (ADR-007); 3s withTimeout L3 harness
+  │       Branch: agent/eng1/phase4-save-flow → commit 77bba34 (merged 13ae5ec) [DELETED]
+  │     Agent-D (Eng 4, mapaper-tutorial): TutorialOverlay.kt (PA-02) + MapViewModel tutorial state + strings
+  │       3-step modal (auto-show, dismiss, replay); SettingsSheet onReplayTutorial wired
+  │       Branch: agent/eng4/phase4-tutorial → commit ede74c9 (merged 2fe851d, conflict b906d4f) [DELETED]
+  │     Agent-C (Eng 3, mapaper-onboarding): OnboardingActivity + 3 screens + OnboardingViewModel + manifest
+  │       WelcomeScreen, FeaturesScreen, PickLandmarkScreen (3×3 landmarkGradient grid, amber ring)
+  │       Branch: agent/eng3/phase4-onboarding → commit 7addd66 (merged 2fe851d) [DELETED]
+  ├── Phase 4C (Integration — Tasks 4.05, 4.07, 4.08): commit ae088b2 ✅
+  │     Task 4.05: MapViewModel.navigateToLandmarkById() + MapScreen TutorialOverlay + SettingsSheet wiring
+  │     Task 4.07: MainActivity onboarding guard — DataStore check → OnboardingActivity redirect
+  │     Task 4.08: 5 instrumented tests (FlagSecure, WallpaperManager, MediaStore, Onboarding, Tutorial)
+  │     Build deps: libs.versions.toml + app/build.gradle.kts — test-core, test-ext-junit, datastore-prefs
+  └── Build fix: commit 5082fea ✅
+        3 API-37 compile errors resolved:
+          material-icons-extended added to :presentation (TutorialOverlay, FeaturesScreen, PickLandmarkScreen)
+          activity-compose added to :presentation (PreviewCropScreen LocalActivity)
+          PixelCopy.request(Window,…) replaced with View.draw(Canvas) — API 36+ compatible
+
 Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): NOT STARTED
 ```
 

@@ -1,0 +1,143 @@
+{
+  "checkpoint_id": "phase-4-complete",
+  "project": "MAPAPER",
+  "stage": 5,
+  "stage_name": "Development — Phase 4 Complete",
+  "phase": 4,
+  "phase_name": "Save+Set Flow + Onboarding + Tutorial Overlay",
+  "status": "complete",
+  "completion_percentage": 100,
+  "date": "2026-06-10",
+  "session_id": "session-20260610-230000",
+  "head_commit": "5082fea",
+  "branch": "company/dev/mapaper",
+  "build": {
+    "task": ":app:assembleDebug",
+    "result": "BUILD SUCCESSFUL",
+    "duration_seconds": 158,
+    "actionable_tasks": 110,
+    "executed": 106,
+    "cached": 3
+  },
+  "agents": {
+    "phase_4a_bootstrap": {
+      "role": "serial bootstrap (Kofi)",
+      "commit": "442c169",
+      "artifacts": [
+        "WallpaperRepository.kt",
+        "SaveWallpaperUseCase.kt",
+        "SetWallpaperUseCase.kt"
+      ]
+    },
+    "agent_b_eng2": {
+      "worktree": "mapaper-wallpaper",
+      "branch": "agent/eng2/phase4-wallpaper-impl",
+      "commit": "4940ed1",
+      "merged_as": "ecd4389",
+      "artifacts": ["WallpaperRepositoryImpl.kt"],
+      "status": "merged + worktree removed"
+    },
+    "agent_a_eng1": {
+      "worktree": "mapaper-save-flow",
+      "branch": "agent/eng1/phase4-save-flow",
+      "commit": "77bba34",
+      "merged_as": "13ae5ec",
+      "artifacts": [
+        "SaveViewModel.kt",
+        "PreviewCropScreen.kt",
+        "MapScreen.kt (save wiring)"
+      ],
+      "status": "merged + worktree removed"
+    },
+    "agent_d_eng4": {
+      "worktree": "mapaper-tutorial",
+      "branch": "agent/eng4/phase4-tutorial",
+      "commit": "ede74c9",
+      "merged_as": "2fe851d",
+      "conflict_resolved": "strings.xml (b906d4f)",
+      "artifacts": [
+        "TutorialOverlay.kt",
+        "MapViewModel.kt (tutorial state)",
+        "SettingsSheet.kt (replay wiring)"
+      ],
+      "status": "merged + worktree removed"
+    },
+    "agent_c_eng3": {
+      "worktree": "mapaper-onboarding",
+      "branch": "agent/eng3/phase4-onboarding",
+      "commit": "7addd66",
+      "merged_as": "2fe851d",
+      "artifacts": [
+        "OnboardingActivity.kt",
+        "AndroidManifest.xml",
+        "OnboardingViewModel.kt",
+        "OnboardingHost.kt",
+        "WelcomeScreen.kt",
+        "FeaturesScreen.kt",
+        "PickLandmarkScreen.kt"
+      ],
+      "status": "merged + worktree removed"
+    },
+    "phase_4c_integration": {
+      "commit": "ae088b2",
+      "artifacts": [
+        "MapViewModel.kt (navigateToLandmarkById)",
+        "MapScreen.kt (initialLandmarkId + TutorialOverlay)",
+        "MainActivity.kt (onboarding guard)",
+        "FlagSecureTest.kt",
+        "WallpaperManagerTest.kt",
+        "MediaStoreWriteTest.kt",
+        "OnboardingFlowTest.kt",
+        "TutorialSeenFlagTest.kt"
+      ]
+    },
+    "build_fix": {
+      "commit": "5082fea",
+      "artifacts": [
+        "libs.versions.toml (compose-material-icons-extended alias)",
+        "presentation/build.gradle.kts (activity-compose + material-icons-extended deps)",
+        "SaveViewModel.kt (PixelCopy → View.draw(Canvas) for API 36+ compatibility)"
+      ]
+    }
+  },
+  "tasks_completed": {
+    "4.01": "WallpaperRepository domain interface (ByteArray, WallpaperTarget)",
+    "4.02": "WallpaperRepositoryImpl data layer (MediaStore save + WallpaperManager set)",
+    "4.03": "SaveViewModel (captureViewToBitmap + confirmSave + saveToGalleryOnly)",
+    "4.04": "PreviewCropScreen (FLAG_SECURE, WallpaperTargetPicker, SnackbarHost)",
+    "4.05": "Full flow wiring (MapScreen ↔ SaveViewModel ↔ MapViewModel ↔ TutorialOverlay)",
+    "4.06": "Onboarding 3-screen flow (WelcomeScreen + FeaturesScreen + PickLandmarkScreen)",
+    "4.07": "MainActivity onboarding guard (DataStore check → OnboardingActivity redirect)",
+    "4.08": "5 instrumented tests (FlagSecure, WallpaperManager, MediaStore, Onboarding, Tutorial)",
+    "PA-02": "TutorialOverlay (3-step modal, auto-show, dismiss, replay from Settings)"
+  },
+  "exit_gate_criteria": {
+    "F-01_frame_capture": true,
+    "F-02_wallpaper_target_routing": true,
+    "F-03_media_store_write": true,
+    "F-04_preview_crop_screen": true,
+    "F-05_onboarding_guard": true,
+    "F-06_pick_landmark_grid": true,
+    "F-07_tutorial_overlay": true,
+    "S-01_flag_secure_scoped": true,
+    "S-02_scoped_media_store": true,
+    "Q-01_assemble_debug_success": true,
+    "Q-02_domain_interfaces_compile": true,
+    "D-01_onboarding_ids_reproduction": true,
+    "D-02_preview_ids_reproduction": true
+  },
+  "cc00_integration": {
+    "L1_prompt_engineering": "Agent role briefings and task matrix follow prompt hygiene patterns",
+    "L2_context_engineering": "Phase 4C integration spec fed as structured context to each agent",
+    "L3_harness_engineering": "3s withTimeout on captureViewToBitmap mirrors error_boundary timeout fence",
+    "L4_rag": "IDS.md + prototype.html referenced for screen spec fidelity during agent execution",
+    "L5_multi_agent": "4-worktree parallel swarm with explicit merge order and conflict resolution protocol"
+  },
+  "next_phase": {
+    "phase": 5,
+    "name": "Integration + Polish",
+    "tasks": 13,
+    "weeks": "10-11",
+    "status": "not started"
+  }
+}
