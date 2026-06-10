@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import io.dev.mapaper.data.di.DataModule.AUTO_HIDE_CONTROLS
+import io.dev.mapaper.data.di.DataModule.TUTORIAL_SEEN
 import io.dev.mapaper.data.di.DataModule.AUTO_LIGHT_PRESET
 import io.dev.mapaper.data.di.DataModule.MANUAL_LIGHT_PRESET
 import io.dev.mapaper.data.di.DataModule.ONBOARDING_COMPLETED
@@ -49,6 +50,13 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun setWallpaperTarget(target: WallpaperTarget) {
         dataStore.edit { it[WALLPAPER_TARGET] = target.name }
+    }
+
+    override fun isTutorialSeen(): Flow<Boolean> =
+        dataStore.data.map { it[TUTORIAL_SEEN] ?: false }
+
+    override suspend fun setTutorialSeen(seen: Boolean) {
+        dataStore.edit { it[TUTORIAL_SEEN] = seen }
     }
 
     override fun isAutoLightPresetEnabled(): Flow<Boolean> =

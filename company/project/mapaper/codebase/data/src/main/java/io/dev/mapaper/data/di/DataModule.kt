@@ -17,10 +17,12 @@ import io.dev.mapaper.data.repository.FilterRepositoryImpl
 import io.dev.mapaper.data.repository.HistoryRepositoryImpl
 import io.dev.mapaper.data.repository.LandmarkRepositoryImpl
 import io.dev.mapaper.data.repository.SettingsRepositoryImpl
+import io.dev.mapaper.data.repository.WallpaperRepositoryImpl
 import io.dev.mapaper.domain.repository.FilterRepository
 import io.dev.mapaper.domain.repository.HistoryRepository
 import io.dev.mapaper.domain.repository.LandmarkRepository
 import io.dev.mapaper.domain.repository.SettingsRepository
+import io.dev.mapaper.domain.repository.WallpaperRepository
 import kotlinx.serialization.json.Json
 import javax.inject.Singleton
 
@@ -46,6 +48,7 @@ object DataModule {
     internal val HISTORY_JSON = stringPreferencesKey("history_json")
     internal val LAST_LANDMARK_ID = stringPreferencesKey("last_landmark_id")
     internal val RANDOM_WINDOW_JSON = stringPreferencesKey("random_window_json")
+    internal val TUTORIAL_SEEN = booleanPreferencesKey("tutorial_seen")
 
     // Map display settings keys (IDS §5.8, §10.1)
     internal val AUTO_LIGHT_PRESET = booleanPreferencesKey("auto_light_preset")
@@ -80,5 +83,9 @@ abstract class DataBindingsModule {
     @Binds
     @Singleton
     abstract fun bindHistoryRepository(impl: HistoryRepositoryImpl): HistoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWallpaperRepository(impl: WallpaperRepositoryImpl): WallpaperRepository
 }
 

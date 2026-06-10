@@ -8,6 +8,6 @@ import javax.inject.Inject
 class SetWallpaperUseCase @Inject constructor(
     private val wallpaperRepository: WallpaperRepository,
 ) {
-    suspend operator fun invoke(target: WallpaperTarget): WallpaperResult =
-        wallpaperRepository.set(target)
+    suspend operator fun invoke(imageBytes: ByteArray, target: WallpaperTarget): WallpaperResult =
+        wallpaperRepository.set(imageBytes, target)
 }

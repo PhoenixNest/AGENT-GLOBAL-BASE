@@ -11,6 +11,8 @@ interface SettingsRepository {
     suspend fun setOnboardingCompleted(completed: Boolean)
     fun getWallpaperTarget(): Flow<WallpaperTarget>
     suspend fun setWallpaperTarget(target: WallpaperTarget)
+    fun isTutorialSeen(): Flow<Boolean>
+    suspend fun setTutorialSeen(seen: Boolean)
 
     // Map display settings (IDS §5.8, §10.1)
     fun isAutoLightPresetEnabled(): Flow<Boolean>
