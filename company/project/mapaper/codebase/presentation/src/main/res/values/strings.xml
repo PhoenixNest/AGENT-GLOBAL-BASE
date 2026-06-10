@@ -138,14 +138,33 @@
     <string name="onboarding_telemetry_decline">Decline</string>
     <string name="onboarding_continue_action">Get Started</string>
 
-    <!-- Save wallpaper flow (Phase 4) -->
-    <string name="save_preview_title">Preview Wallpaper</string>
+    <!-- Save wallpaper flow — PreviewCropScreen (Phase 4, IDS §5.7) -->
+    <string name="save_preview_title">SAVE AS WALLPAPER</string>
     <string name="save_confirm_action">Set Wallpaper</string>
     <string name="save_cancel_action">Cancel</string>
-    <string name="save_target_home">Home Screen</string>
-    <string name="save_target_lock">Lock Screen</string>
+    <string name="save_target_home">Home Only</string>
+    <string name="save_target_lock">Lock Only</string>
     <string name="save_target_both">Home + Lock</string>
-    <string name="save_success_message">Wallpaper set successfully.</string>
-    <string name="save_error_message">Could not save wallpaper. Please try again.</string>
+    <string name="save_target_label">Set wallpaper on</string>
+    <string name="save_to_gallery_action">Save to Gallery</string>
+    <string name="save_success_wallpaper">Wallpaper set successfully.</string>
+    <string name="save_success_gallery">Saved to gallery.</string>
+    <string name="save_error_message">Could not save. Please try again.</string>
+    <string name="save_capturing">Capturing map\u2026</string>
+
+    <!-- Tutorial overlay (Phase 4, IDS §5.9, PA-02) -->
+    <string name="tutorial_step1_emoji">🎨</string>
+    <string name="tutorial_step1_headline">Cinematic Filters</string>
+    <string name="tutorial_step1_body">Swipe the filter strip to apply photography-grade effects in real time.</string>
+    <string name="tutorial_step2_emoji">🗺️</string>
+    <string name="tutorial_step2_headline">Explore Landmarks</string>
+    <string name="tutorial_step2_body">Browse 350 iconic landmarks from every corner of the world.</string>
+    <string name="tutorial_step3_emoji">📱</string>
+    <string name="tutorial_step3_headline">Set as Wallpaper</string>
+    <string name="tutorial_step3_body">Tap the save button to set any scene as your wallpaper in one tap.</string>
+    <string name="tutorial_close_cd">Close tutorial</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_got_it">Got it! ✓</string>
 
 </resources>

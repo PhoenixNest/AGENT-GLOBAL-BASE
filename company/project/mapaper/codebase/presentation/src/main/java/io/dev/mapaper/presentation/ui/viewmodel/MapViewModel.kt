@@ -11,7 +11,11 @@ import io.dev.mapaper.domain.usecase.history.AddHistoryEntryUseCase
 import io.dev.mapaper.domain.usecase.landmark.GetRandomLandmarkUseCase
 import io.dev.mapaper.domain.usecase.lightpreset.ScheduleLightPresetPollingUseCase
 import io.dev.mapaper.domain.repository.SettingsRepository
+import io.dev.mapaper.domain.usecase.settings.IsTutorialSeenUseCase
+import io.dev.mapaper.domain.usecase.settings.SetTutorialSeenUseCase
 import io.dev.mapaper.presentation.ui.state.MapUiState
+import io.dev.mapaper.presentation.ui.state.TutorialUiState
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,10 +34,15 @@ class MapViewModel @Inject constructor(
     private val scheduleLightPresetPollingUseCase: ScheduleLightPresetPollingUseCase,
     private val addHistoryEntryUseCase: AddHistoryEntryUseCase,
     private val settingsRepository: SettingsRepository,
+    private val isTutorialSeenUseCase: IsTutorialSeenUseCase,
+    private val setTutorialSeenUseCase: SetTutorialSeenUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MapUiState())
     val uiState: StateFlow<MapUiState> = _uiState.asStateFlow()
+
+    private val _tutorialState = MutableStateFlow(TutorialUiState())
+    val tutorialState: StateFlow<TutorialUiState> = _tutorialState.asStateFlow()
 
     // 5-second auto-hide job; cancelled and restarted on each showChrome() call
     private var hideJob: Job? = null
@@ -41,6 +50,7 @@ class MapViewModel @Inject constructor(
     init {
         collectActiveFilter()
         collectLightPreset()
+        scheduleTutorialAutoShow()
     }
 
     private fun collectActiveFilter() {
@@ -123,6 +133,35 @@ class MapViewModel @Inject constructor(
 
     fun cancelSave() {
         _uiState.update { it.copy(isSaving = false) }
+    }
+
+    /** Shows tutorial 600ms after map ready if never dismissed before (IDS §5.9 first-launch). */
+    private fun scheduleTutorialAutoShow() {
+        viewModelScope.launch {
+            val alreadySeen = isTutorialSeenUseCase().first()
+            if (!alreadySeen) {
+                delay(600L)
+                _tutorialState.update { it.copy(isVisible = true) }
+            }
+        }
+    }
+
+    fun dismissTutorial() {
+        _tutorialState.update { it.copy(isVisible = false) }
+        viewModelScope.launch { setTutorialSeenUseCase(true) }
+    }
+
+    fun nextTutorialStep() {
+        _tutorialState.update { it.copy(currentStep = (it.currentStep + 1).coerceAtMost(2)) }
+    }
+
+    fun previousTutorialStep() {
+        _tutorialState.update { it.copy(currentStep = (it.currentStep - 1).coerceAtLeast(0)) }
+    }
+
+    /** Resets step to 0 and re-shows tutorial — wired to Settings ▶ Replay Tutorial (PA-02). */
+    fun replayTutorial() {
+        _tutorialState.update { it.copy(isVisible = true, currentStep = 0) }
     }
 
     fun onMapReady() {
