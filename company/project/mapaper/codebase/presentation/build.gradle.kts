@@ -48,8 +48,13 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.preview)
     implementation(libs.compose.material3)
+    // Material Icons Extended — Icons.Default.Close, Icons.AutoMirrored.Filled.ArrowBack (BOM-managed)
+    implementation(libs.compose.material.icons.extended)
     debugImplementation(platform(libs.compose.bom))
     debugImplementation(libs.compose.ui.tooling)
+
+    // Activity Compose — provides LocalActivity CompositionLocal (ADR-002, PreviewCropScreen FLAG_SECURE)
+    implementation(libs.activity.compose)
 
     // Lifecycle + ViewModel Compose integration (ADR-002)
     implementation(libs.lifecycle.viewmodel.compose)

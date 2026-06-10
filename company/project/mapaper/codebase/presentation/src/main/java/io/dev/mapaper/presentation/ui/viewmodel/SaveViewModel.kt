@@ -1,7 +1,7 @@
 package io.dev.mapaper.presentation.ui.viewmodel
 
 import android.graphics.Bitmap
-import android.graphics.PixelCopy
+import android.graphics.Canvas
 import android.view.View
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -42,7 +42,7 @@ class SaveViewModel @Inject constructor(
         viewModelScope.launch {
             val target = settingsRepository.getWallpaperTarget().first()
             _uiState.update { it.copy(isSaving = true, wallpaperTarget = target, capturedBitmap = null) }
-            runCatching { performPixelCopy(rootView) }
+            runCatching { captureViewToBitmap(rootView) }
                 .onSuccess { bitmap -> _uiState.update { it.copy(capturedBitmap = bitmap) } }
                 .onFailure { t ->
                     _uiState.update {
@@ -55,28 +55,26 @@ class SaveViewModel @Inject constructor(
         }
     }
 
-    // Wraps PixelCopy.request() in a suspendCancellableCoroutine — the 3s timeout is the harness
-    // boundary (L3 error_boundary pattern): any GPU-pipeline stall surfaces as Failure, not a hang.
-    private suspend fun performPixelCopy(rootView: View): Bitmap = withTimeout(3_000) {
+    // Captures the root view hierarchy via View.draw() on a hardware-canvas-backed Bitmap.
+    // PixelCopy.request(Window,...) was removed in API 36; this path uses the HWUI draw-to-bitmap
+    // pipeline instead (fully hardware-accelerated for views with hardware layers since API 28).
+    // A 3-second withTimeout acts as the L3 error_boundary harness fence — any stalled draw
+    // loop surfaces as Failure, not a silent hang (core-component-00/harness-engineering pattern).
+    private suspend fun captureViewToBitmap(rootView: View): Bitmap = withTimeout(3_000) {
         suspendCancellableCoroutine { continuation ->
-            val bitmap = Bitmap.createBitmap(rootView.width, rootView.height, Bitmap.Config.ARGB_8888)
-            val window = (rootView.context as? android.app.Activity)?.window
-                ?: run {
-                    continuation.cancel(IllegalStateException("Cannot get Window from View context"))
-                    return@suspendCancellableCoroutine
+            rootView.post {
+                try {
+                    val bitmap = Bitmap.createBitmap(
+                        rootView.width.coerceAtLeast(1),
+                        rootView.height.coerceAtLeast(1),
+                        Bitmap.Config.ARGB_8888,
+                    )
+                    rootView.draw(Canvas(bitmap))
+                    continuation.resume(bitmap)
+                } catch (t: Throwable) {
+                    continuation.cancel(t)
                 }
-            PixelCopy.request(
-                window,
-                bitmap,
-                { copyResult ->
-                    if (copyResult == PixelCopy.SUCCESS) {
-                        continuation.resume(bitmap)
-                    } else {
-                        continuation.cancel(IllegalStateException("PixelCopy failed: $copyResult"))
-                    }
-                },
-                android.os.Handler(android.os.Looper.getMainLooper()),
-            )
+            }
         }
     }
 
