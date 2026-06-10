@@ -53,6 +53,7 @@ import io.dev.mapaper.presentation.ui.component.panel.LandmarkDetailSheet
 import io.dev.mapaper.presentation.ui.component.panel.LandmarkPanelSheet
 import io.dev.mapaper.presentation.ui.component.panel.SearchSheet
 import io.dev.mapaper.presentation.ui.component.settings.SettingsSheet
+import io.dev.mapaper.presentation.ui.component.tutorial.TutorialOverlay
 import io.dev.mapaper.presentation.ui.state.toEmoji
 import io.dev.mapaper.presentation.ui.util.WindowWidthClass
 import io.dev.mapaper.presentation.ui.util.isExpanded
@@ -74,6 +75,7 @@ import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
  */
 @Composable
 fun MapScreen(
+    initialLandmarkId: String? = null,
     mapViewModel: MapViewModel = hiltViewModel(),
     landmarkPanelViewModel: LandmarkPanelViewModel = hiltViewModel(),
     filterViewModel: FilterViewModel = hiltViewModel(),
@@ -81,6 +83,7 @@ fun MapScreen(
     saveViewModel: SaveViewModel = hiltViewModel(),
 ) {
     val mapUiState by mapViewModel.uiState.collectAsStateWithLifecycle()
+    val tutorialState by mapViewModel.tutorialState.collectAsStateWithLifecycle()
     val filterUiState by filterViewModel.uiState.collectAsStateWithLifecycle()
     val settingsUiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val saveUiState by saveViewModel.uiState.collectAsStateWithLifecycle()
@@ -88,6 +91,12 @@ fun MapScreen(
     // The Android View that hosts the entire Compose hierarchy — needed by PixelCopy to locate
     // the Window surface when capturing the map frame (ADR-002, IDS §5.7 Step 7a).
     val rootView = LocalView.current
+
+    // Fly to the landmark the user chose on PickLandmarkScreen (Task 4.07). Fires once on
+    // entry — navigateToLandmarkById silently no-ops when the id is not found.
+    LaunchedEffect(initialLandmarkId) {
+        initialLandmarkId?.let { mapViewModel.navigateToLandmarkById(it) }
+    }
 
     // When the save flow begins: hide all chrome so PixelCopy captures only the bare map surface,
     // then wait for the GPU frame to settle before firing the capture (L3 harness boundary —
@@ -285,6 +294,17 @@ fun MapScreen(
                 onResultConsumed = saveViewModel::clearResult,
             )
         }
+
+        // Tutorial overlay — rendered above the PreviewCropScreen so it is never obscured.
+        // TutorialOverlay does NOT have FLAG_SECURE (ADR-007 applies only to PreviewCropScreen).
+        TutorialOverlay(
+            currentStep = tutorialState.currentStep,
+            isVisible = tutorialState.isVisible,
+            onClose = mapViewModel::dismissTutorial,
+            onBack = mapViewModel::previousTutorialStep,
+            onNext = mapViewModel::nextTutorialStep,
+            onGotIt = mapViewModel::dismissTutorial,
+        )
     }
 
     // ModalBottomSheets rendered outside Box so they float above all content
@@ -324,6 +344,10 @@ fun MapScreen(
         SettingsSheet(
             settingsViewModel = settingsViewModel,
             onDismiss = { showSettings = false },
+            onReplayTutorial = {
+                showSettings = false
+                mapViewModel.replayTutorial()
+            },
         )
     }
     selectedLandmarkForDetail?.let { landmark ->

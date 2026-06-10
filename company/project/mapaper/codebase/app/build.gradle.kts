@@ -103,4 +103,8 @@ dependencies {
     androidTestImplementation(libs.test.espresso)
     androidTestImplementation(libs.test.runner)
     androidTestImplementation(libs.test.rules)
+    androidTestImplementation(libs.test.core)
+    androidTestImplementation(libs.test.ext.junit)
+    // DataStore in androidTest — needed by TutorialSeenFlagTest isolated store
+    androidTestImplementation(libs.datastore.prefs)
 }

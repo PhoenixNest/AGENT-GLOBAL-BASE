@@ -8,6 +8,7 @@ import io.dev.mapaper.domain.model.HistoryEntryType
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.domain.usecase.filter.GetActiveFilterUseCase
 import io.dev.mapaper.domain.usecase.history.AddHistoryEntryUseCase
+import io.dev.mapaper.domain.usecase.landmark.GetLandmarkByIdUseCase
 import io.dev.mapaper.domain.usecase.landmark.GetRandomLandmarkUseCase
 import io.dev.mapaper.domain.usecase.lightpreset.ScheduleLightPresetPollingUseCase
 import io.dev.mapaper.domain.repository.SettingsRepository
@@ -30,6 +31,7 @@ import javax.inject.Inject
 @HiltViewModel
 class MapViewModel @Inject constructor(
     private val getRandomLandmarkUseCase: GetRandomLandmarkUseCase,
+    private val getLandmarkByIdUseCase: GetLandmarkByIdUseCase,
     private val getActiveFilterUseCase: GetActiveFilterUseCase,
     private val scheduleLightPresetPollingUseCase: ScheduleLightPresetPollingUseCase,
     private val addHistoryEntryUseCase: AddHistoryEntryUseCase,
@@ -97,6 +99,18 @@ class MapViewModel @Inject constructor(
     fun randomLandmark() {
         viewModelScope.launch {
             val landmark = getRandomLandmarkUseCase()
+            if (landmark != null) navigateToLandmark(landmark)
+        }
+    }
+
+    /**
+     * Navigates to a landmark by id — used by MainActivity to fly to the landmark the user
+     * chose on the onboarding PickLandmarkScreen (Task 4.07). Falls back silently if the id
+     * is not found (assets/landmarks.json schema drift is a soft failure, not a crash).
+     */
+    fun navigateToLandmarkById(id: String) {
+        viewModelScope.launch {
+            val landmark = getLandmarkByIdUseCase(id)
             if (landmark != null) navigateToLandmark(landmark)
         }
     }
