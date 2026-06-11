@@ -185,4 +185,62 @@
     <string name="tutorial_next">Next</string>
     <string name="tutorial_got_it">Got it! ✓</string>
 
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Accessibility strings — Phase 5 (WCAG 2.1 AA, PRD R2 AC-9, R4 AC-4)
+         Added by Agent-2 (eng4) · Task 5.11
+    ═══════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Filter strip chip state announcements (PRD R4 AC-4) -->
+    <!-- %1$s = filter display name, e.g. "Cinematic" -->
+    <string name="filter_chip_description">Apply %1$s filter</string>
+    <string name="filter_chip_active_description">Apply %1$s filter, currently active</string>
+    <string name="filter_chip_state_selected">Selected</string>
+    <string name="filter_chip_state_unselected">Not selected</string>
+
+    <!-- Generic toggle state announcements used by SettingsToggleRow -->
+    <string name="accessibility_state_on">On</string>
+    <string name="accessibility_state_off">Off</string>
+
+    <!-- Landmark row combined content description (PRD R2 AC-9) -->
+    <!-- %1$s = name_en, %2$s = full country display name -->
+    <string name="landmark_row_description">%1$s, %2$s</string>
+
+    <!-- Onboarding landmark tile selection state (PickLandmarkScreen) -->
+    <!-- %1$s = landmark name_en, %2$s = country display name -->
+    <string name="onboarding_landmark_tile_description">%1$s, %2$s</string>
+    <string name="onboarding_landmark_tile_selected">%1$s, %2$s, selected</string>
+
+    <!-- Generic sheet close affordance label -->
+    <string name="accessibility_close_sheet">Close</string>
+
+    <!-- PreviewCropScreen — bitmap wallpaper preview image -->
+    <string name="save_preview_bitmap_description">Map wallpaper preview</string>
+
+    <!-- WallpaperTargetPicker chip state (PreviewCropScreen) -->
+    <!-- %1$s = target label, e.g. "Home Only" -->
+    <string name="save_target_chip_description">%1$s</string>
+    <string name="save_target_chip_selected">%1$s, selected</string>
+
+    <!-- Tutorial overlay card (TutorialOverlay) -->
+    <string name="tutorial_overlay_description">Tutorial step %1$d of 3</string>
+
+    <!-- Onboarding welcome screen hero area (WelcomeScreen) -->
+    <string name="onboarding_welcome_hero_cd">MAPAPER — the world\'s cities on your screen</string>
+
+    <!-- NowPill ambient status — %1$s = city, %2$s = light preset name -->
+    <string name="map_now_pill_description">Now viewing %1$s, %2$s lighting</string>
+
+    <!-- AttributionChip (MapScreen) -->
+    <string name="map_attribution_chip_description">Map attribution: Mapbox and OpenStreetMap</string>
+
+    <!-- LandmarkBriefCard Details affordance -->
+    <string name="map_brief_details_button_cd">View landmark details</string>
+
+    <!-- LandmarkNameplate Details affordance -->
+    <string name="map_nameplate_details_button_cd">View landmark details</string>
+
+    <!-- SettingsSheet interactive link/row labels -->
+    <string name="settings_privacy_policy_cd">Open Mapbox Privacy Policy</string>
+    <string name="settings_replay_tutorial_cd">Replay tutorial</string>
+
 </resources>
