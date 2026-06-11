@@ -822,19 +822,25 @@ was consolidated into the Features screen.
 
 ### Screen 3 — Pick a Landmark
 
-| Element                | Spec                                                                                           |
-| :--------------------- | :--------------------------------------------------------------------------------------------- |
-| **Background**         | `--mp-bg`                                                                                      |
-| **Title**              | "Your first landmark." · Google Sans Flex 700 · `type-hero`                                    |
-| **Subtitle**           | "Tap one to begin." · `type-onboard` · `--mp-c2`                                               |
-| **Grid**               | Responsive grid of 9 landmark tiles (3×3 mobile · 4-col+ at ≥840dp) · gradient swatch cards    |
-| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Google Sans Flex 600 white)       |
-| **Grid width**         | `min(960px, 100%)` centered — prevents flex-child collapse at wide breakpoints                 |
-| **Attribution**        | Static "© Mapbox · © OpenStreetMap" · `type-caption` · `--mp-c3`                               |
-| **Skip**               | No explicit skip button — "Start Exploring" button is enabled without selection (uses default) |
-| **Back gesture**       | Returns to Screen 2                                                                            |
-| **On tile tap**        | Highlights tile (amber ring + scale 1.04) · writes `mapaper_last_landmark` · enables CTA       |
-| **On Start Exploring** | Writes `mapaper_onboarding_completed = true` · initializes Mapbox · launches main app          |
+| Element                | Spec                                                                                                   |
+| :--------------------- | :----------------------------------------------------------------------------------------------------- |
+| **Background**         | `--mp-bg`                                                                                              |
+| **Title**              | "Your first landmark." · Google Sans Flex 700 · `type-hero`                                            |
+| **Subtitle**           | "Tap one to begin." · `type-onboard` · `--mp-c2`                                                       |
+| **Grid**               | Responsive grid of 9 landmark tiles (3×3 mobile · 4-col+ at ≥840dp) · gradient swatch cards            |
+| **Tile design**        | 3:4 aspect ratio card · landmark gradient bg · name overlay (Google Sans Flex 600 white)               |
+| **Grid width**         | `min(960px, 100%)` centered — prevents flex-child collapse at wide breakpoints                         |
+| **Attribution**        | Static "© Mapbox · © OpenStreetMap" · `type-caption` · `--mp-c3`                                       |
+| **Skip**               | No skip button — selection is **mandatory**; "Start Exploring" stays disabled until a tile is selected |
+| **Back gesture**       | Returns to Screen 2                                                                                    |
+| **On tile tap**        | Highlights tile (amber ring + scale 1.04) · writes `mapaper_last_landmark` · enables CTA               |
+| **On Start Exploring** | Writes `mapaper_onboarding_completed = true` · initializes Mapbox · launches main app                  |
+
+> **Amendment (2026-06-11 · CDO Yuki Tanaka-Chen):** The original **Skip** entry read "enabled
+> without selection (uses default)", which contradicted both `prototype.md` and the runnable
+> `prototype.html` (the CTA is `disabled` until a tile is tapped, and the proceed handler guards on
+> `selectedOnboardLandmark`). Per the Phase 5 closing-verification decision, **selecting a landmark
+> is mandatory** and this row now matches the prototype, which is the source of truth.
 
 **The 9 hero landmark tiles (CDO selection for maximum global recognition and visual diversity):**
 

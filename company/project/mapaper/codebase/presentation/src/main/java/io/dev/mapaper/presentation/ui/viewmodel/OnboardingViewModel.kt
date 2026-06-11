@@ -3,13 +3,12 @@ package io.dev.mapaper.presentation.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.dev.mapaper.domain.usecase.landmark.GetFeaturedLandmarksUseCase
+import io.dev.mapaper.domain.usecase.landmark.GetOnboardingLandmarksUseCase
 import io.dev.mapaper.domain.usecase.settings.SetOnboardingCompletedUseCase
 import io.dev.mapaper.presentation.ui.state.OnboardingUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -18,13 +17,12 @@ import javax.inject.Inject
  * ViewModel for OnboardingActivity — drives the three-screen flow (Welcome → Features →
  * Pick a Landmark) and writes the DataStore completion flag on finish.
  *
- * The Mapbox SDK is NOT initialized during onboarding (PRD CTO-06). Featured landmark data
- * is sourced from the bundled assets/landmarks.json via LandmarkJsonDataSource, so it is
- * available without a network connection or map initialization.
+ * The Mapbox SDK is not initialized during onboarding; the pick-a-landmark grid is sourced
+ * from the bundled landmarks.json, so it is available with no network or map initialization.
  */
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
-    private val getFeaturedLandmarksUseCase: GetFeaturedLandmarksUseCase,
+    private val getOnboardingLandmarksUseCase: GetOnboardingLandmarksUseCase,
     private val setOnboardingCompletedUseCase: SetOnboardingCompletedUseCase,
 ) : ViewModel() {
 
@@ -32,11 +30,10 @@ class OnboardingViewModel @Inject constructor(
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
     init {
-        // Collect the first emission from the featured landmarks flow so the pick-a-landmark
-        // grid is populated immediately when the user reaches Screen 3 (L4 — RAG retrieval
-        // pattern: featured = true acts as the query predicate; landmark JSON is the index).
+        // Resolve the curated onboarding landmarks up front so the grid is ready the moment
+        // the user reaches Screen 3.
         viewModelScope.launch {
-            val landmarks = getFeaturedLandmarksUseCase().first()
+            val landmarks = getOnboardingLandmarksUseCase()
             _uiState.update { it.copy(heroLandmarks = landmarks, isLoading = false) }
         }
     }
@@ -57,8 +54,9 @@ class OnboardingViewModel @Inject constructor(
     }
 
     /**
-     * Writes `onboarding_completed = true` to DataStore and invokes [onFinish] with the
-     * selected landmark id (null if user skipped selection). Clearing the back stack and
+     * Writes the onboarding-completed flag to DataStore and invokes [onFinish] with the chosen
+     * landmark id. Selection is mandatory on the pick screen, so the id is normally non-null;
+     * it can still be null only via the page-overflow safety path. Clearing the back stack and
      * launching MainActivity is the caller's responsibility.
      */
     fun completeOnboarding(onFinish: (String?) -> Unit) {

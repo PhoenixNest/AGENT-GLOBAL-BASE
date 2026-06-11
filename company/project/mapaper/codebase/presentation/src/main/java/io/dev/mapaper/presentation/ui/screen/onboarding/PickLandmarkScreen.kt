@@ -56,16 +56,13 @@ import io.dev.mapaper.presentation.ui.util.countryDisplayName
 import io.dev.mapaper.presentation.ui.util.landmarkGradient
 
 /**
- * Onboarding Screen 3 — Pick a Landmark (IDS §6 Screen 3, Cartographic Luxe v2.0).
+ * Onboarding Screen 3 — Pick a Landmark.
  *
- * Displays a 3×3 grid (up to 9 hero tiles) of featured landmarks drawn from
- * [GetFeaturedLandmarksUseCase]. Each tile uses the [landmarkGradient] deterministic swatch
- * as a background, with the landmark name overlaid. The CDO-curated ONBOARDING_IDS editorial
- * list selects the 9 landmarks (IDS §6 §6 Screen 3, PA-01).
+ * Displays a 3×3 grid of the curated onboarding landmarks. Each tile uses the
+ * [landmarkGradient] deterministic swatch as a background, with the landmark name overlaid.
  *
- * Tapping a tile selects it (amber border + 1.04 scale); the "Start Exploring" button is
- * enabled whether or not a tile is selected (IDS §6 Screen 3 — uses a default landmark when
- * no selection is made).
+ * Tapping a tile selects it (amber border + 1.04 scale). Selecting a landmark is mandatory:
+ * "Start Exploring" stays disabled until a tile is chosen.
  */
 @Composable
 fun PickLandmarkScreen(
@@ -101,11 +98,10 @@ fun PickLandmarkScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        // Hero headline (IDS type-hero — Google Sans Flex 700)
+        // Hero headline — Bonheur Royale display script, matching the prototype nameplate.
         Text(
             text = stringResource(R.string.onboarding_pick_title),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.displayMedium,
             color = ContentPrimary,
             textAlign = TextAlign.Center,
         )
@@ -129,7 +125,7 @@ fun PickLandmarkScreen(
                 modifier = Modifier.padding(32.dp),
             )
         } else {
-            // 3-column grid of landmark tiles (3×3 on phones; IDS §6 Screen 3)
+            // 3-column grid of the curated onboarding landmarks (3×3 on phones).
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -160,9 +156,10 @@ fun PickLandmarkScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Start Exploring — always enabled per IDS §6 Screen 3 (default landmark used if none selected)
+        // Start Exploring — disabled until the user selects a landmark, so the choice is mandatory.
         Button(
             onClick = onStartExploring,
+            enabled = selectedLandmarkId != null,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
