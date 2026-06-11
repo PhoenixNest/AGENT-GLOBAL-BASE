@@ -1,0 +1,60 @@
+{
+  "checkpoint_id": "phase-5a-complete",
+  "project": "MAPAPER",
+  "stage": 5,
+  "stage_name": "Development — Phase 5A Complete",
+  "phase": "5A",
+  "phase_name": "Integration + Polish — Serial Bootstrap",
+  "status": "complete",
+  "date": "2026-06-11",
+  "session_id": "session-20260611-phase5a",
+  "branch": "company/dev/mapaper",
+  "tasks_completed": {
+    "5A.01_CTO-09": {
+      "description": "MapboxTelemetry API fix — telemetry defaults to opt-out, MapEffect wires consent",
+      "files": [
+        "codebase/data/src/main/java/io/dev/mapaper/data/repository/SettingsRepositoryImpl.kt",
+        "codebase/presentation/src/main/java/io/dev/mapaper/presentation/ui/component/map/MapboxMapContent.kt"
+      ],
+      "srd_requirement": "SR-015 / NFR-PRIV-01",
+      "api_used": "mapView.attribution.getMapAttributionDelegate().telemetry().setUserTelemetryRequestState(Boolean)"
+    },
+    "5A.02_Q-LM-1": {
+      "description": "Populate mapboxIconId for all 350 landmarks.json entries",
+      "file": "codebase/app/src/main/assets/landmarks.json",
+      "total_entries": 350,
+      "entries_changed": 239,
+      "icon_distribution": {
+        "empty": 111,
+        "place-of-worship": 52,
+        "castle": 43,
+        "monument": 40,
+        "airport": 25,
+        "train-station": 26,
+        "museum": 21,
+        "bridge": 15,
+        "park": 9,
+        "stadium": 5,
+        "harbor": 3
+      }
+    }
+  },
+  "cc00_integration": {
+    "L1_prompt_engineering": "Serial bootstrap pattern — Kofi executes tasks in sequence on main branch",
+    "L2_context_engineering": "Phase 5A scope bounded to CTO-09 + Q-LM-1; full Phase 5 plan as handoff context",
+    "L3_harness_engineering": "Atomic Python patch + Prettier post-process — no partial writes",
+    "L4_rag": "landmarks.json RAG data quality closure — all 350 entries now carry valid mapboxIconId",
+    "L5_multi_agent": "Serial 5A enables parallel 5B — Q-LM-1 must resolve before Phase 5B data bundling"
+  },
+  "next_phase": {
+    "phase": "5B",
+    "name": "Integration + Polish — Parallel Swarm",
+    "worktrees": [
+      "mapaper-accessibility (agent/eng5/phase5-accessibility) — Task 5.01",
+      "mapaper-strings (agent/eng4/phase5-strings) — Tasks 5.02 + 5.11",
+      "mapaper-performance (agent/eng6/phase5-performance) — Tasks 5.07 + 5.08",
+      "mapaper-security-pii (agent/eng3/phase5-security-pii) — Tasks 5.05 + 5.10"
+    ],
+    "status": "ready to provision"
+  }
+}

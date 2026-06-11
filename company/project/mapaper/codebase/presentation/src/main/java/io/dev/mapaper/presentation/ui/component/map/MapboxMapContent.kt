@@ -14,6 +14,7 @@ import com.mapbox.maps.extension.compose.MapEffect
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.plugin.animation.MapAnimationOptions
+import com.mapbox.maps.plugin.attribution.attribution
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.ui.state.MapUiState
 import io.dev.mapaper.presentation.ui.state.SettingsUiState
@@ -98,6 +99,15 @@ fun MapboxMapContent(
                 mapView.getMapboxMap().getStyle { style ->
                     style.setStyleImportConfigProperty("basemap", "showTransitLabels", Value.valueOf(settingsUiState.showTransitLabels))
                 }
+            }
+
+            // Apply user's telemetry consent to the Mapbox SDK (CTO-09 resolution, SRD SR-015).
+            // MapTelemetry.setUserTelemetryRequestState() is the confirmed v11.24.3 API.
+            // Default in DataStore is false (opt-out) — user can opt in via Settings.
+            MapEffect(settingsUiState.telemetryEnabled) { mapView ->
+                mapView.attribution.getMapAttributionDelegate()
+                    .telemetry()
+                    .setUserTelemetryRequestState(settingsUiState.telemetryEnabled)
             }
         }
 

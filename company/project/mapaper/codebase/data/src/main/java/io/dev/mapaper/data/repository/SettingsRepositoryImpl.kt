@@ -30,7 +30,7 @@ class SettingsRepositoryImpl @Inject constructor(
 ) : SettingsRepository {
 
     override fun isTelemetryEnabled(): Flow<Boolean> =
-        dataStore.data.map { it[TELEMETRY_ENABLED] ?: true }
+        dataStore.data.map { it[TELEMETRY_ENABLED] ?: false }
 
     override suspend fun setTelemetryEnabled(enabled: Boolean) {
         dataStore.edit { it[TELEMETRY_ENABLED] = enabled }
