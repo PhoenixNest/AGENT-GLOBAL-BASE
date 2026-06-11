@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.dev.mapaper.presentation.R
@@ -63,10 +65,12 @@ fun TutorialOverlay(
                 .background(Color.Black.copy(alpha = 0.65f)),
             contentAlignment = Alignment.Center,
         ) {
+            val overlayCD = stringResource(R.string.tutorial_overlay_description, currentStep + 1)
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 32.dp),
+                    .padding(horizontal = 32.dp)
+                    .semantics { contentDescription = overlayCD },
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = BgDeep),
             ) {

@@ -37,6 +37,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.text.font.FontWeight
@@ -245,9 +250,14 @@ internal fun LandmarkRow(
         }
     }
 
+    val rowDescription = "${landmark.nameEn}, ${countryDisplayName(landmark.country)}"
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .semantics {
+                contentDescription = rowDescription
+                role = Role.Button
+            }
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -348,6 +358,7 @@ private fun SectionHeaderAmber(text: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .semantics { heading() }
             .background(SurfaceS1)
             .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

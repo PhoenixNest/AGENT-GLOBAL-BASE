@@ -20,6 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.ContentPrimary
@@ -57,9 +60,11 @@ fun NowPill(
         label = "now_pill_alpha",
     )
 
+    val pillDescription = stringResource(R.string.map_now_pill_description, city, lightPresetEmoji)
     Row(
         modifier = modifier
             .alpha(alpha)
+            .semantics { contentDescription = pillDescription }
             .clip(RoundedCornerShape(16.dp))
             .background(GlassOverlay)
             .padding(horizontal = 12.dp, vertical = 6.dp),

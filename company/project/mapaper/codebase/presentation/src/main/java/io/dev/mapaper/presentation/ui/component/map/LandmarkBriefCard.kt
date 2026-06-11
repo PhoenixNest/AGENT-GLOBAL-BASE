@@ -17,6 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,11 +74,17 @@ fun LandmarkBriefCard(
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(10.dp))
+            val detailsBriefCD = stringResource(R.string.map_brief_details_button_cd)
             Text(
                 text = stringResource(R.string.map_brief_details_action),
                 style = MaterialTheme.typography.labelSmall,
                 color = AmberBronze,
-                modifier = Modifier.clickable(onClick = onDetailsClick),
+                modifier = Modifier
+                    .semantics {
+                        contentDescription = detailsBriefCD
+                        role = Role.Button
+                    }
+                    .clickable(onClick = onDetailsClick),
             )
         }
     }

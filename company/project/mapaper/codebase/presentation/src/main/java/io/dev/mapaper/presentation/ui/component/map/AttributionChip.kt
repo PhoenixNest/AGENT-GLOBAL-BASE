@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.ContentSecondary
@@ -36,12 +38,14 @@ fun AttributionChip(
         label = "attribution_alpha",
     )
 
+    val attributionCD = stringResource(R.string.map_attribution_chip_description)
     Text(
         text = stringResource(R.string.map_attribution_chip),
         style = MaterialTheme.typography.labelSmall,
         color = ContentSecondary,
         modifier = modifier
             .alpha(alpha)
+            .semantics { contentDescription = attributionCD }
             .clip(RoundedCornerShape(8.dp))
             .background(GlassOverlay)
             .clickable(onClick = onClick)

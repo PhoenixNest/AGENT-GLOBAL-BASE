@@ -27,6 +27,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -151,12 +155,17 @@ fun SettingsSheet(
             )
 
             // Mapbox Privacy Policy link (MTR-16)
+            val privacyPolicyCD = stringResource(R.string.settings_privacy_policy_cd)
             Text(
                 text = stringResource(R.string.settings_privacy_policy_label),
                 style = MaterialTheme.typography.bodyMedium,
                 color = AmberBronze,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics {
+                        contentDescription = privacyPolicyCD
+                        role = Role.Button
+                    }
                     .clickable {
                         runCatching {
                             context.startActivity(
@@ -173,10 +182,15 @@ fun SettingsSheet(
             // ── Help ──────────────────────────────────────────────────────────────────
             SectionHeading(R.string.settings_help_heading)
 
+            val replayTutorialCD = stringResource(R.string.settings_replay_tutorial_cd)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(SurfaceS2)
+                    .semantics {
+                        contentDescription = replayTutorialCD
+                        role = Role.Button
+                    }
                     .clickable(onClick = onReplayTutorial)
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,

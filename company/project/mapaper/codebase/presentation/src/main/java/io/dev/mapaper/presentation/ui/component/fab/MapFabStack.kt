@@ -22,6 +22,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -137,6 +140,7 @@ private fun DockButton(
             .size(buttonSize)
             .clip(CircleShape)
             .background(if (isAccent) AmberBronze else Color.Transparent)
+            .semantics { role = Role.Button }
             .clickable(onClick = onClick),
     ) {
         Icon(

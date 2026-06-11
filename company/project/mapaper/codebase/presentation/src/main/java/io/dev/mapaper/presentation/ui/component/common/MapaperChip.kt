@@ -23,6 +23,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -56,6 +60,7 @@ fun MapaperChip(
     dotColor: Color? = null,
     accent: ChipAccent = ChipAccent.Amber,
     shape: Shape = PillShape,
+    contentDescription: String? = null,
 ) {
     val activeBg = if (accent == ChipAccent.Cool) BlueDim else PrimaryDim
     val activeBorder = if (accent == ChipAccent.Cool) Blue else AmberBronze
@@ -71,6 +76,10 @@ fun MapaperChip(
 
     Row(
         modifier = modifier
+            .semantics {
+                role = Role.Button
+                contentDescription?.let { this.contentDescription = it }
+            }
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape)
             .background(backgroundColor)
