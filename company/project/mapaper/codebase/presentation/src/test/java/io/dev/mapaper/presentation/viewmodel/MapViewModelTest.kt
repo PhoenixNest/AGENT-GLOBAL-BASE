@@ -8,8 +8,11 @@ import io.dev.mapaper.domain.model.LandmarkType
 import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.domain.usecase.filter.GetActiveFilterUseCase
 import io.dev.mapaper.domain.usecase.history.AddHistoryEntryUseCase
+import io.dev.mapaper.domain.usecase.landmark.GetLandmarkByIdUseCase
 import io.dev.mapaper.domain.usecase.landmark.GetRandomLandmarkUseCase
 import io.dev.mapaper.domain.usecase.lightpreset.ScheduleLightPresetPollingUseCase
+import io.dev.mapaper.domain.usecase.settings.IsTutorialSeenUseCase
+import io.dev.mapaper.domain.usecase.settings.SetTutorialSeenUseCase
 import io.dev.mapaper.domain.repository.SettingsRepository
 import io.dev.mapaper.presentation.ui.viewmodel.MapViewModel
 import io.mockk.coEvery
@@ -38,10 +41,13 @@ import org.junit.jupiter.api.Test
 class MapViewModelTest {
 
     private val getRandomLandmarkUseCase: GetRandomLandmarkUseCase = mockk()
+    private val getLandmarkByIdUseCase: GetLandmarkByIdUseCase = mockk()
     private val getActiveFilterUseCase: GetActiveFilterUseCase = mockk()
     private val scheduleLightPresetPollingUseCase: ScheduleLightPresetPollingUseCase = mockk()
     private val addHistoryEntryUseCase: AddHistoryEntryUseCase = mockk()
     private val settingsRepository: SettingsRepository = mockk()
+    private val isTutorialSeenUseCase: IsTutorialSeenUseCase = mockk()
+    private val setTutorialSeenUseCase: SetTutorialSeenUseCase = mockk()
 
     private lateinit var viewModel: MapViewModel
 
@@ -53,12 +59,17 @@ class MapViewModelTest {
         // Auto preset enabled → light preset is sourced from the polling use case (DAY).
         every { settingsRepository.isAutoLightPresetEnabled() } returns flowOf(true)
         every { settingsRepository.getManualLightPreset() } returns flowOf(LightPreset.DAY)
+        // Tutorial already seen → scheduleTutorialAutoShow() exits immediately without delay.
+        every { isTutorialSeenUseCase() } returns flowOf(true)
         viewModel = MapViewModel(
             getRandomLandmarkUseCase,
+            getLandmarkByIdUseCase,
             getActiveFilterUseCase,
             scheduleLightPresetPollingUseCase,
             addHistoryEntryUseCase,
             settingsRepository,
+            isTutorialSeenUseCase,
+            setTutorialSeenUseCase,
         )
     }
 
