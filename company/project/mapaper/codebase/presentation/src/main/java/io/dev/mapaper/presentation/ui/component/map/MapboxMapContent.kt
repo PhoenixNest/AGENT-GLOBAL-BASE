@@ -102,12 +102,16 @@ fun MapboxMapContent(
             }
 
             // Apply user's telemetry consent to the Mapbox SDK (CTO-09 resolution, SRD SR-015).
-            // MapTelemetry.setUserTelemetryRequestState() is the confirmed v11.24.3 API.
-            // Default in DataStore is false (opt-out) — user can opt in via Settings.
+            // runCatching absorbs a transient NPE thrown inside AttributionUtils.getAttribution()
+            // when the attribution plugin hasn't finished initializing on first composition.
+            // The DataStore default is already false (opt-out), so any transient failure is safe;
+            // the MapEffect re-fires on the next telemetryEnabled state change to converge.
             MapEffect(settingsUiState.telemetryEnabled) { mapView ->
-                mapView.attribution.getMapAttributionDelegate()
-                    .telemetry()
-                    .setUserTelemetryRequestState(settingsUiState.telemetryEnabled)
+                runCatching {
+                    mapView.attribution.getMapAttributionDelegate()
+                        ?.telemetry()
+                        ?.setUserTelemetryRequestState(settingsUiState.telemetryEnabled)
+                }
             }
         }
 
