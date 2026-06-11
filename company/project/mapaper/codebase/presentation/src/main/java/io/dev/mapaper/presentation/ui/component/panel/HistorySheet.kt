@@ -54,9 +54,9 @@ import io.dev.mapaper.domain.model.HistoryEntryType
 import io.dev.mapaper.domain.model.HistoryEntry
 
 /**
- * History sheet (IDS §5.5, MTR-12/MTR-13). Header is the cursive "History" title + ✕ close,
+ * History sheet. Header is the cursive "History" title + ✕ close,
  * matching the prototype. Each row shows the landmark, its city/country, the **light preset** at
- * view time (not the filter — IDS §5.5), and a relative timestamp. Compact bottom sheet on phones,
+ * view time (not the filter), and a relative timestamp. Compact bottom sheet on phones,
  * left side-panel on the foldable inner screen via [ResponsiveSheet].
  */
 @Composable
@@ -124,7 +124,7 @@ private fun EnrichedHistoryRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Thumbnail (DF-017) with gradient fallback (MTR-14)
+        // Thumbnail with gradient fallback
         if (bitmap != null) {
             Image(
                 bitmap = bitmap!!.asImageBitmap(),
@@ -143,7 +143,7 @@ private fun EnrichedHistoryRow(
             )
         }
 
-        // Enriched text data (DF-007)
+        // Enriched text data
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = enriched.landmarkName,
@@ -157,7 +157,7 @@ private fun EnrichedHistoryRow(
             )
         }
         Column(horizontalAlignment = Alignment.End) {
-            // Light preset at view time — not the filter (MTR-12, IDS §5.5)
+            // Light preset at view time — not the filter
             Text(
                 text = "${enriched.lightPresetEmoji} ${enriched.entry.lightPresetLabel()}",
                 style = MaterialTheme.typography.labelSmall,

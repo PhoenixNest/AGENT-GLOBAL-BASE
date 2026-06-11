@@ -61,10 +61,10 @@ import io.dev.mapaper.presentation.ui.state.SaveResult
 
 /**
  * Fullscreen overlay presenting the PixelCopy capture for user review before committing a
- * wallpaper write. FLAG_SECURE is applied for the lifetime of this composable (ADR-007) to
+ * wallpaper write. FLAG_SECURE is applied for the lifetime of this composable to
  * prevent screenshots of the preview from leaking via system screenshot APIs.
  *
- * Shown as an in-stack overlay (no NavController — ADR-002) rendered directly inside MapScreen's
+ * Shown as an in-stack overlay (no NavController) rendered directly inside MapScreen's
  * Box, above all chrome, while the composable is in the tree.
  */
 @Composable
@@ -82,7 +82,7 @@ fun PreviewCropScreen(
     val activity = LocalActivity.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // ADR-007: FLAG_SECURE applied for the lifetime of this composable only — not globally
+    // FLAG_SECURE applied for the lifetime of this composable only — not globally
     DisposableEffect(Unit) {
         activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         onDispose {

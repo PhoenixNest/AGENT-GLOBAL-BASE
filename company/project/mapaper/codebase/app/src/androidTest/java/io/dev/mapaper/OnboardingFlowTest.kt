@@ -15,9 +15,9 @@ import org.junit.runner.RunWith
  * rendered without crashing.
  *
  * Full Espresso interaction with Compose content requires the `ui-test-junit4` compose test
- * rule. This test uses ActivityScenario to assert the activity starts successfully, which is
- * the minimal compile-and-run gate required at Phase 4C exit. Deeper Compose UI assertions
- * are added in the dedicated QA automation pass (Stage 6).
+ * rule. This test uses ActivityScenario to assert the activity starts successfully — a minimal
+ * compile-and-run smoke gate. Deeper Compose UI assertions are added in the dedicated QA
+ * automation pass.
  */
 @RunWith(AndroidJUnit4::class)
 class OnboardingFlowTest {
@@ -38,7 +38,7 @@ class OnboardingFlowTest {
 
     @Test
     fun onboardingActivity_doesNotHaveMapboxContent() {
-        // The Mapbox SDK must NOT be initialised during onboarding (PRD CTO-06).
+        // The Mapbox SDK must NOT be initialised during onboarding.
         // Absence of any Mapbox-rendered view in OnboardingActivity is a proxy for this.
         val scenario = ActivityScenario.launch(OnboardingActivity::class.java)
         // No Mapbox attribution text should appear in the onboarding UI (static attribution only).

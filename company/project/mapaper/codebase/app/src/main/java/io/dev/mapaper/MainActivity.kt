@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Single Activity — the sole exported Android component (ADR-002, ADR-007, SR-013).
+ * Single Activity — the sole exported Android component.
  *
  * On cold start, reads [IsOnboardingCompletedUseCase] from DataStore. If the flag is false the
  * user has never finished onboarding: MainActivity redirects to [OnboardingActivity] and finishes
@@ -24,7 +24,7 @@ import javax.inject.Inject
  * When onboarding launches this activity after the user picks a landmark, it passes
  * [EXTRA_INITIAL_LANDMARK] so the map camera can fly to that landmark immediately.
  *
- * FLAG_SECURE is applied in Phase 4 on the Preview & Crop screen only (ADR-007).
+ * FLAG_SECURE is applied on the Preview & Crop screen only.
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

@@ -35,7 +35,7 @@ import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
 
 /**
- * Onboarding Screen 1 — Welcome Splash (IDS §6 Screen 1, Cartographic Luxe v2.0).
+ * Onboarding Screen 1 — Welcome Splash (Cartographic Luxe v2.0).
  *
  * Full-bleed amber-to-deep-charcoal gradient hero with the MAPAPER wordmark centred in the
  * upper portion, a Roboto Mono sub-label, the tagline, a short sub-copy, and the primary
@@ -53,7 +53,7 @@ fun WelcomeScreen(
             .fillMaxSize()
             .semantics { contentDescription = heroCd }
             .background(
-                // Hero gradient: warm amber glow at top fading to deep charcoal (IDS §6 Screen 1)
+                // Hero gradient: warm amber glow at top fading to deep charcoal
                 Brush.verticalGradient(
                     colorStops = arrayOf(
                         0.00f to AmberBronze.copy(alpha = 0.30f),
@@ -99,7 +99,7 @@ fun WelcomeScreen(
 
             Spacer(Modifier.height(12.dp))
 
-            // Roboto Mono sub-label — metric breadcrumb mirroring the prototype (mp-c2)
+            // Roboto Mono sub-label — metric breadcrumb mirroring the prototype
             Text(
                 text = stringResource(R.string.onboarding_welcome_sublabel),
                 style = MaterialTheme.typography.labelSmall,
@@ -111,7 +111,7 @@ fun WelcomeScreen(
 
             Spacer(Modifier.weight(0.25f))
 
-            // Tagline — hero-weight headline (IDS type-hero)
+            // Tagline — hero-weight headline
             Text(
                 text = stringResource(R.string.onboarding_welcome_tagline),
                 style = MaterialTheme.typography.titleLarge,
@@ -122,7 +122,7 @@ fun WelcomeScreen(
 
             Spacer(Modifier.height(12.dp))
 
-            // Sub-copy — two-line feature summary (IDS type-onboard, mp-c2)
+            // Sub-copy — two-line feature summary
             Text(
                 text = stringResource(R.string.onboarding_welcome_subcopy),
                 style = MaterialTheme.typography.bodyMedium,

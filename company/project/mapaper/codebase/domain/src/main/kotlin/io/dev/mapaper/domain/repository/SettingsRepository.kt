@@ -18,7 +18,7 @@ interface SettingsRepository {
     fun getLastLandmarkId(): Flow<String?>
     suspend fun setLastLandmarkId(id: String)
 
-    // Map display settings (IDS §5.8, §10.1)
+    // Map display settings
     fun isAutoLightPresetEnabled(): Flow<Boolean>
     suspend fun setAutoLightPresetEnabled(enabled: Boolean)
     fun getManualLightPreset(): Flow<LightPreset>
@@ -30,7 +30,7 @@ interface SettingsRepository {
     fun isAutoHideControlsEnabled(): Flow<Boolean>
     suspend fun setAutoHideControlsEnabled(enabled: Boolean)
 
-    // Map label settings (IDS §5.8)
+    // Map label settings
     fun isShowPlaceLabelsEnabled(): Flow<Boolean>
     suspend fun setShowPlaceLabelsEnabled(enabled: Boolean)
     fun isShowRoadLabelsEnabled(): Flow<Boolean>

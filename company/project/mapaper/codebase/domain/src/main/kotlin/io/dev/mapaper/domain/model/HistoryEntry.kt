@@ -8,7 +8,7 @@ data class HistoryEntry(
     val filterIndex: Int,
     val timestamp: Long,
     val entryType: HistoryEntryType = HistoryEntryType.VIEW,
-    // Light preset at time of visit — for display in HistorySheet (IDS §5.5, PA-07)
+    // Light preset at time of visit — for display in HistorySheet
     val lightPreset: LightPreset = LightPreset.DAY,
 )
 

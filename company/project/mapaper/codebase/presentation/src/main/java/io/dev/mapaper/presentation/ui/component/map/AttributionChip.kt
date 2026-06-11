@@ -23,8 +23,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * Mapbox + OSM attribution chip (IDS §3.6, Mapbox ToS §2.4 — mandatory display).
- * 40% opacity when chrome is hidden; 100% when visible (DF-004).
+ * Mapbox + OSM attribution chip (Mapbox ToS §2.4 — mandatory display).
+ * 40% opacity when chrome is hidden; 100% when visible.
  * Positioned bottom-left by caller (MapScreen).
  */
 @Composable

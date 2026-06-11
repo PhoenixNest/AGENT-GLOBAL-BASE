@@ -90,7 +90,7 @@ fun PickLandmarkScreen(
     ) {
         Spacer(Modifier.height(20.dp))
 
-        // Top navigation — back arrow left; no skip (IDS §6 Screen 3)
+        // Top navigation — back arrow left; no skip
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -116,7 +116,7 @@ fun PickLandmarkScreen(
 
         Spacer(Modifier.height(6.dp))
 
-        // Sub-copy (IDS type-onboard — mp-c2)
+        // Sub-copy
         Text(
             text = stringResource(R.string.onboarding_pick_subtitle),
             style = MaterialTheme.typography.bodyMedium,
@@ -154,7 +154,7 @@ fun PickLandmarkScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Mapbox attribution — static text below grid (PRD CTO-06, IDS §6 Screen 3)
+        // Mapbox attribution — static text below grid
         Text(
             text = stringResource(R.string.onboarding_pick_attribution),
             style = MaterialTheme.typography.labelSmall,

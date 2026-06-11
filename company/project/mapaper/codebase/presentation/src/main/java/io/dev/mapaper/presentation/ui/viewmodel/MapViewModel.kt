@@ -65,7 +65,7 @@ class MapViewModel @Inject constructor(
 
     /**
      * Switches between time-based polling and the manual preset according to the
-     * autoLightPreset setting (IDS §5.8 — Auto Light Preset toggle).
+     * autoLightPreset setting (Auto Light Preset toggle).
      * Uses flatMapLatest so a settings change immediately cancels the previous subscription.
      */
     private fun collectLightPreset() {
@@ -131,7 +131,7 @@ class MapViewModel @Inject constructor(
     }
 
     /**
-     * Shows chrome and optionally starts the 5-second auto-hide timer (IDS §5.1/§5.2).
+     * Shows chrome and optionally starts the 5-second auto-hide timer.
      * Each call cancels any running timer and resets the 5s window.
      */
     fun showChrome(autoHide: Boolean = true) {
@@ -155,7 +155,7 @@ class MapViewModel @Inject constructor(
         if (_uiState.value.isChromeVisible) hideChrome() else showChrome(autoHide)
     }
 
-    /** Phase 4: begins wallpaper save+set flow. */
+    /** Begins the wallpaper save + set flow. */
     fun startSave() {
         _uiState.update { it.copy(isSaving = true) }
     }
@@ -164,7 +164,7 @@ class MapViewModel @Inject constructor(
         _uiState.update { it.copy(isSaving = false) }
     }
 
-    /** Shows tutorial 600ms after map ready if never dismissed before (IDS §5.9 first-launch). */
+    /** Shows tutorial 600ms after map ready if never dismissed before (first launch). */
     private fun scheduleTutorialAutoShow() {
         viewModelScope.launch {
             val alreadySeen = isTutorialSeenUseCase().first()
@@ -188,7 +188,7 @@ class MapViewModel @Inject constructor(
         _tutorialState.update { it.copy(currentStep = (it.currentStep - 1).coerceAtLeast(0)) }
     }
 
-    /** Resets step to 0 and re-shows tutorial — wired to Settings ▶ Replay Tutorial (PA-02). */
+    /** Resets step to 0 and re-shows tutorial — wired to Settings ▶ Replay Tutorial. */
     fun replayTutorial() {
         _tutorialState.update { it.copy(isVisible = true, currentStep = 0) }
     }

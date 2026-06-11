@@ -28,11 +28,10 @@ import io.dev.mapaper.presentation.ui.viewmodel.FilterViewModel
 import androidx.compose.foundation.lazy.grid.items as gridItems
 
 /**
- * Horizontal filter reel — 14 chips in CDO-locked canonical order (Filter Style Guide v1.1).
+ * Horizontal filter reel — 14 chips in the canonical order.
  * Chips are bespoke [MapaperChip]s (full-pill, always-on border, 10dp color dot). Active chips
- * read amber, except cool-temperature filters (Mono / Noir / Cool) which read blue
- * (prototype `.filter-chip.active-cool`). The reel track itself is transparent — chips float
- * over the map exactly as in the prototype `.filter-reel-track { background: none }`.
+ * read amber, except cool-temperature filters (Mono / Noir / Cool) which read blue.
+ * The reel track itself is transparent — chips float over the map.
  */
 @Composable
 fun FilterStrip(
@@ -70,9 +69,9 @@ fun FilterStrip(
 
 /**
  * Expanded-layout filter palette — the same 14 chips laid out as a 2-column grid inside the right
- * control rail (prototype `@840dp .filter-reel-track { display: grid; grid-template-columns: repeat(2,1fr) }`).
+ * control rail (a 2-column grid @840dp).
  * Chips become full-width, left-aligned, 16dp-radius ([CardShape]) cards; the grid scrolls within a
- * 260dp cap (prototype `max-height: 260px; overflow-y: auto`).
+ * 260dp cap.
  */
 @Composable
 fun FilterGrid(
@@ -110,7 +109,7 @@ fun FilterGrid(
     }
 }
 
-/** Cool-temperature filters render the blue active accent (prototype `cool: true`). */
+/** Cool-temperature filters render the blue active accent. */
 private val CoolFilters = setOf(FilterType.MONO, FilterType.NOIR, FilterType.COOL)
 
 private fun filterLabelRes(filter: FilterType): Int = when (filter) {

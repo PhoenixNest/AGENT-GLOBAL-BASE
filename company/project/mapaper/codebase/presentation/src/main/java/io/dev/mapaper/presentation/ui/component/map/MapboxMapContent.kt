@@ -20,9 +20,9 @@ import io.dev.mapaper.presentation.ui.state.MapUiState
 import io.dev.mapaper.presentation.ui.state.SettingsUiState
 
 /**
- * Isolates all Mapbox SDK interaction from MapScreen business logic (ADR-002).
- * Applies map style config for 3D objects + labels from SettingsUiState (DF-010).
- * Passes isChromeVisible to chrome-gate the nameplate overlay (DF-022).
+ * Isolates all Mapbox SDK interaction from MapScreen business logic.
+ * Applies map style config for 3D objects + labels from SettingsUiState.
+ * Passes isChromeVisible to chrome-gate the nameplate overlay.
  */
 @Composable
 fun MapboxMapContent(
@@ -71,7 +71,7 @@ fun MapboxMapContent(
         ) {
             LightingEffect(lightPreset = mapUiState.lightPreset)
 
-            // DF-010: Apply 3D object visibility — landmarks + buildings share show3dObjects
+            // Apply 3D object visibility — landmarks + buildings share show3dObjects
             MapEffect(settingsUiState.show3dLandmarks, settingsUiState.show3dBuildings) { mapView ->
                 mapView.getMapboxMap().getStyle { style ->
                     val show3d = settingsUiState.show3dLandmarks || settingsUiState.show3dBuildings
@@ -79,7 +79,7 @@ fun MapboxMapContent(
                 }
             }
 
-            // DF-010: Apply map label settings independently
+            // Apply map label settings independently
             MapEffect(settingsUiState.showPlaceLabels) { mapView ->
                 mapView.getMapboxMap().getStyle { style ->
                     style.setStyleImportConfigProperty("basemap", "showPlaceLabels", Value.valueOf(settingsUiState.showPlaceLabels))
@@ -101,7 +101,7 @@ fun MapboxMapContent(
                 }
             }
 
-            // Apply user's telemetry consent to the Mapbox SDK (CTO-09 resolution, SRD SR-015).
+            // Apply user's telemetry consent to the Mapbox SDK.
             // runCatching absorbs a transient NPE thrown inside AttributionUtils.getAttribution()
             // when the attribution plugin hasn't finished initializing on first composition.
             // The DataStore default is already false (opt-out), so any transient failure is safe;
@@ -115,7 +115,7 @@ fun MapboxMapContent(
             }
         }
 
-        // Nameplate chrome-gated via LandmarkNameplate's own AnimatedVisibility (DF-022)
+        // Nameplate chrome-gated via LandmarkNameplate's own AnimatedVisibility
         mapUiState.currentLandmark?.let { landmark ->
             LandmarkNameplate(
                 landmark = landmark,

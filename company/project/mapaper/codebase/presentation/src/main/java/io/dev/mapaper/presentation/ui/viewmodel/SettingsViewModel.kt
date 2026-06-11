@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Drives the full SettingsSheet — all four IDS §5.8 sections. */
+/** Drives the full SettingsSheet — all four sections. */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val getTelemetryConsentUseCase: GetTelemetryConsentUseCase,

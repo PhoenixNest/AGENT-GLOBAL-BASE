@@ -23,8 +23,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * Panel peek pill (IDS §3.5, §5.2, MTR-04): content-width, centred glass pill button reading
- * "🗺 Browse landmarks ▲" (prototype `.peek-pill`: deep glass fill + hairline border + blur).
+ * Panel peek pill: content-width, centred glass pill button reading
+ * "🗺 Browse landmarks ▲" (deep glass fill + hairline border + blur).
  * True backdrop blur is unavailable in Compose without a locked dependency; the 88%-opaque
  * [GlassDeep] fill matches the design color. Taps open the landmark browser panel.
  */

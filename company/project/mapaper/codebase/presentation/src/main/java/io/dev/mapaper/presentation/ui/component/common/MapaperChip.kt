@@ -42,13 +42,13 @@ import io.dev.mapaper.presentation.theme.PillShape
 import io.dev.mapaper.presentation.theme.PrimaryDim
 import io.dev.mapaper.presentation.theme.SurfaceS3
 
-/** Active-state accent for [MapaperChip] (prototype `.active` vs `.active-cool`). */
+/** Active-state accent for [MapaperChip] (warm vs cool). */
 enum class ChipAccent { Amber, Cool }
 
 /**
- * Bespoke pill chip replicating the prototype `.filter-chip` (IDS §3.4): full-pill radius,
+ * Bespoke pill chip matching the prototype filter chip: full-pill radius,
  * always-on `s3` fill + 1.5dp hairline border, optional 10dp leading color dot, and an active
- * state that switches to amber (`--mp-primary-dim`) or cool-blue (`--mp-blue-dim`). Presses
+ * state that switches to amber or cool-blue. Presses
  * scale to 0.95. Replaces stock Material `FilterChip` across filter reel, country, and preset chips.
  */
 @Composable

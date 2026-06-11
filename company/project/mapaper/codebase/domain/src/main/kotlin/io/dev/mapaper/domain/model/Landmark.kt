@@ -18,8 +18,8 @@ data class Landmark(
     val bearing: Double,
     val cameraMode: CameraMode,
     val featured: Boolean,
-    val mapboxIconId: String = "", // Q-LM-1: populate in Phase 5 spike
-    // Extended fields sourced from the JSON (§2.3 data expansion, Stage 2)
+    val mapboxIconId: String = "", // Reserved for a Mapbox marker icon id
+    // Extended fields sourced from the JSON
     val brief: String? = null,
     val yearBuilt: Int? = null,
     val architect: String? = null,

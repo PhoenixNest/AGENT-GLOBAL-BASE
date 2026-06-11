@@ -12,7 +12,7 @@ import io.dev.mapaper.presentation.R
 
 /**
  * Google Fonts downloadable provider — fetches Google Sans Flex and Roboto Mono via GMS
- * on first launch. Falls back to system sans-serif if GMS is unavailable (P3-RISK-01).
+ * on first launch. Falls back to system sans-serif if GMS is unavailable.
  */
 val GoogleFontProvider = GoogleFont.Provider(
     providerAuthority = "com.google.android.gms.fonts",
@@ -43,22 +43,22 @@ val GoogleSansFlex = FontFamily(
     ),
 )
 
-/** Roboto Mono — coordinates, attribution chip, and app-version label (IDS v1.1 §2.2). */
+/** Roboto Mono — coordinates, attribution chip, and app-version label. */
 val RobotoMono = FontFamily(
     Font(googleFont = GoogleFont("Roboto Mono"), fontProvider = GoogleFontProvider),
 )
 
 /**
- * Bonheur Royale — landmark nameplate display serif (IDS v1.1 §2.2).
- * Bundled as a font asset (offline-first, ADR-004). Latin subset only (~50 KB APK impact, CDO-approved).
- * Non-Latin landmark names degrade to Google Sans Flex — documented in P3-RISK-02.
+ * Bonheur Royale — landmark nameplate display serif.
+ * Bundled as a font asset (offline-first). Latin subset only (~50 KB APK impact).
+ * Non-Latin landmark names degrade to Google Sans Flex.
  */
 val BonheurRoyale = FontFamily(
     Font(googleFont = GoogleFont("Bonheur Royale"), fontProvider = GoogleFontProvider),
     Font(resId = R.font.bonheur_royale_regular, weight = FontWeight.Normal),
 )
 
-/** Cartographic Luxe v2.0 typography scale (IDS v1.1 §2.2). */
+/** Cartographic Luxe v2.0 typography scale. */
 val MapaperTypography = Typography(
     displayLarge = TextStyle(           // Landmark nameplate (Bonheur Royale)
         fontFamily = BonheurRoyale,
@@ -66,7 +66,7 @@ val MapaperTypography = Typography(
         fontSize = 44.sp,
         lineHeight = 52.sp,
     ),
-    displayMedium = TextStyle(          // Bottom-sheet titles (Bonheur Royale, IDS .sheet-title 28px)
+    displayMedium = TextStyle(          // Bottom-sheet titles (Bonheur Royale, 28px)
         fontFamily = BonheurRoyale,
         fontWeight = FontWeight.Normal,
         fontSize = 28.sp,

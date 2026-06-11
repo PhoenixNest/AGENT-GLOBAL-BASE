@@ -9,7 +9,7 @@ import org.junit.Assert.assertEquals
 
 /**
  * Instrumented test — verifies that FLAG_SECURE is NOT applied globally to MainActivity's window.
- * FLAG_SECURE must only be set for the lifetime of PreviewCropScreen (ADR-007).
+ * FLAG_SECURE must only be set for the lifetime of PreviewCropScreen.
  *
  * The positive assertion (FLAG_SECURE IS applied during PreviewCropScreen) is covered by
  * reviewing PreviewCropScreen's DisposableEffect, which sets and clears the flag deterministically.

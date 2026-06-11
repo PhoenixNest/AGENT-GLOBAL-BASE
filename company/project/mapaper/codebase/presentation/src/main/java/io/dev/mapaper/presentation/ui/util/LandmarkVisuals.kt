@@ -8,9 +8,9 @@ import androidx.compose.ui.graphics.Color
  * sheets, so country naming and the missing-image fallback are consistent everywhere.
  *
  * - [countryDisplayName] resolves a raw ISO-3 / mixed country token to a full display name
- *   (MTR-03: nameplate + lists must show "United States", not the raw "USA"/"BRA" code).
+ *   (nameplate + lists must show "United States", not the raw "USA"/"BRA" code).
  * - [landmarkGradient] produces a deterministic colour gradient swatch for landmarks whose
- *   line-art image has not been generated yet (MTR-14: replaces the flat grey box, matching the
+ *   line-art image has not been generated yet (replaces the flat grey box, matching the
  *   prototype's `background:${lm.grad}` fallback).
  */
 
@@ -118,7 +118,7 @@ fun countryFlagEmoji(country: String): String = when (country.trim().uppercase()
 
 /**
  * Deterministic two-stop dark gradient for a landmark, seeded by its id, used as the swatch /
- * hero fallback when no generated line-art image exists yet (MTR-14).
+ * hero fallback when no generated line-art image exists yet.
  */
 fun landmarkGradient(seed: String): Brush {
     val hue = (seed.hashCode().toUInt() % 360u).toInt().toFloat()

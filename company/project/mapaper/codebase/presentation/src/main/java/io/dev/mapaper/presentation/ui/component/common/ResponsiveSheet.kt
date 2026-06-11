@@ -44,14 +44,14 @@ import io.dev.mapaper.presentation.ui.util.rememberWindowWidthClass
 
 /**
  * Adaptive sheet container that renders the same [body] as either form factor demands
- * (prototype `.bottom-sheet` responsive rules):
+ * (responsive rules):
  *
  * - **Compact / Medium (`< 840dp`)** — a Material 3 [ModalBottomSheet] with the bespoke
  *   [MapaperSheetHandle] grabber, [SheetTopShape] rounded top, and the [MapaperSheetHeader].
  * - **Expanded (`>= 840dp`, foldable inner screen / tablet)** — a left side-panel that slides in
  *   from the screen edge over a 55%-black scrim: full height, `min(400dp, screenWidth-380dp)` wide,
  *   rounded right edge ([SidePanelShape]) + right hairline border, no drag handle
- *   (prototype `@840dp .bottom-sheet { inset:0; right:auto; transform:translateX(-100%) }`).
+ *   (@840dp).
  *
  * The shared [body] runs in a [ColumnScope] in both forms, so each sheet exposes its content once.
  */
@@ -115,7 +115,7 @@ private fun SideSheet(
         properties = PopupProperties(focusable = true),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Scrim — prototype `.sheet-scrim.active { background: rgba(0,0,0,0.55) }`. Tap to dismiss.
+            // Scrim — 55% black (rgba(0,0,0,0.55)). Tap to dismiss.
             Box(
                 modifier = Modifier
                     .fillMaxSize()

@@ -27,9 +27,9 @@ import io.dev.mapaper.presentation.R
 
 /**
  * Connectivity detection overlay using ConnectivityManager.NetworkCallback.
- * Detects internet loss and shows a top-anchored snackbar banner within ≤ 5 s (NFR-NET-01).
+ * Detects internet loss and shows a top-anchored snackbar banner within ≤ 5 s.
  * Auto-hides on reconnect. Always active while MapScreen is in composition — not chrome-gated.
- * No additional permissions required beyond INTERNET (already in AndroidManifest.xml, Phase 1).
+ * No additional permissions required beyond INTERNET (already in AndroidManifest.xml).
  * DisposableEffect ensures callback is unregistered when the composable leaves the tree.
  */
 @Composable

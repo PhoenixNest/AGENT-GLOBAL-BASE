@@ -69,8 +69,8 @@ import io.dev.mapaper.domain.model.CameraMode
 import io.dev.mapaper.domain.model.LandmarkType
 
 /**
- * Primary landmark browser — cursive "Landmarks" header, tabs (DF-008), country filter chips
- * (DF-009), country-grouped sticky headers (DF-016), thumbnails (DF-017). Featured horizontal strip
+ * Primary landmark browser — cursive "Landmarks" header, tabs, country filter chips,
+ * country-grouped sticky headers, thumbnails. Featured horizontal strip
  * on the Landmarks tab shows thumbnails. Compact bottom sheet on phones, left side-panel on the
  * foldable inner screen via [ResponsiveSheet].
  */
@@ -111,7 +111,7 @@ fun LandmarkPanelSheet(
         onDismiss = onDismiss,
         skipPartiallyExpanded = false,
     ) {
-        // Tabs: Landmarks / Transport (DF-008)
+        // Tabs: Landmarks / Transport
         TabRow(selectedTabIndex = selectedTabIndex, containerColor = SurfaceS1) {
             Tab(
                 selected = selectedTabIndex == 0,
@@ -125,7 +125,7 @@ fun LandmarkPanelSheet(
             )
         }
 
-        // Country filter chips (DF-009) — only shown when multiple countries are present
+        // Country filter chips — only shown when multiple countries are present
         if (countries.size > 2) {
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
@@ -146,7 +146,7 @@ fun LandmarkPanelSheet(
         }
 
         LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
-            // Featured vertical list rows — Landmarks tab only (DF-016)
+            // Featured vertical list rows — Landmarks tab only
             if (selectedTabIndex == 0 && panelState.featured.isNotEmpty()) {
                 item(key = "featured_heading") {
                     SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
@@ -161,7 +161,7 @@ fun LandmarkPanelSheet(
                 }
             }
 
-            // Country-grouped list with sticky headers (DF-016)
+            // Country-grouped list with sticky headers
             groupedLandmarks.forEach { (country, landmarks) ->
                 if (selectedCountry.isEmpty()) {
                     stickyHeader(key = "header_$country") {
@@ -176,7 +176,7 @@ fun LandmarkPanelSheet(
     }
 }
 
-/** Vertical card for Featured horizontal strip with thumbnail image (DF-017). */
+/** Vertical card for Featured horizontal strip with thumbnail image. */
 @Composable
 private fun LandmarkCard(
     landmark: Landmark,
@@ -231,7 +231,7 @@ private fun LandmarkCard(
     }
 }
 
-/** Row item with thumbnail on left for the grouped list (DF-017) and Featured list (DF-016). */
+/** Row item with thumbnail on left for the grouped list and Featured list. */
 @Composable
 internal fun LandmarkRow(
     landmark: Landmark,
@@ -289,7 +289,7 @@ internal fun LandmarkRow(
                 color = ContentSecondary,
             )
 
-            // Metadata line: "1886 · 3.5M visitors/yr" (MTR-06)
+            // Metadata line: "1886 · 3.5M visitors/yr"
             val yearPart = landmark.yearBuilt?.let {
                 if (it < 0) "${kotlin.math.abs(it)} BC" else it.toString()
             }
@@ -338,8 +338,8 @@ internal fun LandmarkRow(
 }
 
 /**
- * Amber, uppercase, letter-spaced section header with a trailing divider rule
- * (MTR-09, prototype `.section-header` + `::after`). Used for "FEATURED" and country groups.
+ * Amber, uppercase, letter-spaced section header with a trailing divider rule.
+ * Used for "FEATURED" and country groups.
  */
 @Composable
 private fun SectionHeaderAmber(text: String, modifier: Modifier = Modifier) {

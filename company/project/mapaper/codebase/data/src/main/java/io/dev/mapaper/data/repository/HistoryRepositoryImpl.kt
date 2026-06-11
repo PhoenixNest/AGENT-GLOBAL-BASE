@@ -25,7 +25,7 @@ class HistoryRepositoryImpl @Inject constructor(
                 ?: emptyList()
         }
 
-    // FIFO cap: newest first, evict tail at 200 (NFR-DATA-01, ADR-004)
+    // FIFO cap: newest first, evict tail at 200
     override suspend fun addEntry(entry: HistoryEntry) {
         dataStore.edit { prefs ->
             val current = prefs[HISTORY_JSON]

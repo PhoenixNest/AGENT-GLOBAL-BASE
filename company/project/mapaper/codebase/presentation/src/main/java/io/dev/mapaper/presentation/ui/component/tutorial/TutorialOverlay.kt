@@ -41,9 +41,9 @@ import io.dev.mapaper.presentation.theme.AmberBronze
 import io.dev.mapaper.presentation.theme.BgDeep
 
 /**
- * Three-step tutorial overlay (IDS §5.9, PA-02).
+ * Three-step tutorial overlay.
  * Rendered above map chrome in MapScreen, triggered by TutorialUiState.isVisible.
- * FLAG_SECURE is NOT applied here — only on PreviewCropScreen (ADR-007).
+ * FLAG_SECURE is NOT applied here — only on PreviewCropScreen.
  */
 @Composable
 fun TutorialOverlay(

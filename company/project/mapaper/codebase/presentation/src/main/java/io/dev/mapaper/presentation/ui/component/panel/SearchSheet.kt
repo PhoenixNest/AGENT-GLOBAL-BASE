@@ -31,8 +31,8 @@ import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
 import kotlinx.coroutines.delay
 
 /**
- * Search sheet — bespoke cursive title + circular close (DF-014), RESULTS(N) header (DF-015),
- * thumbnails in results via LandmarkRow (DF-017), debounce 150 ms (DF-021). Renders as a compact
+ * Search sheet — bespoke cursive title + circular close, RESULTS(N) header,
+ * thumbnails in results via LandmarkRow, debounce 150 ms. Renders as a compact
  * bottom sheet on phones and a left side-panel on the foldable inner screen via [ResponsiveSheet].
  */
 @Composable
@@ -44,7 +44,7 @@ fun SearchSheet(
     val searchState by panelViewModel.searchState.collectAsStateWithLifecycle()
     var queryText by remember { mutableStateOf("") }
 
-    // DF-021: debounce corrected to 150 ms (was 300 ms)
+    // Debounce the query by 150 ms before searching
     LaunchedEffect(queryText) {
         delay(150L)
         panelViewModel.onSearchQueryChanged(queryText)
@@ -65,7 +65,7 @@ fun SearchSheet(
             singleLine = true,
         )
 
-        // DF-015: RESULTS(N) header — only shown when a query is active
+        // RESULTS(N) header — only shown when a query is active
         if (queryText.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.search_results_header, searchState.results.size),
@@ -75,7 +75,7 @@ fun SearchSheet(
             )
         }
 
-        // Results list — LandmarkRow loads its own thumbnail (DF-017, same package)
+        // Results list — LandmarkRow loads its own thumbnail (same package)
         LazyColumn {
             items(searchState.results, key = { it.id }) { landmark ->
                 LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })

@@ -10,7 +10,7 @@ import javax.inject.Inject
 class ScheduleLightPresetPollingUseCase @Inject constructor(
     private val selector: LightPresetSelector,
 ) {
-    // Emits the current preset immediately, then re-emits every 60 seconds (ADR-002, R1)
+    // Emits the current preset immediately, then re-emits every 60 seconds
     operator fun invoke(): Flow<LightPreset> = flow {
         while (true) {
             emit(selector.selectPreset())

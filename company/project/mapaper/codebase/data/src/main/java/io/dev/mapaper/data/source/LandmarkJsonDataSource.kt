@@ -12,7 +12,7 @@ class LandmarkJsonDataSource @Inject constructor(
     @ApplicationContext private val context: Context,
     private val json: Json,
 ) {
-    // Lazy load - parses once on first access. ~5-15 ms cold (ADR-004 Consequences)
+    // Lazy load - parses once on first access. ~5-15 ms cold
     val landmarks: List<Landmark> by lazy {
         context.assets.open("landmarks.json").use { stream ->
             // Strip UTF-8 BOM if present - Windows tools sometimes write it

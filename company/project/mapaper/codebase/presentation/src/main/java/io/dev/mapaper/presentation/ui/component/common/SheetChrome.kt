@@ -28,13 +28,13 @@ import io.dev.mapaper.presentation.theme.PillShape
 import io.dev.mapaper.presentation.theme.SurfaceS3
 
 /**
- * Shared bottom-sheet chrome matching the prototype (IDS §5.x):
- * - [MapaperSheetHandle]: 36x4 grabber pill (prototype `.sheet-handle`) for the compact
+ * Shared bottom-sheet chrome matching the prototype:
+ * - [MapaperSheetHandle]: 36x4 grabber pill for the compact
  *   `ModalBottomSheet` `dragHandle` slot.
- * - [MapaperSheetHeader]: cursive Bonheur title + circular close button (`.sheet-title` / `.sheet-close`).
+ * - [MapaperSheetHeader]: cursive Bonheur title + circular close button.
  * - [SheetCloseButton]: 36dp circular `s3` button with hairline border.
  *
- * Reused by both the compact bottom-sheet and the expanded left side-panel forms (Phase 2).
+ * Reused by both the compact bottom-sheet and the expanded left side-panel forms.
  */
 @Composable
 fun MapaperSheetHandle(modifier: Modifier = Modifier) {

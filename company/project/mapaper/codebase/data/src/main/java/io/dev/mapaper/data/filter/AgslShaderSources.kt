@@ -2,8 +2,8 @@ package io.dev.mapaper.data.filter
 
 import io.dev.mapaper.domain.model.FilterType
 
-// All 14 AGSL shader sources — verbatim from ADR-003 §Implementation Notes.
-// CDO intensity ceilings are embedded in the shader constants. Do not modify without CDO approval.
+// All 14 AGSL shader sources.
+// Filter intensity ceilings are embedded directly in the shader constants below.
 internal object AgslShaderSources {
 
     val SOURCE: Map<FilterType, String> = mapOf(

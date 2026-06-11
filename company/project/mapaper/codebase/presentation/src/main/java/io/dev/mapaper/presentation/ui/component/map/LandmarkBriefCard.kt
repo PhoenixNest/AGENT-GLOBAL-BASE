@@ -34,7 +34,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * Idle editorial "Landmark Brief" card (MTR-01, prototype `.landmark-brief`).
+ * Idle editorial "Landmark Brief" card.
  * Shown when chrome is hidden: a glass card with a gradient accent bar, a "LANDMARK BRIEF" tag,
  * a 3-line brief paragraph, and a "Details ›" affordance that opens the detail sheet.
  * Visibility is gated by the caller (MapScreen) — visible only when controls are hidden.

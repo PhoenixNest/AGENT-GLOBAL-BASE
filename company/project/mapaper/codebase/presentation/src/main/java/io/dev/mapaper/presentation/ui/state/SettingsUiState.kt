@@ -3,7 +3,7 @@ package io.dev.mapaper.presentation.ui.state
 import io.dev.mapaper.domain.model.LightPreset
 import io.dev.mapaper.domain.model.WallpaperTarget
 
-/** Full settings sheet state (IDS §5.8, §10.1 — CDO-locked sections). */
+/** Full settings sheet state. */
 data class SettingsUiState(
     // Map Display section
     val autoLightPreset: Boolean = true,
@@ -21,6 +21,6 @@ data class SettingsUiState(
     // Privacy section
     val telemetryEnabled: Boolean = true,
 
-    // Phase 4 — wallpaper set destination
+    // Wallpaper set destination
     val wallpaperTarget: WallpaperTarget = WallpaperTarget.HOME,
 )

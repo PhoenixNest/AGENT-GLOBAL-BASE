@@ -75,7 +75,7 @@ class LandmarkPanelViewModel @Inject constructor(
         }
     }
 
-    /** Combines raw history with loaded landmarks to produce enriched display rows (IDS §5.5, PA-07). */
+    /** Combines raw history with loaded landmarks to produce enriched display rows. */
     private fun collectEnrichedHistory() {
         viewModelScope.launch {
             combine(_historyState, _panelState) { hist, panel ->

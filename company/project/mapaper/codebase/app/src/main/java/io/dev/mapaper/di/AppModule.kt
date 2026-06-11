@@ -7,11 +7,9 @@ import dagger.hilt.components.SingletonComponent
 /**
  * Root Hilt module installed in the singleton component.
  *
- * Phase 1: Empty stub — satisfies the Hilt component graph without introducing
- * circular dependencies before the data and domain layers are wired.
- *
- * Phase 2 additions: AssetManager provider, DataStore<Preferences> provider,
- * LandmarkRepository binding, FilterRepository binding.
+ * Currently an empty stub that anchors the singleton component graph. Concrete providers
+ * (AssetManager, DataStore<Preferences>, and the repository bindings) live in the data-layer
+ * Hilt modules.
  */
 @Module
 @InstallIn(SingletonComponent::class)

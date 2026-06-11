@@ -42,7 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * IDS §3.5 Cartographic Luxe action dock — horizontal 5-button pill (DF-001).
+ * Cartographic Luxe action dock — horizontal 5-button pill.
  * Button order: Random · Search · Save (amber) · History · Settings.
  * AnimatedVisibility is applied by MapScreen — this component renders fully when called.
  * Buttons use the horizontal floating pill layout matching the approved prototype.
@@ -57,7 +57,7 @@ fun MapFabStack(
     modifier: Modifier = Modifier,
     large: Boolean = false,
 ) {
-    // Horizontal pill dock (DF-001, prototype `.dock-inner`): opaque s3 surface, hairline
+    // Horizontal pill dock: opaque s3 surface, hairline
     // border-2, and a soft drop shadow (0 8px 32px). True CSS backdrop blur is unavailable in
     // Compose without an extra (locked) dependency; the opaque s3 fill matches the design color.
     Surface(

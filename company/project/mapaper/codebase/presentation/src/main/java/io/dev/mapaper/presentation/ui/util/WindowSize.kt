@@ -11,8 +11,7 @@ import androidx.compose.ui.platform.LocalConfiguration
  * - [Expanded] `>= 840dp`  — foldable inner screen / tablets: right control rail + left side-panel sheets.
  *
  * Derived purely from [LocalConfiguration]; intentionally avoids the
- * `material3-window-size-class` / `material3-adaptive` artifacts so no new dependency is introduced
- * (keeps the project inside the Stage 3 Technology Decision Lock — no ADR re-entry).
+ * `material3-window-size-class` / `material3-adaptive` artifacts so no new dependency is introduced.
  */
 enum class WindowWidthClass { Compact, Medium, Expanded }
 

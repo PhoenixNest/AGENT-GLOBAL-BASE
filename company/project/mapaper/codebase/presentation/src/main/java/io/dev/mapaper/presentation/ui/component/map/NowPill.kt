@@ -35,7 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * Ambient status pill (IDS §3.1, DF-003): city · HH:MM · light-preset emoji.
+ * Ambient status pill: city · HH:MM · light-preset emoji.
  * Always present at 60% opacity; fades to 100% when chrome is visible.
  * Positioned top-left by caller (MapScreen).
  */

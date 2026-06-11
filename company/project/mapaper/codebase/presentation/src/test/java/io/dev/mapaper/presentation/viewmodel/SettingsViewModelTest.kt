@@ -40,7 +40,7 @@ class SettingsViewModelTest {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         every { getTelemetryConsentUseCase() } returns flowOf(true)
         every { settingsRepository.getWallpaperTarget() } returns flowOf(WallpaperTarget.HOME)
-        // Stub the remaining IDS §5.8 settings flows collected in SettingsViewModel.init
+        // Stub the remaining settings flows collected in SettingsViewModel.init
         every { settingsRepository.isAutoLightPresetEnabled() } returns flowOf(true)
         every { settingsRepository.getManualLightPreset() } returns flowOf(LightPreset.DAY)
         every { settingsRepository.isShow3dLandmarksEnabled() } returns flowOf(true)

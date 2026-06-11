@@ -48,9 +48,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
- * Settings sheet — four IDS §5.8 sections: Map Display (DF-006), Map Labels, Privacy, Help.
+ * Settings sheet — four sections: Map Display, Map Labels, Privacy, Help.
  * Light preset chips animate in when Auto is disabled.
- * All strings via stringResource (ADR-005). Compact bottom sheet on phones, left side-panel on the
+ * All strings via stringResource. Compact bottom sheet on phones, left side-panel on the
  * foldable inner screen via [ResponsiveSheet].
  */
 @Composable
@@ -154,7 +154,7 @@ fun SettingsSheet(
                 onCheckedChange = settingsViewModel::setTelemetryEnabled,
             )
 
-            // Mapbox Privacy Policy link (MTR-16)
+            // Mapbox Privacy Policy link
             val privacyPolicyCD = stringResource(R.string.settings_privacy_policy_cd)
             Text(
                 text = stringResource(R.string.settings_privacy_policy_label),
@@ -233,7 +233,7 @@ fun SettingsSheet(
 
 @Composable
 private fun SectionHeading(textResId: Int) {
-    // Amber, bold, uppercase, letter-spaced (MTR-09, prototype .settings-section-header)
+    // Amber, bold, uppercase, letter-spaced
     Text(
         text = stringResource(textResId).uppercase(),
         style = MaterialTheme.typography.titleMedium,

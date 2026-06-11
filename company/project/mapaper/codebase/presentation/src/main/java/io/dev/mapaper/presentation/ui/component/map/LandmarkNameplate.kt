@@ -40,9 +40,9 @@ import io.dev.mapaper.presentation.theme.MapaperTheme
 
 /**
  * Top-left canvas overlay: landmark name (displayLarge), and horizontal meta row containing
- * city/country subtitle (bodyMedium), dynamic cardinal coordinates in AmberBronze (DF-020),
+ * city/country subtitle (bodyMedium), dynamic cardinal coordinates in AmberBronze,
  * and the glass-morphic light preset status badge.
- * Chrome-gated via AnimatedVisibility (DF-022) — invisible when controls are hidden.
+ * Chrome-gated via AnimatedVisibility — invisible when controls are hidden.
  * Tapping the nameplate opens the LandmarkDetailSheet (wired in MapScreen).
  */
 @Composable
@@ -63,7 +63,7 @@ fun LandmarkNameplate(
         val nameplateCD = "${landmark.name}, ${countryDisplayName(landmark.country)}"
         Column(
             // `endInset` bounds the nameplate's width so it clears the right control rail on the
-            // foldable inner screen (prototype `.nameplate { right: 384px }` @840dp / 424px @1200dp).
+            // foldable inner screen (384px end inset @840dp, 424px @1200dp).
             modifier = Modifier
                 .padding(start = 20.dp, top = 56.dp, end = endInset)
                 .semantics {
@@ -117,7 +117,7 @@ fun LandmarkNameplate(
                 }
             }
 
-            // Fact line: Est. {year} + optional UNESCO + Details affordance (MTR-02)
+            // Fact line: Est. {year} + optional UNESCO + Details affordance
             if (landmark.yearBuilt != null || landmark.unescoSite || landmark.architect != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

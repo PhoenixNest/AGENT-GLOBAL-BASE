@@ -58,7 +58,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Detail sheet for a single landmark (IDS §5.6, MTR-10/MTR-11). Layout matches the approved
+ * Detail sheet for a single landmark. Layout matches the approved
  * prototype: cursive title + ✕ close → square hero → "City · Country · Est. {year}" mono caption
  * → brief → 2-column fact grid (Built / Architect / Height / Visitors / Heritage) → Navigate.
  * Compact bottom sheet on phones, left side-panel on the foldable inner screen via [ResponsiveSheet].
@@ -84,7 +84,7 @@ fun LandmarkDetailSheet(
         onDismiss = onDismiss,
     ) {
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-            // Square hero — image, or deterministic gradient fallback (MTR-14)
+            // Square hero — image, or deterministic gradient fallback
             Box(
                 modifier = Modifier
                     .padding(horizontal = 20.dp)
@@ -107,7 +107,7 @@ fun LandmarkDetailSheet(
 
             Spacer(Modifier.height(12.dp))
 
-            // Location caption: "City · Country · Est. {year}" (MTR-10)
+            // Location caption: "City · Country · Est. {year}"
             val estPart = landmark.yearBuilt?.let { yr ->
                 val y = if (yr < 0) "${kotlin.math.abs(yr)} BC" else yr.toString()
                 stringResource(R.string.map_nameplate_est_format, y)
@@ -133,7 +133,7 @@ fun LandmarkDetailSheet(
                 )
             }
 
-            // 2-column fact grid (MTR-10, MTR-11)
+            // 2-column fact grid
             val facts = buildList {
                 landmark.yearBuilt?.let { yr ->
                     val y = if (yr < 0) "${kotlin.math.abs(yr)} BC" else yr.toString()
@@ -204,7 +204,7 @@ private data class DetailFact(val label: String, val value: String, val highligh
 
 @Composable
 private fun DetailFactsGrid(facts: List<DetailFact>, modifier: Modifier = Modifier) {
-    // Hairline-fused 2-column grid (prototype `.detail-facts-grid`): the 1dp gaps reveal the
+    // Hairline-fused 2-column grid: the 1dp gaps reveal the
     // border-colored container background between opaque s2 cells, with a rounded outer border.
     Column(
         modifier = modifier

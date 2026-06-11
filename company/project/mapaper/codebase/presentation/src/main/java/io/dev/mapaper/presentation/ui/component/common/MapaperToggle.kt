@@ -27,7 +27,7 @@ import io.dev.mapaper.presentation.theme.PillShape
 import io.dev.mapaper.presentation.theme.SurfaceS4
 
 /**
- * Bespoke MD3 toggle replicating the prototype `.md3-toggle` exactly (IDS §5.8):
+ * Bespoke MD3 toggle replicating the prototype toggle exactly:
  * 52x32 track (s4 -> primary), 2dp border (border-2 -> primary), 24dp knob (c3 -> on-primary)
  * with 20dp animated travel. Replaces the stock Material [androidx.compose.material3.Switch],
  * whose proportions and colors cannot match the approved design.

@@ -50,14 +50,14 @@ object DataModule {
     internal val RANDOM_WINDOW_JSON = stringPreferencesKey("random_window_json")
     internal val TUTORIAL_SEEN = booleanPreferencesKey("tutorial_seen")
 
-    // Map display settings keys (IDS §5.8, §10.1)
+    // Map display settings keys
     internal val AUTO_LIGHT_PRESET = booleanPreferencesKey("auto_light_preset")
     internal val MANUAL_LIGHT_PRESET = stringPreferencesKey("manual_light_preset")
     internal val SHOW_3D_LANDMARKS = booleanPreferencesKey("show_3d_landmarks")
     internal val SHOW_3D_BUILDINGS = booleanPreferencesKey("show_3d_buildings")
     internal val AUTO_HIDE_CONTROLS = booleanPreferencesKey("auto_hide_controls")
 
-    // Map label settings keys (IDS §5.8)
+    // Map label settings keys
     internal val SHOW_PLACE_LABELS = booleanPreferencesKey("show_place_labels")
     internal val SHOW_ROAD_LABELS = booleanPreferencesKey("show_road_labels")
     internal val SHOW_POI_LABELS = booleanPreferencesKey("show_poi_labels")

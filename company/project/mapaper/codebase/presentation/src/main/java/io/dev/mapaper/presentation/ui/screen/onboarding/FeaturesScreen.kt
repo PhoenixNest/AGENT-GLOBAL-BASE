@@ -37,7 +37,7 @@ import io.dev.mapaper.presentation.theme.ContentSecondary
 import io.dev.mapaper.presentation.theme.SurfaceS2
 
 /**
- * Onboarding Screen 2 — Features Overview (IDS §6 Screen 2, Cartographic Luxe v2.0).
+ * Onboarding Screen 2 — Features Overview (Cartographic Luxe v2.0).
  *
  * Dark background with an eyebrow tag, a hero headline, and three feature rows:
  * landmarks · live lighting · cinematic filters — each with a large emoji icon,
@@ -83,7 +83,7 @@ fun FeaturesScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        // Eyebrow — small all-caps tag above headline (IDS §6 Screen 2 "What you'll get")
+        // Eyebrow — small all-caps tag above headline
         Text(
             text = stringResource(R.string.onboarding_features_eyebrow).uppercase(),
             style = MaterialTheme.typography.labelSmall,
@@ -93,7 +93,7 @@ fun FeaturesScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // Section headline (IDS type-hero, Google Sans Flex 700)
+        // Section headline (Google Sans Flex 700)
         Text(
             text = stringResource(R.string.onboarding_features_title),
             style = MaterialTheme.typography.titleLarge,
@@ -103,7 +103,7 @@ fun FeaturesScreen(
 
         Spacer(Modifier.height(32.dp))
 
-        // Three feature items (IDS §6 Screen 2)
+        // Three feature items
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             FeatureRow(
                 emoji = stringResource(R.string.onboarding_features_f1_icon),
@@ -165,7 +165,7 @@ private fun FeatureRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Large emoji icon (IDS §6 Screen 2 — "Large icon" per feature item spec)
+        // Large emoji icon
         Text(
             text = emoji,
             fontSize = 32.sp,

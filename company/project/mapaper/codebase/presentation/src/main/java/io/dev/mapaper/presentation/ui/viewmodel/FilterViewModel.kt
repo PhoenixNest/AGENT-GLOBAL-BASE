@@ -18,8 +18,8 @@ import javax.inject.Inject
 /**
  * Drives the FilterStrip and provides the AGSL shader map to MapScreen for RenderEffect application.
  *
- * FilterShaderCache is injected from :data (P3-RISK-07 — CTO-approved pragmatic compromise;
- * RuntimeShader is Android-API and cannot live in the zero-Android :domain module, ADR-002).
+ * FilterShaderCache is injected from :data because RuntimeShader is an Android API and
+ * cannot live in the zero-Android :domain module.
  */
 @HiltViewModel
 class FilterViewModel @Inject constructor(
@@ -34,7 +34,7 @@ class FilterViewModel @Inject constructor(
     /**
      * Exposes the compiled shader map so MapScreen can build a RenderEffect from the
      * active FilterType without an additional repository round-trip.
-     * The map is lazily compiled on first access (ADR-003 §Shader Compilation Strategy).
+     * The map is lazily compiled on first access.
      */
     val shaders get() = shaderCache.shaders
 

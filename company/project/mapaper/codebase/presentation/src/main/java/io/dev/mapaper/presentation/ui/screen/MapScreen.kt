@@ -69,11 +69,11 @@ import io.dev.mapaper.presentation.ui.viewmodel.SaveViewModel
 import io.dev.mapaper.presentation.ui.viewmodel.SettingsViewModel
 
 /**
- * Root screen composable (ADR-002 Single Activity — no NavController).
- * Hosts the fullscreen Mapbox canvas, AGSL filter overlay, chrome layer (DF-001 to DF-005),
+ * Root screen composable (Single Activity — no NavController).
+ * Hosts the fullscreen Mapbox canvas, AGSL filter overlay, chrome layer,
  * and all ModalBottomSheet panels. All chrome visibility is hoisted here.
  *
- * Responsive (Phase 2): below 840dp the chrome is bottom-centered (phone / Pixel Fold cover);
+ * Responsive: below 840dp the chrome is bottom-centered (phone / Pixel Fold cover);
  * at >=840dp (foldable inner screen / tablet) it moves to a right control rail and the sheets
  * become left side-panels, mirroring the prototype's `@media (min-width: 840px)` layout.
  */
@@ -93,7 +93,7 @@ fun MapScreen(
     val saveUiState by saveViewModel.uiState.collectAsStateWithLifecycle()
 
     // The Android View that hosts the entire Compose hierarchy — needed by PixelCopy to locate
-    // the Window surface when capturing the map frame (ADR-002, IDS §5.7 Step 7a).
+    // the Window surface when capturing the map frame.
     val rootView = LocalView.current
 
     // Resolve the first landmark to show: the onboarding pick if present, otherwise the last
@@ -144,7 +144,7 @@ fun MapScreen(
         else -> 384.dp
     }
 
-    // One sheet open at a time (P3-RISK-04)
+    // One sheet open at a time
     var showLandmarkPanel by remember { mutableStateOf(false) }
     var showSearch by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
@@ -154,7 +154,7 @@ fun MapScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
 
-        // Map canvas wrapped in active AGSL filter RenderEffect (ADR-003)
+        // Map canvas wrapped in active AGSL filter RenderEffect
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -177,8 +177,8 @@ fun MapScreen(
             )
         }
 
-        // Chrome layer (DF-001..DF-005): bottom-centered dock on phones, right control rail on
-        // the foldable inner screen / tablet (prototype `.bottom-chrome` @840dp).
+        // Chrome layer: bottom-centered dock on phones, right control rail on
+        // the foldable inner screen / tablet (@840dp width breakpoint).
         AnimatedVisibility(
             visible = mapUiState.isChromeVisible,
             enter = fadeIn(),
@@ -237,8 +237,8 @@ fun MapScreen(
             }
         }
 
-        // Idle "Landmark Brief" card — shown when chrome is hidden (MTR-01). Full-width bottom on
-        // phones; bottom-left constrained panel on the foldable inner screen (prototype @840dp).
+        // Idle "Landmark Brief" card — shown when chrome is hidden. Full-width bottom on
+        // phones; bottom-left constrained panel on the foldable inner screen (@840dp).
         mapUiState.currentLandmark?.let { landmark ->
             val brief = landmark.brief
             if (!brief.isNullOrBlank()) {
@@ -325,7 +325,7 @@ fun MapScreen(
         }
 
         // Tutorial overlay — rendered above the PreviewCropScreen so it is never obscured.
-        // TutorialOverlay does NOT have FLAG_SECURE (ADR-007 applies only to PreviewCropScreen).
+        // TutorialOverlay does NOT have FLAG_SECURE (applies only to PreviewCropScreen).
         TutorialOverlay(
             currentStep = tutorialState.currentStep,
             isVisible = tutorialState.isVisible,
@@ -438,7 +438,7 @@ private fun BottomChrome(
 
 /**
  * Foldable inner-screen / tablet chrome (`>= 840dp`): a full-height right control rail with a
- * radial scrim fading into the live map (prototype `.bottom-chrome` @840dp). Holds the left-aligned
+ * radial scrim fading into the live map (@840dp). Holds the left-aligned
  * peek pill, a 2-column scrollable [FilterGrid], and the centered dock, bottom-anchored with 14dp gaps.
  */
 @Composable
@@ -508,7 +508,7 @@ private fun ControlRail(
 /**
  * Applies the AGSL RuntimeShader as a Compose RenderEffect wrapping the map canvas.
  * Returns an unmodified Modifier for ORIGINAL to avoid GPU compositing overhead.
- * RenderEffect requires API 31+ — always available since minSdk = 33 (ADR-001).
+ * RenderEffect requires API 31+ — always available since minSdk = 33.
  */
 @Composable
 private fun Modifier.applyFilterEffect(
@@ -523,7 +523,7 @@ private fun Modifier.applyFilterEffect(
                 try {
                     shader.setFloatUniform("resolution", size.width, size.height)
                 } catch (e: Exception) {
-                    // Robust safety fallback (ADR-003)
+                    // Robust safety fallback
                 }
             }
             renderEffect = RenderEffect
