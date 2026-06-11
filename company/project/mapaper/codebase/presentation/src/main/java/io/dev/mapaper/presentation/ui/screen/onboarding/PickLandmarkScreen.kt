@@ -1,6 +1,8 @@
 package io.dev.mapaper.presentation.ui.screen.onboarding
 
+import android.graphics.BitmapFactory
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,12 +31,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -54,6 +60,8 @@ import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
 import io.dev.mapaper.presentation.ui.util.countryDisplayName
 import io.dev.mapaper.presentation.ui.util.landmarkGradient
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Onboarding Screen 3 — Pick a Landmark.
@@ -182,9 +190,9 @@ fun PickLandmarkScreen(
 }
 
 /**
- * Individual 3:4 landmark hero tile. Uses [landmarkGradient] as the background swatch,
- * the landmark name overlaid at the bottom, and an AmberBronze ring + 1.04 scale when selected
- * (IDS §6 Screen 3 — "Highlights tile (amber ring + scale 1.04)").
+ * Individual 3:4 landmark hero tile. Shows the bundled line-art thumbnail when one exists,
+ * falling back to the deterministic [landmarkGradient] swatch otherwise, with the landmark name
+ * overlaid at the bottom and an AmberBronze ring + 1.04 scale when selected.
  */
 @Composable
 private fun LandmarkHeroTile(
@@ -192,11 +200,20 @@ private fun LandmarkHeroTile(
     isSelected: Boolean,
     onTap: () -> Unit,
 ) {
-    // Animate the selection scale between 1.0 and 1.04 (IDS §6 Screen 3)
     val scale by animateFloatAsState(
         targetValue = if (isSelected) 1.04f else 1.0f,
         label = "tile-scale",
     )
+
+    // Load the landmark thumbnail off the main thread; missing art leaves the gradient showing.
+    val context = LocalContext.current
+    val thumbnail by produceState<android.graphics.Bitmap?>(null, landmark.id) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                context.assets.open("images/${landmark.id}.png").use { BitmapFactory.decodeStream(it) }
+            }.getOrNull()
+        }
+    }
 
     val tileCD = if (isSelected) {
         stringResource(R.string.onboarding_landmark_tile_selected, landmark.nameEn, countryDisplayName(landmark.country))
@@ -223,7 +240,17 @@ private fun LandmarkHeroTile(
             .clickable(onClick = onTap),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        // Bottom gradient scrim so name text is legible over any swatch colour
+        // Line-art thumbnail above the gradient swatch when the asset is bundled.
+        thumbnail?.let {
+            Image(
+                bitmap = it.asImageBitmap(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+
+        // Bottom gradient scrim so name text is legible over any swatch or image.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -235,7 +262,7 @@ private fun LandmarkHeroTile(
                 ),
         )
 
-        // Landmark name overlay — Google Sans Flex 600 white (IDS §6 Screen 3)
+        // Landmark name overlay — semibold white for legibility over the image/scrim.
         Text(
             text = landmark.name,
             style = MaterialTheme.typography.labelMedium,

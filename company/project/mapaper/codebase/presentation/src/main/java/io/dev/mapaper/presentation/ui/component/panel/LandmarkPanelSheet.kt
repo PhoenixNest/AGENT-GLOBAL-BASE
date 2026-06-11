@@ -58,7 +58,6 @@ import io.dev.mapaper.presentation.theme.SurfaceS2
 import io.dev.mapaper.presentation.ui.component.common.MapaperChip
 import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
 import io.dev.mapaper.presentation.ui.util.countryDisplayName
-import io.dev.mapaper.presentation.ui.util.countryFlagEmoji
 import io.dev.mapaper.presentation.ui.util.formatMillions
 import io.dev.mapaper.presentation.ui.util.landmarkGradient
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
@@ -137,7 +136,7 @@ fun LandmarkPanelSheet(
                         label = if (country.isEmpty()) {
                             stringResource(R.string.panel_landmark_all_countries_chip)
                         } else {
-                            "${countryFlagEmoji(country)} ${countryDisplayName(country)}"
+                            countryDisplayName(country)
                         },
                         selected = selectedCountry == country,
                         onClick = { selectedCountry = country },
@@ -157,7 +156,6 @@ fun LandmarkPanelSheet(
                     LandmarkRow(
                         landmark = landmark,
                         onClick = { onLandmarkSelected(landmark) },
-                        showStar = true,
                         showBadge = isPremium,
                     )
                 }
@@ -167,7 +165,7 @@ fun LandmarkPanelSheet(
             groupedLandmarks.forEach { (country, landmarks) ->
                 if (selectedCountry.isEmpty()) {
                     stickyHeader(key = "header_$country") {
-                        SectionHeaderAmber(text = "${countryFlagEmoji(country)} ${countryDisplayName(country)}")
+                        SectionHeaderAmber(text = countryDisplayName(country))
                     }
                 }
                 items(landmarks, key = { it.id }) { landmark ->
@@ -238,7 +236,6 @@ private fun LandmarkCard(
 internal fun LandmarkRow(
     landmark: Landmark,
     onClick: () -> Unit,
-    showStar: Boolean = false,
     showBadge: Boolean = false,
 ) {
     val context = LocalContext.current
@@ -281,20 +278,11 @@ internal fun LandmarkRow(
             )
         }
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (showStar) {
-                    Text(
-                        text = "⭐ ",
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(end = 2.dp),
-                    )
-                }
-                Text(
-                    text = landmark.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = ContentPrimary,
-                )
-            }
+            Text(
+                text = landmark.name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = ContentPrimary,
+            )
             Text(
                 text = "${landmark.city}, ${countryDisplayName(landmark.country)}",
                 style = MaterialTheme.typography.bodyMedium,

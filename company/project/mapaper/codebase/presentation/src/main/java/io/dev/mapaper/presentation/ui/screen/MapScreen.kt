@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
@@ -28,6 +30,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
@@ -211,6 +214,7 @@ fun MapScreen(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(bottom = 12.dp),
                     )
                 }
@@ -218,6 +222,7 @@ fun MapScreen(
         }
 
         // NowPill — ambient pill, top-left; hidden during capture so it stays out of the wallpaper.
+        // statusBarsPadding keeps it clear of the immersive status bar instead of sitting under it.
         if (!mapUiState.isSaving) {
             mapUiState.currentLandmark?.let { landmark ->
                 NowPill(
@@ -226,7 +231,8 @@ fun MapScreen(
                     isChromeVisible = mapUiState.isChromeVisible,
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(start = 16.dp, top = 24.dp),
+                        .statusBarsPadding()
+                        .padding(start = 16.dp, top = 12.dp),
                 )
             }
         }
@@ -239,11 +245,13 @@ fun MapScreen(
                 val briefModifier = if (expanded) {
                     Modifier
                         .align(Alignment.BottomStart)
+                        .navigationBarsPadding()
                         .padding(start = 20.dp, bottom = 28.dp)
                         .width(minOf(420.dp, (screenWidthDp - 424).dp))
                 } else {
                     Modifier
                         .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp, vertical = 28.dp)
                 }
@@ -271,12 +279,17 @@ fun MapScreen(
                 isChromeVisible = mapUiState.isChromeVisible,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
+                    .navigationBarsPadding()
                     .padding(start = 16.dp, bottom = if (expanded) 12.dp else 20.dp),
             )
         }
 
-        // Connectivity banner — always active, not chrome-gated (NFR-NET-01)
-        ConnectivityOverlay(modifier = Modifier.align(Alignment.TopCenter))
+        // Connectivity banner — always active, not chrome-gated; kept below the status bar.
+        ConnectivityOverlay(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .statusBarsPadding(),
+        )
 
         // Save+Set overlay — shown only after PixelCopy completes (capturedBitmap != null)
         // to guarantee FLAG_SECURE and the preview UI are never present during the capture.
@@ -446,19 +459,25 @@ private fun ControlRail(
     Column(
         modifier = modifier
             .drawBehind {
-                // radial-gradient(ellipse at 100% 100%) — anchored at the rail's bottom-right corner
-                drawRect(
-                    Brush.radialGradient(
-                        colorStops = arrayOf(
-                            0.00f to BgDeep.copy(alpha = 0.72f),
-                            0.28f to BgDeep.copy(alpha = 0.44f),
-                            0.56f to BgDeep.copy(alpha = 0.18f),
-                            0.80f to Color.Transparent,
-                        ),
-                        center = Offset(size.width, size.height),
-                        radius = maxOf(size.width, size.height) * 1.1f,
+                // Ellipse anchored at the rail's bottom-right corner (CSS radial-gradient at 100% 100%).
+                // A plain circular radialGradient stays opaque at the rail's left edge and ends in a
+                // hard vertical seam over the map; scaling the X axis by width/height turns the circle
+                // into an ellipse whose radii reach the full width and height, so the scrim fades to
+                // transparent before the left and top edges and melts smoothly into the live map.
+                val corner = Offset(size.width, size.height)
+                val scrim = Brush.radialGradient(
+                    colorStops = arrayOf(
+                        0.00f to BgDeep.copy(alpha = 0.72f),
+                        0.28f to BgDeep.copy(alpha = 0.44f),
+                        0.56f to BgDeep.copy(alpha = 0.18f),
+                        0.80f to Color.Transparent,
                     ),
+                    center = corner,
+                    radius = size.height,
                 )
+                scale(scaleX = size.width / size.height, scaleY = 1f, pivot = corner) {
+                    drawCircle(brush = scrim, radius = size.height, center = corner)
+                }
             }
             .padding(top = 48.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom),
