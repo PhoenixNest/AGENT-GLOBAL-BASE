@@ -37,6 +37,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -146,7 +150,7 @@ fun PreviewCropScreen(
                 if (bitmap != null) {
                     Image(
                         bitmap = bitmap.asImageBitmap(),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.save_preview_bitmap_description),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -282,6 +286,12 @@ private fun WallpaperTargetPicker(
     ) {
         options.forEach { (target, labelRes) ->
             val isSelected = target == selected
+            val targetLabel = stringResource(labelRes)
+            val targetCD = if (isSelected) {
+                stringResource(R.string.save_target_chip_selected, targetLabel)
+            } else {
+                stringResource(R.string.save_target_chip_description, targetLabel)
+            }
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -293,11 +303,15 @@ private fun WallpaperTargetPicker(
                         color = if (isSelected) AmberBronze else BorderStrong,
                         shape = RoundedCornerShape(8.dp),
                     )
+                    .semantics {
+                        contentDescription = targetCD
+                        role = Role.Button
+                    }
                     .clickable { onSelected(target) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = stringResource(labelRes),
+                    text = targetLabel,
                     color = if (isSelected) BgDeep else ContentPrimary,
                     fontSize = 11.sp,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,

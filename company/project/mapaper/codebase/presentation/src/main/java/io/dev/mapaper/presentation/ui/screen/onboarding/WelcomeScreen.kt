@@ -22,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -45,9 +47,11 @@ fun WelcomeScreen(
     onGetStarted: () -> Unit,
     onSkip: () -> Unit,
 ) {
+    val heroCd = stringResource(R.string.onboarding_welcome_hero_cd)
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .semantics { contentDescription = heroCd }
             .background(
                 // Hero gradient: warm amber glow at top fading to deep charcoal (IDS §6 Screen 1)
                 Brush.verticalGradient(

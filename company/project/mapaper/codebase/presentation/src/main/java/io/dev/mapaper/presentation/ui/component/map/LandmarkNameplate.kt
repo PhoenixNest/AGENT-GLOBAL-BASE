@@ -20,6 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.dev.mapaper.domain.model.CameraMode
@@ -56,11 +60,16 @@ fun LandmarkNameplate(
         exit = fadeOut(),
         modifier = modifier,
     ) {
+        val nameplateCD = "${landmark.name}, ${countryDisplayName(landmark.country)}"
         Column(
             // `endInset` bounds the nameplate's width so it clears the right control rail on the
             // foldable inner screen (prototype `.nameplate { right: 384px }` @840dp / 424px @1200dp).
             modifier = Modifier
                 .padding(start = 20.dp, top = 56.dp, end = endInset)
+                .semantics {
+                    contentDescription = nameplateCD
+                    role = Role.Button
+                }
                 .clickable(onClick = onTap),
         ) {
             Text(
@@ -130,11 +139,17 @@ fun LandmarkNameplate(
                             color = AmberBronze.copy(alpha = 0.75f),
                         )
                     }
+                    val detailsCD = stringResource(R.string.map_nameplate_details_button_cd)
                     Text(
                         text = stringResource(R.string.map_nameplate_details_action),
                         style = MaterialTheme.typography.labelSmall,
                         color = AmberBronze,
-                        modifier = Modifier.clickable(onClick = onTap),
+                        modifier = Modifier
+                            .semantics {
+                                contentDescription = detailsCD
+                                role = Role.Button
+                            }
+                            .clickable(onClick = onTap),
                     )
                 }
             }

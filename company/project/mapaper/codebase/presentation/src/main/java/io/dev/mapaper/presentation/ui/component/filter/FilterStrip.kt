@@ -50,12 +50,19 @@ fun FilterStrip(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(items = filterUiState.availableFilters, key = { it.name }) { filter ->
+            val filterLabel = stringResource(id = filterLabelRes(filter))
+            val isActive = filter == filterUiState.selectedFilter
             MapaperChip(
-                label = stringResource(id = filterLabelRes(filter)),
-                selected = filter == filterUiState.selectedFilter,
+                label = filterLabel,
+                selected = isActive,
                 onClick = { filterViewModel.selectFilter(filter) },
                 dotColor = filterSwatchColor(filter),
                 accent = if (filter in CoolFilters) ChipAccent.Cool else ChipAccent.Amber,
+                contentDescription = if (isActive) {
+                    stringResource(R.string.filter_chip_active_description, filterLabel)
+                } else {
+                    stringResource(R.string.filter_chip_description, filterLabel)
+                },
             )
         }
     }
@@ -83,14 +90,21 @@ fun FilterGrid(
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         gridItems(items = filterUiState.availableFilters, key = { it.name }) { filter ->
+            val filterLabel = stringResource(id = filterLabelRes(filter))
+            val isActive = filter == filterUiState.selectedFilter
             MapaperChip(
-                label = stringResource(id = filterLabelRes(filter)),
-                selected = filter == filterUiState.selectedFilter,
+                label = filterLabel,
+                selected = isActive,
                 onClick = { filterViewModel.selectFilter(filter) },
                 dotColor = filterSwatchColor(filter),
                 accent = if (filter in CoolFilters) ChipAccent.Cool else ChipAccent.Amber,
                 shape = CardShape,
                 modifier = Modifier.fillMaxWidth(),
+                contentDescription = if (isActive) {
+                    stringResource(R.string.filter_chip_active_description, filterLabel)
+                } else {
+                    stringResource(R.string.filter_chip_description, filterLabel)
+                },
             )
         }
     }

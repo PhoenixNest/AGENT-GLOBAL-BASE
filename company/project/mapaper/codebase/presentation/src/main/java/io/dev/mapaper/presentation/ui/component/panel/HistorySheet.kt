@@ -26,6 +26,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.Landmark
@@ -107,9 +111,14 @@ private fun EnrichedHistoryRow(
         }
     }
 
+    val rowCD = "${enriched.landmarkName}, ${countryDisplayName(enriched.landmarkCountry)}"
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .semantics {
+                contentDescription = rowCD
+                role = Role.Button
+            }
             .clickable(enabled = enriched.landmark != null, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

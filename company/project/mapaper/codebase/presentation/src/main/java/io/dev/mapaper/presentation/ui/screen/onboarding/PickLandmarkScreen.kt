@@ -36,6 +36,10 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,6 +52,7 @@ import io.dev.mapaper.presentation.theme.BgDeep
 import io.dev.mapaper.presentation.theme.ContentDisabled
 import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
+import io.dev.mapaper.presentation.ui.util.countryDisplayName
 import io.dev.mapaper.presentation.ui.util.landmarkGradient
 
 /**
@@ -196,6 +201,11 @@ private fun LandmarkHeroTile(
         label = "tile-scale",
     )
 
+    val tileCD = if (isSelected) {
+        stringResource(R.string.onboarding_landmark_tile_selected, landmark.nameEn, countryDisplayName(landmark.country))
+    } else {
+        stringResource(R.string.onboarding_landmark_tile_description, landmark.nameEn, countryDisplayName(landmark.country))
+    }
     Box(
         modifier = Modifier
             .aspectRatio(3f / 4f)
@@ -209,6 +219,10 @@ private fun LandmarkHeroTile(
                     Modifier
                 },
             )
+            .semantics {
+                contentDescription = tileCD
+                role = Role.Button
+            }
             .clickable(onClick = onTap),
         contentAlignment = Alignment.BottomCenter,
     ) {
