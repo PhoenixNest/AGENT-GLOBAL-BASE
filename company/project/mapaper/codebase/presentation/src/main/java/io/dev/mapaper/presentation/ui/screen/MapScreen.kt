@@ -92,10 +92,10 @@ fun MapScreen(
     // the Window surface when capturing the map frame (ADR-002, IDS §5.7 Step 7a).
     val rootView = LocalView.current
 
-    // Fly to the landmark the user chose on PickLandmarkScreen (Task 4.07). Fires once on
-    // entry — navigateToLandmarkById silently no-ops when the id is not found.
-    LaunchedEffect(initialLandmarkId) {
-        initialLandmarkId?.let { mapViewModel.navigateToLandmarkById(it) }
+    // Resolve the first landmark to show: the onboarding pick if present, otherwise the last
+    // landmark the user viewed (restored from storage). Fires once on entry.
+    LaunchedEffect(Unit) {
+        mapViewModel.loadInitialLandmark(initialLandmarkId)
     }
 
     // When the save flow begins: hide all chrome so PixelCopy captures only the bare map surface,

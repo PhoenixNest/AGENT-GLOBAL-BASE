@@ -61,6 +61,9 @@ class MapViewModelTest {
         every { settingsRepository.getManualLightPreset() } returns flowOf(LightPreset.DAY)
         // Tutorial already seen → scheduleTutorialAutoShow() exits immediately without delay.
         every { isTutorialSeenUseCase() } returns flowOf(true)
+        // Last-viewed-landmark persistence is fire-and-forget; restore reads null by default.
+        coEvery { settingsRepository.setLastLandmarkId(any()) } just runs
+        every { settingsRepository.getLastLandmarkId() } returns flowOf(null)
         viewModel = MapViewModel(
             getRandomLandmarkUseCase,
             getLandmarkByIdUseCase,
@@ -98,6 +101,37 @@ class MapViewModelTest {
         assertEquals(landmark, viewModel.uiState.value.currentLandmark)
         assertFalse(viewModel.uiState.value.isLoading)
         coVerify(exactly = 1) { addHistoryEntryUseCase(any<HistoryEntry>()) }
+    }
+
+    @Test
+    fun `navigateToLandmark persists the landmark as last viewed`() = runTest {
+        coEvery { addHistoryEntryUseCase(any()) } just runs
+
+        viewModel.navigateToLandmark(testLandmark("L7"))
+
+        coVerify(exactly = 1) { settingsRepository.setLastLandmarkId("L7") }
+    }
+
+    @Test
+    fun `loadInitialLandmark uses explicit id and records a view`() = runTest {
+        coEvery { addHistoryEntryUseCase(any()) } just runs
+        coEvery { getLandmarkByIdUseCase("L5") } returns testLandmark("L5")
+
+        viewModel.loadInitialLandmark("L5")
+
+        assertEquals("L5", viewModel.uiState.value.currentLandmark?.id)
+        coVerify(exactly = 1) { addHistoryEntryUseCase(any<HistoryEntry>()) }
+    }
+
+    @Test
+    fun `loadInitialLandmark restores stored landmark without recording history`() = runTest {
+        every { settingsRepository.getLastLandmarkId() } returns flowOf("L9")
+        coEvery { getLandmarkByIdUseCase("L9") } returns testLandmark("L9")
+
+        viewModel.loadInitialLandmark(null)
+
+        assertEquals("L9", viewModel.uiState.value.currentLandmark?.id)
+        coVerify(exactly = 0) { addHistoryEntryUseCase(any<HistoryEntry>()) }
     }
 
     @Test

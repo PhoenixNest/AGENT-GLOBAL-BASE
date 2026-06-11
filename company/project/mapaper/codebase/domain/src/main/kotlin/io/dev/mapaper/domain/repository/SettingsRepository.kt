@@ -14,6 +14,10 @@ interface SettingsRepository {
     fun isTutorialSeen(): Flow<Boolean>
     suspend fun setTutorialSeen(seen: Boolean)
 
+    // Last viewed landmark — reopens the map where the user left off on the next launch.
+    fun getLastLandmarkId(): Flow<String?>
+    suspend fun setLastLandmarkId(id: String)
+
     // Map display settings (IDS §5.8, §10.1)
     fun isAutoLightPresetEnabled(): Flow<Boolean>
     suspend fun setAutoLightPresetEnabled(enabled: Boolean)

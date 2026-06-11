@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import io.dev.mapaper.data.di.DataModule.AUTO_HIDE_CONTROLS
 import io.dev.mapaper.data.di.DataModule.TUTORIAL_SEEN
+import io.dev.mapaper.data.di.DataModule.LAST_LANDMARK_ID
 import io.dev.mapaper.data.di.DataModule.AUTO_LIGHT_PRESET
 import io.dev.mapaper.data.di.DataModule.MANUAL_LIGHT_PRESET
 import io.dev.mapaper.data.di.DataModule.ONBOARDING_COMPLETED
@@ -59,6 +60,13 @@ class SettingsRepositoryImpl @Inject constructor(
         dataStore.edit { it[TUTORIAL_SEEN] = seen }
     }
 
+    override fun getLastLandmarkId(): Flow<String?> =
+        dataStore.data.map { it[LAST_LANDMARK_ID] }
+
+    override suspend fun setLastLandmarkId(id: String) {
+        dataStore.edit { it[LAST_LANDMARK_ID] = id }
+    }
+
     override fun isAutoLightPresetEnabled(): Flow<Boolean> =
         dataStore.data.map { it[AUTO_LIGHT_PRESET] ?: true }
 
@@ -97,28 +105,28 @@ class SettingsRepositoryImpl @Inject constructor(
     }
 
     override fun isShowPlaceLabelsEnabled(): Flow<Boolean> =
-        dataStore.data.map { it[SHOW_PLACE_LABELS] ?: true }
+        dataStore.data.map { it[SHOW_PLACE_LABELS] ?: false }
 
     override suspend fun setShowPlaceLabelsEnabled(enabled: Boolean) {
         dataStore.edit { it[SHOW_PLACE_LABELS] = enabled }
     }
 
     override fun isShowRoadLabelsEnabled(): Flow<Boolean> =
-        dataStore.data.map { it[SHOW_ROAD_LABELS] ?: true }
+        dataStore.data.map { it[SHOW_ROAD_LABELS] ?: false }
 
     override suspend fun setShowRoadLabelsEnabled(enabled: Boolean) {
         dataStore.edit { it[SHOW_ROAD_LABELS] = enabled }
     }
 
     override fun isShowPoiLabelsEnabled(): Flow<Boolean> =
-        dataStore.data.map { it[SHOW_POI_LABELS] ?: true }
+        dataStore.data.map { it[SHOW_POI_LABELS] ?: false }
 
     override suspend fun setShowPoiLabelsEnabled(enabled: Boolean) {
         dataStore.edit { it[SHOW_POI_LABELS] = enabled }
     }
 
     override fun isShowTransitLabelsEnabled(): Flow<Boolean> =
-        dataStore.data.map { it[SHOW_TRANSIT_LABELS] ?: true }
+        dataStore.data.map { it[SHOW_TRANSIT_LABELS] ?: false }
 
     override suspend fun setShowTransitLabelsEnabled(enabled: Boolean) {
         dataStore.edit { it[SHOW_TRANSIT_LABELS] = enabled }

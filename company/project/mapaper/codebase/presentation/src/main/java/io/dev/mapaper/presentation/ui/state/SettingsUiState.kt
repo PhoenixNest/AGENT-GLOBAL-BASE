@@ -12,11 +12,11 @@ data class SettingsUiState(
     val show3dBuildings: Boolean = true,
     val autoHideControls: Boolean = true,
 
-    // Map Labels section
-    val showPlaceLabels: Boolean = true,
-    val showRoadLabels: Boolean = true,
-    val showPoiLabels: Boolean = true,
-    val showTransitLabels: Boolean = true,
+    // Map Labels section — off by default for the clean wallpaper aesthetic.
+    val showPlaceLabels: Boolean = false,
+    val showRoadLabels: Boolean = false,
+    val showPoiLabels: Boolean = false,
+    val showTransitLabels: Boolean = false,
 
     // Privacy section
     val telemetryEnabled: Boolean = true,

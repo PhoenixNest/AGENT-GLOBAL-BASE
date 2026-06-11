@@ -84,6 +84,8 @@ class MapViewModel @Inject constructor(
     fun navigateToLandmark(landmark: Landmark) {
         _uiState.update { it.copy(currentLandmark = landmark, isLoading = false) }
         viewModelScope.launch {
+            // Remember this landmark so the next cold start reopens it here.
+            settingsRepository.setLastLandmarkId(landmark.id)
             addHistoryEntryUseCase(
                 HistoryEntry(
                     landmarkId = landmark.id,
@@ -104,14 +106,27 @@ class MapViewModel @Inject constructor(
     }
 
     /**
-     * Navigates to a landmark by id — used by MainActivity to fly to the landmark the user
-     * chose on the onboarding PickLandmarkScreen (Task 4.07). Falls back silently if the id
-     * is not found (assets/landmarks.json schema drift is a soft failure, not a crash).
+     * Resolves which landmark to show when the map first opens. An explicit [initialId] (the
+     * landmark the user picked during onboarding) always wins. Otherwise the last landmark the
+     * user viewed is restored from storage so a cold start reopens where they left off. If
+     * neither is available, a random landmark is shown so the map is never an empty world view.
      */
-    fun navigateToLandmarkById(id: String) {
+    fun loadInitialLandmark(initialId: String?) {
         viewModelScope.launch {
-            val landmark = getLandmarkByIdUseCase(id)
-            if (landmark != null) navigateToLandmark(landmark)
+            if (initialId != null) {
+                getLandmarkByIdUseCase(initialId)?.let {
+                    navigateToLandmark(it)
+                    return@launch
+                }
+            }
+            val storedId = settingsRepository.getLastLandmarkId().first()
+            val restored = storedId?.let { getLandmarkByIdUseCase(it) }
+            if (restored != null) {
+                // Reopening at the last position is not a new "view", so it is not recorded in history.
+                _uiState.update { it.copy(currentLandmark = restored, isLoading = false) }
+            } else {
+                getRandomLandmarkUseCase()?.let { navigateToLandmark(it) }
+            }
         }
     }
 
