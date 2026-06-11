@@ -160,12 +160,17 @@ Warnings: pre-existing Mapbox composable-nesting + getMapboxMap()/TabRow/hiltVie
 **Stage 5 Closing Verification — remediation COMPLETE; awaiting prototype-fidelity sign-off.**
 
 All six findings (F1–F6, incl. all F1 sub-items) are remediated and integrated onto
-`company/dev/mapaper` (`db82210`). Main + unit-test sources compile. Worker branches are retained
-pending Party A / CEO prototype-fidelity sign-off (gate G4); they are eligible for cleanup once the
-sign-off is recorded.
+`company/dev/mapaper` (`db82210`); the documentation/monitoring/screenshot record is committed at
+`ba7fa85`. Main + unit-test sources compile. Per the AGENTS.md §8.5 Phase-5 lifecycle, the five merged
+worker branches were pruned post-integration (`git branch -d`, merge-verified) and `git worktree
+prune` confirmed no dangling worktrees — branch state is clean (`company/dev/mapaper` + `master`).
+Full history is preserved via the `--no-ff` merge commits (worker SHAs recorded in the execution
+tracker and checkpoint).
 
 **Pending user action:** Party A / CEO review the remediated build against the Phase 2 prototype and
-confirm fidelity sign-off (G4), after which the five `agent/eng-*` branches will be pruned.
+confirm fidelity sign-off (gate G4). Remaining build verification — the live install/visual pass on a
+device and the offline-blocked `androidTest` instrumented suite — runs once the Mapbox token /
+`androidx.test.ext:junit` artifact are available in the environment.
 
 ---
 
