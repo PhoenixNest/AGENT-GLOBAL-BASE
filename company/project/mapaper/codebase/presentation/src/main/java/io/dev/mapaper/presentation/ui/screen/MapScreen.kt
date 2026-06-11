@@ -54,6 +54,7 @@ import io.dev.mapaper.presentation.ui.component.panel.LandmarkPanelSheet
 import io.dev.mapaper.presentation.ui.component.panel.SearchSheet
 import io.dev.mapaper.presentation.ui.component.settings.SettingsSheet
 import io.dev.mapaper.presentation.ui.component.tutorial.TutorialOverlay
+import io.dev.mapaper.presentation.ui.state.SaveResult
 import io.dev.mapaper.presentation.ui.state.toEmoji
 import io.dev.mapaper.presentation.ui.util.WindowWidthClass
 import io.dev.mapaper.presentation.ui.util.isExpanded
@@ -115,6 +116,17 @@ fun MapScreen(
                 landmark = landmark,
                 filterType = filterUiState.selectedFilter,
             )
+        }
+    }
+
+    // If the capture fails before a preview can be shown (no bitmap), recover gracefully instead
+    // of stranding the user on a chrome-less map: reset the save flow and restore the chrome.
+    // Save-time errors (a bitmap exists) are surfaced inside PreviewCropScreen instead.
+    LaunchedEffect(saveUiState.saveResult) {
+        if (saveUiState.saveResult is SaveResult.Error && saveUiState.capturedBitmap == null) {
+            saveViewModel.cancelSave()
+            mapViewModel.cancelSave()
+            mapViewModel.showChrome(settingsUiState.autoHideControls)
         }
     }
 
@@ -205,16 +217,18 @@ fun MapScreen(
             }
         }
 
-        // NowPill — ambient pill, top-left, not chrome-gated (DF-003)
-        mapUiState.currentLandmark?.let { landmark ->
-            NowPill(
-                city = landmark.city,
-                lightPresetEmoji = mapUiState.lightPreset.toEmoji(),
-                isChromeVisible = mapUiState.isChromeVisible,
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(start = 16.dp, top = 24.dp),
-            )
+        // NowPill — ambient pill, top-left; hidden during capture so it stays out of the wallpaper.
+        if (!mapUiState.isSaving) {
+            mapUiState.currentLandmark?.let { landmark ->
+                NowPill(
+                    city = landmark.city,
+                    lightPresetEmoji = mapUiState.lightPreset.toEmoji(),
+                    isChromeVisible = mapUiState.isChromeVisible,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(start = 16.dp, top = 24.dp),
+                )
+            }
         }
 
         // Idle "Landmark Brief" card — shown when chrome is hidden (MTR-01). Full-width bottom on
@@ -234,7 +248,7 @@ fun MapScreen(
                         .padding(horizontal = 20.dp, vertical = 28.dp)
                 }
                 AnimatedVisibility(
-                    visible = !mapUiState.isChromeVisible,
+                    visible = !mapUiState.isChromeVisible && !mapUiState.isSaving,
                     enter = fadeIn(),
                     exit = fadeOut(),
                     modifier = briefModifier,
@@ -251,13 +265,15 @@ fun MapScreen(
             }
         }
 
-        // AttributionChip — always present, bottom-left, Mapbox ToS §2.4 (DF-004)
-        AttributionChip(
-            isChromeVisible = mapUiState.isChromeVisible,
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 16.dp, bottom = if (expanded) 12.dp else 20.dp),
-        )
+        // AttributionChip — bottom-left; hidden during capture so it stays out of the wallpaper.
+        if (!mapUiState.isSaving) {
+            AttributionChip(
+                isChromeVisible = mapUiState.isChromeVisible,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 16.dp, bottom = if (expanded) 12.dp else 20.dp),
+            )
+        }
 
         // Connectivity banner — always active, not chrome-gated (NFR-NET-01)
         ConnectivityOverlay(modifier = Modifier.align(Alignment.TopCenter))

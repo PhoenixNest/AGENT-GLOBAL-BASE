@@ -1,8 +1,14 @@
 package io.dev.mapaper.presentation.ui.viewmodel
 
+import android.app.Activity
+import android.content.ContextWrapper
 import android.graphics.Bitmap
-import android.graphics.Canvas
+import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
 import android.view.View
+import android.view.Window
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -42,7 +48,7 @@ class SaveViewModel @Inject constructor(
         viewModelScope.launch {
             val target = settingsRepository.getWallpaperTarget().first()
             _uiState.update { it.copy(isSaving = true, wallpaperTarget = target, capturedBitmap = null) }
-            runCatching { captureViewToBitmap(rootView) }
+            runCatching { captureWindowToBitmap(rootView) }
                 .onSuccess { bitmap -> _uiState.update { it.copy(capturedBitmap = bitmap) } }
                 .onFailure { t ->
                     _uiState.update {
@@ -55,27 +61,43 @@ class SaveViewModel @Inject constructor(
         }
     }
 
-    // Captures the root view hierarchy via View.draw() on a hardware-canvas-backed Bitmap.
-    // PixelCopy.request(Window,...) was removed in API 36; this path uses the HWUI draw-to-bitmap
-    // pipeline instead (fully hardware-accelerated for views with hardware layers since API 28).
-    // A 3-second withTimeout acts as the L3 error_boundary harness fence — any stalled draw
-    // loop surfaces as Failure, not a silent hang (core-component-00/harness-engineering pattern).
-    private suspend fun captureViewToBitmap(rootView: View): Bitmap = withTimeout(3_000) {
+    // Captures the live window surface — including the Mapbox GL SurfaceView and the AGSL filter
+    // render effect — into a Bitmap via PixelCopy. A plain View.draw(Canvas) cannot read a
+    // SurfaceView's hardware buffer and produced a blank/black frame; PixelCopy reads the
+    // composited window pixels directly. The 3-second timeout fences a stalled copy so it fails
+    // fast instead of hanging the save flow.
+    private suspend fun captureWindowToBitmap(view: View): Bitmap = withTimeout(3_000) {
+        val window = view.findWindow() ?: error("No window available to capture")
+        val width = view.width.coerceAtLeast(1)
+        val height = view.height.coerceAtLeast(1)
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val location = IntArray(2)
+        view.getLocationInWindow(location)
+        val srcRect = Rect(location[0], location[1], location[0] + width, location[1] + height)
         suspendCancellableCoroutine { continuation ->
-            rootView.post {
-                try {
-                    val bitmap = Bitmap.createBitmap(
-                        rootView.width.coerceAtLeast(1),
-                        rootView.height.coerceAtLeast(1),
-                        Bitmap.Config.ARGB_8888,
-                    )
-                    rootView.draw(Canvas(bitmap))
-                    continuation.resume(bitmap)
-                } catch (t: Throwable) {
-                    continuation.cancel(t)
-                }
-            }
+            PixelCopy.request(
+                window,
+                srcRect,
+                bitmap,
+                { result ->
+                    if (result == PixelCopy.SUCCESS) {
+                        continuation.resume(bitmap)
+                    } else {
+                        continuation.cancel(IllegalStateException("PixelCopy failed (code $result)"))
+                    }
+                },
+                Handler(Looper.getMainLooper()),
+            )
         }
+    }
+
+    private fun View.findWindow(): Window? {
+        var ctx = context
+        while (ctx is ContextWrapper) {
+            if (ctx is Activity) return ctx.window
+            ctx = ctx.baseContext
+        }
+        return null
     }
 
     fun setWallpaperTarget(target: WallpaperTarget) {
