@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 168    |
-| Images pending             | 182    |
-| Completion                 | 48.0%  |
+| Images generated           | 171    |
+| Images pending             | 179    |
+| Completion                 | 48.86% |
 
 ### Generated Images
 
@@ -190,6 +190,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-134.png | Trafalgar Square                       | London            | United Kingdom |
 | images/CL-135.png | Piccadilly Circus                      | London            | United Kingdom |
 | images/CL-136.png | British Museum                         | London            | United Kingdom |
+| images/CL-137.png | 30 St Mary Axe (The Gherkin)           | London            | United Kingdom |
+| images/CL-138.png | Albert Memorial                        | London            | United Kingdom |
+| images/CL-139.png | Edinburgh Castle                       | Edinburgh         | United Kingdom |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland        |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland        |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland        |
