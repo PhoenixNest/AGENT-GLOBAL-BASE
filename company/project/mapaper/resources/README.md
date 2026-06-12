@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 153    |
-| Images pending             | 197    |
-| Completion                 | ~43.7% |
+| Images generated           | 168    |
+| Images pending             | 182    |
+| Completion                 | 48.0%  |
 
 ### Generated Images
 
@@ -189,6 +189,7 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-133.png | Houses of Parliament                   | London            | United Kingdom |
 | images/CL-134.png | Trafalgar Square                       | London            | United Kingdom |
 | images/CL-135.png | Piccadilly Circus                      | London            | United Kingdom |
+| images/CL-136.png | British Museum                         | London            | United Kingdom |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland        |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland        |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland        |
@@ -206,6 +207,20 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-221.png | Rainbow Bridge                         | Tokyo             | Japan          |
 | images/CL-222.png | Tokyo Metropolitan Government Building | Tokyo             | Japan          |
 | images/CL-223.png | Zōjō-ji                                | Tokyo             | Japan          |
+| images/CL-224.png | Kaminarimon                            | Tokyo             | Japan          |
+| images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
+| images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
+| images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |
+| images/TA-004.png | Berlin Brandenburg Airport             | Berlin            | Germany        |
+| images/TA-005.png | Munich Airport                         | Munich            | Germany        |
+| images/TA-007.png | Harry Reid International Airport       | Las Vegas         | USA            |
+| images/TA-008.png | Helsinki-Vantaa Airport                | Helsinki          | Finland        |
+| images/TS-001.png | Berlin Central Station                 | Berlin            | Germany        |
+| images/TS-002.png | Munich Central Station                 | Munich            | Germany        |
+| images/TS-003.png | Helsinki Central Railway Station       | Helsinki          | Finland        |
+| images/TS-004.png | Stuttgart Central Station              | Stuttgart         | Germany        |
+| images/TS-008.png | Tokyo Station                          | Tokyo             | Japan          |
+| images/TS-024.png | Grand Central Terminal                 | New York City     | USA            |
 | images/CL-143.png | Sagrada Família ★                      | Barcelona         | Spain          |
 
 ★ CL-143 is also the canonical style reference image (see above).
