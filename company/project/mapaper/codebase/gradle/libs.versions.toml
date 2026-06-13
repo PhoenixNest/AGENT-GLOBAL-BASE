@@ -11,7 +11,6 @@ datastore           = "1.2.1"
 coroutines          = "1.11.0"
 serialization                   = "1.11.0"
 mapbox                          = "11.24.3"
-androidx-ui-text-google-fonts   = "1.7.8"
 material             = "1.12.0"
 junit4              = "4.13.2"
 junit5              = "6.1.0"
@@ -36,8 +35,6 @@ compose-material-icons-extended = { group = "androidx.compose.material", name = 
 
 # Material Design Components — provides Theme.Material3.* XML themes for Activity (ADR-002, TSD §3)
 material                        = { group = "com.google.android.material", name = "material", version.ref = "material" }
-# Compose Google Fonts — downloadable font provider for Google Sans Flex + Roboto Mono (Phase 3)
-androidx-ui-text-google-fonts   = { group = "androidx.compose.ui", name = "ui-text-google-fonts", version.ref = "androidx-ui-text-google-fonts" }
 # JSR-330 DI annotations — @Inject, @Singleton (framework-agnostic; required by :domain pure JVM module)
 javax-inject                    = { group = "javax.inject", name = "javax.inject", version = "1" }
 

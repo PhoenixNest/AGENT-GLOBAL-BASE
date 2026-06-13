@@ -94,28 +94,34 @@
     <string name="settings_title">Settings</string>
     <string name="settings_map_display_heading">Map Display</string>
     <string name="settings_auto_light_preset_label">Auto Light Preset</string>
-    <string name="settings_auto_light_preset_body">Match map lighting to time of day automatically</string>
+    <string name="settings_auto_light_preset_body">Automatically switch dawn / day / dusk / night based on your local time.</string>
     <string name="settings_manual_light_preset_label">Light Preset</string>
-    <string name="settings_light_preset_dawn">Dawn</string>
-    <string name="settings_light_preset_day">Day</string>
-    <string name="settings_light_preset_dusk">Dusk</string>
-    <string name="settings_light_preset_night">Night</string>
+    <string name="settings_light_preset_dawn">🌅 Dawn</string>
+    <string name="settings_light_preset_day">☀️ Day</string>
+    <string name="settings_light_preset_dusk">🌆 Dusk</string>
+    <string name="settings_light_preset_night">🌙 Night</string>
     <string name="settings_show_3d_landmarks_label">3D Landmarks</string>
+    <string name="settings_show_3d_landmarks_body">Show photorealistic 3D landmark models on the map.</string>
     <string name="settings_show_3d_buildings_label">3D Buildings</string>
-    <string name="settings_auto_hide_controls_label">Auto-Hide Controls</string>
-    <string name="settings_auto_hide_controls_body">Controls fade after 5 seconds of inactivity</string>
+    <string name="settings_show_3d_buildings_body">Show 3D building extrusions and urban structures.</string>
+    <string name="settings_auto_hide_controls_label">Auto-hide Controls</string>
+    <string name="settings_auto_hide_controls_body">Automatically hide the control panel after 5 seconds of inactivity.</string>
 
     <!-- Settings sheet — Map Labels section (Phase 3) -->
     <string name="settings_map_labels_heading">Map Labels</string>
     <string name="settings_show_place_labels_label">Place Labels</string>
+    <string name="settings_show_place_labels_body">Show city and neighbourhood names on the map.</string>
     <string name="settings_show_road_labels_label">Road Labels</string>
+    <string name="settings_show_road_labels_body">Show street and road names on the map.</string>
     <string name="settings_show_poi_labels_label">POI Labels</string>
+    <string name="settings_show_poi_labels_body">Show restaurant, shop and venue names on the map.</string>
     <string name="settings_show_transit_labels_label">Transit Labels</string>
+    <string name="settings_show_transit_labels_body">Show metro, bus and transit stop names.</string>
 
     <!-- Settings sheet — Privacy section (Phase 3) -->
     <string name="settings_privacy_heading">Privacy</string>
     <string name="settings_telemetry_label">Mapbox Telemetry</string>
-    <string name="settings_telemetry_body">Help improve Mapbox by sharing anonymous usage statistics.</string>
+    <string name="settings_telemetry_body">Allow Mapbox to collect anonymous usage data to improve map services.</string>
     <string name="settings_privacy_policy_label">Mapbox Privacy Policy ↗</string>
     <string name="settings_privacy_policy_url" translatable="false">https://www.mapbox.com/legal/privacy</string>
     <string name="settings_close">Close</string>
@@ -123,6 +129,7 @@
     <!-- Settings sheet — Help section (Phase 3) -->
     <string name="settings_help_heading">Help</string>
     <string name="settings_replay_tutorial_label">Replay Tutorial</string>
+    <string name="settings_replay_tutorial_body">Show the newcomer tutorial again.</string>
 
     <!-- Settings sheet — Attribution + version (Phase 3) -->
     <string name="settings_attribution_label">© Mapbox · © OpenStreetMap</string>

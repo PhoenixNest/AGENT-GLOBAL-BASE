@@ -4,59 +4,37 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.googlefonts.Font
-import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.sp
 import io.dev.mapaper.presentation.R
 
 /**
- * Google Fonts downloadable provider — fetches Google Sans Flex and Roboto Mono via GMS
- * on first launch. Falls back to system sans-serif if GMS is unavailable.
+ * Google Sans — bundled static TTFs provided by the client.
+ * Replaces the previous Google Fonts API (GMS downloadable) approach.
+ * Weights: Normal (400), Medium (500), Bold (700) with matching italic variants.
+ * SemiBold (600) requests resolve to Bold (700) — nearest registered weight.
  */
-val GoogleFontProvider = GoogleFont.Provider(
-    providerAuthority = "com.google.android.gms.fonts",
-    providerPackage = "com.google.android.gms",
-    certificates = R.array.com_google_android_gms_fonts_certs,
-)
-
-/**
- * Google Sans Flex — variable weight (300–700) for all UI chrome, panels, and body copy.
- * System sans-serif is the fallback when GMS is absent.
- */
-val GoogleSansFlex = FontFamily(
-    Font(googleFont = GoogleFont("Google Sans Flex"), fontProvider = GoogleFontProvider),
-    Font(
-        googleFont = GoogleFont("Google Sans Flex"),
-        fontProvider = GoogleFontProvider,
-        weight = FontWeight.Medium,
-    ),
-    Font(
-        googleFont = GoogleFont("Google Sans Flex"),
-        fontProvider = GoogleFontProvider,
-        weight = FontWeight.SemiBold,
-    ),
-    Font(
-        googleFont = GoogleFont("Google Sans Flex"),
-        fontProvider = GoogleFontProvider,
-        weight = FontWeight.Bold,
-    ),
-)
-
-/** Roboto Mono — coordinates, attribution chip, and app-version label. */
-val RobotoMono = FontFamily(
-    Font(googleFont = GoogleFont("Roboto Mono"), fontProvider = GoogleFontProvider),
+val GoogleSans = FontFamily(
+    Font(resId = R.font.google_sans_regular, weight = FontWeight.Normal),
+    Font(resId = R.font.google_sans_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(resId = R.font.google_sans_medium, weight = FontWeight.Medium),
+    Font(resId = R.font.google_sans_medium_italic, weight = FontWeight.Medium, style = FontStyle.Italic),
+    Font(resId = R.font.google_sans_bold, weight = FontWeight.Bold),
+    Font(resId = R.font.google_sans_bold_italic, weight = FontWeight.Bold, style = FontStyle.Italic),
 )
 
 /**
  * Bonheur Royale — landmark nameplate display serif.
  * Bundled as a font asset (offline-first). Latin subset only (~50 KB APK impact).
- * Non-Latin landmark names degrade to Google Sans Flex.
+ * Non-Latin landmark names degrade to Google Sans.
  */
 val BonheurRoyale = FontFamily(
-    Font(googleFont = GoogleFont("Bonheur Royale"), fontProvider = GoogleFontProvider),
     Font(resId = R.font.bonheur_royale_regular, weight = FontWeight.Normal),
 )
+
+/** Roboto Mono — coordinates, attribution chip, and app-version label. System monospace fallback. */
+val RobotoMono = FontFamily.Monospace
 
 /** Cartographic Luxe v2.0 typography scale. */
 val MapaperTypography = Typography(
@@ -73,32 +51,32 @@ val MapaperTypography = Typography(
         lineHeight = 34.sp,
     ),
     headlineMedium = TextStyle(         // Panel header / landmark name in list
-        fontFamily = GoogleSansFlex,
+        fontFamily = GoogleSans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 18.sp,
         lineHeight = 24.sp,
     ),
     titleMedium = TextStyle(            // Section headers ("FEATURED", "BY COUNTRY")
-        fontFamily = GoogleSansFlex,
+        fontFamily = GoogleSans,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
         letterSpacing = 0.8.sp,
     ),
     bodyLarge = TextStyle(              // BottomSheet body content
-        fontFamily = GoogleSansFlex,
+        fontFamily = GoogleSans,
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
         lineHeight = 22.sp,
     ),
     bodyMedium = TextStyle(             // City / country subtitle in lists
-        fontFamily = GoogleSansFlex,
+        fontFamily = GoogleSans,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
     ),
     labelMedium = TextStyle(            // Filter chip labels, action labels
-        fontFamily = GoogleSansFlex,
+        fontFamily = GoogleSans,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 16.sp,

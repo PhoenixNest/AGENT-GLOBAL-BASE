@@ -105,11 +105,13 @@ fun SettingsSheet(
 
             SettingsToggleRow(
                 labelResId = R.string.settings_show_3d_landmarks_label,
+                bodyResId = R.string.settings_show_3d_landmarks_body,
                 checked = settingsState.show3dLandmarks,
                 onCheckedChange = settingsViewModel::setShow3dLandmarks,
             )
             SettingsToggleRow(
                 labelResId = R.string.settings_show_3d_buildings_label,
+                bodyResId = R.string.settings_show_3d_buildings_body,
                 checked = settingsState.show3dBuildings,
                 onCheckedChange = settingsViewModel::setShow3dBuildings,
             )
@@ -125,21 +127,25 @@ fun SettingsSheet(
 
             SettingsToggleRow(
                 labelResId = R.string.settings_show_place_labels_label,
+                bodyResId = R.string.settings_show_place_labels_body,
                 checked = settingsState.showPlaceLabels,
                 onCheckedChange = settingsViewModel::setShowPlaceLabels,
             )
             SettingsToggleRow(
                 labelResId = R.string.settings_show_road_labels_label,
+                bodyResId = R.string.settings_show_road_labels_body,
                 checked = settingsState.showRoadLabels,
                 onCheckedChange = settingsViewModel::setShowRoadLabels,
             )
             SettingsToggleRow(
                 labelResId = R.string.settings_show_poi_labels_label,
+                bodyResId = R.string.settings_show_poi_labels_body,
                 checked = settingsState.showPoiLabels,
                 onCheckedChange = settingsViewModel::setShowPoiLabels,
             )
             SettingsToggleRow(
                 labelResId = R.string.settings_show_transit_labels_label,
+                bodyResId = R.string.settings_show_transit_labels_body,
                 checked = settingsState.showTransitLabels,
                 onCheckedChange = settingsViewModel::setShowTransitLabels,
             )
@@ -156,6 +162,7 @@ fun SettingsSheet(
 
             // Mapbox Privacy Policy link
             val privacyPolicyCD = stringResource(R.string.settings_privacy_policy_cd)
+            val privacyPolicyUrl = stringResource(R.string.settings_privacy_policy_url)
             Text(
                 text = stringResource(R.string.settings_privacy_policy_label),
                 style = MaterialTheme.typography.bodyMedium,
@@ -171,7 +178,7 @@ fun SettingsSheet(
                             context.startActivity(
                                 Intent(
                                     Intent.ACTION_VIEW,
-                                    Uri.parse(context.getString(R.string.settings_privacy_policy_url)),
+                                    Uri.parse(privacyPolicyUrl),
                                 ),
                             )
                         }
@@ -183,24 +190,12 @@ fun SettingsSheet(
             SectionHeading(R.string.settings_help_heading)
 
             val replayTutorialCD = stringResource(R.string.settings_replay_tutorial_cd)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(SurfaceS2)
-                    .semantics {
-                        contentDescription = replayTutorialCD
-                        role = Role.Button
-                    }
-                    .clickable(onClick = onReplayTutorial)
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_replay_tutorial_label),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = AmberBronze,
-                )
-            }
+            SettingsActionRow(
+                labelResId = R.string.settings_replay_tutorial_label,
+                bodyResId = R.string.settings_replay_tutorial_body,
+                onClick = onReplayTutorial,
+                contentDescription = replayTutorialCD,
+            )
 
             // ── Attribution + Version ─────────────────────────────────────────────────
             Spacer(Modifier.height(16.dp))
@@ -277,6 +272,51 @@ private fun SettingsToggleRow(
         MapaperToggle(
             checked = checked,
             onCheckedChange = onCheckedChange,
+        )
+    }
+}
+
+@Composable
+private fun SettingsActionRow(
+    labelResId: Int,
+    bodyResId: Int? = null,
+    onClick: () -> Unit,
+    contentDescription: String? = null,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(SurfaceS2)
+            .semantics {
+                role = Role.Button
+                contentDescription?.let { this.contentDescription = it }
+            }
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(
+                text = stringResource(labelResId),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            if (bodyResId != null) {
+                Text(
+                    text = stringResource(bodyResId),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ContentSecondary,
+                )
+            }
+        }
+        Text(
+            text = "›",
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Normal,
+            ),
+            color = ContentSecondary,
+            modifier = Modifier.padding(end = 4.dp),
         )
     }
 }

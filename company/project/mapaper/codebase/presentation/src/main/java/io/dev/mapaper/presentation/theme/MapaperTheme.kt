@@ -26,7 +26,7 @@ internal val MapaperColorScheme = darkColorScheme(
  * Always dark — no light-mode variant at v1.0. The Mapbox Standard canvas enforces
  * a dark aesthetic independently of the system dark-mode setting.
  *
- * Typography (Bonheur Royale / Roboto Mono / Google Sans Flex) wired in via [MapaperTypography].
+ * Typography (Bonheur Royale / Roboto Mono / Google Sans) wired in via [MapaperTypography].
  */
 @Composable
 fun MapaperTheme(content: @Composable () -> Unit) {

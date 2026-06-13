@@ -1,5 +1,6 @@
 package io.dev.mapaper.presentation.ui.component.connectivity
 
+import android.annotation.SuppressLint
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -32,6 +33,7 @@ import io.dev.mapaper.presentation.R
  * No additional permissions required beyond INTERNET (already in AndroidManifest.xml).
  * DisposableEffect ensures callback is unregistered when the composable leaves the tree.
  */
+@SuppressLint("MissingPermission")
 @Composable
 fun ConnectivityOverlay(modifier: Modifier = Modifier) {
     val context = LocalContext.current

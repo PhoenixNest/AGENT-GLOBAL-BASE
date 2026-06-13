@@ -39,9 +39,6 @@ dependencies {
     implementation(project(":domain"))
     // FilterShaderCache lives in :data — needed by FilterViewModel (P3-RISK-07, CTO-approved)
     implementation(project(":data"))
-    // Downloadable Google Fonts for Google Sans Flex + Roboto Mono (Phase 3 typography)
-    implementation(libs.androidx.ui.text.google.fonts)
-
     // Compose BOM — all Compose versions pinned by BOM (ADR-002, TSD §3)
     val composeBom = platform(libs.compose.bom)
     implementation(composeBom)

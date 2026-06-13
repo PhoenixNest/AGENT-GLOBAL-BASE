@@ -93,7 +93,7 @@ fun FeaturesScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // Section headline (Google Sans Flex 700)
+        // Section headline (Google Sans 700)
         Text(
             text = stringResource(R.string.onboarding_features_title),
             style = MaterialTheme.typography.titleLarge,

@@ -36,7 +36,7 @@ import io.dev.mapaper.presentation.theme.AmberBronze
 import io.dev.mapaper.presentation.theme.BorderStrong
 import io.dev.mapaper.presentation.theme.ContentDisabled
 import io.dev.mapaper.presentation.theme.ContentPrimary
-import io.dev.mapaper.presentation.theme.GoogleSansFlex
+import io.dev.mapaper.presentation.theme.GoogleSans
 import io.dev.mapaper.presentation.theme.OnAmberBronze
 import io.dev.mapaper.presentation.theme.PillShape
 import io.dev.mapaper.presentation.theme.SurfaceS3
@@ -200,7 +200,7 @@ private fun DockButtonContent(
     Text(
         text = label.uppercase(),
         style = TextStyle(
-            fontFamily = GoogleSansFlex,
+            fontFamily = GoogleSans,
             fontSize = 9.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.5.sp,
