@@ -33,9 +33,6 @@ val BonheurRoyale = FontFamily(
     Font(resId = R.font.bonheur_royale_regular, weight = FontWeight.Normal),
 )
 
-/** Roboto Mono — coordinates, attribution chip, and app-version label. System monospace fallback. */
-val RobotoMono = FontFamily.Monospace
-
 /** Cartographic Luxe v2.0 typography scale. */
 val MapaperTypography = Typography(
     displayLarge = TextStyle(           // Landmark nameplate (Bonheur Royale)
@@ -81,8 +78,8 @@ val MapaperTypography = Typography(
         fontSize = 11.sp,
         lineHeight = 16.sp,
     ),
-    labelSmall = TextStyle(             // Coordinates, attribution chip, version (Roboto Mono)
-        fontFamily = RobotoMono,
+    labelSmall = TextStyle(             // Coordinates, attribution chip, version
+        fontFamily = GoogleSans,
         fontWeight = FontWeight.Normal,
         fontSize = 11.sp,
         lineHeight = 16.sp,

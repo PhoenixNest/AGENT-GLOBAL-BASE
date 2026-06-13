@@ -70,7 +70,7 @@ import io.dev.mapaper.presentation.theme.BgDeep
 import io.dev.mapaper.presentation.theme.ContentDisabled
 import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
-import io.dev.mapaper.presentation.theme.RobotoMono
+import io.dev.mapaper.presentation.theme.GoogleSans
 import io.dev.mapaper.presentation.ui.util.countryDisplayName
 import io.dev.mapaper.presentation.ui.util.isExpanded
 import io.dev.mapaper.presentation.ui.util.landmarkGradient
@@ -356,7 +356,7 @@ private fun LandmarkHeroTile(
             )
             Text(
                 text = landmark.city,
-                fontFamily = RobotoMono,
+                fontFamily = GoogleSans,
                 fontSize = 9.sp,
                 color = Color.White.copy(alpha = 0.65f),
                 maxLines = 1,
