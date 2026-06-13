@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 171    |
-| Images pending             | 179    |
-| Completion                 | 48.86% |
+| Images generated           | 187    |
+| Images pending             | 163    |
+| Completion                 | 53.43% |
 
 ### Generated Images
 
@@ -193,6 +193,22 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-137.png | 30 St Mary Axe (The Gherkin)           | London            | United Kingdom |
 | images/CL-138.png | Albert Memorial                        | London            | United Kingdom |
 | images/CL-139.png | Edinburgh Castle                       | Edinburgh         | United Kingdom |
+| images/CL-140.png | Scott Monument                         | Edinburgh         | United Kingdom |
+| images/CL-141.png | Stonehenge                             | Amesbury          | United Kingdom |
+| images/CL-142.png | Roman Baths                            | Bath              | United Kingdom |
+| images/CL-144.png | Park Güell                             | Barcelona         | Spain          |
+| images/CL-145.png | Casa Batlló                            | Barcelona         | Spain          |
+| images/CL-146.png | Casa Milà (La Pedrera)                 | Barcelona         | Spain          |
+| images/CL-147.png | Camp Nou                               | Barcelona         | Spain          |
+| images/CL-148.png | Magic Fountain of Montjuïc             | Barcelona         | Spain          |
+| images/CL-149.png | Barcelona Cathedral                    | Barcelona         | Spain          |
+| images/CL-150.png | Royal Palace of Madrid                 | Madrid            | Spain          |
+| images/CL-151.png | Plaza Mayor                            | Madrid            | Spain          |
+| images/CL-152.png | Cibeles Palace                         | Madrid            | Spain          |
+| images/CL-153.png | Puerta de Alcalá                       | Madrid            | Spain          |
+| images/CL-154.png | Seville Cathedral                      | Seville           | Spain          |
+| images/CL-155.png | Plaza de España                        | Seville           | Spain          |
+| images/CL-156.png | Alhambra                               | Granada           | Spain          |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland        |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland        |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland        |
