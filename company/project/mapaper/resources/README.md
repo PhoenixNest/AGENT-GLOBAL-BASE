@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 187    |
-| Images pending             | 163    |
-| Completion                 | 53.43% |
+| Images generated           | 198    |
+| Images pending             | 152    |
+| Completion                 | 56.57% |
 
 ### Generated Images
 
@@ -209,6 +209,12 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-154.png | Seville Cathedral                      | Seville           | Spain          |
 | images/CL-155.png | Plaza de España                        | Seville           | Spain          |
 | images/CL-156.png | Alhambra                               | Granada           | Spain          |
+| images/CL-157.png | Rijksmuseum                            | Amsterdam         | Netherlands    |
+| images/CL-158.png | Anne Frank House                       | Amsterdam         | Netherlands    |
+| images/CL-159.png | Royal Palace of Amsterdam              | Amsterdam         | Netherlands    |
+| images/CL-160.png | Erasmus Bridge                         | Rotterdam         | Netherlands    |
+| images/CL-161.png | Cube Houses                            | Rotterdam         | Netherlands    |
+| images/CL-162.png | Kinderdijk Windmills                   | Kinderdijk        | Netherlands    |
 | images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland        |
 | images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland        |
 | images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland        |
@@ -217,6 +223,11 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-168.png | Oodi Helsinki Central Library          | Helsinki          | Finland        |
 | images/CL-169.png | Senate Square                          | Helsinki          | Finland        |
 | images/CL-170.png | Kamppi Chapel                          | Helsinki          | Finland        |
+| images/CL-171.png | Grossmünster                           | Zürich            | Switzerland    |
+| images/CL-172.png | Zytglogge                              | Bern              | Switzerland    |
+| images/CL-173.png | Chapel Bridge                          | Lucerne           | Switzerland    |
+| images/CL-174.png | Matterhorn                             | Zermatt           | Switzerland    |
+| images/CL-175.png | Château de Chillon                     | Montreux          | Switzerland    |
 | images/CL-215.png | Tokyo Tower                            | Tokyo             | Japan          |
 | images/CL-216.png | Tokyo Skytree                          | Tokyo             | Japan          |
 | images/CL-217.png | Sensō-ji                               | Tokyo             | Japan          |
