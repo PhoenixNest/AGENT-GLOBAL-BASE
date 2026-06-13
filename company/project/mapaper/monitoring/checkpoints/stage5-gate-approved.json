@@ -1,15 +1,13 @@
 {
-  "checkpoint_id": "stage5-complete",
+  "checkpoint_id": "stage5-gate-approved",
   "project": "MAPAPER",
   "stage": 5,
   "stage_name": "Development — Stage 5 COMPLETE",
-  "phase": "5C",
-  "phase_name": "Integration + Polish — Phase 5C Integration",
-  "status": "COMPLETE",
-  "completedAt": "2026-06-11T06:00:00+08:00",
-  "session_id": "session-20260611-phase5bc",
+  "status": "approved",
+  "completedAt": "2026-06-13T23:49:00+08:00",
+  "session_id": "session-20260611-131900",
   "branch": "company/dev/mapaper",
-  "headCommit": "5aaf5bb",
+  "headCommit": "2776651",
   "exitGates": {
     "A-01_accessibility_contentDescription": "PASS",
     "A-02_landmark_row_contentDescription": "PASS",
@@ -31,7 +29,12 @@
     "D-01_ids_fidelity": "PASS",
     "D-02_cto_review_memo": "SIGNED",
     "D-03_monitoring_updated": "DONE",
-    "D-04_stakeholders_notified": "DONE"
+    "D-04_stakeholders_notified": "DONE",
+    "D-05_party_a_issues_resolved": "PASS",
+    "D-06_tos_attribution_compliant": "PASS",
+    "D-07_agsl_textureview_fix": "PASS",
+    "D-08_google_sans_bundled": "PASS",
+    "D-09_typography_15slots_complete": "PASS"
   },
   "build": {
     "task": ":app:assembleDebug --no-daemon",
@@ -89,6 +92,35 @@
       "executor": "Kofi (serial, company/dev/mapaper)",
       "tasks": ["5.03", "5.04", "5.06", "5.09", "5.12", "5.13"],
       "status": "complete"
+    },
+    "closing_verification": {
+      "executor": "5 sequenced agent branches (no-ff merges)",
+      "agents": ["eng-persistence", "eng-graphics", "eng-onboarding", "eng-ui", "eng-hygiene"],
+      "findings_closed": "F1–F6 (13 sub-findings)",
+      "final_merge": "db82210",
+      "status": "complete"
+    },
+    "post_stage_fixes": {
+      "party_a_issues": {
+        "commit": "119f2b0",
+        "date": "2026-06-13",
+        "fixes": [
+          "AGSL filters — switched MapboxMap to TextureView mode (ComposeMapInitOptions)",
+          "ToS compliance — replaced custom AttributionChip/NowPill with native Mapbox composables",
+          "ResponsiveSheet height fix (heightIn on inner Box)",
+          "Wikipedia link + nameEn subtitle added to LandmarkDetailSheet"
+        ]
+      },
+      "google_sans_fonts": {
+        "commits": ["933f7ab", "0dbc0dd", "687340f", "2776651"],
+        "date": "2026-06-13",
+        "fixes": [
+          "8 Google Sans TTF files bundled in res/font/ (replaced GMS downloadable fonts API)",
+          "androidx.ui.text.google.fonts dependency removed",
+          "All 15 M3 Typography slots set to GoogleSans (no system-font fallback)",
+          "RobotoMono removed — labelSmall and city labels now use GoogleSans"
+        ]
+      }
     }
   },
   "cc00_integration": {

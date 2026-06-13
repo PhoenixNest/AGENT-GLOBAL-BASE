@@ -4,7 +4,7 @@
 > **Package:** `io.dev.mapaper`  
 > **Branch:** `company/dev/mapaper`  
 > **Pipeline:** Mobile Development Pipeline — Track A FULL (Android-only)  
-> **Last Updated:** 2026-06-06
+> **Last Updated:** 2026-06-14
 
 This file is the Claude Code operating layer for the MAPAPER project. Read it in full before
 taking any action in `company/project/mapaper/`. For workspace-level rules that also apply here,
@@ -19,12 +19,12 @@ Style. Users browse 350 curated landmarks (300 country + 50 transportation), app
 photography filters in real time, and set any scene as their home/lock screen wallpaper in a
 single tap — with no ads, no accounts, and no PII collection.
 
-| Field              | Value                                                                                |
-| :----------------- | :----------------------------------------------------------------------------------- |
-| **Client**         | Party A (Client #1)                                                                  |
-| **Current Stage**  | Stage 4 — Implementation Plan + Gantt · **Deliverables complete · CEO gate pending** |
-| **Stage 5 Entry**  | Blocked until CEO gate approval + open-item resolution (see §6)                      |
-| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`                           |
+| Field              | Value                                                           |
+| :----------------- | :-------------------------------------------------------------- |
+| **Client**         | Party A (Client #1)                                             |
+| **Current Stage**  | Stage 5 — Software Development · **COMPLETE** · Stage 6 Pending |
+| **Stage 5 Exit**   | 2026-06-13 — HEAD `2776651` — all exit gates PASS               |
+| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`      |
 
 ---
 
@@ -37,7 +37,7 @@ company/project/mapaper/
 ├── resources/
 │   ├── README.md                      ← Asset inventory + image generation status
 │   ├── data/landmarks.json            ← 350-entry landmark dataset (DRAFT → PRODUCTION pending Q-LM-1)
-│   └── images/CL-{id}.png             ← AI-generated landmark thumbnails (49/350 complete)
+│   └── images/CL-{id}.png             ← AI-generated landmark thumbnails (214/350 complete)
 ├── monitoring/
 │   ├── progress.md                    ← Layer 1: real-time pipeline state (update every session)
 │   ├── sessions/                      ← Layer 2: session audit trails
@@ -45,22 +45,24 @@ company/project/mapaper/
 ├── stage-1-requirements/              ← PRD v1 + SRD v1 + SOW-attribution + CTO/CIO reviews
 ├── stage-2-prototype-ids/             ← Prototype + IDS + Filter Style Guide + Q-VP-1 spike
 ├── stage-3-architecture/              ← ADR-001–ADR-009 + UML package + TSD + gate summary + SR-007 draft
-└── stage-4-implementation-plan/       ← IMPLEMENTATION-PLAN + GANTT + RTM + TEST-ARCHITECTURE-DOCUMENT
+├── stage-4-implementation-plan/       ← IMPLEMENTATION-PLAN + GANTT + RTM + TEST-ARCHITECTURE-DOCUMENT
+└── stage-5-development/               ← Phase 1–5 plans + codebase + CTO memo + smoke test + perf report
 ```
 
 ---
 
 ## 3. Current Status (as of 2026-06-06)
 
-| Stage | Name                 | Status                                                          |
-| ----- | -------------------- | --------------------------------------------------------------- |
-| 0–3   | Through Architecture | ✅ All complete and CEO gate approved                           |
-| 4     | Implementation Plan  | ✅ Deliverables complete — **awaiting CEO (Peter Chen) gate**   |
-| 5     | Development          | ⚪ Pending — 11-week schedule ready (GANTT.md), 7-engineer team |
-| 6–11  | Review → Live Ops    | ⚪ Pending                                                      |
+| Stage | Name                 | Status                                                                           |
+| ----- | -------------------- | -------------------------------------------------------------------------------- |
+| 0–3   | Through Architecture | ✅ All complete and CEO gate approved                                            |
+| 4     | Implementation Plan  | ✅ Complete — CEO (Peter Chen) gate approved 2026-06-06                          |
+| 5     | Development          | ✅ **COMPLETE** — HEAD `2776651` · all exit gates PASS · Party A issues resolved |
+| 6     | Arch. & Conformance  | ⚪ Pending — coordinator: Marcus Andersson (VP Mobile)                           |
+| 7–11  | Testing → Live Ops   | ⚪ Pending                                                                       |
 
-**Resume point:** Stage 4 deliverables are all authored. The sole remaining action before Stage 5
-begins is CEO gate approval + resolution of the three pre-Stage-5 open items (§6).
+**Resume point:** Stage 5 is COMPLETE. The project is cleared for Stage 6 — Architecture &
+Conformance Review. Coordinator: Marcus Andersson (VP Mobile). Open items for Stage 6: see §6.
 
 ---
 
@@ -118,20 +120,21 @@ These are binding across all remaining stages. Violating any one is a **P0 or P1
 
 ---
 
-## 6. Stage 5 Entry Gates (Open Items)
+## 6. Stage 6 Entry — Open Items
 
-Stage 5 (Development) cannot begin until all four gates are cleared:
+Stage 5 is COMPLETE. The following open items carry forward to Stage 6:
 
-| ID               | Item                                                                                      | Owner               | Status                                                                    |
-| :--------------- | :---------------------------------------------------------------------------------------- | :------------------ | :------------------------------------------------------------------------ |
-| **CEO gate**     | CEO (Peter Chen) Stage 4 gate approval                                                    | CEO                 | ⏳ Pending                                                                |
-| **CTO-09**       | Verify `MapboxTelemetry` v11.24.3 telemetry-disable API before wiring SR-015              | Android Lead (Kofi) | ⏳ Answer known — verify exact Javadoc signature                          |
-| **Q-LM-1**       | Populate `mapboxIconId` (= Mapbox `landmarkId`) for all 350 `landmarks.json` entries      | Android Lead (Kofi) | ⏳ Two-pass plan agreed                                                   |
-| **SR-007 + SIS** | Token-handling runbook (CSO Dr. Sarah Chen) + CSO/CTO-signed Security Implementation Spec | CSO + CTO           | ⏳ SR-007 draft in `stage-3-architecture/security/sr-007-token-policy.md` |
+| ID             | Item                                                                | Owner               | Status                                         |
+| :------------- | :------------------------------------------------------------------ | :------------------ | :--------------------------------------------- |
+| **SIS-OI-001** | `allowBackup` config review (MSTG-STORAGE-3)                        | CIO Dr. Priya Mehta | 🔵 P3 — review at Stage 6                      |
+| **SIS-OI-002** | ADR-004-addendum-01 formal sign-off (CIO + CTO + User ratification) | CIO + CTO + User    | 🔵 P3 — DRAFT unsigned, resolve before Stage 6 |
+| **SIS-OI-003** | Release signing keystore provisioning                               | CTO + CSO           | 🔵 Pre-release — not blocking Stage 6          |
 
-> **CTO-09 resolution:** The v11.x API is `mapView.attribution.getMapAttributionDelegate().telemetry().setUserTelemetryRequestState(false)`. Android Lead must verify the exact v11.24.3 Javadoc before Stage 5 Day 1.
+> **CTO-09:** ✅ RESOLVED — `mapView.attribution.getMapAttributionDelegate().telemetry().setUserTelemetryRequestState(false)` confirmed v11.24.3. Applied in session-20260611-010000.
 
-> **Q-LM-1 resolution:** Use `landmarkId` (from `StandardLandmarkIconsFeature`), not an icon sprite name. Unmatched entries → `""` (empty string, non-null per ADR-004). `null` is **not** valid.
+> **Q-LM-1:** ✅ RESOLVED — All 350 `mapboxIconId` fields populated (239 entries updated; 111 entries remain `""` per ADR-004 closure criterion). Applied in session-20260611-010000.
+
+> **SR-007 + SIS:** ✅ RESOLVED — `sr-007-token-runbook.md` complete; `SIS.md` signed by CSO + CTO. Applied in session-20260611-131900.
 
 ---
 
@@ -151,21 +154,25 @@ Stage 5 (Development) cannot begin until all four gates are cleared:
 
 ---
 
-## 8. Stage 5 Development Plan Reference
+## 8. Stage 5 Development — COMPLETE
 
-Stage 5 is a **47-task, 5-phase, 11-week** development cycle for a team of 7 (Track A, Android).
+Stage 5 was a **47-task, 5-phase, 11-week** development cycle for a team of 7 (Track A, Android).
+All phases complete. Final HEAD commit: `2776651`.
 
-| Phase | Weeks | Focus                                    | Exit Gate                                                                  |
-| ----- | ----- | ---------------------------------------- | -------------------------------------------------------------------------- |
-| 1     | 1–2   | Foundation (project setup, CI, security) | CI green, pre-commit hook active, `strings.xml` scaffold                   |
-| 2     | 3–4   | Data + Domain layer                      | All domain interfaces, AGSL engine, ≥80% unit coverage                     |
-| 3     | 5–7   | Presentation layer                       | All screens renderable, Design Fidelity Checkpoint at W7                   |
-| 4     | 8–9   | Save+Set flow + Onboarding               | Full save flow ≤1.5s, `FLAG_SECURE` on crop screen                         |
-| 5     | 10–11 | Integration, polish, CTO review          | CTO review memo, zero hardcoded strings, zero PII, performance targets met |
+| Phase | Weeks | Focus                                    | Status                                       |
+| ----- | ----- | ---------------------------------------- | -------------------------------------------- |
+| 1     | 1–2   | Foundation (project setup, CI, security) | ✅ COMPLETE — commit `1842338`               |
+| 2     | 3–4   | Data + Domain layer                      | ✅ COMPLETE — commit `17d6b0e`               |
+| 3     | 5–7   | Presentation layer                       | ✅ COMPLETE — commit `daf7827`               |
+| 4     | 8–9   | Save+Set flow + Onboarding               | ✅ COMPLETE — commit `5082fea`               |
+| 5     | 10–11 | Integration, polish, CTO review          | ✅ COMPLETE — commit `5aaf5bb` (5B/5C merge) |
+| —     | Post  | Closing Verification (F1–F6)             | ✅ COMPLETE — commit `db82210`               |
+| —     | Post  | Party A fixes + Google Sans fonts        | ✅ COMPLETE — HEAD `2776651` (2026-06-13)    |
 
 **Team:** Kofi Asante-Mensah (Android Chapter Lead) + 6 engineers  
 **Stage coordinator:** Marcus Andersson (VP Mobile)  
-**Reference documents:** `stage-4-implementation-plan/IMPLEMENTATION-PLAN.md` · `GANTT.md`
+**Reference documents:** `stage-4-implementation-plan/IMPLEMENTATION-PLAN.md` · `GANTT.md`  
+**Stage 5 plans:** `stage-5-development/phase-{1-5}-*/`
 
 ---
 
@@ -205,26 +212,33 @@ Always update `progress.md` at the end of any work session in this project.
 
 ## 11. ADR and Document Index
 
-| Document                      | Path                                                        | Status                                   |
-| :---------------------------- | :---------------------------------------------------------- | :--------------------------------------- |
-| PRD v1                        | `stage-1-requirements/PRD.md`                               | ✅ Approved — locked                     |
-| SRD v1                        | `stage-1-requirements/SRD.md`                               | ✅ Approved — locked                     |
-| SOW + Attribution Checklist   | `stage-1-requirements/SOW-attribution.md`                   | ✅ Approved                              |
-| IDS v1.1                      | `stage-2-prototype-ids/IDS.md`                              | ✅ Approved                              |
-| Filter Style Guide v1.1       | `stage-2-prototype-ids/filter-style-guide.md`               | ✅ Approved — binding intensity ceilings |
-| ADR-001: Platform Strategy    | `stage-3-architecture/adrs/ADR-001-platform-strategy.md`    | ✅ Locked                                |
-| ADR-002: Architecture Pattern | `stage-3-architecture/adrs/ADR-002-architecture-pattern.md` | ✅ Locked                                |
-| ADR-003: AGSL Filter Engine   | `stage-3-architecture/adrs/ADR-003-agsl-filter-engine.md`   | ✅ Locked                                |
-| ADR-004: Data Layer           | `stage-3-architecture/adrs/ADR-004-data-layer.md`           | ✅ Locked                                |
-| ADR-005: String Key Taxonomy  | `stage-3-architecture/adrs/ADR-005-string-key-taxonomy.md`  | ✅ Locked                                |
-| ADR-006–009: Security Suite   | `stage-3-architecture/adrs/ADR-006–ADR-009`                 | ✅ Locked                                |
-| TSD v1.0                      | `stage-3-architecture/TSD.md`                               | ✅ Locked                                |
-| Stage 3 Transition Summary    | `stage-3-architecture/gate/STAGE-3-TRANSITION-SUMMARY.md`   | ✅ With client responses                 |
-| SR-007 Token Policy (draft)   | `stage-3-architecture/security/sr-007-token-policy.md`      | 🔵 Draft — CSO to finalize               |
-| Implementation Plan           | `stage-4-implementation-plan/IMPLEMENTATION-PLAN.md`        | ✅ Complete — CEO gate pending           |
-| Gantt Chart                   | `stage-4-implementation-plan/GANTT.md`                      | ✅ Complete — CEO gate pending           |
-| RTM (71 requirements)         | `stage-4-implementation-plan/RTM.md`                        | ✅ Complete — CEO gate pending           |
-| Test Architecture Document    | `stage-4-implementation-plan/TEST-ARCHITECTURE-DOCUMENT.md` | ✅ Complete — CEO gate pending           |
+| Document                       | Path                                                                      | Status                                   |
+| :----------------------------- | :------------------------------------------------------------------------ | :--------------------------------------- |
+| PRD v1                         | `stage-1-requirements/PRD.md`                                             | ✅ Approved — locked                     |
+| SRD v1                         | `stage-1-requirements/SRD.md`                                             | ✅ Approved — locked                     |
+| SOW + Attribution Checklist    | `stage-1-requirements/SOW-attribution.md`                                 | ✅ Approved                              |
+| IDS v1.1                       | `stage-2-prototype-ids/IDS.md`                                            | ✅ Approved                              |
+| Filter Style Guide v1.1        | `stage-2-prototype-ids/filter-style-guide.md`                             | ✅ Approved — binding intensity ceilings |
+| ADR-001: Platform Strategy     | `stage-3-architecture/adrs/ADR-001-platform-strategy.md`                  | ✅ Locked                                |
+| ADR-002: Architecture Pattern  | `stage-3-architecture/adrs/ADR-002-architecture-pattern.md`               | ✅ Locked                                |
+| ADR-003: AGSL Filter Engine    | `stage-3-architecture/adrs/ADR-003-agsl-filter-engine.md`                 | ✅ Locked                                |
+| ADR-004: Data Layer            | `stage-3-architecture/adrs/ADR-004-data-layer.md`                         | ✅ Locked                                |
+| ADR-005: String Key Taxonomy   | `stage-3-architecture/adrs/ADR-005-string-key-taxonomy.md`                | ✅ Locked                                |
+| ADR-006–009: Security Suite    | `stage-3-architecture/adrs/ADR-006–ADR-009`                               | ✅ Locked                                |
+| TSD v1.0                       | `stage-3-architecture/TSD.md`                                             | ✅ Locked                                |
+| Stage 3 Transition Summary     | `stage-3-architecture/gate/STAGE-3-TRANSITION-SUMMARY.md`                 | ✅ With client responses                 |
+| SR-007 Token Policy (draft)    | `stage-3-architecture/security/sr-007-token-policy.md`                    | 🗂 Superseded by sr-007-token-runbook.md |
+| SR-007 Token Runbook           | `stage-3-architecture/security/sr-007-token-runbook.md`                   | ✅ Complete                              |
+| SIS.md                         | `stage-3-architecture/security/SIS.md`                                    | ✅ Complete — CSO + CTO signed           |
+| ADR-004-addendum-01 (draft)    | `stage-3-architecture/adrs/ADR-004-addendum-01-*.md`                      | 🔵 DRAFT — UNSIGNED (SIS-OI-002)         |
+| Implementation Plan            | `stage-4-implementation-plan/IMPLEMENTATION-PLAN.md`                      | ✅ Approved — CEO gate 2026-06-06        |
+| Gantt Chart                    | `stage-4-implementation-plan/GANTT.md`                                    | ✅ Approved — CEO gate 2026-06-06        |
+| RTM (71 requirements)          | `stage-4-implementation-plan/RTM.md`                                      | ✅ Approved — CEO gate 2026-06-06        |
+| Test Architecture Document     | `stage-4-implementation-plan/TEST-ARCHITECTURE-DOCUMENT.md`               | ✅ Approved — CEO gate 2026-06-06        |
+| Phase 1–5 Implementation Plans | `stage-5-development/phase-*/`                                            | ✅ Complete — Stage 5 DONE               |
+| CTO Review Memo                | `stage-5-development/phase-5-integration-polish/CTO-REVIEW-MEMO.md`       | ✅ CTO signed                            |
+| Smoke Test Report (R1–R6)      | `stage-5-development/phase-5-integration-polish/smoke-test-report.md`     | ✅ PASS (3 configs)                      |
+| Performance Benchmark Report   | `stage-5-development/phase-5-integration-polish/perf-benchmark-report.md` | ✅ Complete                              |
 
 ---
 
@@ -254,8 +268,9 @@ Always update `progress.md` at the end of any work session in this project.
 8. **PRD + SRD travel as a pair.** Any change to one requires updating the other and Stage 1
    re-entry with CEO approval.
 
-9. **Respect stage gates.** Stage 5 cannot begin until CEO Stage 4 gate approval is received and
-   all four open items (CEO gate, CTO-09, Q-LM-1, SR-007+SIS) are resolved.
+9. **Respect stage gates.** Stage 6 (Architecture & Conformance Review) is the next gate.
+   Coordinator: Marcus Andersson (VP Mobile). Open items: SIS-OI-001, SIS-OI-002, SIS-OI-003
+   (see §6). Stage 6 requires CTO + full review panel (see pipeline.md).
 
 10. **Multi-agent work uses git worktree isolation.** Branch naming: `agent/<role>/<task>`.
     Commit subjects: `agent/<name>: <verb-phrase>` with a hyphen-bulleted body (single-line
