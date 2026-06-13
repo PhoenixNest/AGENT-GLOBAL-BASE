@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -30,6 +31,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.dev.mapaper.presentation.theme.AmberBronze
@@ -58,8 +61,12 @@ fun MapaperChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     dotColor: Color? = null,
+    dotBrush: Brush? = null,
     accent: ChipAccent = ChipAccent.Amber,
     shape: Shape = PillShape,
+    horizontalPadding: Dp = 14.dp,
+    verticalPadding: Dp = 7.dp,
+    fontSize: TextUnit = 12.sp,
     contentDescription: String? = null,
 ) {
     val activeBg = if (accent == ChipAccent.Cool) BlueDim else PrimaryDim
@@ -85,11 +92,20 @@ fun MapaperChip(
             .background(backgroundColor)
             .border(width = 1.5.dp, color = borderColor, shape = shape)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
+            .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        if (dotColor != null) {
+        // A gradient dot (Cinematic / Tilt-Shift / Vignette) takes precedence over the solid dot so
+        // the chip swatch matches the prototype's gradient `FILTERS[].dot` exactly.
+        if (dotBrush != null) {
+            Box(
+                modifier = Modifier
+                    .size(10.dp)
+                    .clip(CircleShape)
+                    .background(dotBrush),
+            )
+        } else if (dotColor != null) {
             Box(
                 modifier = Modifier
                     .size(10.dp)
@@ -100,7 +116,7 @@ fun MapaperChip(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 12.sp,
+                fontSize = fontSize,
                 fontWeight = FontWeight.SemiBold,
             ),
             color = textColor,

@@ -26,6 +26,7 @@ data class Landmark(
     val height: Double? = null,
     val visitorsPerYear: Double? = null,
     val unescoSite: Boolean = false,
+    val wikiUrl: String? = null,
 )
 
 @Serializable

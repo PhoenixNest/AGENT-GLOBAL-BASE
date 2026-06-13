@@ -46,8 +46,15 @@ class MapViewModel @Inject constructor(
     private val _tutorialState = MutableStateFlow(TutorialUiState())
     val tutorialState: StateFlow<TutorialUiState> = _tutorialState.asStateFlow()
 
-    // 5-second auto-hide job; cancelled and restarted on each showChrome() call
+    // 5-second auto-hide job; cancelled and restarted on each showChrome() call.
     private var hideJob: Job? = null
+
+    // Auto-hide state machine — mirrors the prototype's state.isTouching / state.openSheet /
+    // state.autoHideEnabled. The 5s countdown is suspended while a finger is on the screen or a
+    // sheet is open, and never runs at all when the user has turned Auto-Hide Controls off.
+    private var isTouching = false
+    private var isSheetOpen = false
+    private var autoHideEnabled = true
 
     init {
         collectActiveFilter()
@@ -131,28 +138,85 @@ class MapViewModel @Inject constructor(
     }
 
     /**
-     * Shows chrome and optionally starts the 5-second auto-hide timer.
-     * Each call cancels any running timer and resets the 5s window.
+     * Reveals the chrome and (re)starts the 5-second auto-hide countdown — the parity of the
+     * prototype's canvas-tap handler (setRevealed(true) + scheduleAutoHide()).
      */
-    fun showChrome(autoHide: Boolean = true) {
-        hideJob?.cancel()
+    fun showChrome() {
         _uiState.update { it.copy(isChromeVisible = true) }
-        if (autoHide) {
-            hideJob = viewModelScope.launch {
-                delay(5_000L)
+        scheduleAutoHide()
+    }
+
+    /**
+     * Starts the 5-second auto-hide countdown (prototype scheduleAutoHide()). It is a no-op while
+     * Auto-Hide is off, while a finger is on the screen, or while a sheet is open; when it fires it
+     * re-checks those guards before hiding so a touch/sheet that began mid-countdown still wins.
+     */
+    private fun scheduleAutoHide() {
+        hideJob?.cancel()
+        if (!autoHideEnabled || isTouching || isSheetOpen) return
+        hideJob = viewModelScope.launch {
+            delay(5_000L)
+            if (autoHideEnabled && !isTouching && !isSheetOpen) {
                 _uiState.update { it.copy(isChromeVisible = false) }
             }
         }
     }
 
-    /** Immediately hides chrome — called by Settings toggle or user tap-to-dismiss. */
+    /** Immediately hides chrome — called before wallpaper capture. */
     fun hideChrome() {
         hideJob?.cancel()
         _uiState.update { it.copy(isChromeVisible = false) }
     }
 
-    fun toggleChrome(autoHide: Boolean = true) {
-        if (_uiState.value.isChromeVisible) hideChrome() else showChrome(autoHide)
+    fun toggleChrome() {
+        if (_uiState.value.isChromeVisible) hideChrome() else showChrome()
+    }
+
+    /**
+     * A finger/pointer touched the screen (prototype touchstart/mousedown → isTouching = true):
+     * suspend the countdown so map gestures — pan, rotate, pinch — never hide the controls mid-use.
+     */
+    fun onInteractionStart() {
+        isTouching = true
+        hideJob?.cancel()
+    }
+
+    /**
+     * The finger/pointer left the screen (prototype touchend/touchcancel/mouseup → isTouching =
+     * false): resume the 5s countdown when chrome is up and no sheet is open.
+     */
+    fun onInteractionEnd() {
+        isTouching = false
+        if (_uiState.value.isChromeVisible && !isSheetOpen) scheduleAutoHide()
+    }
+
+    /**
+     * Tracks whether any panel/sheet is open (prototype openSheet/closeSheet). While one is open the
+     * countdown is suspended and the chrome is forced visible; closing it resumes the countdown.
+     */
+    fun onSheetOpenChanged(open: Boolean) {
+        isSheetOpen = open
+        if (open) {
+            hideJob?.cancel()
+            _uiState.update { it.copy(isChromeVisible = true) }
+        } else {
+            scheduleAutoHide()
+        }
+    }
+
+    /**
+     * Reflects the Settings ▸ Auto-Hide Controls toggle (prototype autohide-toggle handler): when
+     * turned off, cancel any pending hide and keep the chrome shown by default; when turned on,
+     * start the countdown immediately.
+     */
+    fun setAutoHideEnabled(enabled: Boolean) {
+        autoHideEnabled = enabled
+        if (!enabled) {
+            hideJob?.cancel()
+            _uiState.update { it.copy(isChromeVisible = true) }
+        } else {
+            scheduleAutoHide()
+        }
     }
 
     /** Begins the wallpaper save + set flow. */

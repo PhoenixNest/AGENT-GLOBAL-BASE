@@ -1,6 +1,8 @@
 package io.dev.mapaper.presentation.ui.component.panel
 
+import android.content.Intent
 import android.graphics.BitmapFactory
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -84,6 +87,17 @@ fun LandmarkDetailSheet(
         onDismiss = onDismiss,
     ) {
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            // English-name subtitle — shown only when it differs from the localized title
+            if (landmark.nameEn.isNotBlank() && landmark.nameEn != landmark.name) {
+                Text(
+                    text = landmark.nameEn.uppercase(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ContentSecondary,
+                    letterSpacing = 1.5.sp,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+                )
+            }
+
             // Square hero — image, or deterministic gradient fallback
             Box(
                 modifier = Modifier
@@ -194,6 +208,23 @@ fun LandmarkDetailSheet(
                     text = stringResource(R.string.panel_landmark_navigate_action),
                     color = OnAmberBronze,
                 )
+            }
+            landmark.wikiUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                val context = LocalContext.current
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.panel_landmark_detail_wiki_button),
+                        color = AmberBronze,
+                    )
+                }
             }
             Spacer(Modifier.height(28.dp))
         }

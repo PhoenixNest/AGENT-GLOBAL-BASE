@@ -14,7 +14,7 @@ data class MapUiState(
     val isLoading: Boolean = true,
 )
 
-/** Emoji representation of a light preset for the NowPill ambient display. */
+/** Emoji representation of a light preset for the nameplate status badge. */
 fun LightPreset.toEmoji(): String = when (this) {
     LightPreset.DAWN  -> "🌅"
     LightPreset.DAY   -> "☀️"

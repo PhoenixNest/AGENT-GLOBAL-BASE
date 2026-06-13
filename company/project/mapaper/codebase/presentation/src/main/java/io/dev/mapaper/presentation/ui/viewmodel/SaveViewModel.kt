@@ -49,7 +49,10 @@ class SaveViewModel @Inject constructor(
             val target = settingsRepository.getWallpaperTarget().first()
             _uiState.update { it.copy(isSaving = true, wallpaperTarget = target, capturedBitmap = null) }
             runCatching { captureWindowToBitmap(rootView) }
-                .onSuccess { bitmap -> _uiState.update { it.copy(capturedBitmap = bitmap) } }
+                // Clear isSaving once the capture lands so the preview's "Set Wallpaper" button is
+                // enabled (not stuck on its progress spinner). isSaving is re-armed by confirmSave /
+                // saveToGalleryOnly for the actual wallpaper write.
+                .onSuccess { bitmap -> _uiState.update { it.copy(capturedBitmap = bitmap, isSaving = false) } }
                 .onFailure { t ->
                     _uiState.update {
                         it.copy(

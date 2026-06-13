@@ -16,11 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.FilterType
 import io.dev.mapaper.presentation.R
 import io.dev.mapaper.presentation.theme.CardShape
 import io.dev.mapaper.presentation.theme.MapaperTheme
+import io.dev.mapaper.presentation.theme.filterSwatchBrush
 import io.dev.mapaper.presentation.theme.filterSwatchColor
 import io.dev.mapaper.presentation.ui.component.common.ChipAccent
 import io.dev.mapaper.presentation.ui.component.common.MapaperChip
@@ -56,6 +58,7 @@ fun FilterStrip(
                 selected = isActive,
                 onClick = { filterViewModel.selectFilter(filter) },
                 dotColor = filterSwatchColor(filter),
+                dotBrush = filterSwatchBrush(filter),
                 accent = if (filter in CoolFilters) ChipAccent.Cool else ChipAccent.Amber,
                 contentDescription = if (isActive) {
                     stringResource(R.string.filter_chip_active_description, filterLabel)
@@ -96,8 +99,11 @@ fun FilterGrid(
                 selected = isActive,
                 onClick = { filterViewModel.selectFilter(filter) },
                 dotColor = filterSwatchColor(filter),
+                dotBrush = filterSwatchBrush(filter),
                 accent = if (filter in CoolFilters) ChipAccent.Cool else ChipAccent.Amber,
                 shape = CardShape,
+                horizontalPadding = 10.dp,
+                fontSize = 11.sp,
                 modifier = Modifier.fillMaxWidth(),
                 contentDescription = if (isActive) {
                     stringResource(R.string.filter_chip_active_description, filterLabel)

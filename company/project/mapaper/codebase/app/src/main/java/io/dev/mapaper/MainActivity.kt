@@ -3,6 +3,7 @@ package io.dev.mapaper
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
@@ -33,8 +34,16 @@ class MainActivity : ComponentActivity() {
     lateinit var isOnboardingCompletedUseCase: IsOnboardingCompletedUseCase
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // Fully transparent system bars (no auto contrast scrim) so app-drawn scrims — the
+        // tutorial dim, side-panel scrim, and save overlay — extend edge-to-edge under the
+        // status bar and navigation bar instead of leaving a lighter system band there.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
+        // Disable the system's auto navigation-bar contrast scrim (API 29+) for the same reason.
+        window.isNavigationBarContrastEnforced = false
 
         val initialLandmarkId = intent.getStringExtra(EXTRA_INITIAL_LANDMARK)
 

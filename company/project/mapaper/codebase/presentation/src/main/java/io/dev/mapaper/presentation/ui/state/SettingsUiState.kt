@@ -22,5 +22,5 @@ data class SettingsUiState(
     val telemetryEnabled: Boolean = true,
 
     // Wallpaper set destination
-    val wallpaperTarget: WallpaperTarget = WallpaperTarget.HOME,
+    val wallpaperTarget: WallpaperTarget = WallpaperTarget.BOTH,
 )

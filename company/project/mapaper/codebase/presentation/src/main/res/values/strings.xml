@@ -67,10 +67,12 @@
     <string name="panel_landmark_detail_unesco">UNESCO World Heritage Site</string>
     <string name="panel_landmark_detail_close">Close</string>
     <string name="panel_landmark_navigate_action">Navigate Here</string>
+    <string name="panel_landmark_detail_wiki_button">View on Wikipedia</string>
 
     <!-- Search sheet (Phase 3) -->
     <string name="search_title">Search</string>
     <string name="search_results_header">RESULTS (%1$d)</string>
+    <string name="search_clear">Clear search</string>
 
     <!-- Filter strip — CDO-locked canonical order (filter-style-guide.md v1.1) -->
     <string name="filter_original_label">Original</string>
@@ -157,14 +159,15 @@
 
     <!-- Save wallpaper flow — PreviewCropScreen (Phase 4, IDS §5.7) -->
     <!-- Title is stored uppercase per IDS §5.7; PreviewCropScreen also calls .uppercase() for safety. -->
-    <string name="save_preview_title">SAVE AS WALLPAPER</string>
-    <string name="save_target_label">Set wallpaper on</string>
+    <string name="save_preview_title">Save as Wallpaper</string>
+    <string name="save_target_label">Set on</string>
     <string name="save_confirm_action">Set Wallpaper</string>
     <string name="save_to_gallery_action">Save to Gallery</string>
     <string name="save_cancel_action">Cancel</string>
-    <string name="save_target_home">Home Only</string>
-    <string name="save_target_lock">Lock Only</string>
-    <string name="save_target_both">Home + Lock</string>
+    <string name="save_target_home">Home Screen only</string>
+    <string name="save_target_lock">Lock Screen only</string>
+    <string name="save_target_both">Home + Lock Screen</string>
+    <string name="save_target_recommended">Recommended</string>
     <string name="save_success_wallpaper">Wallpaper set successfully.</string>
     <string name="save_success_gallery">Saved to gallery.</string>
     <string name="save_error_message">Could not save. Please try again.</string>
@@ -226,9 +229,6 @@
 
     <!-- Onboarding welcome screen hero area (WelcomeScreen) -->
     <string name="onboarding_welcome_hero_cd">MAPAPER — the world\'s cities on your screen</string>
-
-    <!-- NowPill ambient status — %1$s = city, %2$s = light preset name -->
-    <string name="map_now_pill_description">Now viewing %1$s, %2$s lighting</string>
 
     <!-- AttributionChip (MapScreen) -->
     <string name="map_attribution_chip_description">Map attribution: Mapbox and OpenStreetMap</string>

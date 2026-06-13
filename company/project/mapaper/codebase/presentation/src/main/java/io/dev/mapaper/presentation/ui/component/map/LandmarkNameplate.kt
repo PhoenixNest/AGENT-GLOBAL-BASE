@@ -19,6 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -42,20 +46,39 @@ import io.dev.mapaper.presentation.theme.MapaperTheme
  * Top-left canvas overlay: landmark name (displayLarge), and horizontal meta row containing
  * city/country subtitle (bodyMedium), dynamic cardinal coordinates in AmberBronze,
  * and the glass-morphic light preset status badge.
- * Chrome-gated via AnimatedVisibility — invisible when controls are hidden.
+ * Always shown on the immersive canvas (prototype `.full-nameplate { opacity: 1 }`); [visible] is
+ * cleared only during the wallpaper capture so the nameplate never bakes into the saved image.
  * Tapping the nameplate opens the LandmarkDetailSheet (wired in MapScreen).
  */
 @Composable
 fun LandmarkNameplate(
     landmark: Landmark,
-    isChromeVisible: Boolean,
+    visible: Boolean,
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
     lightPreset: LightPreset = LightPreset.DAY,
     endInset: Dp = 0.dp,
 ) {
+    val density = LocalDensity.current
+    // Prototype nameplate text-shadows (.nameplate-name/-city/-facts) keep the text legible on both
+    // bright (day-preset) and dark maps. Without them the near-white name vanished on bright scenes.
+    val nameShadow = Shadow(
+        color = Color.Black.copy(alpha = 0.8f),
+        offset = Offset(0f, with(density) { 2.dp.toPx() }),
+        blurRadius = with(density) { 20.dp.toPx() },
+    )
+    val metaShadow = Shadow(
+        color = Color.Black.copy(alpha = 0.9f),
+        offset = Offset(0f, with(density) { 1.dp.toPx() }),
+        blurRadius = with(density) { 10.dp.toPx() },
+    )
+    val factsShadow = Shadow(
+        color = Color.Black.copy(alpha = 0.9f),
+        offset = Offset(0f, with(density) { 1.dp.toPx() }),
+        blurRadius = with(density) { 8.dp.toPx() },
+    )
     AnimatedVisibility(
-        visible = isChromeVisible,
+        visible = visible,
         enter = fadeIn(),
         exit = fadeOut(),
         modifier = modifier,
@@ -74,7 +97,7 @@ fun LandmarkNameplate(
         ) {
             Text(
                 text = landmark.name,
-                style = MaterialTheme.typography.displayLarge,
+                style = MaterialTheme.typography.displayLarge.copy(shadow = nameShadow),
                 color = MaterialTheme.colorScheme.onSurface,
             )
             
@@ -86,7 +109,7 @@ fun LandmarkNameplate(
             ) {
                 Text(
                     text = "${landmark.city}, ${countryDisplayName(landmark.country)}",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(shadow = metaShadow),
                     color = ContentSecondary,
                 )
                 Text(
@@ -107,11 +130,11 @@ fun LandmarkNameplate(
                 ) {
                     Text(
                         text = lightPreset.toEmoji(),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = metaShadow),
                     )
                     Text(
                         text = lightPreset.name,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = metaShadow),
                         color = AmberBronze,
                     )
                 }
@@ -128,21 +151,21 @@ fun LandmarkNameplate(
                         val yearLabel = if (yr < 0) "${kotlin.math.abs(yr)} BC" else yr.toString()
                         Text(
                             text = stringResource(R.string.map_nameplate_est_format, yearLabel),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.labelSmall.copy(shadow = factsShadow),
                             color = ContentSecondary,
                         )
                     }
                     if (landmark.unescoSite) {
                         Text(
                             text = stringResource(R.string.panel_landmark_detail_heritage_value),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.labelSmall.copy(shadow = factsShadow),
                             color = AmberBronze.copy(alpha = 0.75f),
                         )
                     }
                     val detailsCD = stringResource(R.string.map_nameplate_details_button_cd)
                     Text(
                         text = stringResource(R.string.map_nameplate_details_action),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelSmall.copy(shadow = factsShadow),
                         color = AmberBronze,
                         modifier = Modifier
                             .semantics {
@@ -178,7 +201,7 @@ private fun PreviewLandmarkNameplate() {
     MapaperTheme {
         LandmarkNameplate(
             landmark = previewLandmark(),
-            isChromeVisible = true,
+            visible = true,
             onTap = {},
             lightPreset = LightPreset.DUSK,
         )

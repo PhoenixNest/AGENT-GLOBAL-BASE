@@ -6,7 +6,7 @@ import javax.inject.Inject
 
 // No @ViewModelScoped here — :domain has zero Android imports.
 // Scope binding (@Binds @ViewModelScoped) is declared in DataModule.kt in :data.
-    // The sliding window state (N=60) makes this inherently ViewModel-scoped.
+// The sliding window state (N=60) makes this inherently ViewModel-scoped.
 class GetRandomLandmarkUseCase @Inject constructor(
     private val repository: LandmarkRepository,
 ) {

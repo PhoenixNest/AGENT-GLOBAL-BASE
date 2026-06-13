@@ -5,8 +5,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,8 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.R
+import io.dev.mapaper.presentation.theme.AmberBronze
+import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
 import io.dev.mapaper.presentation.theme.MapaperTheme
+import io.dev.mapaper.presentation.theme.PillShape
+import io.dev.mapaper.presentation.theme.PrimaryBorder
 import io.dev.mapaper.presentation.theme.SurfaceS1
 import io.dev.mapaper.presentation.ui.component.common.MapaperSheetHeader
 import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
@@ -59,10 +69,38 @@ fun SearchSheet(
             value = queryText,
             onValueChange = { queryText = it },
             placeholder = { Text(stringResource(R.string.panel_landmark_search_hint)) },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = null,
+                    tint = AmberBronze,
+                )
+            },
+            trailingIcon = if (queryText.isNotEmpty()) {
+                {
+                    IconButton(onClick = { queryText = "" }) {
+                        Icon(
+                            imageVector = Icons.Filled.Clear,
+                            contentDescription = stringResource(R.string.search_clear),
+                            tint = AmberBronze,
+                        )
+                    }
+                }
+            } else null,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             singleLine = true,
+            shape = PillShape,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = AmberBronze,
+                unfocusedBorderColor = PrimaryBorder,
+                cursorColor = AmberBronze,
+                focusedTextColor = ContentPrimary,
+                unfocusedTextColor = ContentPrimary,
+                focusedPlaceholderColor = ContentSecondary,
+                unfocusedPlaceholderColor = ContentSecondary,
+            ),
         )
 
         // RESULTS(N) header — only shown when a query is active
@@ -98,10 +136,27 @@ private fun PreviewSearchSheetEmpty() {
                     value = "",
                     onValueChange = {},
                     placeholder = { Text("Search landmarks…") },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Filled.Search,
+                            contentDescription = null,
+                            tint = AmberBronze,
+                        )
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     singleLine = true,
+                    shape = PillShape,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = AmberBronze,
+                        unfocusedBorderColor = PrimaryBorder,
+                        cursorColor = AmberBronze,
+                        focusedTextColor = ContentPrimary,
+                        unfocusedTextColor = ContentPrimary,
+                        focusedPlaceholderColor = ContentSecondary,
+                        unfocusedPlaceholderColor = ContentSecondary,
+                    ),
                 )
             }
         }

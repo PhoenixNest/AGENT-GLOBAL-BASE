@@ -19,12 +19,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LeadingIconTab
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -95,8 +98,7 @@ fun LandmarkPanelSheet(
     val countries = remember(displayedLandmarks) {
         listOf("") + displayedLandmarks.map { it.country }.distinct().sortedBy { countryDisplayName(it) }
     }
-    var selectedCountry by remember { mutableStateOf("") }
-    LaunchedEffect(selectedTabIndex) { selectedCountry = "" }
+    var selectedCountry by remember(selectedTabIndex) { mutableStateOf("") }
 
     val filteredLandmarks = if (selectedCountry.isEmpty()) displayedLandmarks
     else displayedLandmarks.filter { it.country == selectedCountry }
@@ -109,18 +111,27 @@ fun LandmarkPanelSheet(
         title = stringResource(R.string.panel_landmark_title),
         closeContentDescription = stringResource(R.string.panel_landmark_detail_close),
         onDismiss = onDismiss,
-        skipPartiallyExpanded = false,
     ) {
-        // Tabs: Landmarks / Transport
-        TabRow(selectedTabIndex = selectedTabIndex, containerColor = SurfaceS1) {
-            Tab(
+        // Tabs: Landmarks / Transport — leading icon + text, amber active, secondary inactive
+        TabRow(
+            selectedTabIndex = selectedTabIndex,
+            containerColor = SurfaceS1,
+            contentColor = AmberBronze,
+        ) {
+            LeadingIconTab(
                 selected = selectedTabIndex == 0,
                 onClick = { selectedTabIndex = 0 },
+                selectedContentColor = AmberBronze,
+                unselectedContentColor = ContentSecondary,
+                icon = { Icon(Icons.Filled.Map, contentDescription = null) },
                 text = { Text(stringResource(R.string.panel_landmark_tabs_landmarks)) },
             )
-            Tab(
+            LeadingIconTab(
                 selected = selectedTabIndex == 1,
                 onClick = { selectedTabIndex = 1 },
+                selectedContentColor = AmberBronze,
+                unselectedContentColor = ContentSecondary,
+                icon = { Icon(Icons.Filled.Flight, contentDescription = null) },
                 text = { Text(stringResource(R.string.panel_landmark_tabs_transport)) },
             )
         }
@@ -147,7 +158,7 @@ fun LandmarkPanelSheet(
 
         LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
             // Featured vertical list rows — Landmarks tab only
-            if (selectedTabIndex == 0 && panelState.featured.isNotEmpty()) {
+            if (selectedTabIndex == 0 && selectedCountry.isEmpty() && panelState.featured.isNotEmpty()) {
                 item(key = "featured_heading") {
                     SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
                 }

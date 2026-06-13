@@ -5,7 +5,7 @@ import io.dev.mapaper.domain.model.WallpaperTarget
 
 data class SaveUiState(
     val capturedBitmap: Bitmap? = null,
-    val wallpaperTarget: WallpaperTarget = WallpaperTarget.HOME,
+    val wallpaperTarget: WallpaperTarget = WallpaperTarget.BOTH,
     val isSaving: Boolean = false,
     val saveResult: SaveResult? = null,
 )

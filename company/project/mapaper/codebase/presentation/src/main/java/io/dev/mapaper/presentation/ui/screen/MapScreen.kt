@@ -1,6 +1,5 @@
 package io.dev.mapaper.presentation.ui.screen
 
-import android.graphics.RenderEffect
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -29,9 +28,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
@@ -39,17 +38,14 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import io.dev.mapaper.domain.model.FilterType
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.theme.BgDeep
 import io.dev.mapaper.presentation.ui.component.connectivity.ConnectivityOverlay
 import io.dev.mapaper.presentation.ui.component.fab.MapFabStack
 import io.dev.mapaper.presentation.ui.component.filter.FilterGrid
 import io.dev.mapaper.presentation.ui.component.filter.FilterStrip
-import io.dev.mapaper.presentation.ui.component.map.AttributionChip
 import io.dev.mapaper.presentation.ui.component.map.LandmarkBriefCard
 import io.dev.mapaper.presentation.ui.component.map.MapboxMapContent
-import io.dev.mapaper.presentation.ui.component.map.NowPill
 import io.dev.mapaper.presentation.ui.component.map.PeekPill
 import io.dev.mapaper.presentation.ui.component.panel.HistorySheet
 import io.dev.mapaper.presentation.ui.component.panel.LandmarkDetailSheet
@@ -58,7 +54,6 @@ import io.dev.mapaper.presentation.ui.component.panel.SearchSheet
 import io.dev.mapaper.presentation.ui.component.settings.SettingsSheet
 import io.dev.mapaper.presentation.ui.component.tutorial.TutorialOverlay
 import io.dev.mapaper.presentation.ui.state.SaveResult
-import io.dev.mapaper.presentation.ui.state.toEmoji
 import io.dev.mapaper.presentation.ui.util.WindowWidthClass
 import io.dev.mapaper.presentation.ui.util.isExpanded
 import io.dev.mapaper.presentation.ui.util.rememberWindowWidthClass
@@ -108,8 +103,11 @@ fun MapScreen(
     LaunchedEffect(mapUiState.isSaving) {
         if (mapUiState.isSaving && saveUiState.capturedBitmap == null) {
             mapViewModel.hideChrome()
-            // Allow the fadeOut animation to complete before capturing the surface
-            delay(200L)
+            // Wait for the chrome + nameplate fade-out to FULLY settle before capturing, so no
+            // partially-faded UI bakes into the saved wallpaper. The default fadeOut() is a
+            // StiffnessMediumLow spring that only reaches the alpha visibility threshold at ~465ms;
+            // 600ms adds frame-timing margin so PixelCopy always reads a clean, chrome-free map.
+            delay(600L)
             val landmark = mapUiState.currentLandmark ?: run {
                 mapViewModel.cancelSave()
                 return@LaunchedEffect
@@ -129,7 +127,7 @@ fun MapScreen(
         if (saveUiState.saveResult is SaveResult.Error && saveUiState.capturedBitmap == null) {
             saveViewModel.cancelSave()
             mapViewModel.cancelSave()
-            mapViewModel.showChrome(settingsUiState.autoHideControls)
+            mapViewModel.showChrome()
         }
     }
 
@@ -152,30 +150,61 @@ fun MapScreen(
     var showLandmarkDetail by remember { mutableStateOf(false) }
     var selectedLandmarkForDetail by remember { mutableStateOf<Landmark?>(null) }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    // Auto-hide parity with the prototype. The Settings ▸ Auto-Hide Controls toggle is the single
+    // source of truth (turning it off keeps the chrome shown by default); any open sheet suspends
+    // the 5s countdown and forces the chrome visible until it closes.
+    LaunchedEffect(settingsUiState.autoHideControls) {
+        mapViewModel.setAutoHideEnabled(settingsUiState.autoHideControls)
+    }
+    val anySheetOpen = showLandmarkPanel || showSearch || showHistory || showSettings || showLandmarkDetail
+    LaunchedEffect(anySheetOpen) {
+        mapViewModel.onSheetOpenChanged(anySheetOpen)
+    }
 
-        // Map canvas wrapped in active AGSL filter RenderEffect
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .applyFilterEffect(filterUiState.selectedFilter, filterViewModel),
-        ) {
-            MapboxMapContent(
-                mapUiState = mapUiState,
-                settingsUiState = settingsUiState,
-                isChromeVisible = mapUiState.isChromeVisible,
-                onMapReady = mapViewModel::onMapReady,
-                onMapTap = { mapViewModel.showChrome(settingsUiState.autoHideControls) },
-                onLandmarkSelected = mapViewModel::navigateToLandmark,
-                onNameplateTap = {
-                    mapUiState.currentLandmark?.let {
-                        selectedLandmarkForDetail = it
-                        showLandmarkDetail = true
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            // Treat every finger-down anywhere on the canvas/chrome as an interaction so map
+            // gestures (pan, rotate, pinch, filter taps) suspend the auto-hide countdown, which
+            // restarts only when the finger lifts. The Initial pass observes without consuming, so
+            // Mapbox gestures and Compose clicks still receive the events (prototype isTouching).
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    var pressed = false
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val anyPressed = event.changes.any { it.pressed }
+                        if (anyPressed && !pressed) {
+                            pressed = true
+                            mapViewModel.onInteractionStart()
+                        } else if (!anyPressed && pressed) {
+                            pressed = false
+                            mapViewModel.onInteractionEnd()
+                        }
                     }
-                },
-                nameplateEndInset = nameplateInset,
-            )
-        }
+                }
+            },
+    ) {
+
+        // Map canvas — filter RenderEffect applied inside MapboxMapContent to the map layer only,
+        // so the landmark nameplate rendered above MapboxMap is never filtered.
+        MapboxMapContent(
+            mapUiState = mapUiState,
+            settingsUiState = settingsUiState,
+            isSaving = mapUiState.isSaving,
+            onMapReady = mapViewModel::onMapReady,
+            onMapTap = { mapViewModel.showChrome() },
+            onLandmarkSelected = mapViewModel::navigateToLandmark,
+            onNameplateTap = {
+                mapUiState.currentLandmark?.let {
+                    selectedLandmarkForDetail = it
+                    showLandmarkDetail = true
+                }
+            },
+            nameplateEndInset = nameplateInset,
+            shaders = filterViewModel.shaders,
+            activeFilter = filterUiState.selectedFilter,
+        )
 
         // Chrome layer: bottom-centered dock on phones, right control rail on
         // the foldable inner screen / tablet (@840dp width breakpoint).
@@ -221,21 +250,8 @@ fun MapScreen(
             }
         }
 
-        // NowPill — ambient pill, top-left; hidden during capture so it stays out of the wallpaper.
-        // statusBarsPadding keeps it clear of the immersive status bar instead of sitting under it.
-        if (!mapUiState.isSaving) {
-            mapUiState.currentLandmark?.let { landmark ->
-                NowPill(
-                    city = landmark.city,
-                    lightPresetEmoji = mapUiState.lightPreset.toEmoji(),
-                    isChromeVisible = mapUiState.isChromeVisible,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .statusBarsPadding()
-                        .padding(start = 16.dp, top = 12.dp),
-                )
-            }
-        }
+        // The landmark identity is the full nameplate (rendered on the canvas by MapboxMapContent),
+        // matching the prototype where the compact "now" pill is `display: none`.
 
         // Idle "Landmark Brief" card — shown when chrome is hidden. Full-width bottom on
         // phones; bottom-left constrained panel on the foldable inner screen (@840dp).
@@ -273,16 +289,9 @@ fun MapScreen(
             }
         }
 
-        // AttributionChip — bottom-left; hidden during capture so it stays out of the wallpaper.
-        if (!mapUiState.isSaving) {
-            AttributionChip(
-                isChromeVisible = mapUiState.isChromeVisible,
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .navigationBarsPadding()
-                    .padding(start = 16.dp, bottom = if (expanded) 12.dp else 20.dp),
-            )
-        }
+        // Mapbox attribution + logo are rendered natively by MapboxMapContent (Mapbox ToS) and
+        // hidden only during wallpaper capture; the prior custom "© Mapbox · © OpenStreetMap"
+        // text chip has been removed per Party A.
 
         // Connectivity banner — always active, not chrome-gated; kept below the status bar.
         ConnectivityOverlay(
@@ -304,6 +313,9 @@ fun MapScreen(
                 selectedTarget = saveUiState.wallpaperTarget,
                 isSaving = saveUiState.isSaving,
                 saveResult = saveUiState.saveResult,
+                landmark = mapUiState.currentLandmark,
+                lightPreset = mapUiState.lightPreset,
+                expanded = expanded,
                 onTargetSelected = saveViewModel::setWallpaperTarget,
                 onConfirm = {
                     mapUiState.currentLandmark?.let { landmark ->
@@ -318,7 +330,7 @@ fun MapScreen(
                 onCancel = {
                     saveViewModel.cancelSave()
                     mapViewModel.cancelSave()
-                    mapViewModel.showChrome(settingsUiState.autoHideControls)
+                    mapViewModel.showChrome()
                 },
                 onResultConsumed = saveViewModel::clearResult,
             )
@@ -438,7 +450,7 @@ private fun BottomChrome(
 
 /**
  * Foldable inner-screen / tablet chrome (`>= 840dp`): a full-height right control rail with a
- * radial scrim fading into the live map (@840dp). Holds the left-aligned
+ * radial scrim fading into the live map (@840dp). Holds the centered
  * peek pill, a 2-column scrollable [FilterGrid], and the centered dock, bottom-anchored with 14dp gaps.
  */
 @Composable
@@ -479,21 +491,21 @@ private fun ControlRail(
                     drawCircle(brush = scrim, radius = size.height, center = corner)
                 }
             }
-            .padding(top = 48.dp, bottom = 40.dp),
+            // Prototype rail content box: padding 48px(top) 48px(right) 40px(bottom) 24px(left).
+            // Applying the horizontal insets on the Column (drawBehind runs before padding, so the
+            // scrim still spans the full rail) gives the filter grid + dock one shared content box;
+            // the peek pill and dock both center within it — matching the prototype.
+            .padding(start = 24.dp, top = 48.dp, end = 48.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         PeekPill(
             onClick = onOpenPanel,
-            modifier = Modifier
-                .align(Alignment.Start)
-                .padding(start = 24.dp),
+            modifier = Modifier.align(Alignment.CenterHorizontally),
         )
         FilterGrid(
             filterViewModel = filterViewModel,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 24.dp, end = 48.dp),
+            modifier = Modifier.fillMaxWidth(),
         )
         MapFabStack(
             onRandomLandmark = onRandomLandmark,
@@ -501,34 +513,9 @@ private fun ControlRail(
             onSaveWallpaper = onSaveWallpaper,
             onHistoryLandmarks = onHistoryLandmarks,
             onOpenSettings = onOpenSettings,
+            modifier = Modifier.fillMaxWidth(),
+            fillWidth = true,
         )
     }
 }
 
-/**
- * Applies the AGSL RuntimeShader as a Compose RenderEffect wrapping the map canvas.
- * Returns an unmodified Modifier for ORIGINAL to avoid GPU compositing overhead.
- * RenderEffect requires API 31+ — always available since minSdk = 33.
- */
-@Composable
-private fun Modifier.applyFilterEffect(
-    filter: FilterType,
-    filterViewModel: FilterViewModel,
-): Modifier {
-    if (filter == FilterType.ORIGINAL) return this
-    val shader = filterViewModel.shaders[filter] ?: return this
-    return this.then(
-        Modifier.graphicsLayer {
-            if (filter == FilterType.DRAMA || filter == FilterType.TILT_SHIFT || filter == FilterType.VIGNETTE) {
-                try {
-                    shader.setFloatUniform("resolution", size.width, size.height)
-                } catch (e: Exception) {
-                    // Robust safety fallback
-                }
-            }
-            renderEffect = RenderEffect
-                .createRuntimeShaderEffect(shader, "src")
-                .asComposeRenderEffect()
-        },
-    )
-}

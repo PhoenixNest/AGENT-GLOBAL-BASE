@@ -46,7 +46,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override fun getWallpaperTarget(): Flow<WallpaperTarget> =
         dataStore.data.map { prefs ->
-            WallpaperTarget.valueOf(prefs[WALLPAPER_TARGET] ?: WallpaperTarget.HOME.name)
+            WallpaperTarget.valueOf(prefs[WALLPAPER_TARGET] ?: WallpaperTarget.BOTH.name)
         }
 
     override suspend fun setWallpaperTarget(target: WallpaperTarget) {
