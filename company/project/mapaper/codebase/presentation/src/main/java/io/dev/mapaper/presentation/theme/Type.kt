@@ -33,25 +33,58 @@ val BonheurRoyale = FontFamily(
     Font(resId = R.font.bonheur_royale_regular, weight = FontWeight.Normal),
 )
 
-/** Cartographic Luxe v2.0 typography scale. */
+/**
+ * Cartographic Luxe v2.0 typography scale — all 15 M3 slots explicitly set so no
+ * slot falls through to FontFamily.Default (system Roboto). BonheurRoyale is used
+ * for large display text; GoogleSans covers every other slot.
+ */
 val MapaperTypography = Typography(
-    displayLarge = TextStyle(           // Landmark nameplate (Bonheur Royale)
+    // ── Display ────────────────────────────────────────────────────────────────
+    displayLarge = TextStyle(           // Landmark nameplate
         fontFamily = BonheurRoyale,
         fontWeight = FontWeight.Normal,
         fontSize = 44.sp,
         lineHeight = 52.sp,
     ),
-    displayMedium = TextStyle(          // Bottom-sheet titles (Bonheur Royale, 28px)
+    displayMedium = TextStyle(          // Bottom-sheet titles
         fontFamily = BonheurRoyale,
         fontWeight = FontWeight.Normal,
         fontSize = 28.sp,
         lineHeight = 34.sp,
+    ),
+    displaySmall = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Normal,
+        fontSize = 36.sp,
+        lineHeight = 44.sp,
+    ),
+
+    // ── Headline ───────────────────────────────────────────────────────────────
+    headlineLarge = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Normal,
+        fontSize = 32.sp,
+        lineHeight = 40.sp,
     ),
     headlineMedium = TextStyle(         // Panel header / landmark name in list
         fontFamily = GoogleSans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 18.sp,
         lineHeight = 24.sp,
+    ),
+    headlineSmall = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Normal,
+        fontSize = 24.sp,
+        lineHeight = 32.sp,
+    ),
+
+    // ── Title ──────────────────────────────────────────────────────────────────
+    titleLarge = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Normal,
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
     ),
     titleMedium = TextStyle(            // Section headers ("FEATURED", "BY COUNTRY")
         fontFamily = GoogleSans,
@@ -60,7 +93,15 @@ val MapaperTypography = Typography(
         lineHeight = 16.sp,
         letterSpacing = 0.8.sp,
     ),
-    bodyLarge = TextStyle(              // BottomSheet body content
+    titleSmall = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+    ),
+
+    // ── Body ───────────────────────────────────────────────────────────────────
+    bodyLarge = TextStyle(              // Sheet body content
         fontFamily = GoogleSans,
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
@@ -69,6 +110,20 @@ val MapaperTypography = Typography(
     bodyMedium = TextStyle(             // City / country subtitle in lists
         fontFamily = GoogleSans,
         fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+    ),
+    bodySmall = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    ),
+
+    // ── Label ──────────────────────────────────────────────────────────────────
+    labelLarge = TextStyle(
+        fontFamily = GoogleSans,
+        fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         lineHeight = 20.sp,
     ),
