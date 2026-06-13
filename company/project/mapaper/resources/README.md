@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 198    |
-| Images pending             | 152    |
-| Completion                 | 56.57% |
+| Images generated           | 214    |
+| Images pending             | 136    |
+| Completion                 | 61.14% |
 
 ### Generated Images
 
@@ -228,6 +228,22 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-173.png | Chapel Bridge                          | Lucerne           | Switzerland    |
 | images/CL-174.png | Matterhorn                             | Zermatt           | Switzerland    |
 | images/CL-175.png | Château de Chillon                     | Montreux          | Switzerland    |
+| images/CL-176.png | Schönbrunn Palace                      | Vienna            | Austria        |
+| images/CL-177.png | St. Stephen's Cathedral                | Vienna            | Austria        |
+| images/CL-178.png | Belvedere Palace                       | Vienna            | Austria        |
+| images/CL-179.png | Hofburg                                | Vienna            | Austria        |
+| images/CL-180.png | Hohensalzburg Fortress                 | Salzburg          | Austria        |
+| images/CL-181.png | Hallstatt                              | Hallstatt         | Austria        |
+| images/CL-182.png | Stockholm Royal Palace                 | Stockholm         | Sweden         |
+| images/CL-183.png | Vasa Museum                            | Stockholm         | Sweden         |
+| images/CL-184.png | Stockholm City Hall                    | Stockholm         | Sweden         |
+| images/CL-185.png | Gamla Stan                             | Stockholm         | Sweden         |
+| images/CL-186.png | Oslo Opera House                       | Oslo              | Norway         |
+| images/CL-187.png | Vigeland Park                          | Oslo              | Norway         |
+| images/CL-188.png | The Little Mermaid                     | Copenhagen        | Denmark        |
+| images/CL-189.png | Nyhavn                                 | Copenhagen        | Denmark        |
+| images/CL-190.png | Tivoli Gardens                         | Copenhagen        | Denmark        |
+| images/CL-191.png | Grand-Place                            | Brussels          | Belgium        |
 | images/CL-215.png | Tokyo Tower                            | Tokyo             | Japan          |
 | images/CL-216.png | Tokyo Skytree                          | Tokyo             | Japan          |
 | images/CL-217.png | Sensō-ji                               | Tokyo             | Japan          |
