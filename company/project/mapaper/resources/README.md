@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 214    |
-| Images pending             | 136    |
-| Completion                 | 61.14% |
+| Images generated           | 231    |
+| Images pending             | 119    |
+| Completion                 | 66.00% |
 
 ### Generated Images
 
@@ -244,6 +244,23 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-189.png | Nyhavn                                 | Copenhagen        | Denmark        |
 | images/CL-190.png | Tivoli Gardens                         | Copenhagen        | Denmark        |
 | images/CL-191.png | Grand-Place                            | Brussels          | Belgium        |
+| images/CL-192.png | Atomium                                | Brussels          | Belgium        |
+| images/CL-193.png | Manneken Pis                           | Brussels          | Belgium        |
+| images/CL-194.png | Belfry of Bruges                       | Bruges            | Belgium        |
+| images/CL-195.png | Belém Tower                            | Lisbon            | Portugal       |
+| images/CL-196.png | Jerónimos Monastery                    | Lisbon            | Portugal       |
+| images/CL-197.png | São Jorge Castle                       | Lisbon            | Portugal       |
+| images/CL-198.png | Dom Luís I Bridge                      | Porto             | Portugal       |
+| images/CL-199.png | Pena Palace                            | Sintra            | Portugal       |
+| images/CL-200.png | Acropolis of Athens                    | Athens            | Greece         |
+| images/CL-201.png | Parthenon                              | Athens            | Greece         |
+| images/CL-202.png | Meteora                                | Kalabaka          | Greece         |
+| images/CL-203.png | Saint Basil's Cathedral                | Moscow            | Russia         |
+| images/CL-204.png | Red Square                             | Moscow            | Russia         |
+| images/CL-205.png | Moscow Kremlin                         | Moscow            | Russia         |
+| images/CL-206.png | Prague Castle                          | Prague            | Czech Republic |
+| images/CL-207.png | Charles Bridge                         | Prague            | Czech Republic |
+| images/CL-208.png | Old Town Square                        | Prague            | Czech Republic |
 | images/CL-215.png | Tokyo Tower                            | Tokyo             | Japan          |
 | images/CL-216.png | Tokyo Skytree                          | Tokyo             | Japan          |
 | images/CL-217.png | Sensō-ji                               | Tokyo             | Japan          |
