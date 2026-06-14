@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 248    |
-| Images pending             | 102    |
-| Completion                 | 70.86% |
+| Images generated           | 265    |
+| Images pending             | 85     |
+| Completion                 | 75.71% |
 
 ### Generated Images
 
@@ -288,6 +288,23 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-233.png | Victoria Peak                          | Hong Kong         | Hong Kong      |
 | images/CL-234.png | Tian Tan Buddha                        | Lantau Island     | Hong Kong      |
 | images/CL-235.png | Bank of China Tower                    | Hong Kong         | Hong Kong      |
+| images/CL-236.png | Ruins of St. Paul's                    | Macau             | Macau          |
+| images/CL-237.png | Macau Tower                            | Macau             | Macau          |
+| images/CL-238.png | Taipei 101                             | Taipei            | Taiwan         |
+| images/CL-239.png | Chiang Kai-shek Memorial Hall          | Taipei            | Taiwan         |
+| images/CL-240.png | Sun Moon Lake                          | Nantou            | Taiwan         |
+| images/CL-241.png | Gyeongbokgung Palace                   | Seoul             | South Korea    |
+| images/CL-242.png | N Seoul Tower                          | Seoul             | South Korea    |
+| images/CL-243.png | Bukchon Hanok Village                  | Seoul             | South Korea    |
+| images/CL-244.png | Lotte World Tower                      | Seoul             | South Korea    |
+| images/CL-245.png | Taj Mahal                              | Agra              | India          |
+| images/CL-246.png | India Gate                             | Delhi             | India          |
+| images/CL-247.png | Red Fort                               | Delhi             | India          |
+| images/CL-248.png | Qutub Minar                            | Delhi             | India          |
+| images/CL-249.png | Lotus Temple                           | Delhi             | India          |
+| images/CL-250.png | Hawa Mahal                             | Jaipur            | India          |
+| images/CL-251.png | Gateway of India                       | Mumbai            | India          |
+| images/CL-252.png | Grand Palace                           | Bangkok           | Thailand       |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |
