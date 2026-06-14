@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 231    |
-| Images pending             | 119    |
-| Completion                 | 66.00% |
+| Images generated           | 248    |
+| Images pending             | 102    |
+| Completion                 | 70.86% |
 
 ### Generated Images
 
@@ -261,6 +261,12 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-206.png | Prague Castle                          | Prague            | Czech Republic |
 | images/CL-207.png | Charles Bridge                         | Prague            | Czech Republic |
 | images/CL-208.png | Old Town Square                        | Prague            | Czech Republic |
+| images/CL-209.png | St. Vitus Cathedral                    | Prague            | Czech Republic |
+| images/CL-210.png | Trinity College Dublin                 | Dublin            | Ireland        |
+| images/CL-211.png | Ha'penny Bridge                        | Dublin            | Ireland        |
+| images/CL-212.png | Cliffs of Moher                        | Liscannor         | Ireland        |
+| images/CL-213.png | Hungarian Parliament Building          | Budapest          | Hungary        |
+| images/CL-214.png | Fisherman's Bastion                    | Budapest          | Hungary        |
 | images/CL-215.png | Tokyo Tower                            | Tokyo             | Japan          |
 | images/CL-216.png | Tokyo Skytree                          | Tokyo             | Japan          |
 | images/CL-217.png | Sensō-ji                               | Tokyo             | Japan          |
@@ -271,6 +277,17 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-222.png | Tokyo Metropolitan Government Building | Tokyo             | Japan          |
 | images/CL-223.png | Zōjō-ji                                | Tokyo             | Japan          |
 | images/CL-224.png | Kaminarimon                            | Tokyo             | Japan          |
+| images/CL-225.png | Kinkaku-ji                             | Kyoto             | Japan          |
+| images/CL-226.png | Fushimi Inari Taisha                   | Kyoto             | Japan          |
+| images/CL-227.png | Kiyomizu-dera                          | Kyoto             | Japan          |
+| images/CL-228.png | Arashiyama Bamboo Grove                | Kyoto             | Japan          |
+| images/CL-229.png | Osaka Castle                           | Osaka             | Japan          |
+| images/CL-230.png | Dōtonbori                              | Osaka             | Japan          |
+| images/CL-231.png | Mount Fuji                             | Fujinomiya        | Japan          |
+| images/CL-232.png | Himeji Castle                          | Himeji            | Japan          |
+| images/CL-233.png | Victoria Peak                          | Hong Kong         | Hong Kong      |
+| images/CL-234.png | Tian Tan Buddha                        | Lantau Island     | Hong Kong      |
+| images/CL-235.png | Bank of China Tower                    | Hong Kong         | Hong Kong      |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |

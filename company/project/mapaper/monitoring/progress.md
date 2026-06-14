@@ -262,7 +262,7 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): ✅ COMPLETE (sessio
 - [x] Test Architecture Document — unit/integration/UI test strategy
 - [x] Gantt chart produced and reviewed by CTO
 - [x] CEO (Peter Chen) Stage 4 gate approval — **✅ APPROVED 2026-06-06 · Stage 5 Development ACTIVE**
-- [ ] Generate remaining 119/350 landmark images using Gemini (currently 231/350 generated, 66.00% complete — parallel work, non-blocking for Stage 5)
+- [ ] Generate remaining 102/350 landmark images using Gemini (currently 248/350 generated, 70.86% complete — parallel work, non-blocking for Stage 5)
 
 ## Stage 6 Entry Context
 
