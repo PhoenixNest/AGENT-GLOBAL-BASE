@@ -12,13 +12,10 @@ data class FilterUiState(
  * Returns the 14 filters in the canonical strip order.
  * This order is locked for MAPAPER v1.0.
  */
+// IDS v1.1 §S5-A07: positions 1–9 are high-contrast editorial styles;
+// positions 10–14 are warm/colour-grading styles.
 private fun canonicalFilterOrder(): List<FilterType> = listOf(
     FilterType.ORIGINAL,
-    FilterType.WARM,
-    FilterType.CINEMATIC,
-    FilterType.CROSS_PROCESS,
-    FilterType.FADED,
-    FilterType.VIVID,
     FilterType.DRAMA,
     FilterType.MONO,
     FilterType.NOIR,
@@ -27,4 +24,9 @@ private fun canonicalFilterOrder(): List<FilterType> = listOf(
     FilterType.COOL,
     FilterType.TILT_SHIFT,
     FilterType.VIGNETTE,
+    FilterType.WARM,
+    FilterType.CINEMATIC,
+    FilterType.CROSS_PROCESS,
+    FilterType.FADED,
+    FilterType.VIVID,
 )
