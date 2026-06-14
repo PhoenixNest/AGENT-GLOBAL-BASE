@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 283    |
-| Images pending             | 67     |
-| Completion                 | 80.86% |
+| Images generated           | 297    |
+| Images pending             | 53     |
+| Completion                 | 84.86% |
 
 ### Generated Images
 
@@ -323,6 +323,20 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-268.png | Burj Khalifa                           | Dubai             | United Arab Emirates |
 | images/CL-269.png | Burj Al Arab                           | Dubai             | United Arab Emirates |
 | images/CL-270.png | Dubai Frame                            | Dubai             | United Arab Emirates |
+| images/CL-271.png | Western Wall                           | Jerusalem         | Israel         |
+| images/CL-272.png | Dome of the Rock                       | Jerusalem         | Israel         |
+| images/CL-273.png | Sydney Opera House                     | Sydney            | Australia      |
+| images/CL-274.png | Sydney Harbour Bridge                  | Sydney            | Australia      |
+| images/CL-275.png | Bondi Beach                            | Sydney            | Australia      |
+| images/CL-276.png | Flinders Street Station                | Melbourne         | Australia      |
+| images/CL-277.png | Royal Exhibition Building              | Melbourne         | Australia      |
+| images/CL-278.png | Uluru                                  | Uluru             | Australia      |
+| images/CL-279.png | Sky Tower                              | Auckland          | New Zealand    |
+| images/CL-280.png | Milford Sound                          | Fiordland         | New Zealand    |
+| images/CL-281.png | Christ the Redeemer                    | Rio de Janeiro    | Brazil         |
+| images/CL-282.png | Sugarloaf Mountain                     | Rio de Janeiro    | Brazil         |
+| images/CL-283.png | Maracanã Stadium                       | Rio de Janeiro    | Brazil         |
+| images/CL-284.png | São Paulo Museum of Art                | São Paulo         | Brazil         |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |
