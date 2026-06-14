@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,9 +51,9 @@ import io.dev.mapaper.presentation.theme.SurfaceS2
  * Three-step tutorial overlay — a faithful port of the prototype `.tutorial-dialog`.
  *
  * Layout (top → bottom): close button (top-right), step dots, step content (icon / title / body),
- * then a full-width nav row with a 1/3-width Back and a 2/3-width Next. The dialog is capped at
- * 360dp wide (`max-width: 360px`) and centered, so it stays a compact card on large screens instead
- * of stretching edge-to-edge.
+ * a full-width nav row with a 1/3-width Back and a 2/3-width Next, then a "Skip Tutorial" text
+ * link (hidden on step 3, per IDS v1.1 §5.9). The dialog is capped at 360dp wide and centered,
+ * so it stays a compact card on large screens instead of stretching edge-to-edge.
  *
  * Rendered above map chrome in MapScreen, triggered by TutorialUiState.isVisible.
  * FLAG_SECURE is NOT applied here — only on PreviewCropScreen.
@@ -65,6 +66,7 @@ fun TutorialOverlay(
     onBack: () -> Unit,
     onNext: () -> Unit,
     onGotIt: () -> Unit,
+    onSkip: () -> Unit,
 ) {
     AnimatedVisibility(
         visible = isVisible,
@@ -219,6 +221,20 @@ fun TutorialOverlay(
                                     letterSpacing = 1.sp,
                                 )
                             }
+                        }
+
+                        // "Skip Tutorial" — visible on steps 1–2, hidden on step 3 (IDS v1.1 §5.9).
+                        // Uses an invisible placeholder on step 3 so layout height stays stable.
+                        if (currentStep < 2) {
+                            TextButton(onClick = onSkip) {
+                                Text(
+                                    text = stringResource(R.string.tutorial_skip),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = ContentSecondary,
+                                )
+                            }
+                        } else {
+                            Spacer(Modifier.height(36.dp))
                         }
                     }
                 }

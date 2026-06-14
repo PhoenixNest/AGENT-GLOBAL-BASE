@@ -140,7 +140,9 @@
     <!-- Screen 1 — Welcome Splash -->
     <string name="onboarding_wordmark">MAPAPER</string>
     <string name="onboarding_welcome_sublabel">350 · Landmarks · Worldwide</string>
-    <string name="onboarding_welcome_tagline">The world\'s cities, on your screen.</string>
+    <!-- Tagline is split into two parts for two-color rendering: part1 ContentPrimary, part2 AmberBronze italic -->
+    <string name="onboarding_welcome_tagline_part1">The world\'s cities,</string>
+    <string name="onboarding_welcome_tagline_part2">on your screen.</string>
     <string name="onboarding_welcome_subcopy">14 cinematic filters. One tap to set your wallpaper.</string>
     <string name="onboarding_continue_action">Get Started</string>
     <string name="onboarding_skip">Skip</string>
@@ -192,8 +194,10 @@
     <string name="tutorial_step3_body">Tap the save button to set any scene as your wallpaper in one tap.</string>
     <string name="tutorial_close_cd">Close tutorial</string>
     <string name="tutorial_back">Back</string>
-    <string name="tutorial_next">Next</string>
+    <string name="tutorial_next">Next →</string>
     <string name="tutorial_got_it">Got it! ✓</string>
+    <!-- Shown below nav buttons on steps 1–2; hidden on step 3 (IDS §5.9) -->
+    <string name="tutorial_skip">Skip Tutorial</string>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
          Accessibility strings — Phase 5 (WCAG 2.1 AA, PRD R2 AC-9, R4 AC-4)

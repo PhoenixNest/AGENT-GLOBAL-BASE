@@ -362,6 +362,7 @@ fun MapScreen(
             onBack = mapViewModel::previousTutorialStep,
             onNext = mapViewModel::nextTutorialStep,
             onGotIt = mapViewModel::dismissTutorial,
+            onSkip = mapViewModel::dismissTutorial,
         )
     }
 

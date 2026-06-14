@@ -19,10 +19,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.TabRowDefaults.SecondaryIndicator
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -67,11 +73,17 @@ import io.dev.mapaper.domain.model.CameraMode
 import io.dev.mapaper.domain.model.LandmarkType
 
 /**
- * Primary landmark browser — cursive "Landmarks" header, country filter chips, and a single
- * scrollable LazyColumn with 3 discrete sections per IDS v1.1 §S5-A02:
- *   1. Featured — pinned landmarks
- *   2. Country Landmarks — country-grouped with sticky headers
- *   3. Transportation Hubs — airports and train stations
+ * Primary landmark browser — cursive "Landmarks" header, two tabs ("🗺 Landmarks" | "✈ Transport"),
+ * country filter chips (Landmarks tab only), and tab-scoped LazyColumn content.
+ *
+ * Landmarks tab (IDS v1.1 §5.3.1):
+ *   - Country chips filter row directly below the tab bar
+ *   - ⭐ Featured section (pinned, hidden when a country chip is active)
+ *   - Country Landmarks grouped by country with sticky headers
+ *
+ * Transport tab:
+ *   - All transportation hubs (airports, train stations) in a flat list
+ *
  * Compact bottom sheet on phones, left side-panel on the foldable inner screen via [ResponsiveSheet].
  */
 @Composable
@@ -93,6 +105,8 @@ fun LandmarkPanelSheet(
         listOf("") + countryLandmarks.map { it.country }.distinct().sortedBy { countryDisplayName(it) }
     }
     var selectedCountry by remember { mutableStateOf("") }
+    // 0 = Landmarks tab, 1 = Transport tab
+    var selectedTab by remember { mutableIntStateOf(0) }
 
     val filteredCountryLandmarks = if (selectedCountry.isEmpty()) countryLandmarks
     else countryLandmarks.filter { it.country == selectedCountry }
@@ -106,8 +120,49 @@ fun LandmarkPanelSheet(
         closeContentDescription = stringResource(R.string.panel_landmark_detail_close),
         onDismiss = onDismiss,
     ) {
-        // Country filter chips — shown when multiple countries are present
-        if (countries.size > 2) {
+        // Tab bar — "🗺 Landmarks" | "✈ Transport" (IDS v1.1 §5.3.1)
+        TabRow(
+            selectedTabIndex = selectedTab,
+            containerColor = SurfaceS1,
+            contentColor = AmberBronze,
+            indicator = { tabPositions ->
+                if (selectedTab < tabPositions.size) {
+                    SecondaryIndicator(
+                        modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
+                        color = AmberBronze,
+                    )
+                }
+            },
+            divider = { HorizontalDivider(color = PrimaryBorder, thickness = 0.5.dp) },
+        ) {
+            Tab(
+                selected = selectedTab == 0,
+                onClick = { selectedTab = 0 },
+                selectedContentColor = AmberBronze,
+                unselectedContentColor = ContentSecondary,
+                text = {
+                    Text(
+                        text = "🗺 ${stringResource(R.string.panel_landmark_tabs_landmarks)}",
+                        fontWeight = if (selectedTab == 0) FontWeight.SemiBold else FontWeight.Normal,
+                    )
+                },
+            )
+            Tab(
+                selected = selectedTab == 1,
+                onClick = { selectedTab = 1 },
+                selectedContentColor = AmberBronze,
+                unselectedContentColor = ContentSecondary,
+                text = {
+                    Text(
+                        text = "✈ ${stringResource(R.string.panel_landmark_tabs_transport)}",
+                        fontWeight = if (selectedTab == 1) FontWeight.SemiBold else FontWeight.Normal,
+                    )
+                },
+            )
+        }
+
+        // Country chip filter row — Landmarks tab only, shown when multiple countries exist
+        if (selectedTab == 0 && countries.size > 2) {
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -126,45 +181,47 @@ fun LandmarkPanelSheet(
             }
         }
 
-        // Single scrollable LazyColumn with 3 sections — IDS v1.1 §S5-A02 (DESIGN-P2-002)
-        LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
-
-            // Section 1: Featured — pinned landmarks shown only when no country filter is active
-            if (selectedCountry.isEmpty() && panelState.featured.isNotEmpty()) {
-                item(key = "featured_heading") {
-                    SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
-                }
-                items(panelState.featured, key = { "featured_${it.id}" }) { landmark ->
-                    val isPremium = landmark.city in PremiumBadgeCities
-                    LandmarkRow(
-                        landmark = landmark,
-                        onClick = { onLandmarkSelected(landmark) },
-                        showBadge = isPremium,
-                    )
-                }
-            }
-
-            // Section 2: Country Landmarks — country-grouped with sticky headers
-            item(key = "country_heading") {
-                SectionHeaderAmber(text = stringResource(R.string.panel_landmark_country_heading))
-            }
-            groupedLandmarks.forEach { (country, landmarks) ->
-                if (selectedCountry.isEmpty()) {
-                    stickyHeader(key = "header_$country") {
-                        SectionHeaderAmber(text = countryDisplayName(country))
+        // Scrollable content — switches between Landmarks and Transport tab content
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(bottom = 32.dp),
+        ) {
+            if (selectedTab == 0) {
+                // ── Landmarks tab ──────────────────────────────────────────────
+                // Section 1: Featured — pinned at top, hidden when a country chip is active
+                if (selectedCountry.isEmpty() && panelState.featured.isNotEmpty()) {
+                    item(key = "featured_heading") {
+                        SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
+                    }
+                    items(panelState.featured, key = { "featured_${it.id}" }) { landmark ->
+                        val isPremium = landmark.city in PremiumBadgeCities
+                        LandmarkRow(
+                            landmark = landmark,
+                            onClick = { onLandmarkSelected(landmark) },
+                            showBadge = isPremium,
+                        )
                     }
                 }
-                items(landmarks, key = { it.id }) { landmark ->
+
+                // Section 2: Country Landmarks — country-grouped with sticky headers
+                item(key = "country_heading") {
+                    SectionHeaderAmber(text = stringResource(R.string.panel_landmark_country_heading))
+                }
+                groupedLandmarks.forEach { (country, landmarks) ->
+                    if (selectedCountry.isEmpty()) {
+                        stickyHeader(key = "header_$country") {
+                            SectionHeaderAmber(text = countryDisplayName(country))
+                        }
+                    }
+                    items(landmarks, key = { it.id }) { landmark ->
+                        LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
+                    }
+                }
+            } else {
+                // ── Transport tab ──────────────────────────────────────────────
+                items(transportLandmarks, key = { "transport_${it.id}" }) { landmark ->
                     LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
                 }
-            }
-
-            // Section 3: Transportation Hubs — airports and train stations
-            item(key = "transport_heading") {
-                SectionHeaderAmber(text = stringResource(R.string.panel_landmark_transport_heading))
-            }
-            items(transportLandmarks, key = { "transport_${it.id}" }) { landmark ->
-                LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
             }
         }
     }

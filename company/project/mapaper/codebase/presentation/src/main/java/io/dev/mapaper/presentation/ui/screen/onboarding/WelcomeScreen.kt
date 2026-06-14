@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -111,12 +112,21 @@ fun WelcomeScreen(
 
             Spacer(Modifier.weight(0.25f))
 
-            // Tagline — hero-weight headline
+            // Tagline — two-part: primary text in ContentPrimary, italic closer in AmberBronze
+            // (prototype two-color split: "The world's cities," white + "on your screen." amber italic)
             Text(
-                text = stringResource(R.string.onboarding_welcome_tagline),
+                text = stringResource(R.string.onboarding_welcome_tagline_part1),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = ContentPrimary,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = stringResource(R.string.onboarding_welcome_tagline_part2),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                fontStyle = FontStyle.Italic,
+                color = AmberBronze,
                 textAlign = TextAlign.Center,
             )
 
