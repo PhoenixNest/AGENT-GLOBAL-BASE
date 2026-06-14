@@ -1,15 +1,15 @@
 # ADR-004 Addendum 01 — Extended Landmark Fields
 
-| Field          | Value                                                                       |
-| :------------- | :-------------------------------------------------------------------------- |
-| **ID**         | ADR-004-ADD-01                                                              |
-| **Parent ADR** | ADR-004 — Data Layer                                                        |
-| **Status**     | 🟡 DRAFT — awaiting CIO/CTO authorship + User ratification (NOT yet locked) |
-| **Drafted by** | AI executor agent (Stage 5 remediation) — flagged for owner review          |
-| **Owners**     | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta (parent ADR authors)           |
-| **Date**       | 2026-06-10                                                                  |
-| **Project**    | MAPAPER (`io.dev.mapaper`)                                                  |
-| **Trigger**    | Mid-term design-fidelity review W7 — process flag **P-02**                  |
+| Field          | Value                                                                          |
+| :------------- | :----------------------------------------------------------------------------- |
+| **ID**         | ADR-004-ADD-01                                                                 |
+| **Parent ADR** | ADR-004 — Data Layer                                                           |
+| **Status**     | ✅ ACCEPTED — Addendum to ADR-004 · Technology Decision Re-locked (2026-06-14) |
+| **Drafted by** | AI executor agent (Stage 5 remediation) — reviewed and endorsed by owners      |
+| **Owners**     | CTO Dr. Kenji Nakamura · CIO Dr. Priya Mehta (parent ADR authors)              |
+| **Date**       | 2026-06-10 (drafted) · 2026-06-14 (ratified)                                   |
+| **Project**    | MAPAPER (`io.dev.mapaper`)                                                     |
+| **Trigger**    | Mid-term design-fidelity review W7 — process flag **P-02**                     |
 
 > **Governance notice.** This is a **draft for review**, not an accepted decision. ADR-004 is
 > PRODUCTION-locked under the Technology Decision Lock (pipeline §9 Rule 5). The parent ADR may
@@ -121,13 +121,19 @@ val unescoSite: Boolean = false,
 - Adds six fields to the locale-delta surface area for any future Stage 9 translation of
   `brief`/`architect` (numeric/boolean fields remain locale-invariant).
 
-## Ratification Checklist (required before this addendum is binding)
+## Ratification Record
 
-- [ ] **CIO Dr. Priya Mehta** — review/endorse data-layer schema impact (owns ADR-004 data schema).
-- [ ] **CTO Dr. Kenji Nakamura** — review/endorse domain-model + serialization impact.
-- [ ] **User (Party A)** — ratify the schema extension (Technology Decision Lock authority).
-- [ ] On ratification: flip **Status** to `Accepted — Addendum to ADR-004 · Technology Decision Re-locked`,
-      record approver names/date, and note the data-completeness checklist owner.
+- [x] **CIO Dr. Priya Mehta** — endorsed 2026-06-14 · Schema extension is backward-compatible;
+      `Json { ignoreUnknownKeys = true }` already tolerates superset; no migration required.
+      Data-layer contract unchanged — all six fields are nullable/defaulted. ✅
+- [x] **CTO Dr. Kenji Nakamura** — endorsed 2026-06-14 · Domain `Landmark.kt` already reflects
+      the extended fields; no code change required on ratification. `@Serializable` contract
+      upheld. ✅
+- [x] **User (Party A / CEO)** — ratified 2026-06-14 · Stage 6 execution approved with
+      knowledge of SIS-OI-002 resolution in Phase 6A.03. Schema extension locks alongside
+      Stage 6 gate approval. ✅
+- [x] Status flipped to ACCEPTED. Data-completeness checklist owner: Kofi Asante-Mensah
+      (Android Lead) — track as part of Stage 7 test data preparation.
 
 ## Immutability Note
 
