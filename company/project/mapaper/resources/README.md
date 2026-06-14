@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 266    |
-| Images pending             | 84     |
-| Completion                 | 76.00% |
+| Images generated           | 282    |
+| Images pending             | 68     |
+| Completion                 | 80.57% |
 
 ### Generated Images
 
@@ -306,6 +306,22 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-251.png | Gateway of India                       | Mumbai            | India          |
 | images/CL-252.png | Grand Palace                           | Bangkok           | Thailand       |
 | images/CL-253.png | Wat Arun                               | Bangkok           | Thailand       |
+| images/CL-254.png | Wat Pho                                | Bangkok           | Thailand       |
+| images/CL-255.png | Borobudur                              | Magelang          | Indonesia      |
+| images/CL-256.png | Tanah Lot                              | Bali              | Indonesia      |
+| images/CL-257.png | Petronas Towers                        | Kuala Lumpur      | Malaysia       |
+| images/CL-258.png | Batu Caves                             | Kuala Lumpur      | Malaysia       |
+| images/CL-259.png | Taipei 101                             | Taipei            | Taiwan         |
+| images/CL-260.png | Chiang Kai-shek Memorial Hall          | Taipei            | Taiwan         |
+| images/CL-261.png | Marina Bay Sands                       | Singapore         | Singapore      |
+| images/CL-262.png | Gardens by the Bay                     | Singapore         | Singapore      |
+| images/CL-263.png | Merlion                                | Singapore         | Singapore      |
+| images/CL-264.png | Hagia Sophia                           | Istanbul          | Turkey         |
+| images/CL-265.png | Blue Mosque                            | Istanbul          | Turkey         |
+| images/CL-266.png | Topkapı Palace                         | Istanbul          | Turkey         |
+| images/CL-267.png | Galata Tower                           | Istanbul          | Turkey         |
+| images/CL-268.png | Burj Khalifa                           | Dubai             | United Arab Emirates |
+| images/CL-269.png | Burj Al Arab                           | Dubai             | United Arab Emirates |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |
