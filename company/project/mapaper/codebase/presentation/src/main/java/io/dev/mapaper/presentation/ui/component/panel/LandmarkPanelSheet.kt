@@ -111,6 +111,12 @@ fun LandmarkPanelSheet(
     val filteredCountryLandmarks = if (selectedCountry.isEmpty()) countryLandmarks
     else countryLandmarks.filter { it.country == selectedCountry }
 
+    // Transport hubs belong exclusively in the Transport tab; filter them from the Featured list
+    // shown in the Landmarks tab so the two tabs have strictly non-overlapping content.
+    val featuredInLandmarksTab = remember(panelState.featured) {
+        panelState.featured.filter { it.type != LandmarkType.transportation }
+    }
+
     val groupedLandmarks = remember(filteredCountryLandmarks) {
         filteredCountryLandmarks.groupBy { it.country }.entries.sortedBy { it.key }
     }
@@ -189,11 +195,11 @@ fun LandmarkPanelSheet(
             if (selectedTab == 0) {
                 // ── Landmarks tab ──────────────────────────────────────────────
                 // Section 1: Featured — pinned at top, hidden when a country chip is active
-                if (selectedCountry.isEmpty() && panelState.featured.isNotEmpty()) {
+                if (selectedCountry.isEmpty() && featuredInLandmarksTab.isNotEmpty()) {
                     item(key = "featured_heading") {
                         SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
                     }
-                    items(panelState.featured, key = { "featured_${it.id}" }) { landmark ->
+                    items(featuredInLandmarksTab, key = { "featured_${it.id}" }) { landmark ->
                         val isPremium = landmark.city in PremiumBadgeCities
                         LandmarkRow(
                             landmark = landmark,
@@ -203,9 +209,12 @@ fun LandmarkPanelSheet(
                     }
                 }
 
-                // Section 2: Country Landmarks — country-grouped with sticky headers
-                item(key = "country_heading") {
-                    SectionHeaderAmber(text = stringResource(R.string.panel_landmark_country_heading))
+                // Section 2: Country Landmarks — header hidden when a country chip is active
+                // (the sticky country header below already identifies the filtered set).
+                if (selectedCountry.isEmpty()) {
+                    item(key = "country_heading") {
+                        SectionHeaderAmber(text = stringResource(R.string.panel_landmark_country_heading))
+                    }
                 }
                 groupedLandmarks.forEach { (country, landmarks) ->
                     if (selectedCountry.isEmpty()) {

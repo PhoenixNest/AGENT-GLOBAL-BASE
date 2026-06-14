@@ -2,12 +2,12 @@
 
 ## Current State
 
-- **Stage:** 6 (Architecture & Conformance Review) — **IN PROGRESS** · Phase 6D ✅ · Phase 6E (Design Fidelity) 🔵 IN PROGRESS
-- **Stage Progress:** Phase 6A ✅ · Phase 6B ✅ (22 defects: 0 P0, 2 P1, 10 P2, 10 P3) · Phase 6C ✅ · Phase 6D ✅ COMPLETE · Phase 6E 🔵 ACTIVE
+- **Stage:** 6 (Architecture & Conformance Review) — **IN PROGRESS** · Phase 6D ✅ · Phase 6E (Design Fidelity) 🔵 FIXES COMPLETE — COMMIT PENDING
+- **Stage Progress:** Phase 6A ✅ · Phase 6B ✅ (22 defects: 0 P0, 2 P1, 10 P2, 10 P3) · Phase 6C ✅ · Phase 6D ✅ COMPLETE · Phase 6E 🔵 ALL FIXES APPLIED
 - **Platform Strategy:** Android-only
-- **Status:** Phase 6E design fidelity in progress — 3 prototype discrepancies fixed: (1) LandmarkPanelSheet TabRow restored ("🗺 Landmarks" / "✈ Transport") — CRITICAL; (2) TutorialOverlay "Skip Tutorial" link added — MEDIUM; (3) WelcomeScreen two-color tagline (amber italic part 2) — LOW. BUILD SUCCESSFUL 2m 8s, 36 unit tests ✅. ARCH-P3-002 (font deletion) still requires manual action by user.
-- **Last Updated:** 2026-06-14 21:00:00 UTC+8
-- **Session ID:** session-20260614-210000
+- **Status:** Phase 6E complete (6 fixes total across 2 sessions — commit pending). Session 210000: (1) LandmarkPanelSheet TabRow restored, (2) TutorialOverlay Skip link, (3) WelcomeScreen two-color tagline. Session 232000: (4) Tutorial Next full-width on step 0, (5) COUNTRY LANDMARKS header conditional + transport filter from Featured, (6) ResponsiveSheet animated close (sheetState.hide()). BUILD SUCCESSFUL 1m 16s. ARCH-P3-002 (font deletion) still requires manual action by user.
+- **Last Updated:** 2026-06-14 23:20:00 UTC+8
+- **Session ID:** session-20260614-232000
 
 ## Stage Status
 

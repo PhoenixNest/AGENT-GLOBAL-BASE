@@ -172,40 +172,16 @@ fun TutorialOverlay(
 
                         Spacer(Modifier.height(28.dp))
 
-                        // Nav row — full width; Back occupies 1/3 and Next 2/3 (prototype
-                        // `.tutorial-btn-back { flex:1 }` / `.tutorial-btn-next { flex:2 }`). The
-                        // Back slot keeps its width on step 0 (hidden, not removed) so Next never jumps.
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Box(modifier = Modifier.weight(1f)) {
-                                if (currentStep > 0) {
-                                    Button(
-                                        onClick = onBack,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(48.dp),
-                                        shape = RoundedCornerShape(12.dp),
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = Color.White.copy(alpha = 0.04f),
-                                            contentColor = ContentPrimary,
-                                        ),
-                                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.tutorial_back),
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                    }
-                                }
-                            }
-
-                            val isLastStep = currentStep >= 2
+                        // Step 0: full-width Next so the button is centered — an empty Back
+                        // placeholder would offset it to the right 2/3 of the card.
+                        // Steps 1+: Back (weight 1f) + Next/Got It (weight 2f) side-by-side
+                        // (prototype `.tutorial-btn-back { flex:1 }` / `.tutorial-btn-next { flex:2 }`).
+                        val isLastStep = currentStep >= 2
+                        if (currentStep == 0) {
                             Button(
-                                onClick = { if (isLastStep) onGotIt() else onNext() },
+                                onClick = onNext,
                                 modifier = Modifier
-                                    .weight(2f)
+                                    .fillMaxWidth()
                                     .height(48.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
@@ -214,12 +190,52 @@ fun TutorialOverlay(
                                 ),
                             ) {
                                 Text(
-                                    text = stringResource(
-                                        if (isLastStep) R.string.tutorial_got_it else R.string.tutorial_next,
-                                    ),
+                                    text = stringResource(R.string.tutorial_next),
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.sp,
                                 )
+                            }
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Button(
+                                    onClick = onBack,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp),
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = Color.White.copy(alpha = 0.04f),
+                                        contentColor = ContentPrimary,
+                                    ),
+                                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.tutorial_back),
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                }
+                                Button(
+                                    onClick = { if (isLastStep) onGotIt() else onNext() },
+                                    modifier = Modifier
+                                        .weight(2f)
+                                        .height(48.dp),
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = AmberBronze,
+                                        contentColor = OnAmberBronze,
+                                    ),
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            if (isLastStep) R.string.tutorial_got_it else R.string.tutorial_next,
+                                        ),
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 1.sp,
+                                    )
+                                }
                             }
                         }
 

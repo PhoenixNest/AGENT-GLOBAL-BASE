@@ -34,7 +34,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -87,6 +89,17 @@ fun ResponsiveSheet(
     } else {
         val screenHeightDp = LocalConfiguration.current.screenHeightDp
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = skipPartiallyExpanded)
+        val coroutineScope = rememberCoroutineScope()
+        // The × close button bypasses Material 3's built-in swipe-dismiss animation path.
+        // Calling sheetState.hide() first slides the sheet out, then onDismiss() removes it
+        // from composition — giving the close button the same feel as a user swipe.
+        val animatedClose: () -> Unit = {
+            coroutineScope.launch {
+                sheetState.hide()
+            }.invokeOnCompletion {
+                if (!sheetState.isVisible) onDismiss()
+            }
+        }
         // MapaperSheetHandle measures ~18dp (padding 10+4 top/bottom around a 4dp pill).
         // Total target sheet surface = screenHeight - 200dp (nameplate safe zone).
         // Subtracting the drag handle from the content area gives the content Box size,
@@ -114,7 +127,7 @@ fun ResponsiveSheet(
                     MapaperSheetHeader(
                         title = title,
                         closeContentDescription = closeContentDescription,
-                        onClose = onDismiss,
+                        onClose = animatedClose,
                     )
                     body()
                 }
