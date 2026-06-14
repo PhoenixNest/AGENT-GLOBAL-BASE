@@ -18,8 +18,8 @@ data class SettingsUiState(
     val showPoiLabels: Boolean = false,
     val showTransitLabels: Boolean = false,
 
-    // Privacy section
-    val telemetryEnabled: Boolean = true,
+    // Privacy section — SRD §15 NFR-PRIV-01: consent required before collection; default must be false.
+    val telemetryEnabled: Boolean = false,
 
     // Wallpaper set destination
     val wallpaperTarget: WallpaperTarget = WallpaperTarget.BOTH,
