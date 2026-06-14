@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -27,12 +28,15 @@ import androidx.compose.material3.TabRowDefaults.SecondaryIndicator
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,9 +81,10 @@ import io.dev.mapaper.domain.model.LandmarkType
  * country filter chips (Landmarks tab only), and tab-scoped LazyColumn content.
  *
  * Landmarks tab (IDS v1.1 §5.3.1):
- *   - Country chips filter row directly below the tab bar
- *   - ⭐ Featured section (pinned, hidden when a country chip is active)
- *   - Country Landmarks grouped by country with sticky headers
+ *   - Country chips scroll row directly below the tab bar — tapping a chip animates to that
+ *     country's sticky section; the full list is never filtered or replaced
+ *   - ⭐ Featured section (always visible at top)
+ *   - Country Landmarks grouped by country with sticky headers (always all countries)
  *
  * Transport tab:
  *   - All transportation hubs (airports, train stations) in a flat list
@@ -108,8 +113,8 @@ fun LandmarkPanelSheet(
     // 0 = Landmarks tab, 1 = Transport tab
     var selectedTab by remember { mutableIntStateOf(0) }
 
-    val filteredCountryLandmarks = if (selectedCountry.isEmpty()) countryLandmarks
-    else countryLandmarks.filter { it.country == selectedCountry }
+    // Chip selection scrolls to the country's section; the full list is always shown.
+    val filteredCountryLandmarks = countryLandmarks
 
     // Transport hubs belong exclusively in the Transport tab; filter them from the Featured list
     // shown in the Landmarks tab so the two tabs have strictly non-overlapping content.
@@ -120,6 +125,26 @@ fun LandmarkPanelSheet(
     val groupedLandmarks = remember(filteredCountryLandmarks) {
         filteredCountryLandmarks.groupBy { it.country }.entries.sortedBy { it.key }
     }
+
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+
+    // Maps each country ISO code to its sticky-header item index so chips can
+    // animate-scroll to the right section without replacing the list data.
+    val countryScrollIndex = remember(featuredInLandmarksTab, groupedLandmarks) {
+        var idx = 0
+        if (featuredInLandmarksTab.isNotEmpty()) idx += 1 + featuredInLandmarksTab.size
+        idx += 1  // COUNTRY LANDMARKS heading
+        buildMap {
+            for ((country, landmarks) in groupedLandmarks) {
+                put(country, idx)
+                idx += 1 + landmarks.size
+            }
+        }
+    }
+
+    // Reset scroll to top whenever the user switches tabs.
+    LaunchedEffect(selectedTab) { listState.scrollToItem(0) }
 
     ResponsiveSheet(
         title = stringResource(R.string.panel_landmark_title),
@@ -181,7 +206,18 @@ fun LandmarkPanelSheet(
                             countryDisplayName(country)
                         },
                         selected = selectedCountry == country,
-                        onClick = { selectedCountry = country },
+                        onClick = {
+                            selectedCountry = country
+                            coroutineScope.launch {
+                                if (country.isEmpty()) {
+                                    listState.animateScrollToItem(0)
+                                } else {
+                                    countryScrollIndex[country]?.let {
+                                        listState.animateScrollToItem(it)
+                                    }
+                                }
+                            }
+                        },
                     )
                 }
             }
@@ -189,13 +225,14 @@ fun LandmarkPanelSheet(
 
         // Scrollable content — switches between Landmarks and Transport tab content
         LazyColumn(
+            state = listState,
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(bottom = 32.dp),
         ) {
             if (selectedTab == 0) {
                 // ── Landmarks tab ──────────────────────────────────────────────
-                // Section 1: Featured — pinned at top, hidden when a country chip is active
-                if (selectedCountry.isEmpty() && featuredInLandmarksTab.isNotEmpty()) {
+                // Section 1: Featured — always visible; chips scroll to a country, never filter.
+                if (featuredInLandmarksTab.isNotEmpty()) {
                     item(key = "featured_heading") {
                         SectionHeaderAmber(text = "⭐ " + stringResource(R.string.panel_landmark_featured_heading))
                     }
@@ -209,18 +246,14 @@ fun LandmarkPanelSheet(
                     }
                 }
 
-                // Section 2: Country Landmarks — header hidden when a country chip is active
-                // (the sticky country header below already identifies the filtered set).
-                if (selectedCountry.isEmpty()) {
-                    item(key = "country_heading") {
-                        SectionHeaderAmber(text = stringResource(R.string.panel_landmark_country_heading))
-                    }
+                // Section 2: Country Landmarks with sticky headers — always emitted so
+                // countryScrollIndex can target any sticky header via animateScrollToItem.
+                item(key = "country_heading") {
+                    SectionHeaderAmber(text = stringResource(R.string.panel_landmark_country_heading))
                 }
                 groupedLandmarks.forEach { (country, landmarks) ->
-                    if (selectedCountry.isEmpty()) {
-                        stickyHeader(key = "header_$country") {
-                            SectionHeaderAmber(text = countryDisplayName(country))
-                        }
+                    stickyHeader(key = "header_$country") {
+                        SectionHeaderAmber(text = countryDisplayName(country))
                     }
                     items(landmarks, key = { it.id }) { landmark ->
                         LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
