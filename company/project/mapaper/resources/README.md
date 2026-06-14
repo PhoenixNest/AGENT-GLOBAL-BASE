@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 282    |
-| Images pending             | 68     |
-| Completion                 | 80.57% |
+| Images generated           | 283    |
+| Images pending             | 67     |
+| Completion                 | 80.86% |
 
 ### Generated Images
 
@@ -322,6 +322,7 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-267.png | Galata Tower                           | Istanbul          | Turkey         |
 | images/CL-268.png | Burj Khalifa                           | Dubai             | United Arab Emirates |
 | images/CL-269.png | Burj Al Arab                           | Dubai             | United Arab Emirates |
+| images/CL-270.png | Dubai Frame                            | Dubai             | United Arab Emirates |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |
