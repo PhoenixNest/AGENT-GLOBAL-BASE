@@ -46,7 +46,10 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override fun getWallpaperTarget(): Flow<WallpaperTarget> =
         dataStore.data.map { prefs ->
-            WallpaperTarget.valueOf(prefs[WALLPAPER_TARGET] ?: WallpaperTarget.BOTH.name)
+            // SEC-P2-002: entries.firstOrNull degrades gracefully to the default on DataStore
+            // corruption or a future enum rename, instead of crashing with IllegalArgumentException.
+            val raw = prefs[WALLPAPER_TARGET] ?: WallpaperTarget.BOTH.name
+            WallpaperTarget.entries.firstOrNull { it.name == raw } ?: WallpaperTarget.BOTH
         }
 
     override suspend fun setWallpaperTarget(target: WallpaperTarget) {
@@ -76,7 +79,9 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override fun getManualLightPreset(): Flow<LightPreset> =
         dataStore.data.map { prefs ->
-            LightPreset.valueOf(prefs[MANUAL_LIGHT_PRESET] ?: LightPreset.DAY.name)
+            // SEC-P2-002: same safe-parse pattern — avoids IllegalArgumentException on corruption.
+            val raw = prefs[MANUAL_LIGHT_PRESET] ?: LightPreset.DAY.name
+            LightPreset.entries.firstOrNull { it.name == raw } ?: LightPreset.DAY
         }
 
     override suspend fun setManualLightPreset(preset: LightPreset) {

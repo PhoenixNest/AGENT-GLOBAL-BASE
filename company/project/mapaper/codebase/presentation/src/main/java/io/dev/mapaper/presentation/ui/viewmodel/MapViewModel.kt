@@ -260,4 +260,21 @@ class MapViewModel @Inject constructor(
     fun onMapReady() {
         _uiState.update { it.copy(isLoading = false) }
     }
+
+    /**
+     * Re-reads the current light preset immediately when the app returns to the foreground.
+     * Satisfies PRD R1 AC#7 — without this the polling loop can be up to 60 s away from its
+     * next tick on resume, leaving the preset stale until the next scheduled emission.
+     */
+    fun onResumed() {
+        viewModelScope.launch {
+            val auto = settingsRepository.isAutoLightPresetEnabled().first()
+            val preset = if (auto) {
+                scheduleLightPresetPollingUseCase().first()
+            } else {
+                settingsRepository.getManualLightPreset().first()
+            }
+            _uiState.update { it.copy(lightPreset = preset) }
+        }
+    }
 }

@@ -11,6 +11,7 @@ import io.dev.mapaper.presentation.ui.state.FilterUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -39,6 +40,9 @@ class FilterViewModel @Inject constructor(
     val shaders get() = shaderCache.shaders
 
     init {
+        // ARCH-P2-001: pre-compile all 14 AGSL shaders on a background thread so the first
+        // filter-chip tap is stutter-free (no compile stall on the rendering thread).
+        viewModelScope.launch(Dispatchers.Default) { shaderCache.shaders }
         viewModelScope.launch {
             getActiveFilterUseCase().collect { filter ->
                 _uiState.update { it.copy(selectedFilter = filter) }

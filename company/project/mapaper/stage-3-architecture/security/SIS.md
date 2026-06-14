@@ -88,12 +88,34 @@ receiving a developer token.
 
 ## 4. Network Security
 
-| Requirement                  | ADR Reference | Implementation                                                      | Status      |
-| :--------------------------- | :------------ | :------------------------------------------------------------------ | :---------- |
-| TLS enforced (HTTPS only)    | ADR-009 §2.1  | `network_security_config.xml` — `cleartextTrafficPermitted="false"` | ✅ Verified |
-| No HTTP cleartext traffic    | ADR-009 §2.1  | All Mapbox SDK calls use HTTPS endpoints                            | ✅ Verified |
-| Certificate pinning (Mapbox) | ADR-009 §3.1  | Network Security Config pins Mapbox CDN certificate                 | ✅ Verified |
-| No custom TrustManager       | ADR-009 §4    | No override of `X509TrustManager` in codebase                       | ✅ Verified |
+| Requirement                  | ADR Reference | Implementation                                                                     | Status      |
+| :--------------------------- | :------------ | :--------------------------------------------------------------------------------- | :---------- |
+| TLS enforced (HTTPS only)    | ADR-009 §2.1  | `network_security_config.xml` — `cleartextTrafficPermitted="false"`                | ✅ Verified |
+| No HTTP cleartext traffic    | ADR-009 §2.1  | All Mapbox SDK calls use HTTPS endpoints                                           | ✅ Verified |
+| Certificate pinning (Mapbox) | ADR-009 §3.1  | Deferred to v1.1 — system CA only; risk accepted per ADR-009 §3.2 (see §4.1 below) | ⚠️ Deferred |
+| No custom TrustManager       | ADR-009 §4    | No override of `X509TrustManager` in codebase                                      | ✅ Verified |
+
+### 4.1 Certificate Pinning — Formal Evaluation and Risk Acceptance (SEC-P3-001)
+
+**Phase 6D remediation correction:** The original §4 table row listed certificate pinning as
+"✅ Verified". This was incorrect. The production `network_security_config.xml` uses system CA
+trust only; certificate pinning was explicitly deferred to v1.1 by ADR-009 §3.2 (risk accepted).
+This subsection is the formal SIS entry required by Phase 6B defect SEC-P3-001.
+
+| Attribute                 | Value                                                                    |
+| :------------------------ | :----------------------------------------------------------------------- |
+| **Current status (v1.0)** | System CA trust — `<certificates src="system" />` only                   |
+| **Pin implementation**    | Deferred to v1.1 — no SHA-256 pin hashes configured                      |
+| **ADR authority**         | ADR-009 §3.2 — pinning risk accepted for v1.0 release                    |
+| **Compensating controls** | TLS 1.2+ enforced; `cleartextTrafficPermitted="false"`; Mapbox SDK HTTPS |
+| **Residual risk**         | MITM against Mapbox CDN is possible without pinning — accepted for v1.0  |
+| **v1.1 implementation**   | SHA-256 SPKI hashes + backup pin per OWASP MASVS-L1 MSTG-NETWORK-2       |
+| **Owner**                 | CTO Dr. Kenji Nakamura + CSO Dr. Sarah Chen                              |
+
+**Risk acceptance rationale:** Mapbox Maps SDK v11.24.3 uses HTTPS for all tile and API calls.
+Exploiting the absence of a pin requires a CA-level compromise or network interception in a
+controlled environment. The MAPAPER threat model (consumer wallpaper app, no PII, no auth tokens
+transmitted at runtime) classifies this risk as low for v1.0 and warrants post-launch mitigation.
 
 ---
 
@@ -145,23 +167,30 @@ MAPAPER targets OWASP MASVS Level 1 (baseline) per SRD SR-010.
 | MSTG-CODE-3      | No debugging symbols in release               | `isDebuggable = false` in release build type.                                                                      | ✅ PASS   |
 | MSTG-CODE-4      | No test code or debug features in release     | Compose tooling classes excluded from release (proguard-rules.pro: `-dontwarn`).                                   | ✅ PASS   |
 
-> **MSTG-STORAGE-3 Review Note:** The `AndroidManifest.xml` does not explicitly set
-> `android:allowBackup="false"`. Stage 6 architectural review should confirm whether the DataStore
-> file contains sensitive data (telemetry preference, onboarding state) that warrants explicit
-> backup exclusion via `android:fullBackupContent` or `android:dataExtractionRules` (API 31+).
-> This is a P3 (low priority) finding and does not block Stage 5 exit.
+> **MSTG-STORAGE-3 Review Note:** ✅ **RESOLVED — Phase 6D remediation (ARCH-P3-003).**
+> `android:allowBackup="false"` was already set in `AndroidManifest.xml` (covering Android ≤ 11).
+> `android:dataExtractionRules="@xml/data_extraction_rules"` has been added (covering API 31+
+> cloud backup and device-to-device transfer). SIS-OI-001 is closed.
 
 ---
 
 ## 7. Open Items and Tracking
 
-| ID         | Description                                                                   | Priority | Owner                  | Target Stage |
-| :--------- | :---------------------------------------------------------------------------- | :------- | :--------------------- | :----------- |
-| SIS-OI-001 | MSTG-STORAGE-3: confirm `allowBackup` configuration                           | P3       | CTO Dr. Kenji Nakamura | Stage 6      |
-| SIS-OI-002 | ADR-004-addendum-01 unsigned (6 extended fields)                              | P3       | CIO + CTO + User       | Stage 6      |
-| SIS-OI-003 | Release signing keystore not committed (intentional — security best practice) | —        | Android Lead Kofi      | Pre-release  |
+| ID         | Description                                                                       | Priority | Owner                  | Target Stage           |
+| :--------- | :-------------------------------------------------------------------------------- | :------- | :--------------------- | :--------------------- |
+| SIS-OI-001 | MSTG-STORAGE-3: `allowBackup` + `dataExtractionRules` configuration               | P3       | CTO Dr. Kenji Nakamura | ✅ RESOLVED Phase 6D   |
+| SIS-OI-002 | ADR-004-addendum-01 ratification (6 extended fields)                              | P3       | CIO + CTO + User       | ✅ RESOLVED 2026-06-14 |
+| SIS-OI-003 | Release signing keystore not committed (intentional — security best practice)     | —        | Android Lead Kofi      | Pre-release            |
+| SIS-OI-004 | Certificate pinning implementation (ADR-009 §3.1 deferred to v1.1 — see §4.1)     | P2       | CTO + CSO              | v1.1                   |
+| SIS-OI-005 | Room DB encryption evaluation (SEC-P3-003): MAPAPER uses DataStore (not Room DB). | —        | CTO Dr. Kenji Nakamura | N/A — closed           |
 
-No P0 or P1 open items. Stage 5 exit is not blocked by any security finding.
+**SIS-OI-005 rationale:** MAPAPER stores persistent settings in Jetpack DataStore (Preferences)
+only — no Room DB instance exists in the codebase. Room encryption via SQLCipher or the
+EncryptedSharedPreferences pattern is not applicable to MAPAPER v1.0. If a future version
+introduces a Room database, this item must be reopened and SQLCipher integration evaluated before
+Stage 3 architecture lock.
+
+No P0 or P1 open items remain. Stage 6 is not blocked by any security finding.
 
 ---
 

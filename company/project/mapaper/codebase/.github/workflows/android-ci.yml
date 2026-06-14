@@ -59,9 +59,9 @@ jobs:
         working-directory: company/project/mapaper/codebase
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Lint
+      - name: Lint (lintDebug — QA-P3-001)
         working-directory: company/project/mapaper/codebase
-        run: ./gradlew lint --stacktrace
+        run: ./gradlew lintDebug --stacktrace
 
       - name: Unit Tests
         working-directory: company/project/mapaper/codebase

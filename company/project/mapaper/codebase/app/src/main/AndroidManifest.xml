@@ -10,13 +10,15 @@
     <!--
         Security constraints (non-negotiable — any violation is P0/P1):
         - No ACCESS_FINE_LOCATION or ACCESS_COARSE_LOCATION (SR-014)
-        - android:allowBackup="false" — DataStore sandbox excluded from backups (ADR-007)
+        - android:allowBackup="false" — DataStore sandbox excluded from legacy backups (ADR-007)
+        - android:dataExtractionRules — API 31+ backup/transfer exclusions for DataStore (ARCH-P3-003)
         - android:usesCleartextTraffic="false" — enforced by network_security_config (ADR-009)
         - android:networkSecurityConfig — HTTPS-only, system CA (ADR-009, SR-006)
     -->
     <application
         android:name=".MapaperApplication"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"

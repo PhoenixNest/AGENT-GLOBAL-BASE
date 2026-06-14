@@ -135,7 +135,7 @@ private fun PreviewSearchSheetEmpty() {
                 OutlinedTextField(
                     value = "",
                     onValueChange = {},
-                    placeholder = { Text("Search landmarks…") },
+                    placeholder = { Text(stringResource(R.string.panel_landmark_search_hint)) },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Filled.Search,

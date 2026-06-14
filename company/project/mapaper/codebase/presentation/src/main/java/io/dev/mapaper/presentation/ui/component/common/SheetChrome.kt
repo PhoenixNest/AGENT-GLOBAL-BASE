@@ -20,7 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import io.dev.mapaper.presentation.R
-import io.dev.mapaper.presentation.theme.BorderStrong
+import io.dev.mapaper.presentation.theme.AmberBronze
 import io.dev.mapaper.presentation.theme.BorderSubtle
 import io.dev.mapaper.presentation.theme.ContentPrimary
 import io.dev.mapaper.presentation.theme.ContentSecondary
@@ -48,7 +48,9 @@ fun MapaperSheetHandle(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .size(width = 36.dp, height = 4.dp)
                 .clip(PillShape)
-                .background(BorderStrong),
+                // IDS v1.1 §S5-A05: AmberBronze at 60% opacity — visible against the
+                // #0B0B0D map background that shows behind the bottom sheet.
+                .background(AmberBronze.copy(alpha = 0.6f)),
         )
     }
 }

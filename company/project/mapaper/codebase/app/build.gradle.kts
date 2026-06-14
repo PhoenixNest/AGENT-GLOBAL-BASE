@@ -37,7 +37,9 @@ android {
             "\"${
                 localProps.getProperty("MAPBOX_PUBLIC_TOKEN")
                     ?: System.getenv("MAPBOX_PUBLIC_TOKEN")
-                    ?: ""
+                    // SEC-P2-001: fail the build explicitly so no release APK ships with
+                    // a silent empty-string token that would produce a blank map at runtime.
+                    ?: throw GradleException("MAPBOX_PUBLIC_TOKEN not set in local.properties or environment")
             }\"",
         )
     }

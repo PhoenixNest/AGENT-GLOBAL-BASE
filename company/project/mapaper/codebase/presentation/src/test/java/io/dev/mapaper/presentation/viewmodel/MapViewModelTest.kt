@@ -135,6 +135,18 @@ class MapViewModelTest {
     }
 
     @Test
+    fun `loadInitialLandmark falls back to random landmark when no stored id`() = runTest {
+        // setUp() already stubs getLastLandmarkId() → flowOf(null), so branch 3 is exercised.
+        coEvery { addHistoryEntryUseCase(any()) } just runs
+        coEvery { getRandomLandmarkUseCase() } returns testLandmark("L99")
+
+        viewModel.loadInitialLandmark(null)
+
+        assertEquals("L99", viewModel.uiState.value.currentLandmark?.id)
+        coVerify(exactly = 1) { getRandomLandmarkUseCase() }
+    }
+
+    @Test
     fun `randomLandmark navigates when useCase returns a landmark`() = runTest {
         coEvery { addHistoryEntryUseCase(any()) } just runs
         coEvery { getRandomLandmarkUseCase() } returns testLandmark("L2")

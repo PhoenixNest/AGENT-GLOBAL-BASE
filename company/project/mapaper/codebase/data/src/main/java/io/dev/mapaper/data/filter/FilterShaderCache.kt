@@ -8,8 +8,8 @@ import javax.inject.Singleton
 @Singleton
 class FilterShaderCache @Inject constructor() {
 
-    // Compiled on first access from a background coroutine in ViewModel.init{}
-    // (compile-once, so the hot path is zero overhead)
+    // Compiled on first access. Warm-up is triggered from FilterViewModel.init{}
+    // on Dispatchers.Default so the hot path (filter-chip tap) is zero overhead.
     val shaders: Map<FilterType, RuntimeShader> by lazy {
         FilterType.entries.associateWith { filterType ->
             try {

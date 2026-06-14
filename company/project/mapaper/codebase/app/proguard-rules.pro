@@ -6,12 +6,11 @@
 # ADR-004: Kotlinx Serialization for landmarks.json
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Mapbox Maps SDK — keep public API surface used at runtime (ADR-001, TSD §4).
-# Scoped to specific packages to allow R8 to shrink internal Mapbox classes.
--keep class com.mapbox.maps.** { *; }
--keep class com.mapbox.common.** { *; }
+# Mapbox Maps SDK — the SDK AARs ship their own consumer-rules.pro that governs internal
+# class retention.  SEC-P3-002 removed the former blanket -keep rules so R8 can shrink
+# Mapbox SDK internals.  Add targeted keeps here only for MAPAPER-specific Mapbox subclasses
+# or reflection-accessed types (none identified at v1.0).
 -dontwarn com.mapbox.**
--keep interface com.mapbox.** { *; }
 
 # Hilt — preserve generated DI component classes (ADR-002)
 -keep @dagger.hilt.InstallIn class * { *; }

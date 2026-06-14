@@ -168,7 +168,23 @@ Rotation is required when any of the following occur:
 7. **Zero source code changes required** (ADR-008 design guarantee)
 8. Old token revoked by Party A at Mapbox console after all machines are updated
 
-### 5.2 Production Token Rotation (Stage 9/10)
+### 5.2 Scheduled Rotation Cycle (SEC-P2-004)
+
+Proactive rotation is mandatory regardless of any security event.
+
+| Token                    | Rotation cadence              | Owner            |
+| :----------------------- | :---------------------------- | :--------------- |
+| `MAPBOX_PUBLIC_TOKEN`    | Every **90 days** (quarterly) | Android Lead     |
+| `MAPBOX_DOWNLOADS_TOKEN` | Every **90 days** (quarterly) | CI Administrator |
+
+The 90-day clock starts from the token's first use in any environment. The CI administrator
+maintains a shared calendar entry for each token's next rotation deadline. Within 48 hours of a
+new token being issued by Party A, all environments (developer `local.properties` instances and
+CI secrets) must be updated following the development rotation procedure (§5.1).
+
+Missed rotation beyond 7 days of the deadline is a **P2 defect** and must be reported to the CSO.
+
+### 5.3 Production Token Rotation (Stage 9/10)
 
 1. Party A generates a production Access Token — separate from the dev token
 2. Party A configures `android:io.dev.mapaper` URL restriction on the production token

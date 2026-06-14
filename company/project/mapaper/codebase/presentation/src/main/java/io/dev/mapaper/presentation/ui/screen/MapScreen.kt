@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +38,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.dev.mapaper.domain.model.Landmark
 import io.dev.mapaper.presentation.theme.BgDeep
@@ -97,6 +101,17 @@ fun MapScreen(
         mapViewModel.loadInitialLandmark(initialLandmarkId)
     }
 
+    // QA-P2-001: re-evaluate the light preset immediately on foreground resume so
+    // users don't wait up to 60 s for the next polling tick — PRD R1 AC#7.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) mapViewModel.onResumed()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     // When the save flow begins: hide all chrome so PixelCopy captures only the bare map surface,
     // then wait for the GPU frame to settle before firing the capture (L3 harness boundary —
     // mirrors error_boundary timeout pattern from core-component-00/harness-engineering).
@@ -120,11 +135,11 @@ fun MapScreen(
         }
     }
 
-    // If the capture fails before a preview can be shown (no bitmap), recover gracefully instead
-    // of stranding the user on a chrome-less map: reset the save flow and restore the chrome.
-    // Save-time errors (a bitmap exists) are surfaced inside PreviewCropScreen instead.
+    // SEC-P2-003: restore chrome on any SaveResult.Error, regardless of whether a bitmap
+    // was captured. Without this fix, a wallpaper-set failure after a successful PixelCopy
+    // capture left the chrome permanently hidden with no recovery path for the user.
     LaunchedEffect(saveUiState.saveResult) {
-        if (saveUiState.saveResult is SaveResult.Error && saveUiState.capturedBitmap == null) {
+        if (saveUiState.saveResult is SaveResult.Error) {
             saveViewModel.cancelSave()
             mapViewModel.cancelSave()
             mapViewModel.showChrome()
@@ -265,11 +280,13 @@ fun MapScreen(
                         .padding(start = 20.dp, bottom = 28.dp)
                         .width(minOf(420.dp, (screenWidthDp - 424).dp))
                 } else {
+                    // DESIGN-P2-001: IDS v1.1 §S5-A03 — bottom-left pin with max 360dp width.
+                    // Previous BottomCenter+fillMaxWidth obscured the map canvas on phones.
                     Modifier
-                        .align(Alignment.BottomCenter)
+                        .align(Alignment.BottomStart)
                         .navigationBarsPadding()
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 28.dp)
+                        .padding(start = 20.dp, bottom = 28.dp)
+                        .widthIn(max = 360.dp)
                 }
                 AnimatedVisibility(
                     visible = !mapUiState.isChromeVisible && !mapUiState.isSaving,
