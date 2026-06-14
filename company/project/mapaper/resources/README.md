@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 265    |
-| Images pending             | 85     |
-| Completion                 | 75.71% |
+| Images generated           | 266    |
+| Images pending             | 84     |
+| Completion                 | 76.00% |
 
 ### Generated Images
 
@@ -305,6 +305,7 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-250.png | Hawa Mahal                             | Jaipur            | India          |
 | images/CL-251.png | Gateway of India                       | Mumbai            | India          |
 | images/CL-252.png | Grand Palace                           | Bangkok           | Thailand       |
+| images/CL-253.png | Wat Arun                               | Bangkok           | Thailand       |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA            |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA            |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan          |
