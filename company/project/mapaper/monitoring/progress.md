@@ -2,30 +2,30 @@
 
 ## Current State
 
-- **Stage:** 5 (Development) — **COMPLETE** · Post-Stage-5 Party A issues resolved · Stage 6 — Pending
-- **Stage Progress:** Stage 5 — 100% (5A + 5B + 5C + Closing Verification + Party A fixes all complete)
+- **Stage:** 6 (Architecture & Conformance Review) — **PLAN SUBMITTED** · Awaiting CEO + Client approval
+- **Stage Progress:** Stage 6 — Plan authored; execution pending CEO + client approval
 - **Platform Strategy:** Android-only
-- **Status:** Stage 5 COMPLETE — all post-Stage-5 Party A issues resolved (AGSL TextureView fix, ToS-compliant attribution, Google Sans fonts bundled, 15-slot M3 typography complete) — HEAD `2776651` — awaiting Stage 6 Architecture & Conformance Review
-- **Last Updated:** 2026-06-14 00:00:00 UTC+8
-- **Session ID:** session-20260613-000000
+- **Status:** Stage 6 Implementation Plan authored (session-20260614-110000) — STAGE-6-IMPLEMENTATION-PLAN.md submitted to CEO + client for approval — HEAD `e48f1cd` — do not execute until approval received
+- **Last Updated:** 2026-06-14 11:00:00 UTC+8
+- **Session ID:** session-20260614-110000
 
 ## Stage Status
 
-| Stage | Name                       | Status      | Entry Date | Exit Date  | Artifacts Produced                                                                                                                                                                                                                             | User Approval? |
-| ----- | -------------------------- | ----------- | ---------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| 0     | Problem Validation         | ✅ Complete | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                                                                                                                                                                            | ❌ No          |
-| 1     | Requirements               | ✅ Complete | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                                                                                                                                                                               | ✅ Yes         |
-| 2     | Prototype + IDS            | ✅ Complete | 2026-05-31 | 2026-06-05 | prototype.html (Cartographic Luxe v2.0), prototype.md, IDS.md, filter-style-guide.md, spike-qvp1-landmark-params.md, resources/ (49 images + landmarks.json)                                                                                   | ✅ Yes         |
-| 3     | Architecture               | ✅ Complete | 2026-06-05 | 2026-06-06 | ADR-001–ADR-009 (9 ADRs), TSD, class-diagram, component-diagram, 3 sequence diagrams, gate/STAGE-3-TRANSITION-SUMMARY.md, security/sr-007-token-policy.md (17 artifacts total)                                                                 | ✅ Yes         |
-| 4     | Implementation Plan        | ✅ Complete | 2026-06-06 | 2026-06-06 | IMPLEMENTATION-PLAN.md, GANTT.md, RTM.md (71 reqs), TEST-ARCHITECTURE-DOCUMENT.md                                                                                                                                                              | ✅ Yes         |
-| 5     | Development                | ✅ Complete | 2026-06-06 | 2026-06-13 | Phase 1–5 codebase (4 modules, R1–R6 flows), WCAG 2.1 AA, SR-007 runbook, SIS.md, CTO-REVIEW-MEMO.md, perf + smoke reports; AGSL TextureView fix; Google Sans bundled (8 TTF); 15-slot M3 typography; ToS-compliant attribution — HEAD 2776651 | ❌ No          |
-| 6     | Arch. & Conformance Review | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                              | ✅ Yes         |
-| 7     | Automated Testing          | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                              | ✅ Yes         |
-| 8     | Integrity Verification     | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                              | ❌ No          |
-| 9     | Translation Production     | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                              | ❌ No          |
-| 9.5   | Internal Dogfood           | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                              | ❌ No          |
-| 10    | Release Readiness          | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                              | ✅ Yes         |
-| 11    | Live Operations            | —           | —          | —          | —                                                                                                                                                                                                                                              | ⚠️ QBR         |
+| Stage | Name                       | Status            | Entry Date | Exit Date  | Artifacts Produced                                                                                                                                                                                                                             | User Approval? |
+| ----- | -------------------------- | ----------------- | ---------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 0     | Problem Validation         | ✅ Complete       | 2026-05-28 | 2026-05-28 | Research Report, Q&A Doc (22 Q), landmarks.json (350 entries DRAFT)                                                                                                                                                                            | ❌ No          |
+| 1     | Requirements               | ✅ Complete       | 2026-05-29 | 2026-05-31 | PRD v1, SRD v1, SOW-attribution.md, REVIEW-CTO.md, REVIEW-CIO.md                                                                                                                                                                               | ✅ Yes         |
+| 2     | Prototype + IDS            | ✅ Complete       | 2026-05-31 | 2026-06-05 | prototype.html (Cartographic Luxe v2.0), prototype.md, IDS.md, filter-style-guide.md, spike-qvp1-landmark-params.md, resources/ (49 images + landmarks.json)                                                                                   | ✅ Yes         |
+| 3     | Architecture               | ✅ Complete       | 2026-06-05 | 2026-06-06 | ADR-001–ADR-009 (9 ADRs), TSD, class-diagram, component-diagram, 3 sequence diagrams, gate/STAGE-3-TRANSITION-SUMMARY.md, security/sr-007-token-policy.md (17 artifacts total)                                                                 | ✅ Yes         |
+| 4     | Implementation Plan        | ✅ Complete       | 2026-06-06 | 2026-06-06 | IMPLEMENTATION-PLAN.md, GANTT.md, RTM.md (71 reqs), TEST-ARCHITECTURE-DOCUMENT.md                                                                                                                                                              | ✅ Yes         |
+| 5     | Development                | ✅ Complete       | 2026-06-06 | 2026-06-13 | Phase 1–5 codebase (4 modules, R1–R6 flows), WCAG 2.1 AA, SR-007 runbook, SIS.md, CTO-REVIEW-MEMO.md, perf + smoke reports; AGSL TextureView fix; Google Sans bundled (8 TTF); 15-slot M3 typography; ToS-compliant attribution — HEAD 2776651 | ❌ No          |
+| 6     | Arch. & Conformance Review | 🟡 Plan Submitted | 2026-06-14 | —          | STAGE-6-IMPLEMENTATION-PLAN.md                                                                                                                                                                                                                 | ✅ Yes         |
+| 7     | Automated Testing          | ⚪ Pending        | —          | —          | —                                                                                                                                                                                                                                              | ✅ Yes         |
+| 8     | Integrity Verification     | ⚪ Pending        | —          | —          | —                                                                                                                                                                                                                                              | ❌ No          |
+| 9     | Translation Production     | ⚪ Pending        | —          | —          | —                                                                                                                                                                                                                                              | ❌ No          |
+| 9.5   | Internal Dogfood           | ⚪ Pending        | —          | —          | —                                                                                                                                                                                                                                              | ❌ No          |
+| 10    | Release Readiness          | ⚪ Pending        | —          | —          | —                                                                                                                                                                                                                                              | ✅ Yes         |
+| 11    | Live Operations            | —                 | —          | —          | —                                                                                                                                                                                                                                              | ⚠️ QBR         |
 
 ## Current Stage Details (Stage 5 — Development)
 
@@ -264,27 +264,34 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): ✅ COMPLETE (sessio
 - [x] CEO (Peter Chen) Stage 4 gate approval — **✅ APPROVED 2026-06-06 · Stage 5 Development ACTIVE**
 - [ ] Generate remaining 102/350 landmark images using Gemini (currently 248/350 generated, 70.86% complete — parallel work, non-blocking for Stage 5)
 
-## Stage 6 Entry Context
+## Stage 6 Status
 
-**Stage 5 is COMPLETE. Resume here for Stage 6 — Architecture & Conformance Review.**
+**Stage 6 — Architecture & Conformance Review — PLAN SUBMITTED (2026-06-14)**
+
+Implementation plan authored this session. Awaiting CEO + client approval before Phase 6A begins.
 
 ### Current State (as of 2026-06-14)
 
-| Item                   | Detail                                                                                         |
-| :--------------------- | :--------------------------------------------------------------------------------------------- |
-| HEAD commit            | `2776651` on `company/dev/mapaper`                                                             |
-| Build                  | `:app:assembleDebug` BUILD SUCCESSFUL (last verified: session-20260611-131900, 1m 55s)         |
-| Unit tests             | 34 `:presentation` + 24 `:domain` = 58 total (all passing as of session-20260610-145200)       |
-| Landmark images        | 214 / 350 generated (61.14%) — non-blocking, Gemini pipeline ongoing                           |
-| ADR-004 addendum       | DRAFT `ADR-004-addendum-01-extended-landmark-fields.md` — UNSIGNED, awaiting Stage 6           |
-| Open items for Stage 6 | SIS-OI-001 (allowBackup review), SIS-OI-002 (ADR-004-addendum sign-off), SIS-OI-003 (keystore) |
+| Item             | Detail                                                                                        |
+| :--------------- | :-------------------------------------------------------------------------------------------- |
+| HEAD commit      | `e48f1cd` on `company/dev/mapaper`                                                            |
+| Build            | `:app:assembleDebug` BUILD SUCCESSFUL (last verified: session-20260611-131900, 1m 55s)        |
+| Unit tests       | 34 `:presentation` + 24 `:domain` = 58 total (all passing as of session-20260610-145200)      |
+| Landmark images  | 248 / 350 generated (70.86%) — non-blocking, Gemini pipeline ongoing                          |
+| ADR-004 addendum | DRAFT `ADR-004-addendum-01-extended-landmark-fields.md` — UNSIGNED, resolution in Phase 6A.03 |
+| SIS-OI-001       | `android:allowBackup="false"` confirmed in AndroidManifest.xml — **CLOSED**                   |
+| SIS-OI-002       | ADR-004-addendum-01 user ratification — **Phase 6A.03 task**                                  |
+| SIS-OI-003       | Release signing keystore — non-blocking for Stage 6                                           |
+| Stage 6 plan     | `stage-6-code-review/STAGE-6-IMPLEMENTATION-PLAN.md` — submitted for approval                 |
 
 ### Stage 6 Coordinator
 
 **Marcus Andersson (VP Mobile)** — Stage 6 Architecture & Conformance Review coordinator.
 
-Stage 6 requires: CTO + full review panel. See `company/pipeline/mobile-development/` for
-the Stage 6 review checklist and panel composition requirements.
+**Plan summary:** 6-phase review (6A Pre-Setup → 6B 4-agent parallel FORK_JOIN review → 6C Defect
+Consolidation → 6D Conditional Remediation → 6E Live Demo → 6F Gate Close). Full C-suite panel
+sign-off required (CPO, CDO, CTO, CIO, CSO). Worker agents: Worker-SEC (security/Red Team),
+Worker-ARCH (ADR/TSD compliance), Worker-DESIGN (IDS conformance), Worker-QA (PRD/quality).
 
 ### Post-Stage-5 Fixes Completed (2026-06-13)
 
