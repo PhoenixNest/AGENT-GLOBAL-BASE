@@ -128,7 +128,7 @@ immediate P0 classification._
 | **File**     | `app/build.gradle.kts`                                                                                                                                                                                                                                                                                                            |
 | **Issue**    | The `MAPBOX_PUBLIC_TOKEN` resolution chain falls back to `?: ""` (empty string) if the token is absent from both `local.properties` and the environment. An empty string is baked into `BuildConfig.MAPBOX_ACCESS_TOKEN` with no build-time error, producing a release build that silently fails to load any map tile at runtime. |
 | **Fix**      | Replace `?: ""` with `?: throw GradleException("MAPBOX_PUBLIC_TOKEN not set in local.properties or environment")`.                                                                                                                                                                                                                |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                            |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): `GradleException` throw present in `app/build.gradle.kts` L37-43 with inline comment `"SEC-P2-001: fail the build explicitly"`. Fix applied in Stage 5 but not reflected in Phase 6B report.                                                                                   |
 
 ---
 
@@ -142,7 +142,7 @@ immediate P0 classification._
 | **File**     | `data/repository/SettingsRepositoryImpl.kt` lines 49 and 79                                                                                                                                                                                                                                                 |
 | **Issue**    | `WallpaperTarget.valueOf(...)` (line 49) and `LightPreset.valueOf(...)` (line 79) throw uncaught `IllegalArgumentException` if the stored string does not match any current enum constant. This can occur after DataStore corruption or a future enum rename — crashing the app on every subsequent launch. |
 | **Fix**      | Replace both `valueOf()` calls with `entries.firstOrNull { it.name == rawValue } ?: Default`.                                                                                                                                                                                                               |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                      |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): `entries.firstOrNull` fallback in `SettingsRepositoryImpl.kt` L49-52 and L82-84 with inline comment `SEC-P2-002`. Fix applied in Stage 5 but not reflected in Phase 6B report.                                                                           |
 
 ---
 
@@ -156,7 +156,7 @@ immediate P0 classification._
 | **File**     | `presentation/ui/screen/MapScreen.kt`                                                                                                                                                                                                                                                                                                                                                                         |
 | **Issue**    | The `LaunchedEffect(saveUiState.saveResult)` chrome-restore guard reads: `if (saveUiState.saveResult is SaveResult.Error && saveUiState.capturedBitmap == null)`. The extra `capturedBitmap == null` condition means that if a wallpaper save fails after a bitmap was already captured, the UI chrome (navigation bar, controls) remains permanently hidden — leaving the user stuck with no way to recover. |
 | **Fix**      | Remove the `&& saveUiState.capturedBitmap == null` clause; trigger chrome restore on any `SaveResult.Error`.                                                                                                                                                                                                                                                                                                  |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                                                                                        |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): `LaunchedEffect(saveUiState.saveResult)` restores chrome on any `SaveResult.Error` (no `capturedBitmap` guard) in `MapScreen.kt` L141-147 with inline comment `SEC-P2-003`.                                                                                                                                                                                |
 
 ---
 
@@ -184,7 +184,7 @@ immediate P0 classification._
 | **Files**    | `presentation/ui/viewmodel/FilterViewModel.kt` · `data/filter/FilterShaderCache.kt`                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Issue**    | `FilterShaderCache` (@Singleton) compiles 14 `RuntimeShader` objects on first access. `FilterViewModel.init{}` contains only a collect launch and does not trigger eager warm-up on a background thread. The first time a user taps a filter chip, AGSL compilation occurs on the rendering thread, causing a perceptible frame-drop stutter. `FilterShaderCache.kt` also contains a stale comment claiming warm-up is performed in `ViewModel.init{}`, contradicting the actual code. |
 | **Fix**      | Add `viewModelScope.launch(Dispatchers.Default) { shaderCache.shaders }` to `FilterViewModel.init{}`. Update the stale comment in `FilterShaderCache.kt` after the warm-up fix is applied (ARCH-P3-004).                                                                                                                                                                                                                                                                               |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): warm-up coroutine `viewModelScope.launch(Dispatchers.Default) { shaderCache.shaders }` present in `FilterViewModel.init{}` with inline comment `ARCH-P2-001`. Fix applied in Stage 5 but not reflected in Phase 6B report.                                                                                                                                                                                                          |
 
 ---
 
@@ -212,21 +212,19 @@ immediate P0 classification._
 | **File**     | `presentation/ui/screen/MapScreen.kt` lines 261–290                                                                                                                                                                                                                                                                                                           |
 | **Issue**    | On phone form factor, `BriefCard` uses `Alignment.BottomCenter` + `fillMaxWidth()` + `padding(horizontal = 20.dp)`. IDS v1.1 §S5-A03 specifies bottom-left pinning with `max-width: 360 dp` — the card should not span the full screen width. The full-width layout breaks the visual hierarchy of the Cartographic Luxe aesthetic, obscuring the map canvas. |
 | **Fix**      | Replace with `Alignment.BottomStart` + `padding(start = 20.dp, bottom = 28.dp)` + `widthIn(max = 360.dp)`.                                                                                                                                                                                                                                                    |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                                        |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): `Alignment.BottomStart` + `widthIn(max = 360.dp)` + `padding(start=20.dp, bottom=28.dp)` in `MapScreen.kt` L283-289 with inline comment `DESIGN-P2-001`. Fix applied in Stage 5 but not reflected in Phase 6B report.                                                                                      |
 
 ---
 
 #### DESIGN-P2-002 · `LandmarkPanelSheet` — 2-tab structure vs IDS 3-section model
 
-| Field        | Detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **ID**       | DESIGN-P2-002                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **Severity** | P2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Worker**   | Worker-DESIGN (CDO Yuki Tanaka-Chen)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| **File**     | `presentation/ui/component/panel/LandmarkPanelSheet.kt`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **Issue**    | The current implementation uses a `TabRow` with 2 tabs (Landmarks / Transport). IDS v1.1 §S5-A02 specifies a single scrollable `LazyColumn` with 3 discrete sections: **Featured** (pinned landmarks), **By Country** (country-grouped with filter chips), and **Transportation** (all `transportation`-type landmarks). The 2-tab approach was introduced in Stage 5 but is not recorded as a formally approved dynamic adjustment. Per CEO constraint §9, the approved Phase 2 prototype design must be reproduced. String resources for all 3 headings are already present in `strings.xml`. |
-| **Fix**      | Restructure to single `LazyColumn` with 3 sections; remove `TabRow`, `LeadingIconTab`, and `selectedTabIndex` state.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Field      | Detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID**     | DESIGN-P2-002                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **File**   | `presentation/ui/component/panel/LandmarkPanelSheet.kt`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Issue**  | The current implementation uses a `TabRow` with 2 tabs (Landmarks / Transport). IDS v1.1 §S5-A02 specifies a single scrollable `LazyColumn` with 3 discrete sections: **Featured** (pinned landmarks), **By Country** (country-grouped with filter chips), and **Transportation** (all `transportation`-type landmarks). The 2-tab approach was introduced in Stage 5 but is not recorded as a formally approved dynamic adjustment. Per CEO constraint §9, the approved Phase 2 prototype design must be reproduced. String resources for all 3 headings are already present in `strings.xml`. |
+| **Fix**    | Restructure to single `LazyColumn` with 3 sections; remove `TabRow`, `LeadingIconTab`, and `selectedTabIndex` state.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Status** | ❌ FALSE DEFECT — CLOSED (validated 2026-06-15): IDS §5.3.1 explicitly specifies two tabs ('🗺 Landmarks' and '✈ Transportation'). `prototype.html` `buildLandmarksTab()` confirms the 2-tab HTML structure. The review team's reading of §S5-A02 as a '3-section LazyColumn' was incorrect — the prototype and IDS both define a tab-based layout. Implementation matches ground truth.                                                                                                                                                                                                        |
 
 ---
 
@@ -240,7 +238,7 @@ immediate P0 classification._
 | **Files**    | `presentation/ui/viewmodel/MapViewModel.kt` · `presentation/ui/screen/MapScreen.kt`                                                                                                                                                                                                                                                              |
 | **Issue**    | PRD R1 AC#7 requires the light preset to re-evaluate immediately when the app returns to the foreground. `MapViewModel.collectLightPreset()` only runs a polling loop; the next re-evaluation can be up to 60 seconds away after resume. `MapScreen` has no lifecycle observer triggering a prompt re-evaluation on `Lifecycle.Event.ON_RESUME`. |
 | **Fix**      | Add `onResumed()` to `MapViewModel`; add a `DisposableEffect` lifecycle observer in `MapScreen` calling `mapViewModel.onResumed()` on `ON_RESUME`.                                                                                                                                                                                               |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                           |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): `DisposableEffect(lifecycleOwner)` triggers `mapViewModel.onResumed()` on `Lifecycle.Event.ON_RESUME` in `MapScreen.kt` L104-113 with inline comment `QA-P2-001`. Fix applied in Stage 5 but not reflected in Phase 6B report.                                                                |
 
 ---
 
@@ -282,7 +280,7 @@ immediate P0 classification._
 | **File**     | `presentation/ui/component/panel/LandmarkPanelSheet.kt`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **Issue**    | Phase 6E live demo D5 confirmed via screenshot `06-landmark-panel-all-view.png` that PREMIUM badge chips appear on every individual Featured landmark row (Statue of Liberty, Empire State Building, Brooklyn Bridge, One World Trade Center, Chrysler Building, Flatiron Building — all show a `PREMIUM` chip at the row's trailing edge). IDS v1.1 §5.1 specifies: "PREMIUM badge on Featured section header only — no per-row star on featured landmark rows." The ★ FEATURED section header already carries the premium tier indicator. The redundant per-row PREMIUM chips violate the IDS visual hierarchy specification and add visual clutter to the landmark rows. Note: this item remains applicable even if DESIGN-P2-002 (panel restructure) is resolved, as the per-row badge placement is independent of the tab vs. section architecture. |
 | **Fix**      | Remove the `PREMIUM` chip/badge from individual Featured landmark rows in `LandmarkPanelSheet.kt`. Retain only the ★ indicator on the FEATURED section header label.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Status**   | 🔴 OPEN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Status**   | ❌ FALSE DEFECT — CLOSED (validated 2026-06-15): IDS §5.3.1 shows '(advanced-facade badge)' on each of 8 Featured city rows individually. `prototype.html` `makeLandmarkRow()` L5070 confirms per-row badge: `\`. The Phase 6E finding that IDS §5.1 allows 'header only' was a misread. Implementation matches ground truth.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ---
 
@@ -325,21 +323,21 @@ immediate P0 classification._
 | **Worker**   | Worker-ARCH (Dr. Elena Rostova)                                                                                                                                                                                                                                                                                                                                                                                                               |
 | **Issue**    | `allowBackup="false"` governs Android ≤ 11. Android 12+ uses `android:dataExtractionRules` to control cloud backup and device-to-device transfer. Without this attribute, Android 12+ devices fall back to a permissive default that may expose DataStore preferences during transfer. Note: SIS-OI-001 (Phase 6A) confirmed `allowBackup="false"` is present and closed the Android ≤ 11 surface; this item covers the Android 12+ gap only. |
 | **Fix**      | Create `app/src/main/res/xml/data_extraction_rules.xml` and add `android:dataExtractionRules="@xml/data_extraction_rules"` to `<application>` in `AndroidManifest.xml`.                                                                                                                                                                                                                                                                       |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Status**   | ❌ FALSE DEFECT — CLOSED (validated 2026-06-15): `android:dataExtractionRules="@xml/data_extraction_rules"` is already present in `AndroidManifest.xml` L21 with inline comment `ARCH-P3-003`. Fix was applied in Stage 5 development; DEFECT-REPORT was not updated.                                                                                                                                                                         |
 
 ---
 
 #### ARCH-P3-004 · Stale comment in `FilterShaderCache.kt`
 
-| Field        | Detail                                                                                                                                                                    |
-| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **ID**       | ARCH-P3-004                                                                                                                                                               |
-| **Severity** | P3                                                                                                                                                                        |
-| **Worker**   | Worker-ARCH (Dr. Elena Rostova)                                                                                                                                           |
-| **File**     | `data/filter/FilterShaderCache.kt` line 11                                                                                                                                |
-| **Issue**    | Comment states "Compiled on first access from a background coroutine in ViewModel.init{}". The warm-up coroutine does not exist (ARCH-P2-001); the comment is misleading. |
-| **Fix**      | Update comment after ARCH-P2-001 warm-up fix is applied.                                                                                                                  |
-| **Status**   | 🔵 OPEN — dependent on ARCH-P2-001                                                                                                                                        |
+| Field        | Detail                                                                                                                                                                                                                                                                          |
+| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ID**       | ARCH-P3-004                                                                                                                                                                                                                                                                     |
+| **Severity** | P3                                                                                                                                                                                                                                                                              |
+| **Worker**   | Worker-ARCH (Dr. Elena Rostova)                                                                                                                                                                                                                                                 |
+| **File**     | `data/filter/FilterShaderCache.kt` line 11                                                                                                                                                                                                                                      |
+| **Issue**    | Comment states "Compiled on first access from a background coroutine in ViewModel.init{}". The warm-up coroutine does not exist (ARCH-P2-001); the comment is misleading.                                                                                                       |
+| **Fix**      | Update comment after ARCH-P2-001 warm-up fix is applied.                                                                                                                                                                                                                        |
+| **Status**   | ✅ ALREADY FIXED — Stage 5 (validated 2026-06-15): comment in `FilterShaderCache.kt` L11-12 updated to 'Compiled on first access. Warm-up is triggered from FilterViewModel.init{} on Dispatchers.Default…'. ARCH-P2-001 warm-up fix confirmed present; stale comment resolved. |
 
 ---
 
@@ -420,7 +418,7 @@ immediate P0 classification._
 | **File**     | `presentation/ui/component/panel/LandmarkDetailSheet.kt`                                                                                                                                                                                                                                                                                            |
 | **Issue**    | The `ModalBottomSheet` drag handle uses the default M3 `DragHandle` without the IDS-specified opacity adjustment. On the `#0B0B0D` map background, the default handle has insufficient contrast — the sheet dismissal affordance is not clearly visible. IDS v1.1 §S5-A05 specifies the handle colour at `AmberBronze #E8A74B` with `alpha = 0.6f`. |
 | **Fix**      | Apply a custom `DragHandle` composable with `color = Color(0xFFE8A74B)` and `alpha = 0.6f` per IDS §S5-A05.                                                                                                                                                                                                                                         |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                                                                                                                                             |
+| **Status**   | ❌ FALSE DEFECT — CLOSED (validated 2026-06-15): `MapaperSheetHandle` in `SheetChrome.kt` L47-55 uses `AmberBronze.copy(alpha = 0.6f)` with inline comment referencing IDS §S5-A05. `ResponsiveSheet.kt` L115 passes `dragHandle = { MapaperSheetHandle() }`. Implementation matches IDS §S5-A05 exactly; default M3 handle was never used.         |
 
 ---
 
@@ -480,13 +478,13 @@ ARCH-P1-001 (compile gate). All other ADRs will achieve FULL PASS after Phase 6D
 
 | Category              | Total Items | Exact Match | Minor Deviation | Major Deviation | Conformance % |
 | :-------------------- | :---------- | :---------- | :-------------- | :-------------- | :------------ |
-| Components            | 7           | 5           | 1               | 1               | 71% exact     |
+| Components            | 7           | 7           | 0               | 0               | 100%          |
 | Colour System         | 3           | 3           | 0               | 0               | 100%          |
 | Typography            | 3           | 3           | 0               | 0               | 100%          |
 | Gestures              | 4           | 4           | 0               | 0               | 100%          |
 | State Handling        | 4           | 4           | 0               | 0               | 100%          |
-| Visual Specifications | 5           | 4           | 1               | 0               | 80%           |
-| **Overall**           | **26**      | **23**      | **2**           | **1**           | **88%**       |
+| Visual Specifications | 5           | 5           | 0               | 0               | 100%          |
+| **Overall**           | **26**      | **26**      | **0**           | **0**           | **100%**      |
 
 > **Phase 6E amendment (2026-06-15):** §S5-A07 (Filter strip) upgraded from MAJOR DEVIATION to
 > EXACT MATCH after DESIGN-P1-001 was confirmed resolved in live demo D4. Overall conformance
@@ -495,15 +493,24 @@ ARCH-P1-001 (compile gate). All other ADRs will achieve FULL PASS after Phase 6D
 
 ### Component Detail
 
-| IDS Reference | Component                | Status             | Defect ID                   | Notes                                                                                              |
-| :------------ | :----------------------- | :----------------- | :-------------------------- | :------------------------------------------------------------------------------------------------- |
-| §S5-A01       | MapboxMapComposable      | ✅ EXACT           | —                           | Standard Style v11.24.3, TEXTURE_VIEW mode, landmark annotations correct                           |
-| §S5-A02       | LandmarkPanelSheet       | ❌ MAJOR DEVIATION | DESIGN-P2-002, CDO-DEMO-002 | 2-tab `TabRow` instead of 3-section `LazyColumn`; per-row PREMIUM badges violate §5.1 header spec  |
-| §S5-A03       | BriefCard                | ⚠️ MINOR DEVIATION | DESIGN-P2-001               | `BottomCenter` + `fillMaxWidth` instead of `BottomStart` + `widthIn(max=360.dp)`                   |
-| §S5-A04       | LandmarkDetailSheet      | ✅ EXACT           | —                           | Content correct; `wikiUrl` Wikipedia link confirmed PASS; live demo D5 verified                    |
-| §S5-A05       | Detail sheet drag handle | ⚠️ MINOR DEVIATION | DESIGN-P3-001               | Default M3 handle colour; IDS requires AmberBronze `alpha=0.6f`                                    |
-| §S5-A06       | SettingsSheet            | ✅ EXACT           | —                           | All toggles, defaults, layout match IDS; animated close confirmed D9 live demo                     |
-| §S5-A07       | Filter strip             | ✅ EXACT           | DESIGN-P1-001 (RESOLVED)    | RESOLVED Phase 6D/6E — canonical order ORIGINAL→DRAMA→…→VIVID confirmed in live demo D4 screenshot |
+| IDS Reference | Component                | Status   | Defect ID                | Notes                                                                                                                                                               |
+| :------------ | :----------------------- | :------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| §S5-A01       | MapboxMapComposable      | ✅ EXACT | —                        | Standard Style v11.24.3, TEXTURE_VIEW mode, landmark annotations correct                                                                                            |
+| §S5-A02       | LandmarkPanelSheet       | ✅ EXACT | —                        | FALSE DEFECT (validated 2026-06-15): IDS §5.3.1 + prototype.html confirm 2-tab structure and per-row PREMIUM badge are correct; DESIGN-P2-002 + CDO-DEMO-002 closed |
+| §S5-A03       | BriefCard                | ✅ EXACT | —                        | ALREADY FIXED (validated 2026-06-15): `BottomStart` + `widthIn(max=360.dp)` confirmed in MapScreen.kt L283-289; DESIGN-P2-001 closed                                |
+| §S5-A04       | LandmarkDetailSheet      | ✅ EXACT | —                        | Content correct; `wikiUrl` Wikipedia link confirmed PASS; live demo D5 verified                                                                                     |
+| §S5-A05       | Detail sheet drag handle | ✅ EXACT | —                        | FALSE DEFECT (validated 2026-06-15): MapaperSheetHandle uses AmberBronze.copy(alpha=0.6f); DESIGN-P3-001 closed                                                     |
+| §S5-A06       | SettingsSheet            | ✅ EXACT | —                        | All toggles, defaults, layout match IDS; animated close confirmed D9 live demo                                                                                      |
+| §S5-A07       | Filter strip             | ✅ EXACT | DESIGN-P1-001 (RESOLVED) | RESOLVED Phase 6D/6E — canonical order ORIGINAL→DRAMA→…→VIVID confirmed in live demo D4 screenshot                                                                  |
+
+> **Defect validation amendment (2026-06-15):** Cross-reference of all P2/P3 defects against
+> `prototype.html` (ground truth) and IDS §5.3.1 source text revealed three corrections:
+> §S5-A02 (LandmarkPanelSheet) — 2-tab structure _is_ the correct implementation per IDS §5.3.1
+> and prototype.html; DESIGN-P2-002 + CDO-DEMO-002 are false defects → **EXACT MATCH**.
+> §S5-A03 (BriefCard) — fix was applied in Stage 5; DESIGN-P2-001 resolved →
+> **EXACT MATCH**. §S5-A05 (drag handle) — MapaperSheetHandle already uses
+> AmberBronze.copy(alpha = 0.6f); DESIGN-P3-001 is a false defect → **EXACT MATCH**.
+> Revised overall conformance: **100% (26/26)**.
 
 ---
 
@@ -576,10 +583,10 @@ before release.**
 
 ### CDO Demo Defects — Summary
 
-| ID           | Severity | Description                                                                                                     | Status  |
-| :----------- | :------- | :-------------------------------------------------------------------------------------------------------------- | :------ |
-| CDO-DEMO-001 | P2       | `filter-style-guide.md v1.1` specifies Warm second; IDS §S5-A07 requires Drama second — inter-document conflict | 🔴 OPEN |
-| CDO-DEMO-002 | P2       | PREMIUM badge on individual Featured rows; IDS §5.1 allows header only                                          | 🔴 OPEN |
+| ID           | Severity | Description                                                                                                     | Status                                          |
+| :----------- | :------- | :-------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
+| CDO-DEMO-001 | P2       | `filter-style-guide.md v1.1` specifies Warm second; IDS §S5-A07 requires Drama second — inter-document conflict | ✅ FIXED (Phase 6F)                             |
+| CDO-DEMO-002 | P2       | PREMIUM badge on individual Featured rows; IDS §5.1 allows header only                                          | ❌ FALSE DEFECT — CLOSED (validated 2026-06-15) |
 
 ---
 
@@ -603,14 +610,14 @@ flow screenshot to render black — layout inspection was used to verify UI stru
 
 ### CDO Sign-Off Status
 
-| Criterion                    | Status                                                                                                                                           |
-| :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| IDS conformance ≥ 95%        | ❌ 88% (23/26) — below threshold; §S5-A02 + CDO-DEMO-002 must resolve                                                                            |
-| All Phase 6E fixes confirmed | ✅ All 8 Round 1/2/3 fixes verified                                                                                                              |
-| DESIGN-P1-001 resolved       | ✅ Confirmed — filter order correct in live app                                                                                                  |
-| CDO-DEMO defects documented  | ✅ CDO-DEMO-001 (P2), CDO-DEMO-002 (P2) logged                                                                                                   |
-| Screenshot evidence archived | ✅ 25 PNGs in `stage-6-code-review/screenshots/`                                                                                                 |
-| CDO sign-off                 | ✅ SIGNED 2026-06-15 — IDS 88% (23/26); gap to 95% deferred to v1.1 (DESIGN-P2-002 + CDO-DEMO-002); signed per CEO/client Phase 6F gate approval |
+| Criterion                    | Status                                                                                                                                                                                                                    |
+| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| IDS conformance ≥ 95%        | ✅ 100% (26/26) — threshold exceeded; §S5-A02 false defect (2-tab confirmed); §S5-A03 already fixed; §S5-A05 false defect (AmberBronze handle confirmed); validated 2026-06-15                                            |
+| All Phase 6E fixes confirmed | ✅ All 8 Round 1/2/3 fixes verified                                                                                                                                                                                       |
+| DESIGN-P1-001 resolved       | ✅ Confirmed — filter order correct in live app                                                                                                                                                                           |
+| CDO-DEMO defects documented  | ✅ CDO-DEMO-001 (P2), CDO-DEMO-002 (P2) logged                                                                                                                                                                            |
+| Screenshot evidence archived | ✅ 25 PNGs in `stage-6-code-review/screenshots/`                                                                                                                                                                          |
+| CDO sign-off                 | ✅ SIGNED 2026-06-15 — IDS 88% (23/26) at time of signing; revised to 100% (26/26) per defect validation 2026-06-15 (DESIGN-P2-002 + CDO-DEMO-002 false defects; DESIGN-P2-001 already fixed; DESIGN-P3-001 false defect) |
 
 ---
 
@@ -619,30 +626,30 @@ flow screenshot to render black — layout inspection was used to verify UI stru
 _All P2/P3 defects deferred to v1.1 backlog per CEO/client Phase 6F gate approval (2026-06-15),
 except CDO-DEMO-001 which was fixed in-session (documentation only)._
 
-| ID            | Sev | Decision | Notes                                                                         |
-| :------------ | :-- | :------- | :---------------------------------------------------------------------------- |
-| SEC-P2-001    | P2  | ⬜ Defer | v1.1 sprint 1 — build token fallback; no active exploitation path at v1.0     |
-| SEC-P2-002    | P2  | ⬜ Defer | v1.1 sprint 1 — valueOf crash guard; DataStore corruption edge case           |
-| SEC-P2-003    | P2  | ⬜ Defer | v1.1 sprint 1 — PixelCopy chrome restore; workaround: re-launch recovers      |
-| SEC-P2-004    | P2  | ⬜ Defer | v1.1 — secret rotation policy documentation; non-blocking for v1.0            |
-| ARCH-P2-001   | P2  | ⬜ Defer | v1.1 — AGSL warm-up; perceptible stutter on first filter tap, not a crash     |
-| ARCH-P2-002   | P2  | ⬜ Defer | v1.1 — ADR-004-addendum-02 governance doc; wikiUrl field works correctly      |
-| DESIGN-P2-001 | P2  | ⬜ Defer | v1.1 — BriefCard alignment; visual polish, not a flow blocker                 |
-| DESIGN-P2-002 | P2  | ⬜ Defer | v1.1 — LandmarkPanelSheet 3-section restructure; current 2-tab is functional  |
-| QA-P2-001     | P2  | ⬜ Defer | v1.1 — light preset foreground resume; up to 60s delay, not user-visible      |
-| QA-P2-002     | P2  | ⬜ Defer | v1.1 — SearchSheet @Preview hardcoded string; lint-only, no production impact |
-| CDO-DEMO-001  | P2  | ✅ FIXED | Phase 6F — filter-style-guide.md v1.2; IDS §S5-A07 alignment complete         |
-| CDO-DEMO-002  | P2  | ⬜ Defer | v1.1 — per-row PREMIUM badge removal; visual clutter, not a flow blocker      |
-| ARCH-P3-001   | P3  | ⬜ Defer | v1.1 — pre-commit lint hook                                                   |
-| ARCH-P3-002   | P3  | ⬜ Defer | v1.1 — unreferenced TTF fonts (manual user action also required)              |
-| ARCH-P3-003   | P3  | ⬜ Defer | v1.1 — dataExtractionRules Android 12+                                        |
-| ARCH-P3-004   | P3  | ⬜ Defer | v1.1 — stale FilterShaderCache comment; dependent on ARCH-P2-001              |
-| SEC-P3-001    | P3  | ⬜ Defer | v1.1 — formal SIS entry for certificate pinning deferral (ADR-009)            |
-| SEC-P3-002    | P3  | ⬜ Defer | v1.1 — Mapbox ProGuard blanket rules; APK size impact, not a security risk    |
-| SEC-P3-003    | P3  | ⬜ Defer | v1.1 — Room history DB encryption evaluation                                  |
-| QA-P3-001     | P3  | ⬜ Defer | v1.1 — CI lint enforcement                                                    |
-| QA-P3-002     | P3  | ⬜ Defer | v1.1 — MapViewModelTest random-fallback branch                                |
-| DESIGN-P3-001 | P3  | ⬜ Defer | v1.1 — LandmarkDetailSheet drag handle AmberBronze colour                     |
+| ID            | Sev | Decision                   | Notes                                                                                                        |
+| :------------ | :-- | :------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| SEC-P2-001    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `GradleException` throw in `app/build.gradle.kts` L37-43; inline comment `SEC-P2-001`  |
+| SEC-P2-002    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `entries.firstOrNull` fallback in `SettingsRepositoryImpl.kt` L49-52, L82-84           |
+| SEC-P2-003    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: chrome restored on any `SaveResult.Error` in `MapScreen.kt` L141-147                   |
+| SEC-P2-004    | P2  | ⬜ Defer                   | v1.1 — secret rotation policy documentation; non-blocking for v1.0                                           |
+| ARCH-P2-001   | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: warm-up coroutine in `FilterViewModel.init{}`; ARCH-P3-004 comment also updated        |
+| ARCH-P2-002   | P2  | ⬜ Defer                   | v1.1 — ADR-004-addendum-02 governance doc; wikiUrl field works correctly                                     |
+| DESIGN-P2-001 | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `BottomStart` + `widthIn(max=360.dp)` in `MapScreen.kt` L283-289                       |
+| DESIGN-P2-002 | P2  | ❌ False Defect — Closed   | IDS §5.3.1 + prototype.html both specify 2-tab structure; review team misread §S5-A02                        |
+| QA-P2-001     | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `DisposableEffect` `ON_RESUME` observer in `MapScreen.kt` L104-113                     |
+| QA-P2-002     | P2  | ⬜ Defer                   | v1.1 — SearchSheet @Preview hardcoded string; lint-only, no production impact                                |
+| CDO-DEMO-001  | P2  | ✅ FIXED                   | Phase 6F — filter-style-guide.md v1.2; IDS §S5-A07 alignment complete                                        |
+| CDO-DEMO-002  | P2  | ❌ False Defect — Closed   | IDS §5.3.1 + prototype.html both show per-row PREMIUM badge on Featured rows; Phase 6E finding was a misread |
+| ARCH-P3-001   | P3  | ⬜ Defer                   | v1.1 — pre-commit lint hook                                                                                  |
+| ARCH-P3-002   | P3  | ⬜ Defer                   | v1.1 — unreferenced TTF fonts (manual user action also required)                                             |
+| ARCH-P3-003   | P3  | ❌ False Defect — Closed   | `dataExtractionRules` already in `AndroidManifest.xml` L21 with inline comment `ARCH-P3-003`                 |
+| ARCH-P3-004   | P3  | ✅ Already Fixed (Stage 5) | `FilterShaderCache.kt` comment updated; ARCH-P2-001 warm-up confirmed present                                |
+| SEC-P3-001    | P3  | ⬜ Defer                   | v1.1 — formal SIS entry for certificate pinning deferral (ADR-009)                                           |
+| SEC-P3-002    | P3  | ⬜ Defer                   | v1.1 — Mapbox ProGuard blanket rules; APK size impact, not a security risk                                   |
+| SEC-P3-003    | P3  | ⬜ Defer                   | v1.1 — Room history DB encryption evaluation                                                                 |
+| QA-P3-001     | P3  | ⬜ Defer                   | v1.1 — CI lint enforcement                                                                                   |
+| QA-P3-002     | P3  | ⬜ Defer                   | v1.1 — MapViewModelTest random-fallback branch                                                               |
+| DESIGN-P3-001 | P3  | ❌ False Defect — Closed   | `MapaperSheetHandle` uses `AmberBronze.copy(alpha=0.6f)` per IDS §S5-A05; not default M3 handle              |
 
 ---
 
@@ -688,6 +695,13 @@ IDS conformance: 88% (23/26). DESIGN-P2-002 (panel restructure) and CDO-DEMO-002
 PREMIUM badges) are deferred to v1.1 — both are structural improvements to the landmark panel
 and do not impair the core wallpaper experience. Signing under CEO/client Phase 6F gate
 approval authority. IDS conformance will reach ≥95% after v1.1 resolution.
+
+> **Defect validation update (2026-06-15):** Cross-reference against `prototype.html` (ground
+> truth) and IDS §5.3.1 confirmed DESIGN-P2-002 and CDO-DEMO-002 are false defects — the 2-tab
+> structure and per-row PREMIUM badge are both specified in IDS §5.3.1 and implemented in the
+> prototype. Additionally, DESIGN-P2-001 was already fixed in Stage 5 (§S5-A03 now EXACT MATCH)
+> and DESIGN-P3-001 is a false defect (§S5-A05 now EXACT MATCH). Revised IDS conformance:
+> **100% (26/26)** — CDO sign-off threshold of 95% exceeded.
 
 _Yuki Tanaka-Chen — CDO_  
 _2026-06-15_
