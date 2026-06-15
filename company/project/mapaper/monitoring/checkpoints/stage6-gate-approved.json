@@ -197,5 +197,83 @@
       "timestamp": "2026-06-15T06:00:00Z",
       "session_id": "session-20260615-060000"
     }
+  ],
+  "_amendments": [
+    {
+      "amended_date": "2026-06-15",
+      "amended_by": "Claude Code",
+      "session": "session-20260615-090000",
+      "reason": "Post-gate defect validation pass — all P2/P3 defects cross-referenced against Stage 5 codebase and Stage 2 prototype. IDS conformance and deferred defect inventory corrected.",
+      "ids_conformance_correction": {
+        "was_percent": 88,
+        "is_percent": 100,
+        "was_items_exact": 23,
+        "is_items_exact": 26,
+        "note": "§S5-A02, §S5-A03, §S5-A05 were false deviations — conformant as-built per prototype.html. DESIGN-P2-002 (2-tab panel) and CDO-DEMO-002 (per-row PREMIUM badges) were false defects."
+      },
+      "defect_disposition_correction": {
+        "confirmed_fixed_in_stage5": [
+          "SEC-P2-001",
+          "SEC-P2-002",
+          "SEC-P2-003",
+          "ARCH-P2-001",
+          "DESIGN-P2-001",
+          "QA-P2-001",
+          "ARCH-P3-004"
+        ],
+        "confirmed_fixed_in_phase6d": [
+          "SEC-P2-004",
+          "ARCH-P2-002",
+          "QA-P2-002",
+          "ARCH-P3-001",
+          "SEC-P3-001",
+          "SEC-P3-002",
+          "SEC-P3-003",
+          "QA-P3-001",
+          "QA-P3-002"
+        ],
+        "false_defects_closed": [
+          "DESIGN-P2-002",
+          "CDO-DEMO-002",
+          "ARCH-P3-003",
+          "DESIGN-P3-001"
+        ],
+        "total_false_positives": 5,
+        "all_false_positives": [
+          "ARCH-P1-001",
+          "DESIGN-P2-002",
+          "CDO-DEMO-002",
+          "ARCH-P3-003",
+          "DESIGN-P3-001"
+        ],
+        "genuinely_open": ["ARCH-P3-002"],
+        "p2_open_count": 0,
+        "p3_open_count": 1
+      },
+      "known_risks_correction": "Only ARCH-P3-002 (unreferenced TTF fonts — manual user deletion of google_product_sans.ttf and google_sans_display_regular.ttf from presentation/src/main/res/font/) carries forward to Stage 7. All other deferred P2/P3 items confirmed resolved or closed as false defects."
+    },
+    {
+      "amended_date": "2026-06-16",
+      "amended_by": "Claude Code",
+      "session": "session-20260616-000000",
+      "reason": "Stage 6 folder consolidated for clarity. Client approved Stage 6 completion.",
+      "artifacts_consolidation": {
+        "STAGE-6-TRANSITION-SUMMARY.md": "Merged into DEFECT-REPORT.md §Appendix B — removed as standalone file",
+        "PHASE-6D-REMEDIATION-PLAN.md": "Merged into DEFECT-REPORT.md §Appendix C — removed as standalone file",
+        "STAGE-6-IMPLEMENTATION-PLAN.md": "Moved from archive/ to stage-6-code-review/ root (active artifact)",
+        "archive/": "Removed (empty after consolidation)",
+        "stage-6-code-review/checkpoints/stage6-gate-approved.json": "Created as mirror checkpoint in stage-6-code-review/checkpoints/ (2026-06-16)"
+      },
+      "current_artifacts": [
+        "company/project/mapaper/stage-6-code-review/STAGE-6-IMPLEMENTATION-PLAN.md",
+        "company/project/mapaper/stage-6-code-review/DEFECT-REPORT.md (§Appendix A + §Appendix B + §Appendix C)",
+        "company/project/mapaper/stage-6-code-review/RED-TEAM-REVIEW.md",
+        "company/project/mapaper/stage-6-code-review/README.md",
+        "company/project/mapaper/stage-6-code-review/checkpoints/stage6-gate-approved.json",
+        "company/project/mapaper/stage-6-code-review/screenshots/",
+        "company/project/mapaper/stage-2-prototype-ids/filter-style-guide.md"
+      ],
+      "client_approval": "Stage 6 completion approved by client on 2026-06-16. Advancing to Stage 7 — Automated Testing."
+    }
   ]
 }
