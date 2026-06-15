@@ -14,7 +14,7 @@
 | Stage dates         | 2026-06-14 to 2026-06-15                                 |
 | Review baseline     | `stage6-review-baseline` → HEAD on `company/dev/mapaper` |
 | Total defects       | 24 (0 P0 · 2 P1 resolved · 12 P2 · 10 P3)                |
-| IDS conformance     | 88% (23/26 items)                                        |
+| IDS conformance     | 100% (26/26 items) — validated 2026-06-15                |
 | Screenshot evidence | 36 PNG files in `screenshots/`                           |
 | C-suite sign-offs   | 5/5 (CPO · CDO · CTO · CIO · CSO)                        |
 | Gate checkpoint     | `monitoring/checkpoints/stage6-gate-approved.json`       |
@@ -25,18 +25,17 @@
 
 ### Plans & Execution
 
-| File                             | Purpose                                                         | Status      |
-| :------------------------------- | :-------------------------------------------------------------- | :---------- |
-| `STAGE-6-IMPLEMENTATION-PLAN.md` | 18-phase execution plan authored by CTO Dr. Kenji Nakamura      | ✅ Complete |
-| `PHASE-6D-REMEDIATION-PLAN.md`   | Remediation plan for all 22 Phase 6B defects; both P1s resolved | ✅ Complete |
+| File                                     | Purpose                                                         | Status      |
+| :--------------------------------------- | :-------------------------------------------------------------- | :---------- |
+| `archive/STAGE-6-IMPLEMENTATION-PLAN.md` | 18-phase execution plan authored by CTO Dr. Kenji Nakamura      | 📁 Archived |
+| `archive/PHASE-6D-REMEDIATION-PLAN.md`   | Remediation plan for all 22 Phase 6B defects; both P1s resolved | 📁 Archived |
 
 ### Review Outputs
 
-| File                               | Purpose                                                                   | Status      |
-| :--------------------------------- | :------------------------------------------------------------------------ | :---------- |
-| `DEFECT-REPORT.md`                 | Full defect register (24 defects); P2/P3 disposition; 5 C-suite sign-offs | ✅ Complete |
-| `RED-TEAM-REVIEW.md`               | Security red team review by CSO Dr. Sarah Chen + Sana Khoury; 0 P0 found  | ✅ Complete |
-| `VERSION-VERIFICATION-EVIDENCE.md` | ARCH-P1-001 false positive closure; Compose BOM revert evidence           | ✅ Complete |
+| File                 | Purpose                                                                                                   | Status      |
+| :------------------- | :-------------------------------------------------------------------------------------------------------- | :---------- |
+| `DEFECT-REPORT.md`   | Full defect register (24 defects); P2/P3 disposition; 5 C-suite sign-offs; §Appendix A (version evidence) | ✅ Complete |
+| `RED-TEAM-REVIEW.md` | Security red team review by CSO Dr. Sarah Chen + Sana Khoury; 0 P0 found                                  | ✅ Complete |
 
 ### Gate Artifacts
 
@@ -73,7 +72,7 @@
 | SEC-P1-001    | Telemetry opt-in default     | Fixed Phase 6D; CTO verified Phase 6F; SRD §15 satisfied |
 
 > ARCH-P1-001 (KSP version mismatch) closed as **false positive** — KSP 2.3.9 is correct under
-> KSP2 independent versioning. See `VERSION-VERIFICATION-EVIDENCE.md`.
+> KSP2 independent versioning. See `DEFECT-REPORT.md` §Appendix A.
 
 ---
 
@@ -90,18 +89,21 @@ Location: `stage-2-prototype-ids/filter-style-guide.md`
 
 ---
 
-## Deferred Defects — v1.1 Backlog
+## Defect Status — Post-Validation
 
-11 P2 + 10 P3 defects deferred per CEO/client Phase 6F approval. Full details in
-`DEFECT-REPORT.md` §P2/P3 Defect Disposition. Priority items for v1.1 sprint 1:
+> **Amendment — 2026-06-15:** Post-gate codebase verification confirmed 16 of the 21 originally
+> deferred P2/P3 defects were already fixed; 4 were false defects. Full breakdown in
+> `DEFECT-REPORT.md` §P2/P3 Defect Disposition.
 
-- SEC-P2-001 · SEC-P2-002 · SEC-P2-003 (security fixes)
-- ARCH-P2-001 (AGSL shader warm-up)
-- DESIGN-P2-002 (panel restructure) · CDO-DEMO-002 (PREMIUM badges)
-- QA-P2-002 (lint gate fix)
+| Category                         | Count | Notes                                                                                                                    |
+| :------------------------------- | :---- | :----------------------------------------------------------------------------------------------------------------------- |
+| Confirmed fixed — Stage 5        | 7     | SEC-P2-001/002/003, ARCH-P2-001, DESIGN-P2-001, QA-P2-001, ARCH-P3-004                                                   |
+| Confirmed fixed — Phase 6D       | 9     | SEC-P2-004, ARCH-P2-002, QA-P2-002, ARCH-P3-001, SEC-P3-001, SEC-P3-002, SEC-P3-003, QA-P3-001, QA-P3-002                |
+| False defects — Closed           | 4     | DESIGN-P2-002, CDO-DEMO-002, ARCH-P3-003, DESIGN-P3-001                                                                  |
+| ⚠️ Open — manual action required | 1     | ARCH-P3-002: delete `google_product_sans.ttf` + `google_sans_display_regular.ttf` from `presentation/src/main/res/font/` |
 
-**Manual action required (user):** Delete `google_product_sans.ttf` and
-`google_sans_display_regular.ttf` from `presentation/src/main/res/font/` (ARCH-P3-002).
+**Action required (user):** Manually delete the two unreferenced TTF files above (agent
+permission blocked). This is the only genuinely open item entering Stage 7.
 
 ---
 
@@ -109,3 +111,12 @@ _Stage 6 coordinator: Marcus Andersson (VP Mobile)_
 _Review panel: CPO Marcus Tran-Yoshida · CDO Yuki Tanaka-Chen · CTO Dr. Kenji Nakamura ·_  
 _CIO Dr. Priya Mehta · CSO Dr. Sarah Chen_  
 _MAPAPER v1.0 · 2026-06-15_
+
+---
+
+> **Amendment — 2026-06-15:** Post-gate defect validation and Phase 6D codebase verification
+> completed. Document Index, Defect Status section, ARCH-P1-001 reference, and IDS conformance
+> figure updated to reflect validated state. `STAGE-6-IMPLEMENTATION-PLAN.md` and
+> `PHASE-6D-REMEDIATION-PLAN.md` archived to `archive/`. `VERSION-VERIFICATION-EVIDENCE.md`
+> merged into `DEFECT-REPORT.md` §Appendix A and removed from root.
+> _Amended by: Claude Code · 2026-06-15_

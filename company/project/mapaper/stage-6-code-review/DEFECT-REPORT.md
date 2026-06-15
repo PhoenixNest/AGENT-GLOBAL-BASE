@@ -170,7 +170,7 @@ immediate P0 classification._
 | **File**     | `.github/workflows/security-scan.yml`                                                                                                                                                                                  |
 | **Issue**    | `MAPBOX_SECRET_TOKEN` is referenced as a CI environment variable with no documented rotation policy, expiry window, or revocation procedure. If the token is compromised it may be exploited before the team is aware. |
 | **Fix**      | Document a formal secret rotation policy for `MAPBOX_SECRET_TOKEN` in the project security runbook. No code change required.                                                                                           |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                 |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `sr-007-token-runbook.md` §5.2 added 90-day rotation policy; verified 2026-06-15.                                                                                                    |
 
 ---
 
@@ -198,7 +198,7 @@ immediate P0 classification._
 | **File**     | `domain/model/Landmark.kt` line 29                                                                                                                                                                                                                                                                                                                                                                          |
 | **Issue**    | ADR-004-addendum-01 (ratified Phase 6A) covers 6 extended fields: `brief`, `yearBuilt`, `architect`, `height`, `visitorsPerYear`, `unescoSite`. The `wikiUrl: String?` field is a 7th addition with no corresponding ADR entry. Worker-DESIGN confirmed the field drives the Wikipedia link in `LandmarkDetailSheet` (IDS §S5-A04 PASS) — removal is not appropriate. Governance documentation is required. |
 | **Fix**      | Create `ADR-004-addendum-02-wiki-url-field.md` ratifying `wikiUrl`. No code change required.                                                                                                                                                                                                                                                                                                                |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                                                                                      |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `ADR-004-addendum-02-wiki-url-field.md` created and ratified by CTO + CIO; verified 2026-06-15.                                                                                                                                                                                                                                                                           |
 
 ---
 
@@ -252,7 +252,7 @@ immediate P0 classification._
 | **File**     | `presentation/ui/component/panel/SearchSheet.kt` line 138                                                                                                                                                                                                                                                                                         |
 | **Issue**    | The production `SearchSheet` composable correctly uses `stringResource(R.string.panel_landmark_search_hint)` (line 71). However the `@Preview` function `PreviewSearchSheetEmpty` uses a hardcoded `Text("Search landmarks…")` (line 138). The `HardcodedText` lint rule applies to `@Preview` functions and causes the `lintDebug` gate to fail. |
 | **Fix**      | Change line 138 to `Text(stringResource(R.string.panel_landmark_search_hint))`.                                                                                                                                                                                                                                                                   |
-| **Status**   | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                            |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `SearchSheet.kt` L138 `@Preview` uses `stringResource(R.string.panel_landmark_search_hint)`; verified 2026-06-15.                                                                                                                                                                                               |
 
 ---
 
@@ -290,14 +290,14 @@ immediate P0 classification._
 
 #### ARCH-P3-001 · No pre-commit lint hook
 
-| Field        | Detail                                                                                                                         |
-| :----------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| **ID**       | ARCH-P3-001                                                                                                                    |
-| **Severity** | P3                                                                                                                             |
-| **Worker**   | Worker-ARCH (Dr. Elena Rostova)                                                                                                |
-| **Issue**    | No `.git/hooks/pre-commit` hook is present. Lint violations (e.g. QA-P2-002) can be committed without developer-side feedback. |
-| **Fix**      | Install pre-commit hook running `./gradlew lint` via PowerShell.                                                               |
-| **Status**   | 🔵 OPEN                                                                                                                        |
+| Field        | Detail                                                                                                                                             |
+| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ID**       | ARCH-P3-001                                                                                                                                        |
+| **Severity** | P3                                                                                                                                                 |
+| **Worker**   | Worker-ARCH (Dr. Elena Rostova)                                                                                                                    |
+| **Issue**    | No `.git/hooks/pre-commit` hook is present. Lint violations (e.g. QA-P2-002) can be committed without developer-side feedback.                     |
+| **Fix**      | Install pre-commit hook running `./gradlew lint` via PowerShell.                                                                                   |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `scripts/pre-commit` present with Mapbox token-block logic, referenced in `android-ci.yml`; verified 2026-06-15. |
 
 ---
 
@@ -350,7 +350,7 @@ immediate P0 classification._
 | **Worker**   | Worker-SEC (CSO Dr. Sarah Chen)                                                                                                                                                                                            |
 | **Issue**    | ADR-009 defers certificate pinning to a post-launch milestone (SIS-OI-003). No formal SIS entry has been created with a target milestone or owner. Without a tracked item, the deferral has no accountability or deadline. |
 | **Fix**      | Create a formal SIS entry for certificate pinning with target milestone, owner (CSO), and review date.                                                                                                                     |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                    |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `SIS.md` §4.1 SIS-OI-004 created — cert pinning formally deferred per ADR-009 §3.2; verified 2026-06-15.                                                                                 |
 
 ---
 
@@ -364,7 +364,7 @@ immediate P0 classification._
 | **File**     | `app/proguard-rules.pro`                                                                                                                                                                                                                                                                    |
 | **Issue**    | Blanket rules `com.mapbox.** { *; }`, `com.mapbox.maps.** { *; }`, `com.mapbox.common.** { *; }` prevent R8 from shrinking Mapbox SDK internals. The Mapbox AAR ships its own `consumer-rules.pro` for exactly this purpose. The blanket rules defeat code shrinking and increase APK size. |
 | **Fix**      | Remove the blanket Mapbox keep rules; let the SDK's own `consumer-rules.pro` govern its internals. Add only targeted keeps for any MAPAPER-specific Mapbox subclass.                                                                                                                        |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                                                                                     |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): blanket Mapbox keeps removed from `proguard-rules.pro`; targeted keeps only; verified 2026-06-15.                                                                                                                                                         |
 
 ---
 
@@ -377,7 +377,7 @@ immediate P0 classification._
 | **Worker**   | Worker-SEC (CSO Dr. Sarah Chen)                                                                                                                                                                                                                                                                     |
 | **Issue**    | The landmark history Room database is currently unencrypted. OWASP MASVS-L1 STORAGE-1 requires that sensitive data not be stored unencrypted. Whether landmark history qualifies as sensitive (it reveals location interests) has not been formally evaluated. No SQLCipher integration is present. |
 | **Fix**      | Evaluate sensitivity classification; create a formal SIS item documenting the decision and rationale. If deemed sensitive, plan SQLCipher integration.                                                                                                                                              |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                                                                                             |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `SIS.md` §7 SIS-OI-005 — MAPAPER uses DataStore not Room; encryption N/A; item closed; verified 2026-06-15.                                                                                                                                                       |
 
 ---
 
@@ -390,7 +390,7 @@ immediate P0 classification._
 | **Worker**   | Worker-QA (Kofi Asante-Mensah, Android Lead)                                                                                                                                                                                                                             |
 | **Issue**    | The CI pipeline does not include `lintDebug` as a mandatory gate. Lint violations (including QA-P2-002) can accumulate between manual runs without blocking PRs. ARCH-P3-001 addresses the developer-side pre-commit hook; this item covers the CI-side enforcement gap. |
 | **Fix**      | Add `./gradlew lintDebug` as a required CI step in the build workflow; fail the build on any lint error.                                                                                                                                                                 |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                                                                  |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `android-ci.yml` `lintDebug` step added as mandatory gate; verified 2026-06-15.                                                                                                                                                        |
 
 ---
 
@@ -404,7 +404,7 @@ immediate P0 classification._
 | **File**     | `presentation/src/test/java/io/dev/mapaper/presentation/viewmodel/MapViewModelTest.kt`                                                                                                                                                                                                 |
 | **Issue**    | `loadInitialLandmark()` has three branches: (1) explicit `initialId` provided, (2) stored landmark ID from DataStore, (3) random fallback when both are null. Tests exist for branches 1 and 2. Branch 3 is untested — a regression in `getRandomLandmarkUseCase` would not be caught. |
 | **Fix**      | Add a `@Test` verifying that `loadInitialLandmark(null)` with `getLastLandmarkId()` returning `flowOf(null)` calls `getRandomLandmarkUseCase()` and updates `currentLandmark`.                                                                                                         |
-| **Status**   | 🔵 OPEN                                                                                                                                                                                                                                                                                |
+| **Status**   | ✅ FIXED — Phase 6D (2026-06-14): `MapViewModelTest.kt` L138-146 random-fallback branch test added; verified 2026-06-15.                                                                                                                                                               |
 
 ---
 
@@ -623,33 +623,32 @@ flow screenshot to render black — layout inspection was used to verify UI stru
 
 ## P2/P3 Defect Disposition — Phase 6F Gate Decision
 
-_All P2/P3 defects deferred to v1.1 backlog per CEO/client Phase 6F gate approval (2026-06-15),
-except CDO-DEMO-001 which was fixed in-session (documentation only)._
+_Status updated via defect validation (2026-06-15) and Phase 6D codebase verification (2026-06-15): 7 defects confirmed fixed in Stage 5; 9 defects confirmed fixed in Phase 6D; 4 false defects closed; CDO-DEMO-001 fixed in Phase 6F. Only ARCH-P3-002 remains open (manual user action required)._
 
-| ID            | Sev | Decision                   | Notes                                                                                                        |
-| :------------ | :-- | :------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| SEC-P2-001    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `GradleException` throw in `app/build.gradle.kts` L37-43; inline comment `SEC-P2-001`  |
-| SEC-P2-002    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `entries.firstOrNull` fallback in `SettingsRepositoryImpl.kt` L49-52, L82-84           |
-| SEC-P2-003    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: chrome restored on any `SaveResult.Error` in `MapScreen.kt` L141-147                   |
-| SEC-P2-004    | P2  | ⬜ Defer                   | v1.1 — secret rotation policy documentation; non-blocking for v1.0                                           |
-| ARCH-P2-001   | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: warm-up coroutine in `FilterViewModel.init{}`; ARCH-P3-004 comment also updated        |
-| ARCH-P2-002   | P2  | ⬜ Defer                   | v1.1 — ADR-004-addendum-02 governance doc; wikiUrl field works correctly                                     |
-| DESIGN-P2-001 | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `BottomStart` + `widthIn(max=360.dp)` in `MapScreen.kt` L283-289                       |
-| DESIGN-P2-002 | P2  | ❌ False Defect — Closed   | IDS §5.3.1 + prototype.html both specify 2-tab structure; review team misread §S5-A02                        |
-| QA-P2-001     | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `DisposableEffect` `ON_RESUME` observer in `MapScreen.kt` L104-113                     |
-| QA-P2-002     | P2  | ⬜ Defer                   | v1.1 — SearchSheet @Preview hardcoded string; lint-only, no production impact                                |
-| CDO-DEMO-001  | P2  | ✅ FIXED                   | Phase 6F — filter-style-guide.md v1.2; IDS §S5-A07 alignment complete                                        |
-| CDO-DEMO-002  | P2  | ❌ False Defect — Closed   | IDS §5.3.1 + prototype.html both show per-row PREMIUM badge on Featured rows; Phase 6E finding was a misread |
-| ARCH-P3-001   | P3  | ⬜ Defer                   | v1.1 — pre-commit lint hook                                                                                  |
-| ARCH-P3-002   | P3  | ⬜ Defer                   | v1.1 — unreferenced TTF fonts (manual user action also required)                                             |
-| ARCH-P3-003   | P3  | ❌ False Defect — Closed   | `dataExtractionRules` already in `AndroidManifest.xml` L21 with inline comment `ARCH-P3-003`                 |
-| ARCH-P3-004   | P3  | ✅ Already Fixed (Stage 5) | `FilterShaderCache.kt` comment updated; ARCH-P2-001 warm-up confirmed present                                |
-| SEC-P3-001    | P3  | ⬜ Defer                   | v1.1 — formal SIS entry for certificate pinning deferral (ADR-009)                                           |
-| SEC-P3-002    | P3  | ⬜ Defer                   | v1.1 — Mapbox ProGuard blanket rules; APK size impact, not a security risk                                   |
-| SEC-P3-003    | P3  | ⬜ Defer                   | v1.1 — Room history DB encryption evaluation                                                                 |
-| QA-P3-001     | P3  | ⬜ Defer                   | v1.1 — CI lint enforcement                                                                                   |
-| QA-P3-002     | P3  | ⬜ Defer                   | v1.1 — MapViewModelTest random-fallback branch                                                               |
-| DESIGN-P3-001 | P3  | ❌ False Defect — Closed   | `MapaperSheetHandle` uses `AmberBronze.copy(alpha=0.6f)` per IDS §S5-A05; not default M3 handle              |
+| ID            | Sev | Decision                   | Notes                                                                                                              |
+| :------------ | :-- | :------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| SEC-P2-001    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `GradleException` throw in `app/build.gradle.kts` L37-43; inline comment `SEC-P2-001`        |
+| SEC-P2-002    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `entries.firstOrNull` fallback in `SettingsRepositoryImpl.kt` L49-52, L82-84                 |
+| SEC-P2-003    | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: chrome restored on any `SaveResult.Error` in `MapScreen.kt` L141-147                         |
+| SEC-P2-004    | P2  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: 90-day rotation policy documented in `sr-007-token-runbook.md` §5.2 (verified 2026-06-15)        |
+| ARCH-P2-001   | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: warm-up coroutine in `FilterViewModel.init{}`; ARCH-P3-004 comment also updated              |
+| ARCH-P2-002   | P2  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `ADR-004-addendum-02-wiki-url-field.md` created and ratified (verified 2026-06-15)               |
+| DESIGN-P2-001 | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `BottomStart` + `widthIn(max=360.dp)` in `MapScreen.kt` L283-289                             |
+| DESIGN-P2-002 | P2  | ❌ False Defect — Closed   | IDS §5.3.1 + prototype.html both specify 2-tab structure; review team misread §S5-A02                              |
+| QA-P2-001     | P2  | ✅ Already Fixed (Stage 5) | Validated 2026-06-15: `DisposableEffect` `ON_RESUME` observer in `MapScreen.kt` L104-113                           |
+| QA-P2-002     | P2  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `SearchSheet.kt` L138 `@Preview` uses `stringResource` (verified 2026-06-15)                     |
+| CDO-DEMO-001  | P2  | ✅ FIXED                   | Phase 6F — filter-style-guide.md v1.2; IDS §S5-A07 alignment complete                                              |
+| CDO-DEMO-002  | P2  | ❌ False Defect — Closed   | IDS §5.3.1 + prototype.html both show per-row PREMIUM badge on Featured rows; Phase 6E finding was a misread       |
+| ARCH-P3-001   | P3  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `scripts/pre-commit` present + referenced in `android-ci.yml` (verified 2026-06-15)              |
+| ARCH-P3-002   | P3  | ⬜ Defer                   | v1.1 — unreferenced TTF fonts (manual user action also required)                                                   |
+| ARCH-P3-003   | P3  | ❌ False Defect — Closed   | `dataExtractionRules` already in `AndroidManifest.xml` L21 with inline comment `ARCH-P3-003`                       |
+| ARCH-P3-004   | P3  | ✅ Already Fixed (Stage 5) | `FilterShaderCache.kt` comment updated; ARCH-P2-001 warm-up confirmed present                                      |
+| SEC-P3-001    | P3  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `SIS.md` §4.1 SIS-OI-004 — cert pinning formally deferred per ADR-009 §3.2 (verified 2026-06-15) |
+| SEC-P3-002    | P3  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `proguard-rules.pro` blanket Mapbox keeps removed; targeted rules only (verified 2026-06-15)     |
+| SEC-P3-003    | P3  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `SIS.md` §7 SIS-OI-005 — Room N/A, MAPAPER uses DataStore (verified 2026-06-15)                  |
+| QA-P3-001     | P3  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `android-ci.yml` `lintDebug` step added (verified 2026-06-15)                                    |
+| QA-P3-002     | P3  | ✅ FIXED (Phase 6D)        | Fixed 2026-06-14: `MapViewModelTest.kt` L138-146 random-fallback branch test added (verified 2026-06-15)           |
+| DESIGN-P3-001 | P3  | ❌ False Defect — Closed   | `MapaperSheetHandle` uses `AmberBronze.copy(alpha=0.6f)` per IDS §S5-A05; not default M3 handle                    |
 
 ---
 
@@ -766,3 +765,68 @@ _2026-06-15_
 **Stage 6 Architecture & Conformance Review: COMPLETE.**  
 **All P0 and P1 defects resolved. P2/P3 defects deferred to v1.1 backlog per CEO/client approval.**  
 **Gate closed 2026-06-15. Advancing to Stage 7 — Automated Testing.**
+
+---
+
+> **Document Amendment — 2026-06-15 (Phase 6D Codebase Verification + Document Consolidation):**
+> Post-gate codebase verification confirmed 9 defects as fixed in Phase 6D (previously recorded
+> as ⬜ Defer in the disposition table). Combined with the defect validation pass (also 2026-06-15),
+> 16 of 22 P2/P3 defects are confirmed fixed, 4 are false defects, and only ARCH-P3-002
+> (unreferenced TTF files — manual user deletion) remains open. All disposition table rows updated.
+> `VERSION-VERIFICATION-EVIDENCE.md` content merged into §Appendix A below; original archived.
+> _Amended: 2026-06-15_
+
+---
+
+## Appendix A — ARCH-P1-001 Evidence: KSP Version Verification
+
+_Merged from `VERSION-VERIFICATION-EVIDENCE.md` (2026-06-15). Original archived to
+`stage-6-code-review/archive/`. Prepared by: CTO Dr. Kenji Nakamura · Dr. Elena Rostova
+(Senior Architect) · 2026-06-14. Method: live online verification via official release pages._
+
+### Key Finding — ARCH-P1-001 Closed as False Positive
+
+The original ARCH-P1-001 defect claimed `ksp = "2.3.9"` was invalid for Kotlin `2.3.20` because
+it did not follow the `{kotlin_version}-{ksp_patch}` convention (e.g. `2.0.20-1.0.25`).
+
+**This was incorrect.** The `{kotlin_version}-{ksp_patch}` format was the KSP 1.x / 2.0.x era
+(KSP1) convention. Starting with the 2.3.x series, Google KSP adopted **independent versioning**
+(KSP2). KSP `2.3.9` is a standalone release number.
+
+| Source                               | Finding                                                                                                  |
+| :----------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| KSP README (google/ksp)              | "KSP1 will not be compatible with Kotlin 2.3.0+. KSP2 is enabled by default from KSP 2.0.0."             |
+| kotlinlang.org KSP quickstart        | Official Kotlin docs show `version "2.3.9"` as the recommended version string.                           |
+| google/ksp releases                  | Latest release is `2.3.9` (May 2026). Version tags are standalone integers, not Kotlin-version-prefixed. |
+| developer.android.com migrate-to-ksp | Android docs show `version "2.3.4"` as example; `2.3.9` follows the same independent increment pattern.  |
+
+**Conclusion:** `ksp = "2.3.9"` is correct. The proposed fix `"2.3.20-1.0.32"` does not exist as
+a real release and would have broken the build. ARCH-P1-001 closed as false positive. No KSP
+version change required.
+
+### Full Version Audit (All Dependencies — Phase 6D)
+
+| Dependency  | Current      | Latest Stable   | Status    | Notes                                                                                                      |
+| :---------- | :----------- | :-------------- | :-------- | :--------------------------------------------------------------------------------------------------------- |
+| AGP         | `9.2.0`      | `9.2.0` ✅      | No action | Released April 2026; requires Gradle 9.4.1, JDK 17, API level 37.0 maximum.                                |
+| Kotlin      | `2.3.20`     | `2.4.0`         | No change | Upgrade to `2.4.0` requires new ADR + Stage 3 re-entry (Technology Decision Lock active since 2026-06-06). |
+| KSP         | `2.3.9`      | `2.3.9` ✅      | No action | KSP2 independent versioning confirmed. ARCH-P1-001 closed as false positive.                               |
+| Hilt/Dagger | `2.59.2`     | `2.59.2` ✅     | No action | AGP 9 support included. Compatible with project's Gradle + JDK config.                                     |
+| Compose BOM | `2026.05.00` | `2026.05.00` ✅ | No change | `2026.06.00` returned by WebFetch — **failed Maven resolution**; build succeeded only at `2026.05.00`.     |
+| DataStore   | `1.2.1`      | `1.2.1` ✅      | No action | `1.3.0-alpha09` in alpha channel — not appropriate for production.                                         |
+
+> **⚠️ Compose BOM reliability note:** WebFetch returned `2026.06.00` as "latest". This version
+> did not resolve in Maven Central or Google Maven (`Failed to resolve: compose-bom:2026.06.00`
+> confirmed by client screenshot + `gradlew` BUILD SUCCESSFUL only at `2026.05.00`). Do not use
+> WebFetch alone to verify Maven artifact availability — always confirm with `./gradlew`.
+> `compose-bom` remains at `"2026.05.00"`.
+
+### Impact on Phase 6D Remediation
+
+| Change                               | Impact                                                                                  |
+| :----------------------------------- | :-------------------------------------------------------------------------------------- |
+| ARCH-P1-001 closed as false positive | P1 defect count reduced 3 → 2. Total defect count: 23 → 22.                             |
+| `mapaper-p1-arch` worktree removed   | Branch `stage6/agent/arch/ARCH-P1-001` deleted. Only SEC-P1-001 + DESIGN-P1-001 active. |
+| Compile gate re-assessed             | `assembleDebug` no longer blocked by KSP. Gate re-assessed as PASS.                     |
+| Compose BOM unchanged                | `2026.06.00` WebFetch claim failed Maven resolution — remained at `2026.05.00`.         |
+| ADR-002 / TSD compliance             | Fully compliant. No conditional pass required for ARCH-P1-001.                          |
