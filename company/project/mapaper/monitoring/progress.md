@@ -5,9 +5,9 @@
 - **Stage:** 6 (Architecture & Conformance Review) — **IN PROGRESS** · Phase 6E ✅ COMPLETE (CDO live demo D1–D13) · Phase 6F ⚪ Pending (awaiting user + C-suite sign-off)
 - **Stage Progress:** Phase 6A ✅ · Phase 6B ✅ (24 defects: 0 P0, 2 P1 [1 resolved], 12 P2, 10 P3) · Phase 6C ✅ · Phase 6D ✅ · Phase 6E ✅ COMPLETE · Phase 6F ⚪ Pending
 - **Platform Strategy:** Android-only
-- **Status:** Phase 6E CDO live demo COMPLETE (2026-06-15). All D1–D13 checkpoints PASS. All Phase 6E Rounds 1/2/3 fixes verified. DESIGN-P1-001 (filter order) confirmed RESOLVED. 2 new P2 defects found: CDO-DEMO-001 (filter-style-guide v1.1 canonical order conflict — docs only) · CDO-DEMO-002 (PREMIUM badge per-row Featured items). IDS conformance 85% → 88% (23/26) post-Phase 6E; 95% threshold requires CDO-DEMO-002 + DESIGN-P2-002 resolution. 25 screenshots in `stage-6-code-review/screenshots/`. DEFECT-REPORT.md updated with Phase 6E inspection section. Next: Phase 6F gate close — user P2/P3 decisions + 5 C-suite signatures + STAGE-6-TRANSITION-SUMMARY.md.
-- **Last Updated:** 2026-06-15 05:00:00 UTC+8
-- **Session ID:** session-20260615-050000
+- **Status:** Phase 6E CDO live demo COMPLETE (2026-06-15). All D1–D13 checkpoints PASS. All Phase 6E Rounds 1/2/3 fixes verified. DESIGN-P1-001 (filter order) confirmed RESOLVED. 2 new P2 defects found: CDO-DEMO-001 (filter-style-guide v1.1 canonical order conflict — docs only) · CDO-DEMO-002 (PREMIUM badge per-row Featured items). IDS conformance 85% → 88% (23/26) post-Phase 6E; 95% threshold requires CDO-DEMO-002 + DESIGN-P2-002 resolution. 36 screenshots in `stage-6-code-review/screenshots/`. DEFECT-REPORT.md updated with Phase 6E inspection section. Next: Phase 6F gate close — user P2/P3 decisions + 5 C-suite signatures + STAGE-6-TRANSITION-SUMMARY.md.
+- **Last Updated:** 2026-06-15 06:00:00 UTC+8
+- **Session ID:** session-20260615-060000
 
 ## Stage Status
 
@@ -19,7 +19,7 @@
 | 3     | Architecture               | ✅ Complete    | 2026-06-05 | 2026-06-06 | ADR-001–ADR-009 (9 ADRs), TSD, class-diagram, component-diagram, 3 sequence diagrams, gate/STAGE-3-TRANSITION-SUMMARY.md, security/sr-007-token-policy.md (17 artifacts total)                                                                 | ✅ Yes              |
 | 4     | Implementation Plan        | ✅ Complete    | 2026-06-06 | 2026-06-06 | IMPLEMENTATION-PLAN.md, GANTT.md, RTM.md (71 reqs), TEST-ARCHITECTURE-DOCUMENT.md                                                                                                                                                              | ✅ Yes              |
 | 5     | Development                | ✅ Complete    | 2026-06-06 | 2026-06-13 | Phase 1–5 codebase (4 modules, R1–R6 flows), WCAG 2.1 AA, SR-007 runbook, SIS.md, CTO-REVIEW-MEMO.md, perf + smoke reports; AGSL TextureView fix; Google Sans bundled (8 TTF); 15-slot M3 typography; ToS-compliant attribution — HEAD 2776651 | ❌ No               |
-| 6     | Arch. & Conformance Review | 🔵 In Progress | 2026-06-14 | —          | STAGE-6-IMPLEMENTATION-PLAN.md · DEFECT-REPORT.md (24 defects, Phase 6E updated) · RED-TEAM-REVIEW.md · PHASE-6D-REMEDIATION-PLAN.md · VERSION-VERIFICATION-EVIDENCE.md · 25 screenshots · Phase 6E CDO inspection report · session logs       | ✅ Yes (6F pending) |
+| 6     | Arch. & Conformance Review | 🔵 In Progress | 2026-06-14 | —          | STAGE-6-IMPLEMENTATION-PLAN.md · DEFECT-REPORT.md (24 defects, Phase 6E updated) · RED-TEAM-REVIEW.md · PHASE-6D-REMEDIATION-PLAN.md · VERSION-VERIFICATION-EVIDENCE.md · 36 screenshots · Phase 6E CDO inspection report · session logs       | ✅ Yes (6F pending) |
 | 7     | Automated Testing          | ⚪ Pending     | —          | —          | —                                                                                                                                                                                                                                              | ✅ Yes              |
 | 8     | Integrity Verification     | ⚪ Pending     | —          | —          | —                                                                                                                                                                                                                                              | ❌ No               |
 | 9     | Translation Production     | ⚪ Pending     | —          | —          | —                                                                                                                                                                                                                                              | ❌ No               |
@@ -266,16 +266,16 @@ Phase 5 — Integration + Polish (Weeks 10–11, 13 tasks): ✅ COMPLETE (sessio
 
 ## Stage 6 Status
 
-**Stage 6 — Architecture & Conformance Review — Phase 6D COMPLETE (2026-06-14)**
+**Stage 6 — Architecture & Conformance Review — Phase 6E COMPLETE (2026-06-15)**
 
-Phase 6B 4-agent FORK_JOIN review complete. All 22 defects remediated. Phase 6D complete.
-BUILD SUCCESSFUL verified. Phase 6E (CDO live demo, D1–D13) is next.
+Phase 6B 4-agent FORK_JOIN review complete. Phase 6D COMPLETE — 22 defects remediated.
+Phase 6E CDO live demo COMPLETE (2026-06-15) — all D1–D13 checkpoints PASS; DESIGN-P1-001 RESOLVED; 2 new P2 defects (CDO-DEMO-001, CDO-DEMO-002). Total defect count: 24. Phase 6F pending.
 
 ### Current State (as of 2026-06-14)
 
 | Item                             | Detail                                                                                                                                                                  |
 | :------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| HEAD commit                      | `3190ec1` on `company/dev/mapaper` (P1 fixes merged) — P2/P3 fixes pending commit                                                                                       |
+| HEAD commit                      | `72e61d3` on `company/dev/mapaper` (Phase 6E complete + 36 screenshots committed 2026-06-15)                                                                            |
 | Build                            | `:app:assembleDebug` BUILD SUCCESSFUL — `2m 39s` (verified after all Phase 6D changes applied)                                                                          |
 | Unit tests                       | 35 `:presentation` + 24 `:domain` = 59 total (QA-P3-002 added random-fallback branch test)                                                                              |
 | Landmark images                  | 248 / 350 generated (70.86%) — non-blocking, Gemini pipeline ongoing                                                                                                    |
@@ -287,11 +287,12 @@ BUILD SUCCESSFUL verified. Phase 6E (CDO live demo, D1–D13) is next.
 | SIS-OI-004                       | Certificate pinning v1.1 target — documented in SIS §4.1 (SEC-P3-001)                                                                                                   |
 | SIS-OI-005                       | Room DB evaluation — N/A (MAPAPER uses DataStore); closed (SEC-P3-003)                                                                                                  |
 | Compose BOM                      | `2026.05.00` — confirmed stable; `2026.06.00` fails Maven resolution (client screenshot)                                                                                |
-| DEFECT-REPORT.md                 | ✅ Populated — 22 defects (0 P0, 2 P1, 10 P2, 10 P3); ARCH-P1-001 CLOSED as false positive                                                                              |
+| DEFECT-REPORT.md                 | ✅ Populated — 24 defects (0 P0, 2 P1 [resolved], 12 P2, 10 P3); Phase 6E CDO inspection section added; CDO-DEMO-001/002 registered                                     |
 | RED-TEAM-REVIEW.md               | ✅ Populated — CSO Dr. Sarah Chen + Sana Khoury; SEC-P1-001 confirmed P1; MASVS-L1 9/11 PASS → 10/11 (ARCH-P3-003)                                                      |
 | PHASE-6D-REMEDIATION-PLAN.md     | ✅ COMPLETE — all 22 defects tracked; 21 fully resolved; ARCH-P3-002 requires manual font deletion                                                                      |
 | VERSION-VERIFICATION-EVIDENCE.md | ✅ Complete — all dependency versions verified; Compose BOM correction documented                                                                                       |
 | Phase 6D remediation             | ✅ COMPLETE — 2026-06-14                                                                                                                                                |
+| Phase 6E CDO live demo           | ✅ COMPLETE — 2026-06-15 · D1–D13 all PASS · DESIGN-P1-001 RESOLVED · 2 new P2 (CDO-DEMO-001 docs-only canonical order; CDO-DEMO-002 per-row PREMIUM badge) · IDS 88%   |
 | ARCH-P3-002 (font deletion)      | ⚠️ Partial — `google_product_sans.ttf` and `google_sans_display_regular.ttf` must be manually deleted from `presentation/src/main/res/font/` (agent permission blocked) |
 
 ### Stage 6 Coordinator

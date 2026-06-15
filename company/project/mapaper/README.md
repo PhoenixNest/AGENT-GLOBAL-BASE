@@ -1,24 +1,24 @@
 # MAPAPER — Project Index
 
-| Field              | Value                                                               |
-| :----------------- | :------------------------------------------------------------------ |
-| **Project ID**     | MAPAPER-001                                                         |
-| **Project Name**   | MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)       |
-| **Package**        | `io.dev.mapaper`                                                    |
-| **Client**         | Party A (Client #1)                                                 |
-| **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)           |
-| **Branch**         | `company/dev/mapaper`                                               |
-| **Stage 1 Entry**  | 2026-05-29                                                          |
-| **Current Stage**  | Stage 5 — Software Development · **COMPLETE** · Stage 6 Pending     |
-| **Stage 2 Exit**   | 2026-06-05 — Party A + CEO approved                                 |
-| **Stage 3 Entry**  | 2026-06-05                                                          |
-| **Stage 3 Exit**   | 2026-06-06 — CEO (Peter Chen) approved · Technology Decision Locked |
-| **Stage 4 Entry**  | 2026-06-06                                                          |
-| **Stage 4 Exit**   | 2026-06-06 — CEO (Peter Chen) approved                              |
-| **Stage 5 Entry**  | 2026-06-06                                                          |
-| **Stage 5 Exit**   | 2026-06-13 — Stage 5 COMPLETE · HEAD `2776651`                      |
-| **Stage Owner**    | CTO Dr. Kenji Nakamura · CDO Yuki Tanaka-Chen · CIO Dr. Priya Mehta |
-| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`          |
+| Field              | Value                                                                                                               |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------ |
+| **Project ID**     | MAPAPER-001                                                                                                         |
+| **Project Name**   | MAPAPER — Android 3D-Landmark Wallpaper App (Mapbox Standard)                                                       |
+| **Package**        | `io.dev.mapaper`                                                                                                    |
+| **Client**         | Party A (Client #1)                                                                                                 |
+| **Pipeline**       | Mobile Development Pipeline (Android-only — Track A FULL)                                                           |
+| **Branch**         | `company/dev/mapaper`                                                                                               |
+| **Stage 1 Entry**  | 2026-05-29                                                                                                          |
+| **Current Stage**  | Stage 6 — Architecture & Conformance Review · **IN PROGRESS** · Phase 6E ✅ COMPLETE · Phase 6F ⚪ Pending sign-off |
+| **Stage 2 Exit**   | 2026-06-05 — Party A + CEO approved                                                                                 |
+| **Stage 3 Entry**  | 2026-06-05                                                                                                          |
+| **Stage 3 Exit**   | 2026-06-06 — CEO (Peter Chen) approved · Technology Decision Locked                                                 |
+| **Stage 4 Entry**  | 2026-06-06                                                                                                          |
+| **Stage 4 Exit**   | 2026-06-06 — CEO (Peter Chen) approved                                                                              |
+| **Stage 5 Entry**  | 2026-06-06                                                                                                          |
+| **Stage 5 Exit**   | 2026-06-13 — Stage 5 COMPLETE · HEAD `2776651`                                                                      |
+| **Stage Owner**    | CTO Dr. Kenji Nakamura · CDO Yuki Tanaka-Chen · CIO Dr. Priya Mehta                                                 |
+| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`                                                          |
 
 ---
 
@@ -62,6 +62,12 @@
 | 5     | CTO Review Memo                        | `stage-5-development/phase-5-integration-polish/CTO-REVIEW-MEMO.md`       | ✅ Complete — CTO signed                              |
 | 5     | Smoke Test Report (R1–R6)              | `stage-5-development/phase-5-integration-polish/smoke-test-report.md`     | ✅ PASS (3 configs)                                   |
 | 5     | Performance Benchmark Report           | `stage-5-development/phase-5-integration-polish/perf-benchmark-report.md` | ✅ Complete                                           |
+| 6     | Stage 6 Implementation Plan            | `stage-6-code-review/STAGE-6-IMPLEMENTATION-PLAN.md`                      | ✅ Complete — plan authored 2026-06-14                |
+| 6     | Defect Report (24 defects)             | `stage-6-code-review/DEFECT-REPORT.md`                                    | 🔵 In Progress — Phase 6F sign-off pending            |
+| 6     | Red Team Review                        | `stage-6-code-review/RED-TEAM-REVIEW.md`                                  | ✅ Complete — CSO Dr. Sarah Chen + Sana Khoury        |
+| 6     | Phase 6D Remediation Plan              | `stage-6-code-review/PHASE-6D-REMEDIATION-PLAN.md`                        | ✅ COMPLETE — 22 Phase 6B defects remediated          |
+| 6     | Demo Screenshots (36 files)            | `stage-6-code-review/screenshots/`                                        | ✅ Complete — D1–D13 evidence captured 2026-06-15     |
+| 6     | Stage 6 Transition Summary             | `stage-6-code-review/STAGE-6-TRANSITION-SUMMARY.md`                       | ⚪ Pending — Phase 6F                                 |
 
 ---
 
@@ -161,6 +167,13 @@ mapaper/
 │   ├── phase-3-presentation/             ← Presentation layer plan
 │   ├── phase-4-save-set/                 ← Save+Set + Onboarding plan
 │   └── phase-5-integration-polish/       ← Integration+Polish plan + CTO memo + smoke test + perf
+├── stage-6-code-review/                  ← Stage 6 deliverables (IN PROGRESS — Phase 6F pending)
+│   ├── STAGE-6-IMPLEMENTATION-PLAN.md
+│   ├── DEFECT-REPORT.md                  ← 24 defects; Phase 6E CDO inspection report
+│   ├── RED-TEAM-REVIEW.md
+│   ├── PHASE-6D-REMEDIATION-PLAN.md
+│   ├── VERSION-VERIFICATION-EVIDENCE.md
+│   └── screenshots/                      ← 36 PNG files (D1–D13 evidence)
 └── stage-3-architecture/                  ← Stage 3 deliverables (CEO gate approved)
     ├── adrs/                              ← Architecture Decision Records
     │   ├── ADR-001-platform-strategy.md
@@ -192,7 +205,7 @@ Progress Monitoring & Recovery System (three-layer) — mandatory from Stage 4; 
 | Layer | File                                               | Purpose                                                         |
 | :---- | :------------------------------------------------- | :-------------------------------------------------------------- |
 | 1     | `monitoring/progress.md`                           | Real-time pipeline state (working memory)                       |
-| 2     | `monitoring/sessions/session-YYYYMMDD-HHMMSS.md`   | Session audit trails (episodic memory) — 38 sessions total      |
+| 2     | `monitoring/sessions/session-YYYYMMDD-HHMMSS.md`   | Session audit trails (episodic memory) — 44 sessions total      |
 | 3     | `monitoring/checkpoints/stage1-gate-approved.json` | Stage 1 gate approval record                                    |
 | 3     | `monitoring/checkpoints/stage2-gate-approved.json` | Stage 2 gate approval record                                    |
 | 3     | `monitoring/checkpoints/stage3-gate-approved.json` | Stage 3 gate approval record — Technology Decision Lock ACTIVE  |
