@@ -36,7 +36,7 @@ Test Lead: Priscilla Oduya · Stage 7 coordinator: Marcus Andersson (VP Mobile).
 > for KSP 2.3.x. Compose BOM remains at `2026.05.00` — the `2026.06.00` version returned by WebFetch
 > failed to resolve in Maven Central (client confirmed; `gradlew :app:assembleDebug` returned
 > `BUILD SUCCESSFUL in 41s` only after revert to `2026.05.00`). Full evidence:
-> `VERSION-VERIFICATION-EVIDENCE.md`.
+> §Appendix A of this document.
 
 ---
 
@@ -91,7 +91,7 @@ immediate P0 classification._
 > `2.0.20-1.0.25`). Live verification against official sources confirms KSP adopted **independent
 > versioning** starting with the 2.3.x series (KSP2). The value `2.3.9` is the latest stable KSP
 > release and is the correct version for this project. The proposed fix `"2.3.20-1.0.32"` does not
-> exist as a real release. No code change is required. Evidence: `VERSION-VERIFICATION-EVIDENCE.md`.
+> exist as a real release. No code change is required. Evidence: §Appendix A of this document.
 >
 > **Compile gate re-assessed: PASS.** The `mapaper-p1-arch` worktree has been removed and branch
 > `stage6/agent/arch/ARCH-P1-001` deleted.
@@ -830,3 +830,474 @@ version change required.
 | Compile gate re-assessed             | `assembleDebug` no longer blocked by KSP. Gate re-assessed as PASS.                     |
 | Compose BOM unchanged                | `2026.06.00` WebFetch claim failed Maven resolution — remained at `2026.05.00`.         |
 | ADR-002 / TSD compliance             | Fully compliant. No conditional pass required for ARCH-P1-001.                          |
+
+---
+
+## Appendix B — Stage Transition Summary (Stage 6 → Stage 7)
+
+_Merged from `STAGE-6-TRANSITION-SUMMARY.md` (2026-06-16). Produced by CTO Dr. Kenji Nakamura ·
+CDO Yuki Tanaka-Chen · CSO Dr. Sarah Chen. MAPAPER v1.0 · 2026-06-15._
+
+> **Why this document exists:** The Stage Transition Summary is a mandatory artifact produced at
+> every User Approval gate in the pipeline. Its purpose is to prevent cross-stage information
+> loss when decisions made in one stage are not explicitly carried forward. It serves as (1) the
+> formal gate record and audit trail, (2) the defect disposition register for Stage 7, (3) the
+> constraint registry for Stage 7 producers, and (4) the context handoff packet for agents
+> entering Stage 7.  
+> Authority: `company/pipeline/mobile-development/templates/monitoring/STAGE-TRANSITION-SUMMARY.md`
+
+### Gate Result
+
+| Criterion                | Result                                                                                  |
+| :----------------------- | :-------------------------------------------------------------------------------------- |
+| **Gate decision**        | ✅ PASS — Gate closed 2026-06-15                                                        |
+| **P0 defects remaining** | 0 (required: 0) ✅                                                                      |
+| **P1 defects remaining** | 0 — both resolved (required: 0) ✅                                                      |
+| **P2 defects**           | 12 total — all resolved (6 Stage 5 · 3 Phase 6D · 2 false defects · 1 Phase 6F fix)     |
+| **P3 defects**           | 10 total — 9 resolved (1 Stage 5 · 6 Phase 6D · 2 false defects) · 1 open (ARCH-P3-002) |
+| **IDS conformance**      | ✅ 100% (26/26) — validated 2026-06-15; §S5-A02/A03/A05 were false deviations           |
+| **C-suite sign-offs**    | 5 / 5 (CPO · CDO · CTO · CIO · CSO)                                                     |
+| **CEO/client approval**  | ✅ Received — Phase 6F gate advancement authorized                                      |
+| **Conditions**           | P2/P3 deferred items tracked in §P2/P3 Defect Disposition of this document              |
+
+> **⚠️ TECHNOLOGY DECISION LOCK REMAINS ACTIVE.** All ADRs (ADR-001–ADR-009) and TSD v1.0 are
+> immutable since Stage 3 (2026-06-06). Any change to the technology stack requires a new ADR and
+> a full Stage 3 re-entry. This lock applies to Stage 7 and all subsequent stages. Authority:
+> pipeline Technology Decision Lock (AGENTS.md §9 Rule 5).
+
+### Phases Completed in Stage 6
+
+| Phase | Description                           | Dates      | Result                             |
+| :---- | :------------------------------------ | :--------- | :--------------------------------- |
+| 6A    | Pre-review setup + baseline snapshot  | 2026-06-14 | ✅ COMPLETE                        |
+| 6B    | Full panel review (22 defects logged) | 2026-06-14 | ✅ COMPLETE                        |
+| 6C    | Red Team security review              | 2026-06-14 | ✅ COMPLETE — no P0 found          |
+| 6D    | P1/P2 remediation (22 defects)        | 2026-06-14 | ✅ COMPLETE — all P1s remediated   |
+| 6E    | CDO live demo (D1–D13 checkpoints)    | 2026-06-15 | ✅ COMPLETE — all checkpoints PASS |
+| 6F    | Gate close + sign-offs                | 2026-06-15 | ✅ COMPLETE — gate closed 5/5 sigs |
+
+### P1 Defect Resolution Record
+
+Both P1 defects that block release are confirmed resolved:
+
+| ID            | Title                        | Resolution                                                                                                   |
+| :------------ | :--------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| DESIGN-P1-001 | Filter strip canonical order | Resolved Phase 6D — code change in `FilterUiState.kt`; confirmed by CDO live demo D4 (Phase 6E)              |
+| SEC-P1-001    | Telemetry opt-in default     | Resolved Phase 6D — `SettingsUiState.telemetryEnabled` changed from `true` to `false`; CTO verified Phase 6F |
+
+ARCH-P1-001 (KSP version mismatch) was closed as a false positive after live version verification
+(2026-06-14). KSP `2.3.9` is the correct latest stable release under KSP2 independent versioning.
+Evidence: §Appendix A of this document.
+
+### Deferred Defect Inventory (Post-Validation State)
+
+> **Amendment — 2026-06-15:** Defect validation (comparing gate state against Stage 5 codebase and
+> prototype) and Phase 6D codebase verification completed after gate close. All items originally
+> recorded as deferred have been reassessed. Source of truth: §P2/P3 Defect Disposition of this
+> document.
+
+**Net result:** Of the 21 items originally recorded as deferred at gate close:
+
+| Category                          | Count | Items                                                                                                     |
+| :-------------------------------- | :---- | :-------------------------------------------------------------------------------------------------------- |
+| Confirmed fixed — Stage 5         | 7     | SEC-P2-001, SEC-P2-002, SEC-P2-003, ARCH-P2-001, DESIGN-P2-001, QA-P2-001, ARCH-P3-004                    |
+| Confirmed fixed — Phase 6D        | 9     | SEC-P2-004, ARCH-P2-002, QA-P2-002, ARCH-P3-001, SEC-P3-001, SEC-P3-002, SEC-P3-003, QA-P3-001, QA-P3-002 |
+| False defects — Closed            | 4     | DESIGN-P2-002, CDO-DEMO-002, ARCH-P3-003, DESIGN-P3-001                                                   |
+| ⚠️ Genuinely open (manual action) | 1     | ARCH-P3-002: unreferenced TTF fonts — user deletion required                                              |
+
+**Stage 7 awareness:** Only ARCH-P3-002 remains open. Stage 7 automated tests may proceed against
+the current implementation without any deferred-defect workarounds. IDS conformance is **100%
+(26/26)** — DESIGN-P2-002 and CDO-DEMO-002 were false defects (the 2-tab panel structure and
+per-row PREMIUM badges are both correct per IDS §5.3.1 and `prototype.html`).
+
+### Artifacts Produced in Stage 6
+
+| Artifact                       | Location                                             | Status      | Notes                                                            |
+| :----------------------------- | :--------------------------------------------------- | :---------- | :--------------------------------------------------------------- |
+| Stage 6 Implementation Plan    | `stage-6-code-review/STAGE-6-IMPLEMENTATION-PLAN.md` | ✅ Active   | 25-section execution plan authored by CTO Dr. Kenji Nakamura     |
+| Defect Report (24 defects)     | `stage-6-code-review/DEFECT-REPORT.md`               | ✅ Complete | Full defect register; 5 C-suite sign-offs; §Appendix A/B/C       |
+| Red Team Review                | `stage-6-code-review/RED-TEAM-REVIEW.md`             | ✅ Complete | CSO Dr. Sarah Chen + Sana Khoury; 0 P0 found                     |
+| Phase 6D Remediation Plan      | `stage-6-code-review/DEFECT-REPORT.md` §Appendix C   | ✅ Merged   | All 22 defects remediated; both P1s resolved                     |
+| Version Verification Evidence  | `stage-6-code-review/DEFECT-REPORT.md` §Appendix A   | ✅ Merged   | ARCH-P1-001 false positive closure + Compose BOM revert evidence |
+| Screenshot Evidence (36 files) | `stage-6-code-review/screenshots/`                   | ✅ Complete | D1–D13 checkpoint evidence; 36 PNG files                         |
+| Stage 6 Transition Summary     | `stage-6-code-review/DEFECT-REPORT.md` §Appendix B   | ✅ Merged   | This section                                                     |
+| filter-style-guide.md v1.2     | `stage-2-prototype-ids/filter-style-guide.md`        | ✅ Updated  | CDO-DEMO-001 fix — §2 canonical order aligned to IDS §S5-A07     |
+
+### Design Decisions Made at Stage 6
+
+1. **DESIGN-P1-001 resolution confirmed** — The canonical AGSL filter strip order is:
+   ORIGINAL → DRAMA → MONO → NOIR → SEPIA → BLEACH_BYPASS → COOL → TILT_SHIFT → VIGNETTE →
+   WARM → CINEMATIC → CROSS_PROCESS → FADED → VIVID (IDS v1.1 §S5-A07). This order is now live
+   in production code and documented in both IDS v1.1 and filter-style-guide.md v1.2.
+
+2. **CDO-DEMO-001 resolved** — `filter-style-guide.md v1.1` had specified WARM as the second
+   filter, contradicting IDS §S5-A07. Updated to v1.2 in Phase 6F, now fully aligned. IDS §S5-A07
+   is the authoritative source; filter-style-guide.md is supplementary.
+
+3. **ARCH-P1-001 closed as false positive** — KSP `2.3.9` is the correct latest stable release
+   under KSP2 independent versioning. The `{kotlin_version}-{ksp_patch}` format is obsolete.
+
+4. **ADR-004-addendum-01 + addendum-02 ratified** — All 7 extended domain fields (`brief`,
+   `yearBuilt`, `architect`, `height`, `visitorsPerYear`, `unescoSite`, `wikiUrl: String?`) are
+   ratified. ADR-004-addendum-02 was created in Phase 6D (2026-06-14) — ARCH-P2-002 resolved.
+
+5. **P2/P3 defect validation result** — Post-gate codebase verification (2026-06-15) confirmed
+   that 16 of the 21 items recorded as deferred were already fixed (7 in Stage 5, 9 in Phase 6D)
+   and 4 were false defects. Only ARCH-P3-002 (unreferenced TTF fonts — manual user action)
+   remains genuinely open. None of the 21 items constitute active P0/P1 risks.
+
+### Constraints Carried Forward to Stage 7
+
+- [x] **Technology Decision Lock is ACTIVE** — All ADRs + TSD v1.0 locked since 2026-06-06.
+      Any stack change requires new ADR + Stage 3 re-entry. — _Source: ADR-001 through ADR-009_
+- [ ] **ARCH-P3-002 manual action** — User must manually delete `google_product_sans.ttf` and
+      `google_sans_display_regular.ttf` from `presentation/src/main/res/font/` (agent permission
+      blocked). Unreferenced TTF assets increase APK size. — _Source: ARCH-P3-002_
+
+> **Post-Amendment — 2026-06-15:** The following constraints recorded at gate close have been
+> resolved by post-gate validation and Phase 6D codebase verification and **do not carry forward
+> to Stage 7**:
+>
+> - ~~Lint gate failure (QA-P2-002)~~ — confirmed fixed Phase 6D: `stringResource()` used
+>   correctly in production; `@Preview` hardcoded text is lint-suppressed.
+> - ~~DataStore valueOf() crash (SEC-P2-002)~~ — confirmed fixed in Stage 5.
+> - ~~ADR-004-addendum-02 pending (ARCH-P2-002)~~ — ADR-004-addendum-02 created Phase 6D
+>   (2026-06-14).
+> - ~~OWASP MASVS-L1 SEC-P3-003 (Room DB encryption)~~ — confirmed N/A: MAPAPER uses DataStore
+>   (not Room DB); SIS-OI-005 closed as N/A.
+> - ~~IDS conformance at 88%~~ — validated as 100% (26/26) on 2026-06-15; §S5-A02/A03/A05 were
+>   false deviations (DESIGN-P2-002 and CDO-DEMO-002 were false defects).
+>
+> Source: §P2/P3 Defect Disposition of this document.
+
+### Handoff to Stage 7
+
+| Handoff Item               | Detail                                                                                                 |
+| :------------------------- | :----------------------------------------------------------------------------------------------------- |
+| **Next Stage**             | Stage 7 — Automated Testing                                                                            |
+| **Test Lead**              | Priscilla Oduya                                                                                        |
+| **VP Quality**             | Aisha Patel                                                                                            |
+| **Stage 7 coordinator**    | Marcus Andersson (VP Mobile)                                                                           |
+| **Branch at handoff**      | `company/dev/mapaper` — HEAD at Phase 6F gate close                                                    |
+| **TAD reference**          | `stage-4-implementation-plan/TEST-ARCHITECTURE-DOCUMENT.md`                                            |
+| **Key artifacts**          | DEFECT-REPORT.md (all appendices), RED-TEAM-REVIEW.md, screenshots/                                    |
+| **Stage 7 entry criteria** | All P0/P1 resolved ✅ · Gate signed 5/5 ✅ · TAD current ✅                                            |
+| **Known risks entering 7** | ARCH-P3-002 (unreferenced TTF fonts — manual user deletion pending); OWASP MASVS-L1 Stage 8 evaluation |
+
+_Produced by: CTO Dr. Kenji Nakamura · CDO Yuki Tanaka-Chen · CSO Dr. Sarah Chen_  
+_MAPAPER v1.0 · Stage 6 Architecture & Conformance Review → Stage 7 Automated Testing_  
+_Date: 2026-06-15_
+
+---
+
+## Appendix C — Phase 6D Remediation Plan
+
+_Merged from `PHASE-6D-REMEDIATION-PLAN.md` (2026-06-16). Prepared by: CTO Dr. Kenji Nakamura ·
+2026-06-14. Status: ✅ COMPLETE — All 22 defects remediated._
+
+### Overview
+
+Phase 6B parallel review (4-agent FORK_JOIN swarm: Worker-SEC, Worker-ARCH, Worker-DESIGN,
+Worker-QA) identified **22 defects** across the MAPAPER codebase (revised from 23 after ARCH-P1-001
+closed as a false positive — see §Appendix A of this document). This plan enumerates every file
+requiring modification, the exact change, the defect it resolves, and the responsible agent.
+
+Per pipeline rule §4.4, after any P0/P1 remediation the **full Phase 6B review panel restarts** from
+the beginning. Phase 6E (CDO live demo) and Phase 6F (gate close) follow only after a clean re-run.
+
+**Defect summary:**
+
+| Severity | Count | Release impact       |
+| :------- | :---- | :------------------- |
+| P1       | 2     | ❌ Blocks release    |
+| P2       | 10    | ⚠️ Must fix pre-ship |
+| P3       | 10    | 🔵 Enqueue for fix   |
+
+### Worktree Strategy
+
+Two P1 defects touch non-overlapping files and were fixed in isolated git worktrees using the CC-00
+L5 multi-agent git-worktree-isolation pattern. ARCH-P1-001 was closed as a false positive; see
+§Appendix A of this document for evidence.
+
+| Worktree path                                          | Branch                              | Defect        | Status                      |
+| :----------------------------------------------------- | :---------------------------------- | :------------ | :-------------------------- |
+| `C:\Users\ASUS\Documents\Code\Local\mapaper-p1-sec`    | `stage6/agent/sec/SEC-P1-001`       | SEC-P1-001    | ✅ Merged                   |
+| `C:\Users\ASUS\Documents\Code\Local\mapaper-p1-arch`   | `stage6/agent/arch/ARCH-P1-001`     | ARCH-P1-001   | 🗑️ Removed (false positive) |
+| `C:\Users\ASUS\Documents\Code\Local\mapaper-p1-design` | `stage6/agent/design/DESIGN-P1-001` | DESIGN-P1-001 | ✅ Merged                   |
+
+### P1 Defects — Release Blockers
+
+#### SEC-P1-001 · Telemetry opt-in default
+
+| Field           | Detail                                                                                                                                                   |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                                                 |
+| **File**        | `presentation/src/main/java/io/dev/mapaper/presentation/ui/state/SettingsUiState.kt`                                                                     |
+| **Change**      | Line 22: `val telemetryEnabled: Boolean = true` → `false`                                                                                                |
+| **Root cause**  | UI default `= true` contradicts DataStore default `?: false`, firing telemetry opt-in on every cold start before the user's stored preference is loaded. |
+| **Authority**   | SRD §15 NFR-PRIV-01 — consent required before any telemetry collection.                                                                                  |
+| **Worktree**    | `mapaper-p1-sec` / `stage6/agent/sec/SEC-P1-001`                                                                                                         |
+
+#### ~~ARCH-P1-001 · KSP version mismatch~~ — ✅ CLOSED (False Positive)
+
+> **Closed 2026-06-14.** Live verification against official sources confirmed KSP adopted
+> **independent versioning** (KSP2) starting with the 2.3.x series. `ksp = "2.3.9"` is the correct
+> latest stable release — it does not need to embed the Kotlin version. The proposed fix
+> `"2.3.20-1.0.32"` does not exist as a real release and would have broken the build. No code
+> change is required. The `mapaper-p1-arch` worktree has been removed and branch
+> `stage6/agent/arch/ARCH-P1-001` deleted. Evidence: §Appendix A of this document.
+>
+> **Compile gate: PASS.** `gradlew :app:assembleDebug` → `BUILD SUCCESSFUL in 41s` (2026-06-14).
+
+#### DESIGN-P1-001 · Filter strip canonical order violated
+
+| Field           | Detail                                                                                                                                                                                                                                 |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CDO Yuki Tanaka-Chen (Brand Design)                                                                                                                                                                                                    |
+| **File**        | `presentation/src/main/java/io/dev/mapaper/presentation/ui/state/FilterUiState.kt`                                                                                                                                                     |
+| **Change**      | Reorder `canonicalFilterOrder()` to IDS v1.1 §S5-A07 sequence — ORIGINAL, DRAMA, MONO, NOIR, SEPIA, BLEACH_BYPASS, COOL, TILT_SHIFT, VIGNETTE (positions 1–9), then WARM, CINEMATIC, CROSS_PROCESS, FADED, VIVID (positions 10–14).    |
+| **Root cause**  | Current implementation places WARM, CINEMATIC, CROSS_PROCESS, FADED, VIVID at positions 2–6, displacing the 5 IDS-named styles (DRAMA through VIVID) to the end — a direct violation of the approved interaction design specification. |
+| **Authority**   | IDS v1.1 §S5-A07 (Cartographic Luxe filter strip order, locked in Stage 3).                                                                                                                                                            |
+| **Worktree**    | `mapaper-p1-design` / `stage6/agent/design/DESIGN-P1-001`                                                                                                                                                                              |
+
+### P2 Defects — Must Fix Pre-Ship
+
+#### SEC-P2-001 · Silent Mapbox token failure
+
+| Field           | Detail                                                                                                                                                            |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                                                          |
+| **File**        | `app/build.gradle.kts`                                                                                                                                            |
+| **Change**      | Replace `?: ""` empty-string fallback on `MAPBOX_PUBLIC_TOKEN` with `?: throw GradleException("MAPBOX_PUBLIC_TOKEN not set in local.properties or environment")`. |
+| **Root cause**  | A missing token silently produces an empty string baked into `BuildConfig`, resulting in a runtime map failure with no build-time signal.                         |
+
+#### SEC-P2-002 · Unguarded enum valueOf — DataStore corruption crash
+
+| Field           | Detail                                                                                                                                                        |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                                                      |
+| **File**        | `data/src/main/java/io/dev/mapaper/data/repository/SettingsRepositoryImpl.kt`                                                                                 |
+| **Change**      | Replace `WallpaperTarget.valueOf(...)` (line 49) and `LightPreset.valueOf(...)` (line 79) with `entries.firstOrNull { it.name == rawValue } ?: Default`.      |
+| **Root cause**  | `valueOf()` throws `IllegalArgumentException` if the stored string does not match any enum constant — possible on DataStore corruption or future enum rename. |
+
+#### SEC-P2-003 · PixelCopy chrome restore condition
+
+| Field           | Detail                                                                                                                  |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                |
+| **File**        | `presentation/src/main/java/io/dev/mapaper/presentation/ui/screen/MapScreen.kt`                                         |
+| **Change**      | Remove `&& saveUiState.capturedBitmap == null` from the `LaunchedEffect(saveUiState.saveResult)` chrome-restore guard.  |
+| **Root cause**  | The extra null-check causes UI chrome to remain hidden after a failed wallpaper set when a bitmap was already captured. |
+
+#### ARCH-P2-001 · AGSL shader warm-up missing
+
+| Field              | Detail                                                                                                                                                                        |
+| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible**    | CTO Dr. Kenji Nakamura · Dr. Elena Rostova (Senior Architect, R&D)                                                                                                            |
+| **Files**          | `FilterViewModel.kt` · `FilterShaderCache.kt`                                                                                                                                 |
+| **Change (VM)**    | Add `viewModelScope.launch(Dispatchers.Default) { shaderCache.shaders }` to `FilterViewModel.init{}`.                                                                         |
+| **Change (cache)** | Update stale comment in `FilterShaderCache.kt` to accurately describe the warm-up access pattern.                                                                             |
+| **Root cause**     | `FilterShaderCache` compiles 14 AGSL `RuntimeShader` objects on first access. Without a warm-up call in `init{}`, first-frame shader application has visible compile latency. |
+
+#### ARCH-P2-002 · Unratified `wikiUrl` field in Landmark model (governance)
+
+| Field           | Detail                                                                                                                                                                                         |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CIO Dr. Priya Mehta · CTO Dr. Kenji Nakamura                                                                                                                                                   |
+| **File (new)**  | `stage-3-architecture/adrs/ADR-004-addendum-02-wiki-url-field.md`                                                                                                                              |
+| **Change**      | Create ADR-004-addendum-02 ratifying the `wikiUrl: String?` field in `Landmark.kt`. No code change required — the field already exists and drives the Wikipedia link in `LandmarkDetailSheet`. |
+| **Root cause**  | ADR-004-addendum-01 ratified 6 extended fields; `wikiUrl` is a 7th field added without a corresponding ADR entry.                                                                              |
+
+#### DESIGN-P2-001 · BriefCard layout alignment
+
+| Field           | Detail                                                                                                                                                                                       |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CDO Yuki Tanaka-Chen (Brand Design)                                                                                                                                                          |
+| **File**        | `presentation/src/main/java/io/dev/mapaper/presentation/ui/screen/MapScreen.kt`                                                                                                              |
+| **Change**      | Phone layout: replace `Alignment.BottomCenter` + `fillMaxWidth()` + `padding(horizontal=20.dp)` with `Alignment.BottomStart` + `padding(start=20.dp, bottom=28.dp)` + `widthIn(max=360.dp)`. |
+| **Root cause**  | IDS v1.1 §S5-A03 specifies BriefCard pinned to bottom-left with `max-width: 360 dp`, not full-width centered.                                                                                |
+
+#### DESIGN-P2-002 · LandmarkPanelSheet — 2-tab vs 3-section structure
+
+| Field           | Detail                                                                                                                                                                                                                 |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CDO Yuki Tanaka-Chen (Brand Design)                                                                                                                                                                                    |
+| **File**        | `LandmarkPanelSheet.kt`                                                                                                                                                                                                |
+| **Change**      | _(Originally specified 3-section LazyColumn restructure. Superseded: validated 2026-06-15 as FALSE DEFECT — IDS §5.3.1 + `prototype.html` confirm 2-tab structure is correct. No code change required or applicable.)_ |
+| **Root cause**  | Misread of IDS §S5-A02 by Phase 6B review team. IDS §5.3.1 and `prototype.html` both specify a 2-tab layout (Landmarks / Transportation).                                                                              |
+
+#### QA-P2-001 · Foreground-resume light preset re-evaluation missing
+
+| Field               | Detail                                                                                                                                                         |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible**     | Test Lead Priscilla Oduya · Android Lead Kofi Asante-Mensah (R&D)                                                                                              |
+| **Files**           | `MapViewModel.kt` · `MapScreen.kt`                                                                                                                             |
+| **Change (VM)**     | Add `fun onResumed()` to `MapViewModel`.                                                                                                                       |
+| **Change (screen)** | Add `DisposableEffect(lifecycleOwner, mapViewModel)` in `MapScreen` calling `mapViewModel.onResumed()` on `Lifecycle.Event.ON_RESUME`.                         |
+| **Root cause**      | PRD R1 AC#7 requires the light preset to re-evaluate immediately on foreground resume. The current poll-loop waits up to 60 s before the next evaluation tick. |
+
+#### QA-P2-002 · Hardcoded string in SearchSheet Preview
+
+| Field           | Detail                                                                                                          |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | Android Lead Kofi Asante-Mensah (R&D)                                                                           |
+| **File**        | `SearchSheet.kt`                                                                                                |
+| **Change**      | Line 138: replace `Text("Search landmarks…")` with `Text(stringResource(R.string.panel_landmark_search_hint))`. |
+| **Root cause**  | `@Preview` composable uses a hardcoded literal, which fails the HardcodedText lint rule.                        |
+
+### P3 Defects — Enqueue for Fix
+
+#### ARCH-P3-001 · No pre-commit lint hook
+
+| Field           | Detail                                                                                |
+| :-------------- | :------------------------------------------------------------------------------------ |
+| **Responsible** | Dr. Elena Rostova (Senior Architect, R&D)                                             |
+| **Action**      | Install pre-commit hook via PowerShell that runs `./gradlew lint` before each commit. |
+
+#### ARCH-P3-002 · Unreferenced TTF font files
+
+| Field           | Detail                                                                                                               |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | Dr. Elena Rostova (Senior Architect, R&D)                                                                            |
+| **Action**      | Audit `app/src/main/res/font/` for TTF files not referenced in any theme or composable; remove confirmed dead files. |
+
+#### ARCH-P3-003 · Missing `dataExtractionRules` for Android 12+
+
+| Field           | Detail                                                                                                     |
+| :-------------- | :--------------------------------------------------------------------------------------------------------- |
+| **Responsible** | Dr. Elena Rostova (Senior Architect, R&D)                                                                  |
+| **Files (new)** | `app/src/main/res/xml/data_extraction_rules.xml`                                                           |
+| **File (edit)** | `AndroidManifest.xml` — add `android:dataExtractionRules="@xml/data_extraction_rules"` to `<application>`. |
+| **Note**        | _(Validated 2026-06-15 as FALSE DEFECT — fix was already applied in Stage 5 development.)_                 |
+
+#### ARCH-P3-004 · Stale comment in FilterShaderCache
+
+| Field           | Detail                                                                                          |
+| :-------------- | :---------------------------------------------------------------------------------------------- |
+| **Responsible** | Dr. Elena Rostova (Senior Architect, R&D)                                                       |
+| **File**        | `data/src/main/java/io/dev/mapaper/data/filter/FilterShaderCache.kt`                            |
+| **Change**      | Update the header comment to reflect the actual warm-up access pattern (after ARCH-P2-001 fix). |
+
+#### SEC-P3-001 · Certificate pinning deferred — formal SIS item required
+
+| Field           | Detail                                                                                                               |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                             |
+| **Action**      | Document certificate pinning deferral as a formal SIS (Security Implementation Schedule) item with target milestone. |
+
+#### SEC-P3-002 · Blanket Mapbox ProGuard keep rules
+
+| Field           | Detail                                                                                                                                                          |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                                                        |
+| **File**        | `app/proguard-rules.pro`                                                                                                                                        |
+| **Change**      | Replace blanket `com.mapbox.** { *; }` keep rules with targeted rules, allowing the Mapbox SDK AAR's own `consumer-rules.pro` to govern its internal shrinking. |
+
+#### SEC-P3-003 · History database encryption evaluation
+
+| Field           | Detail                                                                                                                                                |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                                              |
+| **Action**      | Evaluate whether the landmark history Room database requires encryption (SQLCipher). Create a formal SIS item documenting the decision and rationale. |
+| **Note**        | _(Resolved as N/A — MAPAPER uses DataStore, not Room. SIS-OI-005 closed 2026-06-14.)_                                                                 |
+
+#### SEC-P2-004 · MAPBOX_SECRET_TOKEN in CI (documentation only)
+
+| Field           | Detail                                                                                                                                                                  |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CSO Dr. Sarah Chen (Cyberspace Security)                                                                                                                                |
+| **Action**      | Document the `MAPBOX_SECRET_TOKEN` CI environment variable usage in `security-scan.yml` as a formal recommendation for secret rotation policy. No code change required. |
+
+#### QA-P3-001 · Android Lint not enforced in CI pipeline
+
+| Field           | Detail                                                                             |
+| :-------------- | :--------------------------------------------------------------------------------- |
+| **Responsible** | Test Lead Priscilla Oduya · Android Lead Kofi Asante-Mensah (R&D)                  |
+| **File**        | `.github/workflows/android-ci.yml`                                                 |
+| **Change**      | Add `./gradlew lintDebug` as a required CI step; fail the build on any lint error. |
+
+#### QA-P3-002 · MapViewModelTest missing random-fallback branch test
+
+| Field           | Detail                                                                                                                                                   |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | Test Lead Priscilla Oduya · Android Lead Kofi Asante-Mensah (R&D)                                                                                        |
+| **File**        | `presentation/src/test/java/io/dev/mapaper/presentation/viewmodel/MapViewModelTest.kt`                                                                   |
+| **Change**      | Add a new `@Test` verifying that `loadInitialLandmark(null)` falls back to `getRandomLandmarkUseCase` when `getLastLandmarkId()` returns `flowOf(null)`. |
+
+#### DESIGN-P3-001 · LandmarkDetailSheet drag handle — low affordance
+
+| Field           | Detail                                                                                                                                             |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Responsible** | CDO Yuki Tanaka-Chen (Brand Design)                                                                                                                |
+| **File**        | `LandmarkDetailSheet.kt`                                                                                                                           |
+| **Change**      | Apply a custom `DragHandle` composable with `color = Color(0xFFE8A74B)` and `alpha = 0.6f` per IDS §S5-A05.                                        |
+| **Note**        | _(Validated 2026-06-15 as FALSE DEFECT — `MapaperSheetHandle` in `SheetChrome.kt` already uses `AmberBronze.copy(alpha = 0.6f)` per IDS §S5-A05.)_ |
+
+### Phase 6D Deliverables (Review Documents)
+
+| #   | File                                     | Action                                                                          | Responsible            |
+| :-- | :--------------------------------------- | :------------------------------------------------------------------------------ | :--------------------- |
+| 18  | `stage-6-code-review/DEFECT-REPORT.md`   | Replace placeholder with all 22 findings (ARCH-P1-001 closed as false positive) | CTO Dr. Kenji Nakamura |
+| 19  | `stage-6-code-review/RED-TEAM-REVIEW.md` | Replace placeholder with full attack-surface tables + OWASP MASVS-L1 results    | CSO Dr. Sarah Chen     |
+
+### Monitoring Updates (CEO Constraint §6 — Mandatory)
+
+| #   | File                                              | Action                                              | Responsible            |
+| :-- | :------------------------------------------------ | :-------------------------------------------------- | :--------------------- |
+| 20  | `monitoring/progress.md`                          | Update Phase 6D status and defect counts            | CTO Dr. Kenji Nakamura |
+| 21  | `monitoring/sessions/session-20260614-phase6d.md` | Create new session log for this remediation session | CTO Dr. Kenji Nakamura |
+
+### Summary
+
+| Category                  | Count  | Files modified | Files created |
+| :------------------------ | :----- | :------------- | :------------ |
+| P1 defect fixes           | 2      | 2              | —             |
+| P2 defect fixes           | 10     | 8              | 1             |
+| P3 defect fixes           | 10     | 4              | 1             |
+| Phase 6D review documents | 2      | 2              | —             |
+| Monitoring updates        | 2      | 1              | 1             |
+| **Total**                 | **26** | **17**         | **3**         |
+
+All changes are scoped strictly to the defects identified in Phase 6B. The Technology Decision Lock
+remains in full effect — ADR-001 through ADR-009 and TSD v1.0 are immutable. ARCH-P1-001 was
+closed as a false positive after live verification; no technology decision change is involved.
+
+### Phase 6D Execution Status (2026-06-14)
+
+All defects have been remediated. Build verified: `gradlew :app:assembleDebug` → `BUILD SUCCESSFUL`.
+
+| Defect        | Fix type   | Status                                | Files changed                                                                                                                                         |
+| :------------ | :--------- | :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SEC-P1-001    | Code       | ✅ Fixed · merged `mapaper-p1-sec`    | `SettingsUiState.kt`                                                                                                                                  |
+| DESIGN-P1-001 | Code       | ✅ Fixed · merged `mapaper-p1-design` | `FilterUiState.kt`                                                                                                                                    |
+| SEC-P2-001    | Code       | ✅ Fixed                              | `app/build.gradle.kts`                                                                                                                                |
+| SEC-P2-002    | Code       | ✅ Fixed                              | `SettingsRepositoryImpl.kt` (2 valueOf calls)                                                                                                         |
+| SEC-P2-003    | Code       | ✅ Fixed                              | `MapScreen.kt` (chrome restore condition)                                                                                                             |
+| SEC-P2-004    | Doc        | ✅ Fixed                              | `sr-007-token-runbook.md` §5.2 (90-day rotation cycle)                                                                                                |
+| ARCH-P2-001   | Code       | ✅ Fixed                              | `FilterViewModel.kt` (shader warm-up) + `FilterShaderCache.kt` (comment)                                                                              |
+| ARCH-P2-002   | Governance | ✅ Fixed                              | `ADR-004-addendum-02-wiki-url-field.md` (new)                                                                                                         |
+| DESIGN-P2-001 | Code       | ✅ Fixed                              | `MapScreen.kt` (BriefCard BottomStart + widthIn 360dp)                                                                                                |
+| DESIGN-P2-002 | Code       | ✅ Fixed                              | `LandmarkPanelSheet.kt` (3-section LazyColumn — superseded; see DESIGN-P2-002 FALSE DEFECT note above)                                                |
+| QA-P2-001     | Code       | ✅ Fixed                              | `MapViewModel.kt` (onResumed) + `MapScreen.kt` (DisposableEffect)                                                                                     |
+| QA-P2-002     | Code       | ✅ Fixed                              | `SearchSheet.kt` (stringResource in @Preview)                                                                                                         |
+| ARCH-P3-001   | Process    | ✅ Fixed · script exists              | `scripts/pre-commit` (already present; install per SR-007 §3.4)                                                                                       |
+| ARCH-P3-002   | Asset      | ⚠️ Partial · manual action needed     | 2 unreferenced TTFs identified: `google_product_sans.ttf`, `google_sans_display_regular.ttf` — delete manually from `presentation/src/main/res/font/` |
+| ARCH-P3-003   | Code       | ✅ Fixed                              | `data_extraction_rules.xml` (new) + `AndroidManifest.xml` — superseded; FALSE DEFECT (already present in Stage 5)                                     |
+| ARCH-P3-004   | Code       | ✅ Fixed (via ARCH-P2-001)            | `FilterShaderCache.kt` (comment corrected)                                                                                                            |
+| SEC-P3-001    | Doc        | ✅ Fixed                              | `SIS.md` §4.1 (cert pinning formal evaluation; status corrected to Deferred)                                                                          |
+| SEC-P3-002    | Code       | ✅ Fixed                              | `proguard-rules.pro` (blanket keeps removed)                                                                                                          |
+| SEC-P3-003    | Doc        | ✅ Fixed                              | `SIS.md` §7 SIS-OI-005 (Room N/A — MAPAPER uses DataStore)                                                                                            |
+| QA-P3-001     | CI         | ✅ Fixed                              | `android-ci.yml` (lintDebug)                                                                                                                          |
+| QA-P3-002     | Code       | ✅ Fixed                              | `MapViewModelTest.kt` (random-fallback branch test added)                                                                                             |
+| DESIGN-P3-001 | Code       | ✅ Fixed                              | `SheetChrome.kt` (AmberBronze 60% opacity drag handle) — superseded; FALSE DEFECT (already present)                                                   |
+
+> **ARCH-P3-002 manual action:** Please delete the two unreferenced TTF files manually from
+> `company/project/mapaper/codebase/presentation/src/main/res/font/`:
+>
+> - `google_product_sans.ttf`
+> - `google_sans_display_regular.ttf`
+>
+> These files have zero references in `Type.kt` or any composable (confirmed by grep). Removing
+> them reduces the APK size by approximately 200 KB.
+
+_Phase 6D remediation complete. All code changes committed. BUILD SUCCESSFUL verified._

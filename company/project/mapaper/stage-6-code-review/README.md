@@ -17,7 +17,7 @@
 | IDS conformance     | 100% (26/26 items) — validated 2026-06-15                |
 | Screenshot evidence | 36 PNG files in `screenshots/`                           |
 | C-suite sign-offs   | 5/5 (CPO · CDO · CTO · CIO · CSO)                        |
-| Gate checkpoint     | `monitoring/checkpoints/stage6-gate-approved.json`       |
+| Gate checkpoint     | `checkpoints/stage6-gate-approved.json`                  |
 
 ---
 
@@ -25,23 +25,24 @@
 
 ### Plans & Execution
 
-| File                                     | Purpose                                                         | Status      |
-| :--------------------------------------- | :-------------------------------------------------------------- | :---------- |
-| `archive/STAGE-6-IMPLEMENTATION-PLAN.md` | 18-phase execution plan authored by CTO Dr. Kenji Nakamura      | 📁 Archived |
-| `archive/PHASE-6D-REMEDIATION-PLAN.md`   | Remediation plan for all 22 Phase 6B defects; both P1s resolved | 📁 Archived |
+| File                             | Purpose                                                         | Status    |
+| :------------------------------- | :-------------------------------------------------------------- | :-------- |
+| `STAGE-6-IMPLEMENTATION-PLAN.md` | 25-section execution plan authored by CTO Dr. Kenji Nakamura    | ✅ Active |
+| `DEFECT-REPORT.md` §Appendix C   | Remediation plan for all 22 Phase 6B defects; both P1s resolved | ✅ Merged |
 
 ### Review Outputs
 
-| File                 | Purpose                                                                                                   | Status      |
-| :------------------- | :-------------------------------------------------------------------------------------------------------- | :---------- |
-| `DEFECT-REPORT.md`   | Full defect register (24 defects); P2/P3 disposition; 5 C-suite sign-offs; §Appendix A (version evidence) | ✅ Complete |
-| `RED-TEAM-REVIEW.md` | Security red team review by CSO Dr. Sarah Chen + Sana Khoury; 0 P0 found                                  | ✅ Complete |
+| File                 | Purpose                                                                                                                                                                     | Status      |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------- |
+| `DEFECT-REPORT.md`   | Full defect register (24 defects); P2/P3 disposition; 5 C-suite sign-offs; §Appendix A (version evidence); §Appendix B (transition summary); §Appendix C (remediation plan) | ✅ Complete |
+| `RED-TEAM-REVIEW.md` | Security red team review by CSO Dr. Sarah Chen + Sana Khoury; 0 P0 found                                                                                                    | ✅ Complete |
 
 ### Gate Artifacts
 
-| File                            | Purpose                                                  | Status      |
-| :------------------------------ | :------------------------------------------------------- | :---------- |
-| `STAGE-6-TRANSITION-SUMMARY.md` | Gate record, defect disposition, constraints for Stage 7 | ✅ Complete |
+| File                                    | Purpose                                                             | Status     |
+| :-------------------------------------- | :------------------------------------------------------------------ | :--------- |
+| `DEFECT-REPORT.md` §Appendix B          | Gate record, defect disposition, constraints for Stage 7            | ✅ Merged  |
+| `checkpoints/stage6-gate-approved.json` | Machine-readable gate record (sign-offs, defect counts, lock state) | ✅ Created |
 
 ### Evidence
 
@@ -53,14 +54,14 @@
 
 ## Phase Summary
 
-| Phase | Description                 | Key Output                                                  | Result      |
-| :---- | :-------------------------- | :---------------------------------------------------------- | :---------- |
-| 6A    | Pre-review setup + baseline | Baseline snapshot; Stage 5 dynamic adjustments register     | ✅ Complete |
-| 6B    | Full panel review           | DEFECT-REPORT.md — 22 defects; ARCH-P1-001 false pos.       | ✅ Complete |
-| 6C    | Red Team security review    | RED-TEAM-REVIEW.md — 0 P0 found                             | ✅ Complete |
-| 6D    | P1/P2 remediation           | PHASE-6D-REMEDIATION-PLAN.md — both P1s resolved            | ✅ Complete |
-| 6E    | CDO live demo (D1–D13)      | 36 screenshots; DESIGN-P1-001 confirmed; +2 P2 defects      | ✅ Complete |
-| 6F    | Gate close + sign-offs      | STAGE-6-TRANSITION-SUMMARY.md; checkpoint JSON; this README | ✅ Complete |
+| Phase | Description                 | Key Output                                                 | Result      |
+| :---- | :-------------------------- | :--------------------------------------------------------- | :---------- |
+| 6A    | Pre-review setup + baseline | Baseline snapshot; Stage 5 dynamic adjustments register    | ✅ Complete |
+| 6B    | Full panel review           | DEFECT-REPORT.md — 22 defects; ARCH-P1-001 false pos.      | ✅ Complete |
+| 6C    | Red Team security review    | RED-TEAM-REVIEW.md — 0 P0 found                            | ✅ Complete |
+| 6D    | P1/P2 remediation           | DEFECT-REPORT.md §Appendix C — both P1s resolved           | ✅ Complete |
+| 6E    | CDO live demo (D1–D13)      | 36 screenshots; DESIGN-P1-001 confirmed; +2 P2 defects     | ✅ Complete |
+| 6F    | Gate close + sign-offs      | DEFECT-REPORT.md §Appendix B; checkpoint JSON; this README | ✅ Complete |
 
 ---
 
@@ -116,7 +117,14 @@ _MAPAPER v1.0 · 2026-06-15_
 
 > **Amendment — 2026-06-15:** Post-gate defect validation and Phase 6D codebase verification
 > completed. Document Index, Defect Status section, ARCH-P1-001 reference, and IDS conformance
-> figure updated to reflect validated state. `STAGE-6-IMPLEMENTATION-PLAN.md` and
-> `PHASE-6D-REMEDIATION-PLAN.md` archived to `archive/`. `VERSION-VERIFICATION-EVIDENCE.md`
-> merged into `DEFECT-REPORT.md` §Appendix A and removed from root.
+> figure updated to reflect validated state. `VERSION-VERIFICATION-EVIDENCE.md` merged into
+> `DEFECT-REPORT.md` §Appendix A and removed from root.
 > _Amended by: Claude Code · 2026-06-15_
+
+> **Amendment — 2026-06-16:** Folder consolidated for clarity. `STAGE-6-TRANSITION-SUMMARY.md`
+> merged into `DEFECT-REPORT.md` §Appendix B and removed. `PHASE-6D-REMEDIATION-PLAN.md` merged
+> into `DEFECT-REPORT.md` §Appendix C and removed. `STAGE-6-IMPLEMENTATION-PLAN.md` moved from
+> `archive/` to root (active artifact). `archive/` folder removed. Gate checkpoint
+> `checkpoints/stage6-gate-approved.json` created (machine-readable gate record).
+> Document Index, Phase Summary, and Quick Reference updated to reflect new structure.
+> _Amended by: Claude Code · 2026-06-16_
