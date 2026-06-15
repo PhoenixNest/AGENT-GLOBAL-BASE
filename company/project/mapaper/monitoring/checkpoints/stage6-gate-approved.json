@@ -1,0 +1,201 @@
+{
+  "checkpoint_id": "stage6-gate-approved",
+  "stage": 6,
+  "milestone": "Stage 6 Architecture & Conformance Review gate approved — all 5 C-suite signed — advancing to Stage 7 Automated Testing",
+  "timestamp": "2026-06-15T06:00:00Z",
+  "session_id": "session-20260615-060000",
+  "branch": "company/dev/mapaper",
+  "review_baseline": "stage6-review-baseline",
+  "phases_completed": {
+    "6A": { "status": "COMPLETE", "description": "Pre-review setup + baseline snapshot" },
+    "6B": { "status": "COMPLETE", "description": "Full panel review — 22 defects logged" },
+    "6C": { "status": "COMPLETE", "description": "Red Team security review — 0 P0 found" },
+    "6D": { "status": "COMPLETE", "description": "P1/P2 remediation — 22 defects; both P1s resolved" },
+    "6E": { "status": "COMPLETE", "description": "CDO live demo D1–D13 — all checkpoints PASS; 2 new P2 found" },
+    "6F": { "status": "COMPLETE", "description": "Gate close — 5/5 C-suite signed; P2/P3 deferred" }
+  },
+  "defect_summary": {
+    "total": 24,
+    "p0": 0,
+    "p1_total": 2,
+    "p1_resolved": 2,
+    "p1_open": 0,
+    "p2_total": 12,
+    "p2_fixed": 1,
+    "p2_deferred": 11,
+    "p3_total": 10,
+    "p3_deferred": 10,
+    "arch_p1_001_false_positive": true
+  },
+  "p1_resolutions": {
+    "DESIGN-P1-001": {
+      "title": "Filter strip canonical order violated",
+      "resolution": "RESOLVED — Phase 6D code change in FilterUiState.kt; confirmed by CDO live demo D4 (Phase 6E)",
+      "evidence": "d12-expanded-layout-control-rail.png, 06-landmark-panel-all-view.png"
+    },
+    "SEC-P1-001": {
+      "title": "Telemetry opt-in default = true",
+      "resolution": "RESOLVED — Phase 6D; SettingsUiState.telemetryEnabled changed to false; CTO verified Phase 6F; SRD §15 NFR-PRIV-01 satisfied",
+      "file": "presentation/ui/state/SettingsUiState.kt line 22"
+    }
+  },
+  "p2_fixed": {
+    "CDO-DEMO-001": {
+      "title": "filter-style-guide.md v1.1 conflicts with IDS §S5-A07 canonical filter order",
+      "resolution": "FIXED — Phase 6F; filter-style-guide.md updated to v1.2 (2026-06-15); §2 canonical order now matches IDS §S5-A07; §1 narrative, implementation note, §4 position reference aligned",
+      "file": "stage-2-prototype-ids/filter-style-guide.md"
+    }
+  },
+  "ids_conformance": {
+    "overall_percent": 88,
+    "items_exact_match": 23,
+    "items_total": 26,
+    "items_minor_deviation": 2,
+    "items_major_deviation": 1,
+    "cdo_threshold_percent": 95,
+    "gap_to_threshold": "2 items (DESIGN-P2-002 panel restructure + CDO-DEMO-002 per-row PREMIUM) — deferred to v1.1"
+  },
+  "sign_offs": {
+    "cpo": {
+      "name": "Marcus Tran-Yoshida",
+      "date": "2026-06-15",
+      "status": "SIGNED",
+      "scope": "Product fidelity — PRD R1–R6 all verified via Phase 6E live demo"
+    },
+    "cdo": {
+      "name": "Yuki Tanaka-Chen",
+      "date": "2026-06-15",
+      "status": "SIGNED",
+      "scope": "Design fidelity — IDS conformance 88%; gap deferred to v1.1 per CEO/client approval; CDO-DEMO-001 fixed"
+    },
+    "cto": {
+      "name": "Dr. Kenji Nakamura",
+      "date": "2026-06-15",
+      "status": "SIGNED",
+      "scope": "Architecture compliance — 9 ADRs verified; SEC-P1-001 resolved; Technology Decision Lock confirmed ACTIVE"
+    },
+    "cio": {
+      "name": "Dr. Priya Mehta",
+      "date": "2026-06-15",
+      "status": "SIGNED",
+      "scope": "ADR/TSD integrity — all 9 ADRs and TSD v1.0 confirmed intact since Stage 3 lock"
+    },
+    "cso": {
+      "name": "Dr. Sarah Chen",
+      "date": "2026-06-15",
+      "status": "SIGNED",
+      "scope": "Security posture — 0 P0 findings; SEC-P1-001 resolved; deferred P2 security items tracked"
+    }
+  },
+  "artifacts": [
+    "company/project/mapaper/stage-6-code-review/STAGE-6-IMPLEMENTATION-PLAN.md",
+    "company/project/mapaper/stage-6-code-review/DEFECT-REPORT.md",
+    "company/project/mapaper/stage-6-code-review/RED-TEAM-REVIEW.md",
+    "company/project/mapaper/stage-6-code-review/PHASE-6D-REMEDIATION-PLAN.md",
+    "company/project/mapaper/stage-6-code-review/VERSION-VERIFICATION-EVIDENCE.md",
+    "company/project/mapaper/stage-6-code-review/STAGE-6-TRANSITION-SUMMARY.md",
+    "company/project/mapaper/stage-6-code-review/screenshots/",
+    "company/project/mapaper/stage-2-prototype-ids/filter-style-guide.md"
+  ],
+  "gate_criteria": {
+    "p0_defects_zero": true,
+    "p1_defects_resolved": true,
+    "p2_p3_user_decision_made": true,
+    "full_panel_review_complete": true,
+    "red_team_review_complete": true,
+    "cdo_live_demo_complete": true,
+    "all_d1_d13_checkpoints_pass": true,
+    "cdo_demo_001_fixed": true,
+    "screenshot_evidence_archived": true,
+    "defect_report_complete": true,
+    "transition_summary_produced": true,
+    "cpo_sign_off": true,
+    "cdo_sign_off": true,
+    "cto_sign_off": true,
+    "cio_sign_off": true,
+    "cso_sign_off": true,
+    "ceo_client_approval": true,
+    "prettier_format_applied": true
+  },
+  "deferred_p2_priority": {
+    "v1.1_sprint_1": [
+      "SEC-P2-001 (token fallback)",
+      "SEC-P2-002 (valueOf crash guard)",
+      "SEC-P2-003 (chrome restore condition)",
+      "ARCH-P2-001 (AGSL shader warm-up)",
+      "DESIGN-P2-002 (panel restructure)",
+      "QA-P2-002 (lint gate hardcoded string)",
+      "CDO-DEMO-002 (per-row PREMIUM badges)"
+    ],
+    "v1.1_sprint_2": [
+      "SEC-P2-004 (secret rotation policy)",
+      "ARCH-P2-002 (ADR-004-addendum-02)",
+      "DESIGN-P2-001 (BriefCard alignment)",
+      "QA-P2-001 (light preset resume)"
+    ]
+  },
+  "known_risks_entering_stage7": [
+    "Lint gate failure (QA-P2-002 HardcodedText in @Preview) — Stage 7 CI must tolerate known failure",
+    "AGSL first-tap stutter (ARCH-P2-001) — perceptible but not a test failure condition",
+    "IDS conformance 88% — DESIGN-P2-002 and CDO-DEMO-002 open; Stage 7 UI tests should not assert 3-section panel structure",
+    "ARCH-P3-002 manual action pending — user to delete unreferenced TTF files from res/font/",
+    "SEC-P3-003 Room DB encryption evaluation — formal decision required before Stage 8"
+  ],
+  "handoff": {
+    "next_stage": 7,
+    "next_stage_name": "Automated Testing",
+    "test_lead": "Priscilla Oduya",
+    "vp_quality": "Aisha Patel",
+    "coordinator": "Marcus Andersson (VP Mobile)",
+    "tad_reference": "stage-4-implementation-plan/TEST-ARCHITECTURE-DOCUMENT.md",
+    "landmark_images_status": "248/350 generated (70.86%) — non-blocking for Stage 7"
+  },
+  "metrics": {
+    "stage_progress_percent": 100,
+    "phases_completed": 6,
+    "total_defects_logged": 24,
+    "defects_resolved_p0": 0,
+    "defects_resolved_p1": 2,
+    "defects_fixed_p2": 1,
+    "defects_deferred_p2": 11,
+    "defects_deferred_p3": 10,
+    "false_positives_closed": 1,
+    "screenshots_captured": 36,
+    "ids_conformance_percent": 88,
+    "c_suite_sign_offs": 5,
+    "review_rounds_phase_6b": 1,
+    "stage_5_dynamic_adjustments_reviewed": 25
+  },
+  "milestone_history": [
+    {
+      "milestone": "Stage 6 plan authored by CTO — 18 phases, 25 Stage 5 dynamic adjustments registered",
+      "timestamp": "2026-06-14T00:00:00Z",
+      "session_id": "session-20260614-000000"
+    },
+    {
+      "milestone": "Phase 6A–6B complete — 22 defects logged (0 P0, 2 P1, 10 P2, 10 P3); ARCH-P1-001 closed as false positive",
+      "timestamp": "2026-06-14T06:00:00Z",
+      "session_id": "session-20260614-060000"
+    },
+    {
+      "milestone": "Phase 6C Red Team review complete — CSO Dr. Sarah Chen + Sana Khoury; 0 P0 found",
+      "timestamp": "2026-06-14T08:00:00Z",
+      "session_id": "session-20260614-080000"
+    },
+    {
+      "milestone": "Phase 6D remediation complete — all 22 Phase 6B defects remediated; both P1s (DESIGN-P1-001, SEC-P1-001) resolved",
+      "timestamp": "2026-06-14T18:00:00Z",
+      "session_id": "session-20260614-180000"
+    },
+    {
+      "milestone": "Phase 6E CDO live demo D1–D13 — all checkpoints PASS; CDO-DEMO-001/002 (2 new P2) logged; screenshot evidence 36 PNGs",
+      "timestamp": "2026-06-15T05:00:00Z",
+      "session_id": "session-20260615-050000"
+    },
+    {
+      "milestone": "Phase 6F gate close — CDO-DEMO-001 fixed (filter-style-guide.md v1.2); 5/5 C-suite signed; gate CLOSED; Stage 7 authorized",
+      "timestamp": "2026-06-15T06:00:00Z",
+      "session_id": "session-20260615-060000"
+    }
+  ]
+}

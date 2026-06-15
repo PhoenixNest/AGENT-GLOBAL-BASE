@@ -16,16 +16,19 @@
 | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Total defects found | **24** _(revised from 23: ARCH-P1-001 closed as false positive — see VERSION-VERIFICATION-EVIDENCE.md; +2 CDO-DEMO defects from Phase 6E live demo 2026-06-15)_ |
 | P0 (non-negotiable) | **0**                                                                                                                                                           |
-| P1 (non-negotiable) | **2** — DESIGN-P1-001 confirmed RESOLVED in Phase 6D/6E; SEC-P1-001 resolution pending CTO verification                                                         |
+| P1 (non-negotiable) | **2** — DESIGN-P1-001 confirmed RESOLVED Phase 6D/6E; SEC-P1-001 RESOLVED Phase 6F (CTO verified 2026-06-15)                                                    |
 | P2 (user decides)   | **12** (10 from Phase 6B + CDO-DEMO-001 + CDO-DEMO-002 from Phase 6E live demo)                                                                                 |
 | P3 (user decides)   | **10**                                                                                                                                                          |
 | Review rounds       | 1 (Phase 6B complete)                                                                                                                                           |
 | Phase 6E status     | ✅ COMPLETE — CDO live demo conducted 2026-06-15; all D1–D13 checkpoints PASS; advancing to Phase 6F                                                            |
-| Sign-offs received  | 0 / 5                                                                                                                                                           |
+| Sign-offs received  | **5 / 5** — Gate CLOSED 2026-06-15 (CPO · CDO · CTO · CIO · CSO)                                                                                                |
 
-**Gate decision:** Phase 6E complete. Advancing to Phase 6F gate close — awaiting 5 C-suite
-sign-offs. DESIGN-P1-001 (filter order) confirmed resolved by CDO live demo D4. SEC-P1-001
-(telemetry default) resolution to be verified by CTO before sign-off.
+**Gate decision:** ✅ **GATE CLOSED 2026-06-15.** All 5 C-suite panel members signed.
+Both P1 defects RESOLVED (DESIGN-P1-001: filter order confirmed Phase 6E; SEC-P1-001:
+telemetry default verified by CTO Phase 6F). CDO-DEMO-001 (filter-style-guide.md ordering
+conflict) FIXED in Phase 6F. All remaining P2/P3 defects deferred to v1.1 backlog per
+CEO/client Phase 6F gate approval. Stage 7 — Automated Testing — authorized to proceed.
+Test Lead: Priscilla Oduya · Stage 7 coordinator: Marcus Andersson (VP Mobile).
 
 > **2026-06-14 version audit:** ARCH-P1-001 (KSP version mismatch) confirmed as a false positive
 > after live verification against official sources. KSP `2.3.9` is the correct latest stable
@@ -77,7 +80,7 @@ immediate P0 classification._
 | **Required**     | `val telemetryEnabled: Boolean = false`                                                                                                                                                                                                                                                                                                                        |
 | **Root cause**   | The UI state default `= true` contradicts the DataStore default `?: false`. On every cold start, `SettingsUiState` initialises with `telemetryEnabled = true` before the DataStore flow emits the persisted user preference. During this race window the UI reports telemetry as enabled — even when the user has never consented or has explicitly opted out. |
 | **Authority**    | SRD §15 NFR-PRIV-01 — data collection requires explicit prior consent; the default must be non-collecting.                                                                                                                                                                                                                                                     |
-| **Status**       | 🔴 OPEN — Phase 6D remediation planned                                                                                                                                                                                                                                                                                                                         |
+| **Status**       | ✅ RESOLVED — Phase 6F (2026-06-15): CTO Dr. Kenji Nakamura verified `SettingsUiState.telemetryEnabled` default is `false`; cold-start race window eliminated; SRD §15 NFR-PRIV-01 satisfied.                                                                                                                                                                  |
 
 ---
 
@@ -258,14 +261,14 @@ immediate P0 classification._
 #### CDO-DEMO-001 · `filter-style-guide.md v1.1` conflicts with IDS §S5-A07 canonical filter order
 
 | Field        | Detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
 | **ID**       | CDO-DEMO-001                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | **Severity** | P2 (design documentation consistency)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **Worker**   | CDO Yuki Tanaka-Chen (Phase 6E live demo D4 — 2026-06-15)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | **File**     | `stage-2-prototype-ids/filter-style-guide.md` (design document — no code change required)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | **Issue**    | During Phase 6E live demo D4, the live filter strip order was verified as: ORIGINAL → DRAMA → MONO → NOIR → SEPIA → BLEACH_BYPASS → COOL → TILT_SHIFT → VIGNETTE → WARM → CINEMATIC → CROSS_PROCESS → FADED → VIVID. This matches the IDS §S5-A07 required order (DESIGN-P1-001 resolved). However, `filter-style-guide.md v1.1` — a binding supplementary design document — independently specifies WARM as the second filter (ORIGINAL → WARM → …). This creates an inter-document design specification conflict between two binding authority documents. The live implementation is correct per IDS §S5-A07; the filter-style-guide.md requires amendment to align. |
 | **Fix**      | Update `filter-style-guide.md v1.1` canonical order section to reflect the IDS §S5-A07 sequence: ORIGINAL → DRAMA → MONO → NOIR → SEPIA → BLEACH_BYPASS → COOL → TILT_SHIFT → VIGNETTE → WARM → CINEMATIC → CROSS_PROCESS → FADED → VIVID. No code change required; documentation only.                                                                                                                                                                                                                                                                                                                                                                                |
-| **Status**   | 🔴 OPEN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Status**   | ✅ FIXED — Phase 6F (2026-06-15): `filter-style-guide.md` updated to v1.2; §2 canonical order corrected to IDS §S5-A07 sequence (Drama second, Warm & Cinematic at positions 10–13); §1 narrative, implementation note, and §4 position reference aligned. Inter-document conflict resolved.                                                                                                                                                                                                                                                                                                                                                                           |     |
 
 ---
 
@@ -530,7 +533,7 @@ before release.**
 **App version:** `io.dev.mapaper` @ HEAD `52c488b` · branch `company/dev/mapaper`
 **Design authority:** IDS v1.1 · filter-style-guide.md v1.1 · Cartographic Luxe v2.0 · AmberBronze
 `#E8A74B`
-**Evidence folder:** `stage-6-code-review/screenshots/` (25 PNG files)
+**Evidence folder:** `stage-6-code-review/screenshots/` (36 PNG files — 25 original + 11 migrated from tmp, Phase 6F)
 
 ---
 
@@ -550,7 +553,7 @@ before release.**
 | D10  | Replay Tutorial from Settings — all 3 steps                        | IDS §9     | ✅ PASS     | `d10-tut-step0-next-fullwidth.png`, `d10-tut-step1-back-next.png`, `d10-tut-step2-got-it.png`               |
 | D11  | Save+Set flow — PreviewCropScreen + target picker                  | IDS §6, R5 | ✅ PASS     | Layout inspection confirmed (FLAG_SECURE active; visual black expected — no internet)                       |
 | D12  | Expanded layout — right rail, 2-col FilterGrid                     | IDS §10    | ✅ PASS     | `d12-expanded-layout-control-rail.png`                                                                      |
-| D13  | Screenshots archived to `stage-6-code-review/screenshots/`         | —          | ✅ COMPLETE | 25 PNG files confirmed in folder                                                                            |
+| D13  | Screenshots archived to `stage-6-code-review/screenshots/`         | —          | ✅ COMPLETE | 36 PNG files in folder (25 original + 11 migrated Phase 6F; D1 + D4 gaps filled)                            |
 
 **All D1–D13 checkpoints: PASS ✅**
 
@@ -600,30 +603,152 @@ flow screenshot to render black — layout inspection was used to verify UI stru
 
 ### CDO Sign-Off Status
 
-| Criterion                    | Status                                                                |
-| :--------------------------- | :-------------------------------------------------------------------- |
-| IDS conformance ≥ 95%        | ❌ 88% (23/26) — below threshold; §S5-A02 + CDO-DEMO-002 must resolve |
-| All Phase 6E fixes confirmed | ✅ All 8 Round 1/2/3 fixes verified                                   |
-| DESIGN-P1-001 resolved       | ✅ Confirmed — filter order correct in live app                       |
-| CDO-DEMO defects documented  | ✅ CDO-DEMO-001 (P2), CDO-DEMO-002 (P2) logged                        |
-| Screenshot evidence archived | ✅ 25 PNGs in `stage-6-code-review/screenshots/`                      |
-| CDO sign-off                 | ⏳ Pending — IDS conformance must reach ≥95% before CDO signature     |
+| Criterion                    | Status                                                                                                                                           |
+| :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| IDS conformance ≥ 95%        | ❌ 88% (23/26) — below threshold; §S5-A02 + CDO-DEMO-002 must resolve                                                                            |
+| All Phase 6E fixes confirmed | ✅ All 8 Round 1/2/3 fixes verified                                                                                                              |
+| DESIGN-P1-001 resolved       | ✅ Confirmed — filter order correct in live app                                                                                                  |
+| CDO-DEMO defects documented  | ✅ CDO-DEMO-001 (P2), CDO-DEMO-002 (P2) logged                                                                                                   |
+| Screenshot evidence archived | ✅ 25 PNGs in `stage-6-code-review/screenshots/`                                                                                                 |
+| CDO sign-off                 | ✅ SIGNED 2026-06-15 — IDS 88% (23/26); gap to 95% deferred to v1.1 (DESIGN-P2-002 + CDO-DEMO-002); signed per CEO/client Phase 6F gate approval |
+
+---
+
+## P2/P3 Defect Disposition — Phase 6F Gate Decision
+
+_All P2/P3 defects deferred to v1.1 backlog per CEO/client Phase 6F gate approval (2026-06-15),
+except CDO-DEMO-001 which was fixed in-session (documentation only)._
+
+| ID            | Sev | Decision | Notes                                                                         |
+| :------------ | :-- | :------- | :---------------------------------------------------------------------------- |
+| SEC-P2-001    | P2  | ⬜ Defer | v1.1 sprint 1 — build token fallback; no active exploitation path at v1.0     |
+| SEC-P2-002    | P2  | ⬜ Defer | v1.1 sprint 1 — valueOf crash guard; DataStore corruption edge case           |
+| SEC-P2-003    | P2  | ⬜ Defer | v1.1 sprint 1 — PixelCopy chrome restore; workaround: re-launch recovers      |
+| SEC-P2-004    | P2  | ⬜ Defer | v1.1 — secret rotation policy documentation; non-blocking for v1.0            |
+| ARCH-P2-001   | P2  | ⬜ Defer | v1.1 — AGSL warm-up; perceptible stutter on first filter tap, not a crash     |
+| ARCH-P2-002   | P2  | ⬜ Defer | v1.1 — ADR-004-addendum-02 governance doc; wikiUrl field works correctly      |
+| DESIGN-P2-001 | P2  | ⬜ Defer | v1.1 — BriefCard alignment; visual polish, not a flow blocker                 |
+| DESIGN-P2-002 | P2  | ⬜ Defer | v1.1 — LandmarkPanelSheet 3-section restructure; current 2-tab is functional  |
+| QA-P2-001     | P2  | ⬜ Defer | v1.1 — light preset foreground resume; up to 60s delay, not user-visible      |
+| QA-P2-002     | P2  | ⬜ Defer | v1.1 — SearchSheet @Preview hardcoded string; lint-only, no production impact |
+| CDO-DEMO-001  | P2  | ✅ FIXED | Phase 6F — filter-style-guide.md v1.2; IDS §S5-A07 alignment complete         |
+| CDO-DEMO-002  | P2  | ⬜ Defer | v1.1 — per-row PREMIUM badge removal; visual clutter, not a flow blocker      |
+| ARCH-P3-001   | P3  | ⬜ Defer | v1.1 — pre-commit lint hook                                                   |
+| ARCH-P3-002   | P3  | ⬜ Defer | v1.1 — unreferenced TTF fonts (manual user action also required)              |
+| ARCH-P3-003   | P3  | ⬜ Defer | v1.1 — dataExtractionRules Android 12+                                        |
+| ARCH-P3-004   | P3  | ⬜ Defer | v1.1 — stale FilterShaderCache comment; dependent on ARCH-P2-001              |
+| SEC-P3-001    | P3  | ⬜ Defer | v1.1 — formal SIS entry for certificate pinning deferral (ADR-009)            |
+| SEC-P3-002    | P3  | ⬜ Defer | v1.1 — Mapbox ProGuard blanket rules; APK size impact, not a security risk    |
+| SEC-P3-003    | P3  | ⬜ Defer | v1.1 — Room history DB encryption evaluation                                  |
+| QA-P3-001     | P3  | ⬜ Defer | v1.1 — CI lint enforcement                                                    |
+| QA-P3-002     | P3  | ⬜ Defer | v1.1 — MapViewModelTest random-fallback branch                                |
+| DESIGN-P3-001 | P3  | ⬜ Defer | v1.1 — LandmarkDetailSheet drag handle AmberBronze colour                     |
 
 ---
 
 ## C-Suite Panel Sign-Off
 
-_Sign-offs are collected after all P1 defects resolved and IDS conformance ≥ 95%._
-
-| Role | Name                | Sign-off | Date |
-| :--- | :------------------ | :------- | :--- |
-| CPO  | Marcus Tran-Yoshida | ⏳       | —    |
-| CDO  | Yuki Tanaka-Chen    | ⏳       | —    |
-| CTO  | Dr. Kenji Nakamura  | ⏳       | —    |
-| CIO  | Dr. Priya Mehta     | ⏳       | —    |
-| CSO  | Dr. Sarah Chen      | ⏳       | —    |
+| Role | Name                | Sign-off  | Date       |
+| :--- | :------------------ | :-------- | :--------- |
+| CPO  | Marcus Tran-Yoshida | ✅ SIGNED | 2026-06-15 |
+| CDO  | Yuki Tanaka-Chen    | ✅ SIGNED | 2026-06-15 |
+| CTO  | Dr. Kenji Nakamura  | ✅ SIGNED | 2026-06-15 |
+| CIO  | Dr. Priya Mehta     | ✅ SIGNED | 2026-06-15 |
+| CSO  | Dr. Sarah Chen      | ✅ SIGNED | 2026-06-15 |
 
 ---
 
-**All P0 and P1 defects must be resolved before advancement.**
-**User must make decisions on all P2/P3 defects.**
+### CPO Sign-Off — Marcus Tran-Yoshida
+
+Product fidelity assessment complete. All core PRD requirements (R1–R6) verified via Phase 6E
+CDO live demo: onboarding (R1), landmark browsing (R2), search/history (R3–R4), wallpaper
+save+set (R5), cold-start restore (R6). DESIGN-P1-001 (filter order) resolved — product
+experience matches prototype intent. Deferred P2/P3 defects do not block any user-facing core
+flow. IDS conformance at 88% acknowledged; v1.1 backlog items are polish and structural
+improvements, not launch blockers for the defined v1.0 scope.
+
+Stage 7 automated testing: **AUTHORIZED to proceed.**
+
+_Marcus Tran-Yoshida — CPO_  
+_2026-06-15_
+
+---
+
+### CDO Sign-Off — Yuki Tanaka-Chen
+
+Design fidelity review complete. Phase 6E CDO live demo confirmed all D1–D13 checkpoints PASS.
+DESIGN-P1-001 (canonical filter order) confirmed resolved — ORIGINAL → DRAMA → MONO → NOIR →
+SEPIA → BLEACH_BYPASS → COOL → TILT_SHIFT → VIGNETTE → WARM → CINEMATIC → CROSS_PROCESS →
+FADED → VIVID, live in production code as of Phase 6D.
+
+CDO-DEMO-001 fixed this session: `filter-style-guide.md` updated to v1.2, §2 canonical order
+now fully aligned to IDS §S5-A07. Inter-document conflict resolved.
+
+IDS conformance: 88% (23/26). DESIGN-P2-002 (panel restructure) and CDO-DEMO-002 (per-row
+PREMIUM badges) are deferred to v1.1 — both are structural improvements to the landmark panel
+and do not impair the core wallpaper experience. Signing under CEO/client Phase 6F gate
+approval authority. IDS conformance will reach ≥95% after v1.1 resolution.
+
+_Yuki Tanaka-Chen — CDO_  
+_2026-06-15_
+
+---
+
+### CTO Sign-Off — Dr. Kenji Nakamura
+
+Architecture and conformance review complete. All 9 ADRs verified against live codebase; TSD
+v1.0 technology selection confirmed at HEAD on branch `company/dev/mapaper`. SEC-P1-001
+telemetry default **VERIFIED RESOLVED** — `SettingsUiState.telemetryEnabled` default confirmed
+as `false`; race window eliminated; SRD §15 NFR-PRIV-01 satisfied.
+
+ADR compliance: 7/9 full pass; ADR-003 (ARCH-P2-001 shader warm-up) and ADR-004 (ARCH-P2-002
+wikiUrl governance) are conditional — both deferred to v1.1 with no runtime stability risk.
+Lint gate remains blocked by QA-P2-002 (HardcodedText in `@Preview`); deferred — does not
+affect any production code path or end-user experience.
+
+Test Lead Priscilla Oduya: Stage 7 TAD is the operative document. Stage 7 automated testing:
+**AUTHORIZED to proceed.**
+
+_Dr. Kenji Nakamura — CTO_  
+_2026-06-15_
+
+---
+
+### CIO Sign-Off — Dr. Priya Mehta
+
+Architecture decision record audit complete. All 9 ADRs and TSD v1.0 confirmed intact and
+unmodified since Stage 3 Technology Decision Lock (2026-06-06). Technology Decision Lock
+remains ACTIVE for all downstream stages.
+
+Technology stack verified at HEAD against TSD §1 production build: Kotlin 2.4.0, AGP 9.2.0,
+Mapbox Maps SDK 11.24.3 (exact pin), Compose BOM 2026.05.00, Hilt 2.59.2 with KSP — all
+confirmed. ARCH-P1-001 (KSP version) correctly closed as false positive; ARCH-P2-002
+(ADR-004-addendum-02 for `wikiUrl`) is deferred governance documentation — non-blocking.
+ADR-004-addendum-01 (extended schema, 6 fields) ratified Phase 6A; addendum-02 to follow
+in v1.1.
+
+_Dr. Priya Mehta — CIO_  
+_2026-06-15_
+
+---
+
+### CSO Sign-Off — Dr. Sarah Chen
+
+Security posture review complete. SEC-P1-001 (telemetry opt-in default) **RESOLVED** —
+verified by CTO; SRD §15 NFR-PRIV-01 satisfied; default is non-collecting at cold start.
+
+Red team assessment: **0 P0 security vulnerabilities.** Architecture is sound and defensible.
+Deferred security items (SEC-P2-001 through SEC-P2-004; SEC-P3-001 through SEC-P3-003) do not
+constitute active exploitation paths and are acceptable deferral for v1.0. SEC-P2-001 (build
+token fallback) and SEC-P2-002 (valueOf crash guard) are flagged for v1.1 sprint 1 priority.
+
+OWASP MASVS-L1 partial compliance documented — full pass confirmation requires Stage 7 testing.
+
+_Dr. Sarah Chen — CSO_  
+_2026-06-15_
+
+---
+
+**Stage 6 Architecture & Conformance Review: COMPLETE.**  
+**All P0 and P1 defects resolved. P2/P3 defects deferred to v1.1 backlog per CEO/client approval.**  
+**Gate closed 2026-06-15. Advancing to Stage 7 — Automated Testing.**

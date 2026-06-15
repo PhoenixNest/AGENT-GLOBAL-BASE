@@ -39,8 +39,10 @@ amber of a dusk-lit European cathedral, the orange-and-teal grade of a prestige 
 These are the moods that turn a wallpaper into something a user stops to look at. Our filter
 strip should feel like the colour-grading panel of a professional camera app — not the sticker
 pack of a social media platform. The four filters in the Warm & Cinematic group (Warm,
-Cinematic, Faded, Cross-Process) are the identity of MAPAPER's aesthetic. They should be the
-first four filters a new user reaches for, and they are positioned accordingly.
+Cinematic, Faded, Cross-Process) are the identity of MAPAPER's aesthetic. They occupy positions
+10–13 in the canonical strip — following the primary photography-style group (Drama through
+Vignette at positions 2–9) — which positions the architectural and B&W styles at immediate
+reach before the signature warm grades for users who explore photography modes first.
 
 ---
 
@@ -50,29 +52,30 @@ The canonical left-to-right order of the 14 filters in the `LazyRow` filter stri
 order is locked for v1.0 and constitutes a design decision — it is not a suggestion to
 engineering.
 
-| Position | Filter Name   | Group         | Rationale                                                                                     |
-| :------- | :------------ | :------------ | :-------------------------------------------------------------------------------------------- |
-| 1        | Original      | Neutral       | Always first — the identity pass-through and the user's safe return state                     |
-| 2        | Warm          | Warm          | The signature filter — most accessible, highest cityscape suitability                         |
-| 3        | Cinematic     | Warm/Dramatic | The prestige filter — orange-teal grade, instantly recognisable as "professional"             |
-| 4        | Cross-Process | Warm/Special  | Immediately distinctive after Cinematic — blue shadows, yellow highlights, strong personality |
-| 5        | Faded         | Warm          | Softer cinematic for users who find Cinematic too intense — lifted blacks, dreamy feel        |
-| 6        | Vivid         | Neutral/Warm  | High-energy option for users who want intensity; bridges warm group to dramatic group         |
-| 7        | Drama         | Dramatic      | Clarity-based — architecture-specific, makes 3D geometry pop                                  |
-| 8        | Sepia         | Warm          | Historical register; pairs best with European landmarks at day preset                         |
-| 9        | Bleach Bypass | Dramatic      | Desaturated high-contrast; suits monochrome-adjacent users before they reach Mono/Noir        |
-| 10       | Tilt-Shift    | Special       | Miniature effect — works specifically on aerial/high-pitch landmark compositions              |
-| 11       | Vignette      | Special       | Framing effect — subtle finishing tool; pairs with any other filter                           |
-| 12       | Mono          | Cool/Neutral  | Clean luminance-only; the "serious photographer" choice                                       |
-| 13       | Noir          | Cool/Dramatic | High-contrast mono — the drama maximum; placed late so it is a deliberate reach               |
-| 14       | Cool          | Cool          | The single cool-register filter; placed last to signal it is the intentional alternative      |
+| Position | Filter Name   | Group         | Rationale                                                                                         |
+| :------- | :------------ | :------------ | :------------------------------------------------------------------------------------------------ |
+| 1        | Original      | Neutral       | Always first — the identity pass-through and the user's safe return state                         |
+| 2        | Drama         | Dramatic      | Primary photography style — clarity and local contrast; makes 3D architectural geometry pop       |
+| 3        | Mono          | Cool/Neutral  | Primary photography style — pure luminance black and white; the serious photographer's choice     |
+| 4        | Noir          | Cool/Dramatic | Primary photography style — high-contrast monochrome with film grain; drama maximum               |
+| 5        | Sepia         | Warm          | Primary photography style — warm-brown historical register; European landmark pairing             |
+| 6        | Bleach Bypass | Dramatic      | Primary photography style — desaturated high-contrast silver-retention look                       |
+| 7        | Cool          | Cool          | Primary photography style — blue-shifted colour temperature; northern-light register              |
+| 8        | Tilt-Shift    | Special       | Primary photography style — vertical-band miniature effect; aerial and high-pitch compositions    |
+| 9        | Vignette      | Special       | Primary photography style — radial darkening frame; pairs with any filter as finishing layer      |
+| 10       | Warm          | Warm          | Signature aesthetic filter — golden-hour amber; the MAPAPER identity grade                        |
+| 11       | Cinematic     | Warm/Dramatic | Signature aesthetic filter — orange-teal prestige split-toning; instantly "professionally graded" |
+| 12       | Cross-Process | Warm/Special  | Signature aesthetic filter — blue shadows, yellow highlights; expired-film cross-processing       |
+| 13       | Faded         | Warm          | Signature aesthetic filter — lifted blacks, analogue film emulsion; the sophisticated choice      |
+| 14       | Vivid         | Neutral/Warm  | Signature aesthetic filter — punchy saturated colours; high-energy close of the strip             |
 
 **Implementation note:** The filter reel must honour this exact left-to-right order. The
 `Original` chip occupies a fixed position at index 0 and is always visible without
 scrolling on any supported screen width (≥ 360dp). The remaining 13 filters scroll
 horizontally on mobile. On wide screens (≥ 840dp) the filter reel switches to a 2-column
-grid layout for improved usability within the expanded side panel. The warm group (positions
-2–5) is visible without scrolling on screens ≥ 400dp.
+grid layout for improved usability within the expanded side panel. The primary photography-style
+group (Drama through Vignette, positions 2–9) is visible during natural scrolling; the signature
+Warm & Cinematic group (positions 10–13) is a deliberate reach toward the end of the strip.
 
 ---
 
@@ -240,7 +243,7 @@ represent the floor for desat/reduction parameters.
 
 ## 4. Warm & Cinematic Group — Creative Brief
 
-This section provides the expanded creative direction for positions 2–5: the four filters
+This section provides the expanded creative direction for positions 10–13: the four filters
 that define MAPAPER's aesthetic identity. The Android Lead must treat the technical ceilings
 in §3 as the floor of implementation; this section provides the ceiling of creative intent.
 
@@ -397,7 +400,8 @@ _2026-06-02_
 **Authority:** `AGENTS.md` § 4.4 — Stage 2 · `company/pipeline/mobile-development/pipeline.md`
 **Version History:**
 
-| Version | Date       | Author               | Changes                                                                                                                                             |
-| :------ | :--------- | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial draft                                                                                                                                       |
-| 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Swap positions 4/5 (Cross-Process→4, Faded→5) to match live prototype; update filter reel note for wide-screen 2-col grid; status: Stage 2 approved |
+| Version | Date       | Author               | Changes                                                                                                                                                                                       |
+| :------ | :--------- | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-05-31 | CDO Yuki Tanaka-Chen | Initial draft                                                                                                                                                                                 |
+| 1.1     | 2026-06-02 | CDO Yuki Tanaka-Chen | Swap positions 4/5 (Cross-Process→4, Faded→5) to match live prototype; update filter reel note for wide-screen 2-col grid; status: Stage 2 approved                                           |
+| 1.2     | 2026-06-15 | CDO Yuki Tanaka-Chen | CDO-DEMO-001 Phase 6F fix: align §2 canonical order to IDS §S5-A07 (Drama second, Warm & Cinematic group at positions 10–13); update §1 narrative, implementation note, §4 position reference |
