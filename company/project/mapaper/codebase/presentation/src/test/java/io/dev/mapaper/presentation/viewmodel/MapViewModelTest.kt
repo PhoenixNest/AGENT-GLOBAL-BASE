@@ -205,6 +205,30 @@ class MapViewModelTest {
         assertFalse(viewModel.uiState.value.isLoading)
     }
 
+    @Test
+    fun `dismissTutorial sets tutorialState isVisible to false`() = runTest {
+        coEvery { setTutorialSeenUseCase(any()) } just runs
+        // Flip visible first so there is a meaningful state change to assert against.
+        viewModel.replayTutorial()
+        assertTrue(viewModel.tutorialState.value.isVisible)
+        viewModel.dismissTutorial()
+        assertFalse(viewModel.tutorialState.value.isVisible)
+    }
+
+    @Test
+    fun `dismissTutorial calls setTutorialSeenUseCase with true`() = runTest {
+        coEvery { setTutorialSeenUseCase(any()) } just runs
+        viewModel.dismissTutorial()
+        coVerify(exactly = 1) { setTutorialSeenUseCase(true) }
+    }
+
+    @Test
+    fun `replayTutorial sets tutorialState isVisible to true and resets step to 0`() {
+        viewModel.replayTutorial()
+        assertTrue(viewModel.tutorialState.value.isVisible)
+        assertEquals(0, viewModel.tutorialState.value.currentStep)
+    }
+
     private fun testLandmark(id: String) = Landmark(
         id = id, nameEn = "Name $id", name = "Name $id",
         type = LandmarkType.country, country = "Germany", city = "Berlin",
