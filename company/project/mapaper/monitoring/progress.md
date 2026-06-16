@@ -2,12 +2,12 @@
 
 ## Current State
 
-- **Stage:** 8 (Integrity Verification) — **🔵 PLAN AUTHORED — AWAITING CEO + CLIENT APPROVAL** · STAGE-8-IMPLEMENTATION-PLAN.md submitted · 4-phase 4-agent FORK_JOIN swarm plan ready
-- **Stage Progress:** Phase 8A task 8A.02 COMPLETE — plan authored. Awaiting CEO (Peter Chen) + Client (Party A) approval to begin execution (Phase 8A provisioning → Phase 8B FORK_JOIN review).
+- **Stage:** 8 (Integrity Verification) — **🔵 CROSS-CHECK REPORT COMPLETE — AWAITING CEO + CLIENT APPROVAL** · CROSS-CHECK-REPORT.md submitted · Stage 8 plan ready with one minor CDO-brief amendment identified
+- **Stage Progress:** Phase 8A task 8A.02 COMPLETE — plan authored. Cross-check report authored (session-20260616-200000). Awaiting CEO (Peter Chen) + Client (Party A) approval of report + plan amendment before execution.
 - **Platform Strategy:** Android-only
-- **Status:** Stage 7 ✅ COMPLETE (CEO + Client approved 2026-06-16). Stage 8 plan authored 2026-06-16. Plan submitted to CEO + Client for approval. No execution begun.
-- **Last Updated:** 2026-06-16 19:00:00 UTC+8
-- **Session ID:** session-20260616-190000
+- **Status:** Stage 7 ✅ COMPLETE (CEO + Client approved 2026-06-16). Stage 8 plan authored 2026-06-16. Cross-check report authored 2026-06-16. Both submitted to CEO + Client for approval. No execution begun.
+- **Last Updated:** 2026-06-16 20:00:00 UTC+8
+- **Session ID:** session-20260616-200000
 
 ## Stage Status
 
@@ -21,7 +21,7 @@
 | 5     | Development                | ✅ Complete | 2026-06-06 | 2026-06-13 | Phase 1–5 codebase (4 modules, R1–R6 flows), WCAG 2.1 AA, SR-007 runbook, SIS.md, CTO-REVIEW-MEMO.md, perf + smoke reports; AGSL TextureView fix; Google Sans bundled (8 TTF); 15-slot M3 typography; ToS-compliant attribution — HEAD 2776651                                                      | ❌ No                                                        |
 | 6     | Arch. & Conformance Review | ✅ Complete | 2026-06-14 | 2026-06-15 | STAGE-6-IMPLEMENTATION-PLAN.md · DEFECT-REPORT.md (24 defects; 5 sigs; §Appendix A/B/C) · RED-TEAM-REVIEW.md · README.md · stage6-gate-approved.json · 36 screenshots · filter-style-guide.md v1.2                                                                                                  | ✅ Yes — Gate closed 2026-06-15 · Client approved 2026-06-16 |
 | 7     | Automated Testing          | ✅ Complete | 2026-06-16 | 2026-06-16 | STAGE-7-IMPLEMENTATION-PLAN.md · TEST-RESULTS-REPORT.md · STAGE-7-GATE-SIGN-OFF.md · 169 total tests (139 JVM: 64 domain + 21 data + 54 presentation; 30 instrumented: 12 :app + 18 :presentation) · 8 Phase 7D build/runtime fixes · testTag additions to 7 prod files · stage7-gate-approved.json | ✅ Yes — CEO + Client approved 2026-06-16                    |
-| 8     | Integrity Verification     | 🔵 Planning | 2026-06-16 | —          | STAGE-8-IMPLEMENTATION-PLAN.md (plan authored; awaiting CEO + Client approval to execute)                                                                                                                                                                                                           | ❌ No (pipeline §Stage 8: no gate required)                  |
+| 8     | Integrity Verification     | 🔵 Planning | 2026-06-16 | —          | STAGE-8-IMPLEMENTATION-PLAN.md (plan authored) · CROSS-CHECK-REPORT.md (7 discrepancy areas reviewed; all resolved; minor CDO-brief amendment identified; awaiting CEO + Client approval)                                                                                                           | ❌ No (pipeline §Stage 8: no gate required)                  |
 | 9     | Translation Production     | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                                                                                   | ❌ No                                                        |
 | 9.5   | Internal Dogfood           | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                                                                                   | ❌ No                                                        |
 | 10    | Release Readiness          | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                                                                                   | ✅ Yes                                                       |
