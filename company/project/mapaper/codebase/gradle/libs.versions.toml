@@ -18,6 +18,7 @@ mockk               = "1.14.9"
 turbine             = "1.2.1"
 espresso            = "3.7.0"
 androidx-test       = "1.7.0"
+androidx-test-ext-junit = "1.2.1"
 
 [libraries]
 # Mapbox Maps SDK — exact pin (ADR-001, TSD §4). Do not bump without new ADR + Stage 3 re-entry.
@@ -72,7 +73,7 @@ test-espresso       = { group = "androidx.test.espresso", name = "espresso-core"
 test-rules          = { group = "androidx.test", name = "rules", version.ref = "androidx-test" }
 test-runner         = { group = "androidx.test", name = "runner", version.ref = "androidx-test" }
 test-core           = { group = "androidx.test", name = "core-ktx", version.ref = "androidx-test" }
-test-ext-junit      = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test" }
+test-ext-junit      = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
 
 [plugins]
 android-application     = { id = "com.android.application", version.ref = "agp" }

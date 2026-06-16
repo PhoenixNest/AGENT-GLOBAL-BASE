@@ -79,6 +79,9 @@ dependencies {
     androidTestImplementation(libs.test.espresso)
     androidTestImplementation(libs.test.runner)
     androidTestImplementation(libs.test.rules)
+    // MDC provides the attr/colorOnPrimary XML attribute declaration that AAPT needs when linking
+    // vector drawables in the test APK — compose.material3 alone does not expose XML attrs.
+    androidTestImplementation(libs.material)
 }
 
 // JUnit 5 platform activation — AGP 9.x handles JaCoCo via enableUnitTestCoverage (above)

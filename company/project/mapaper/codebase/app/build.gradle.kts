@@ -109,4 +109,7 @@ dependencies {
     androidTestImplementation(libs.test.ext.junit)
     // DataStore in androidTest — needed by TutorialSeenFlagTest isolated store
     androidTestImplementation(libs.datastore.prefs)
+    // LandmarkDataSourceIntegrationTest uses Json{} directly — serialization-json is
+    // implementation in :data (not api), so it does not reach :app's androidTest classpath.
+    androidTestImplementation(libs.serialization.json)
 }

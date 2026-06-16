@@ -36,9 +36,11 @@ class TutorialSeenFlagTest {
     private val tutorialSeenKey = booleanPreferencesKey("tutorial_seen")
 
     @After
-    fun tearDown() = runBlocking {
-        // Reset the isolated test store after each test
-        context.testDataStore.edit { it.clear() }
+    fun tearDown() {
+        // Reset the isolated test store after each test.
+        // Block body keeps the return type Unit — expression body would infer Preferences
+        // (the return type of DataStore.edit), which violates JUnit4's @After void contract.
+        runBlocking { context.testDataStore.edit { it.clear() } }
     }
 
     @Test

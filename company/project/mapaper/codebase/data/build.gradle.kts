@@ -48,6 +48,9 @@ dependencies {
     testRuntimeOnly(libs.test.junit5.launcher)
     testImplementation(libs.test.mockk)
     testImplementation(libs.test.coroutines)
+    // AndroidJUnitRunner must be in the DEX for AGP to run connectedAndroidTest even with
+    // no androidTest source files — without this the test APK crashes on instrumentation init.
+    androidTestImplementation(libs.test.runner)
 }
 
 tasks.withType<Test> {
