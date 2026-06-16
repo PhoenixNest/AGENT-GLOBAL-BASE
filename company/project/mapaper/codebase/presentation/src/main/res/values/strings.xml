@@ -4,6 +4,8 @@
     String taxonomy: <feature>.<screen>.<element> dot-notation.
     ALL user-visible text in :presentation composables must be declared here.
     Stage 9: English-only at v1.0 — this file is the source for CTO-L translation extraction.
+    Non-translatable strings are marked translatable="false" (brand names, legal notices,
+    version numbers, pure emoji markers). All others are translatable for v1.1+ locale addition.
 -->
 <resources>
 
@@ -16,7 +18,8 @@
     <string name="map_fab_history_description">View History</string>
     <string name="map_fab_peek_description">Browse Landmarks</string>
     <string name="map_fab_peek_label">🗺 Browse landmarks ▲</string>
-    <string name="map_attribution_chip">© Mapbox · © OpenStreetMap</string>
+    <!-- Mapbox + OSM legal attribution — must not be altered or translated (ToS requirement) -->
+    <string name="map_attribution_chip" translatable="false">© Mapbox · © OpenStreetMap</string>
     <string name="map_connectivity_error">No internet connection. Map tiles may not load.</string>
 
     <!-- Action dock button labels (MTR-17 — ADR-005 localizable) -->
@@ -132,13 +135,16 @@
     <string name="settings_replay_tutorial_body">Show the newcomer tutorial again.</string>
 
     <!-- Settings sheet — Attribution + version (Phase 3) -->
-    <string name="settings_attribution_label">© Mapbox · © OpenStreetMap</string>
+    <!-- Legal attribution — must not be altered or translated (Mapbox ToS) -->
+    <string name="settings_attribution_label" translatable="false">© Mapbox · © OpenStreetMap</string>
     <string name="settings_version_label">Version</string>
-    <string name="settings_version_value">1.0.0</string>
+    <!-- Version number — not a word; must not be translated -->
+    <string name="settings_version_value" translatable="false">1.0.0</string>
 
     <!-- Onboarding flow strings (Phase 4, IDS §6, Cartographic Luxe v2.0) -->
     <!-- Screen 1 — Welcome Splash -->
-    <string name="onboarding_wordmark">MAPAPER</string>
+    <!-- App brand wordmark — must not be translated (brand identity) -->
+    <string name="onboarding_wordmark" translatable="false">MAPAPER</string>
     <string name="onboarding_welcome_sublabel">350 · Landmarks · Worldwide</string>
     <!-- Tagline is split into two parts for two-color rendering: part1 ContentPrimary, part2 AmberBronze italic -->
     <string name="onboarding_welcome_tagline_part1">The world\'s cities,</string>
@@ -149,13 +155,16 @@
     <!-- Screen 2 — Features Overview -->
     <string name="onboarding_features_eyebrow">What you\'ll get</string>
     <string name="onboarding_features_title">A new kind of wallpaper experience.</string>
-    <string name="onboarding_features_f1_icon">🗺</string>
+    <!-- Pure emoji decorative marker — no linguistic content to translate -->
+    <string name="onboarding_features_f1_icon" translatable="false">🗺</string>
     <string name="onboarding_features_f1_headline">350 Iconic Landmarks</string>
     <string name="onboarding_features_f1_body">Explore cities, monuments, and transportation hubs from around the globe.</string>
-    <string name="onboarding_features_f2_icon">🌅</string>
+    <!-- Pure emoji decorative marker — no linguistic content to translate -->
+    <string name="onboarding_features_f2_icon" translatable="false">🌅</string>
     <string name="onboarding_features_f2_headline">Live Time-of-Day Lighting</string>
     <string name="onboarding_features_f2_body">Your map adapts — dawn, daylight, dusk, and night, automatically.</string>
-    <string name="onboarding_features_f3_icon">🎞</string>
+    <!-- Pure emoji decorative marker — no linguistic content to translate -->
+    <string name="onboarding_features_f3_icon" translatable="false">🎞</string>
     <string name="onboarding_features_f3_headline">14 Cinematic Filters</string>
     <string name="onboarding_features_f3_body">Photography-grade effects applied in real time. Warm, noir, drama, and more.</string>
     <string name="onboarding_features_cta">Choose Your First Landmark</string>
@@ -163,7 +172,8 @@
     <!-- Screen 3 — Pick a Landmark -->
     <string name="onboarding_pick_title">Your first landmark.</string>
     <string name="onboarding_pick_subtitle">Tap one to begin.</string>
-    <string name="onboarding_pick_attribution">© Mapbox · © OpenStreetMap</string>
+    <!-- Mapbox + OSM legal attribution — must not be altered or translated (ToS requirement) -->
+    <string name="onboarding_pick_attribution" translatable="false">© Mapbox · © OpenStreetMap</string>
     <string name="onboarding_pick_cta">Start Exploring</string>
 
     <!-- Save wallpaper flow — PreviewCropScreen (Phase 4, IDS §5.7) -->
@@ -183,13 +193,16 @@
     <string name="save_capturing">Capturing map\u2026</string>
 
     <!-- Tutorial overlay (Phase 4, IDS §5.9, PA-02) -->
-    <string name="tutorial_step1_emoji">🎨</string>
+    <!-- Pure emoji step markers — no linguistic content to translate -->
+    <string name="tutorial_step1_emoji" translatable="false">🎨</string>
     <string name="tutorial_step1_headline">Cinematic Filters</string>
     <string name="tutorial_step1_body">Swipe the filter strip to apply photography-grade effects in real time.</string>
-    <string name="tutorial_step2_emoji">🗺️</string>
+    <!-- Pure emoji step marker — no linguistic content to translate -->
+    <string name="tutorial_step2_emoji" translatable="false">🗺️</string>
     <string name="tutorial_step2_headline">Explore Landmarks</string>
     <string name="tutorial_step2_body">Browse 350 iconic landmarks from every corner of the world.</string>
-    <string name="tutorial_step3_emoji">📱</string>
+    <!-- Pure emoji step marker — no linguistic content to translate -->
+    <string name="tutorial_step3_emoji" translatable="false">📱</string>
     <string name="tutorial_step3_headline">Set as Wallpaper</string>
     <string name="tutorial_step3_body">Tap the save button to set any scene as your wallpaper in one tap.</string>
     <string name="tutorial_close_cd">Close tutorial</string>

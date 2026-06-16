@@ -2,7 +2,9 @@
 <!--
     App-module string resources (ADR-005).
     Only app-level identifiers belong here. All feature strings are in :presentation strings.xml.
+    Stage 9 (i18n): non-translatable strings marked with translatable="false".
 -->
 <resources>
-    <string name="app_name">Mapaper</string>
+    <!-- Brand name — must never be translated (ADR-005, NFR-LOC-01) -->
+    <string name="app_name" translatable="false">Mapaper</string>
 </resources>
