@@ -2,12 +2,12 @@
 
 ## Current State
 
-- **Stage:** 9 (Translation Production) — **⚪ PENDING** · Stage 8 COMPLETE 2026-06-16 · Awaiting CTO-L Dr. Amara Osei-Mensah to initiate string extraction
-- **Stage Progress:** Stage 8 all phases complete (8A–8D). FORK_JOIN 4-agent swarm executed. All M1–M11 exit gate criteria satisfied. INTEGRITY-SIGNOFF.md signed by 7-panel. No new defects (P0:0, P1:0, P2:0, P3:0).
+- **Stage:** 9 (Internationalization Engineering) — **🔵 PLANNING** · STAGE-9-IMPLEMENTATION-PLAN.md v1.0 submitted to CEO + Client — AWAITING APPROVAL before execution begins
+- **Stage Progress:** Phase 9A Planning complete. Codebase scan performed across `:app` and `:presentation` string modules. 3 pre-classified issues identified (F-01/F-02 P2 translatable markers, F-03 P2 ADR-005 taxonomy, F-04 P3 plurals). FORK_JOIN 4-worktree swarm designed. Plan submitted for CEO + Client approval.
 - **Platform Strategy:** Android-only
-- **Status:** Stage 8 ✅ COMPLETE (2026-06-16) — integration HEAD `92a3aad` · 146/146 JVM tests PASS · assembleDebug BUILD SUCCESSFUL · all SR controls intact. Stage 9 Translation Production NEXT — owner: CTO-L Dr. Amara Osei-Mensah.
-- **Last Updated:** 2026-06-16 22:00:00 UTC+8
-- **Session ID:** session-20260616-220000
+- **Status:** Stage 8 ✅ COMPLETE (2026-06-16) — integration HEAD `92a3aad` · 146/146 JVM tests PASS · assembleDebug BUILD SUCCESSFUL · all SR controls intact. Stage 9 Internationalization Engineering 🔵 PLANNING — implementation plan at `stage-9-i18n/STAGE-9-IMPLEMENTATION-PLAN.md` · convener: CTO Dr. Kenji Nakamura · string audit owner: Dario Esposito · CTO-L verification: Dr. Amara Osei-Mensah.
+- **Last Updated:** 2026-06-16 23:00:00 UTC+8
+- **Session ID:** session-20260616-210000
 
 ## Stage Status
 
@@ -22,7 +22,7 @@
 | 6     | Arch. & Conformance Review | ✅ Complete | 2026-06-14 | 2026-06-15 | STAGE-6-IMPLEMENTATION-PLAN.md · DEFECT-REPORT.md (24 defects; 5 sigs; §Appendix A/B/C) · RED-TEAM-REVIEW.md · README.md · stage6-gate-approved.json · 36 screenshots · filter-style-guide.md v1.2                                                                                                  | ✅ Yes — Gate closed 2026-06-15 · Client approved 2026-06-16 |
 | 7     | Automated Testing          | ✅ Complete | 2026-06-16 | 2026-06-16 | STAGE-7-IMPLEMENTATION-PLAN.md · TEST-RESULTS-REPORT.md · STAGE-7-GATE-SIGN-OFF.md · 169 total tests (139 JVM: 64 domain + 21 data + 54 presentation; 30 instrumented: 12 :app + 18 :presentation) · 8 Phase 7D build/runtime fixes · testTag additions to 7 prod files · stage7-gate-approved.json | ✅ Yes — CEO + Client approved 2026-06-16                    |
 | 8     | Integrity Verification     | ✅ Complete | 2026-06-16 | 2026-06-16 | STAGE-8-IMPLEMENTATION-PLAN.md v1.1 · CROSS-CHECK-REPORT.md · INTEGRITY-SIGNOFF.md (7-panel sign-off) · review-sections/ (4 agent sections: PRD/IDS/ARCH/SEC) · stage8-gate-approved.json · M1–M11 all PASS · 0 new defects                                                                         | ❌ No                                                        |
-| 9     | Translation Production     | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                                                                                   | ❌ No                                                        |
+| 9     | Internationalization Eng.  | 🔵 Planning | 2026-06-16 | —          | STAGE-9-IMPLEMENTATION-PLAN.md v1.0 (DRAFT — awaiting CEO + Client approval)                                                                                                                                                                                                                        | ❌ No                                                        |
 | 9.5   | Internal Dogfood           | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                                                                                   | ❌ No                                                        |
 | 10    | Release Readiness          | ⚪ Pending  | —          | —          | —                                                                                                                                                                                                                                                                                                   | ✅ Yes                                                       |
 | 11    | Live Operations            | —           | —          | —          | —                                                                                                                                                                                                                                                                                                   | ⚠️ QBR                                                       |
