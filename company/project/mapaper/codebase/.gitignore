@@ -18,6 +18,9 @@ local.properties
 .gradle/
 gradle/caches/
 
+# Kotlin incremental compilation cache
+.kotlin/
+
 # Android Studio generated
 /app/release/
 
