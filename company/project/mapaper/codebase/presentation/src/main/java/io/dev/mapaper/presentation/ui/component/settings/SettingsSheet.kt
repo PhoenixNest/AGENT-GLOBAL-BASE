@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -158,6 +159,7 @@ fun SettingsSheet(
                 bodyResId = R.string.settings_telemetry_body,
                 checked = settingsState.telemetryEnabled,
                 onCheckedChange = settingsViewModel::setTelemetryEnabled,
+                toggleTestTag = "settings_telemetry_toggle",
             )
 
             // Mapbox Privacy Policy link
@@ -247,6 +249,7 @@ private fun SettingsToggleRow(
     bodyResId: Int? = null,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    toggleTestTag: String? = null,
 ) {
     Row(
         modifier = Modifier
@@ -272,6 +275,7 @@ private fun SettingsToggleRow(
         MapaperToggle(
             checked = checked,
             onCheckedChange = onCheckedChange,
+            modifier = if (toggleTestTag != null) Modifier.testTag(toggleTestTag) else Modifier,
         )
     }
 }

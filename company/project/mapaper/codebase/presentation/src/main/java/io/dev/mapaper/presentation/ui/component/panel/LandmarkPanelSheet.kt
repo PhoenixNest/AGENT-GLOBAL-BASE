@@ -41,6 +41,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -226,7 +227,7 @@ fun LandmarkPanelSheet(
         // Scrollable content — switches between Landmarks and Transport tab content
         LazyColumn(
             state = listState,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("landmark_panel_list"),
             contentPadding = PaddingValues(bottom = 32.dp),
         ) {
             if (selectedTab == 0) {
@@ -344,6 +345,7 @@ internal fun LandmarkRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .testTag("landmark_navigate_cta")
             .semantics {
                 contentDescription = rowDescription
                 role = Role.Button

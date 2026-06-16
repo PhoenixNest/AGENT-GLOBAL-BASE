@@ -22,6 +22,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -80,10 +81,12 @@ fun HistorySheet(
                 modifier = Modifier.padding(16.dp),
             )
         } else {
-            LazyColumn {
+            LazyColumn(modifier = Modifier.testTag("history_list")) {
                 items(historyState.enrichedEntries, key = { it.entry.timestamp }) { enriched ->
+                    val index = historyState.enrichedEntries.indexOf(enriched)
                     EnrichedHistoryRow(
                         enriched = enriched,
+                        index = index,
                         onClick = {
                             enriched.landmark?.let { onLandmarkSelected(it) }
                         },
@@ -98,6 +101,7 @@ fun HistorySheet(
 private fun EnrichedHistoryRow(
     enriched: HistoryEntryEnriched,
     onClick: () -> Unit,
+    index: Int = 0,
 ) {
     val context = LocalContext.current
     val landmarkId = enriched.landmark?.id
@@ -115,6 +119,7 @@ private fun EnrichedHistoryRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .testTag("history_row_$index")
             .semantics {
                 contentDescription = rowCD
                 role = Role.Button
