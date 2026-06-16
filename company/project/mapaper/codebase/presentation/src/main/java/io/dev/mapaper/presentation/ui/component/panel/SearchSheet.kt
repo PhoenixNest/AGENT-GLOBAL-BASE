@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -89,6 +90,7 @@ fun SearchSheet(
             } else null,
             modifier = Modifier
                 .fillMaxWidth()
+                .testTag("search_query_input")
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             singleLine = true,
             shape = PillShape,
@@ -114,7 +116,7 @@ fun SearchSheet(
         }
 
         // Results list — LandmarkRow loads its own thumbnail (same package)
-        LazyColumn {
+        LazyColumn(modifier = Modifier.testTag("search_results_list")) {
             items(searchState.results, key = { it.id }) { landmark ->
                 LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
             }

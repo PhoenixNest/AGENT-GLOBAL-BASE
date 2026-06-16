@@ -53,6 +53,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -141,6 +142,7 @@ fun PickLandmarkScreen(
                         landmark = landmark,
                         isSelected = landmark.id == selectedLandmarkId,
                         onTap = { onTileTap(landmark.id) },
+                        modifier = Modifier.testTag("onboarding_landmark_${landmark.id}"),
                     )
                 }
             }
@@ -268,6 +270,7 @@ private fun LandmarkHeroTile(
     landmark: Landmark,
     isSelected: Boolean,
     onTap: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     // Prototype `.lm-card.selected { transform: scale(0.96) }` — the chosen tile shrinks slightly.
     // The previous build scaled UP (1.04), which pushed the bordered tile past its grid cell and
@@ -293,7 +296,7 @@ private fun LandmarkHeroTile(
         stringResource(R.string.onboarding_landmark_tile_description, landmark.nameEn, countryDisplayName(landmark.country))
     }
     Box(
-        modifier = Modifier
+        modifier = modifier
             .aspectRatio(3f / 4f)
             .scale(scale)
             .clip(RoundedCornerShape(16.dp))
