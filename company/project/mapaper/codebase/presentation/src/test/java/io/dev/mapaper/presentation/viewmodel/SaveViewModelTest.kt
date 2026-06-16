@@ -74,14 +74,14 @@ class SaveViewModelTest {
     fun `confirmSave does not trigger save use case when capturedBitmap is null`() {
         val landmark = testLandmark("L1")
         viewModel.confirmSave(landmark, FilterType.ORIGINAL)
-        coVerify { saveWallpaperUseCase(any(), any(), any()) wasNot io.mockk.Called }
+        coVerify(exactly = 0) { saveWallpaperUseCase(any(), any(), any()) }
     }
 
     @Test
     fun `saveToGalleryOnly does not trigger save use case when capturedBitmap is null`() {
         val landmark = testLandmark("L1")
         viewModel.saveToGalleryOnly(landmark, FilterType.ORIGINAL)
-        coVerify { saveWallpaperUseCase(any(), any(), any()) wasNot io.mockk.Called }
+        coVerify(exactly = 0) { saveWallpaperUseCase(any(), any(), any()) }
     }
 
     private fun testLandmark(id: String) = io.dev.mapaper.domain.model.Landmark(

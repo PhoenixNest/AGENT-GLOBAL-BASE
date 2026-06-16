@@ -52,13 +52,4 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
-    finalizedBy(tasks.named("jacocoTestReport"))
-}
-
-tasks.named<JacocoReport>("jacocoTestReport") {
-    dependsOn(tasks.withType<Test>())
-    reports {
-        xml.required.set(true)
-        html.required.set(true)
-    }
 }
