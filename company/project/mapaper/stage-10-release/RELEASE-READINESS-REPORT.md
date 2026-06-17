@@ -64,10 +64,10 @@ and one deferred open item (PERF-OI-001) are acknowledged and do not block relea
 | Privacy Policy         | `google-play/PRIVACY-POLICY.md`                              | ✅ Ready for hosting                |
 | Release Notes          | `google-play/RELEASE-NOTES.md`                               | ✅ Complete (341 chars)             |
 | Screenshot Manifest    | `google-play/SCREENSHOT-MANIFEST.md`                         | ✅ Phone + Tablet + Foldable        |
-| Performance Report     | `PERF-BENCHMARK-ADDENDUM.md`                                 | ✅ 5 benchmarks; PERF-OI-001 open   |
-| Dogfood Report         | `DOGFOOD-REPORT.md`                                          | ✅ Phase 10-PRE; R1–R6 PASS         |
-| Deep Scan Report       | `DEEP-SCAN-REPORT.md`                                        | ✅ Phase 10A; §A/B/C/D all reviewed |
-| Incident Response Plan | `incident-response.md`                                       | ✅ Complete                         |
+| Performance Report     | `performance/PERF-BENCHMARK-ADDENDUM.md`                     | ✅ 5 benchmarks; PERF-OI-001 open   |
+| Dogfood Report         | `dogfood/DOGFOOD-REPORT.md`                                  | ✅ Phase 10-PRE; R1–R6 PASS         |
+| Deep Scan Report       | `deep-scan/DEEP-SCAN-REPORT.md`                              | ✅ Phase 10A; §A/B/C/D all reviewed |
+| Incident Response Plan | `live-ops/incident-response.md`                              | ✅ Complete                         |
 
 ---
 
