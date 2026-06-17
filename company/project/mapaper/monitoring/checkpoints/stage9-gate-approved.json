@@ -97,11 +97,11 @@
   },
   "deliverables": {
     "implementation_plan": "stage-9-i18n/STAGE-9-IMPLEMENTATION-PLAN.md",
-    "string_extraction_handoff": "stage-9-i18n/STRING-EXTRACTION-HANDOFF.md",
-    "cpo_review_memo": "stage-9-i18n/CPO-REVIEW-MEMO.md",
-    "cdo_review_memo": "stage-9-i18n/CDO-REVIEW-MEMO.md",
-    "cto_review_memo": "stage-9-i18n/CTO-REVIEW-MEMO.md",
-    "translation_verification_report": "stage-9-i18n/TRANSLATION-VERIFICATION-REPORT.md",
+    "string_extraction_handoff": "stage-9-i18n/phase-9b-string-audit/STRING-EXTRACTION-HANDOFF.md",
+    "cpo_review_memo": "stage-9-i18n/phase-9c-structural-reviews/CPO-REVIEW-MEMO.md",
+    "cdo_review_memo": "stage-9-i18n/phase-9c-structural-reviews/CDO-REVIEW-MEMO.md",
+    "cto_review_memo": "stage-9-i18n/phase-9c-structural-reviews/CTO-REVIEW-MEMO.md",
+    "translation_verification_report": "stage-9-i18n/phase-9d-language-translation/TRANSLATION-VERIFICATION-REPORT.md",
     "checkpoint": "monitoring/checkpoints/stage9-gate-approved.json"
   },
   "v1_1_readiness": {
