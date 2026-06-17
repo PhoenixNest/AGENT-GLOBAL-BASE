@@ -1,0 +1,122 @@
+{
+  "project": "MAPAPER",
+  "stage": 9,
+  "stage_name": "Internationalization Engineering",
+  "gate": "stage9-i18n-gate",
+  "status": "APPROVED",
+  "date": "2026-06-17",
+  "convener": "Kofi Asante-Mensah (Android Chapter Lead / Orchestrator)",
+  "entry_commit": "a929bbf",
+  "exit_commit": "b8ec990",
+  "language_scope": "English-only (Q-LANG-1) — v1.0 release; ZH-CN/JA/KO/FR deferred to v1.1+",
+  "gate_criteria": {
+    "GC1_zero_hardcoded_strings": {
+      "status": "PASS",
+      "evidence": "HC-1 scan (Phase 9B) — zero hardcoded strings in production Kotlin source; HardcodedText lint CI gate active since Stage 4; Stage 8 integrity review confirmed",
+      "phase": "9B"
+    },
+    "GC2_resource_files_updated_all_target_languages": {
+      "status": "PASS",
+      "evidence": "English values/strings.xml complete (173 keys, 13 non-translatable, 160 translatable). No other locale directories required at v1.0 per Q-LANG-1. Confirmed by CTO-L Phase 1 validation.",
+      "phase": "9B + 9D"
+    },
+    "GC3_cpo_cdo_cto_structural_review_passed": {
+      "status": "PASS",
+      "evidence": "Phase 9C FORK_JOIN — 3 parallel worktrees; all 3 sign-offs in STRING-EXTRACTION-HANDOFF.md §7B",
+      "phase": "9C",
+      "detail": {
+        "CPO_Marcus_Tran_Yoshida": "PASS — 173 keys · R1–R6 all covered · no translation gaps",
+        "CDO_Yuki_Tanaka_Chen": "PASS — 14 filter labels · 5 non-translatable marks · Cartographic Luxe v2.0 voice",
+        "CTO_Dr_Kenji_Nakamura": "PASS — OI-9B-01 P2 non-blocking · 15 positional format specifiers"
+      }
+    },
+    "GC4_ctol_translation_verification_report_issued": {
+      "status": "PASS",
+      "evidence": "TRANSLATION-VERIFICATION-REPORT.md issued by CTO-L Dr. Amara Osei-Mensah (commit b8ec990). LTM Phases 1/3/4/5 applied. Phase 2 waived per Q-LANG-1.",
+      "phase": "9D"
+    }
+  },
+  "string_metrics": {
+    "total_keys": 173,
+    "non_translatable": 13,
+    "translatable": 160,
+    "format_arg_strings": 15,
+    "hardcoded_strings": 0,
+    "app_module_keys": 1,
+    "presentation_module_keys": 172
+  },
+  "ltm_phases": {
+    "phase_1_string_extraction_validation": "PASS",
+    "phase_2_translation_workflow": "N/A — Q-LANG-1 (English-only v1.0)",
+    "phase_3_platform_formatting_validation": "PASS",
+    "phase_4_linguistic_qa_gate": "PASS",
+    "phase_5_translation_verification_report": "ISSUED — b8ec990"
+  },
+  "build_verification": {
+    "note": "Stage 9 code changes restricted to translatable=false XML attribute additions only — no Kotlin/Java/Gradle changes. Build state inherited from Stage 8 gate.",
+    "assemble_debug": "BUILD SUCCESSFUL (inherited — Stage 8 gate 92a3aad; no code changes in Stage 9)",
+    "jvm_unit_tests": {
+      "total": 146,
+      "passed": 146,
+      "failed": 0,
+      "note": "No test files modified in Stage 9 — unit test count and results unchanged from Stage 8"
+    }
+  },
+  "outstanding_issues": {
+    "OI-9B-01": {
+      "severity": "P2",
+      "description": "ADR-005 key taxonomy condensed pattern variance — production keys use <feature>_<element> not <feature>_<screen>_<element>",
+      "remediation": "ADR-005-addendum to be filed after Stage 9 gate closure",
+      "blocking": false
+    },
+    "OI-9B-02": {
+      "severity": "P3",
+      "description": "No plurals.xml — search_results_header has grammar ambiguity at count=1",
+      "remediation": "Deferred to v1.1+ with locale addition",
+      "blocking": false
+    },
+    "OI-9B-03": {
+      "severity": "P3",
+      "description": "4 settings_light_preset_* strings mix emoji + translatable text",
+      "remediation": "No action — emoji decorative; text translatable at v1.1+",
+      "blocking": false
+    }
+  },
+  "phase_commits": {
+    "phase_9A": "ff3c463",
+    "phase_9B_code": "2e26075",
+    "phase_9B_doc": "e2f92f3",
+    "phase_9B_merge": "0995d32",
+    "phase_9C_cpo_agent": "c6c3052",
+    "phase_9C_cpo_merge": "b187123",
+    "phase_9C_cdo_agent": "1108c53",
+    "phase_9C_cdo_merge": "3789b91",
+    "phase_9C_cto_agent": "9865c66",
+    "phase_9C_cto_merge": "c88e4ad",
+    "phase_9D": "b8ec990"
+  },
+  "deliverables": {
+    "implementation_plan": "stage-9-i18n/STAGE-9-IMPLEMENTATION-PLAN.md",
+    "string_extraction_handoff": "stage-9-i18n/STRING-EXTRACTION-HANDOFF.md",
+    "cpo_review_memo": "stage-9-i18n/CPO-REVIEW-MEMO.md",
+    "cdo_review_memo": "stage-9-i18n/CDO-REVIEW-MEMO.md",
+    "cto_review_memo": "stage-9-i18n/CTO-REVIEW-MEMO.md",
+    "translation_verification_report": "stage-9-i18n/TRANSLATION-VERIFICATION-REPORT.md",
+    "checkpoint": "monitoring/checkpoints/stage9-gate-approved.json"
+  },
+  "v1_1_readiness": {
+    "target_locales": ["zh-CN", "ja", "ko", "fr"],
+    "translatable_string_count": 160,
+    "directories_to_create": [
+      "presentation/src/main/res/values-zh/",
+      "presentation/src/main/res/values-ja/",
+      "presentation/src/main/res/values-ko/",
+      "presentation/src/main/res/values-fr/"
+    ],
+    "ltm_phases_required": ["1", "2", "3", "4", "5"],
+    "note": "LTM Phase 2 (TMS/MT/linguist) will be required for all 4 target locales at v1.1+"
+  },
+  "next_stage": 9.5,
+  "next_stage_name": "Internal Dogfood",
+  "next_stage_owner": "VP Quality"
+}
