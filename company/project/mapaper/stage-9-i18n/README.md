@@ -14,16 +14,13 @@
 stage-9-i18n/
 ├── README.md                              ← This file
 ├── STAGE-9-IMPLEMENTATION-PLAN.md        ← Master plan (all phases)
-├── phase-9b-string-audit/
-│   └── STRING-EXTRACTION-HANDOFF.md      ← Core audit document (§7A/7B/7C signed)
-├── phase-9c-structural-reviews/
-│   ├── CPO-REVIEW-MEMO.md                ← PRD coverage review
-│   ├── CDO-REVIEW-MEMO.md                ← Brand voice + IDS conformance review
-│   └── CTO-REVIEW-MEMO.md                ← Key taxonomy + format specifier review
-├── phase-9d-language-translation/
-│   └── TRANSLATION-VERIFICATION-REPORT.md ← CTO-L LTM verification report
-└── phase-9g-re-verification/
-    └── I18N-RE-VERIFICATION-AUDIT.md     ← Client-requested live codebase re-verification (GC1–GC4 CONFIRMED)
+├── STRING-EXTRACTION-HANDOFF.md          ← Core audit document (§7A/7B/7C signed)
+├── TRANSLATION-VERIFICATION-REPORT.md   ← CTO-L LTM verification report
+├── I18N-RE-VERIFICATION-AUDIT.md        ← Live re-verification (GC1–GC4 CONFIRMED)
+└── reviews/
+    ├── CPO-REVIEW-MEMO.md                ← PRD coverage review
+    ├── CDO-REVIEW-MEMO.md                ← Brand voice + IDS conformance review
+    └── CTO-REVIEW-MEMO.md                ← Key taxonomy + format specifier review
 ```
 
 ---
@@ -34,9 +31,9 @@ stage-9-i18n/
 | :----------------------------------- | :---- | :------------------------------ | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
 | `STAGE-9-IMPLEMENTATION-PLAN.md`     | All   | Tomas Dvoracek / Dario Esposito | ✅ Complete           | Master implementation plan — all phases, agent assignments, exit gates                                                                      |
 | `STRING-EXTRACTION-HANDOFF.md`       | 9B    | Dario Esposito (Loc. Engineer)  | ✅ Signed (§7A/7B/7C) | String audit: 173 keys, HC-1/HC-3 PASS, §7B CPO/CDO/CTO sign-offs, §7C CTO-L sign-off                                                       |
-| `CPO-REVIEW-MEMO.md`                 | 9C    | CPO Marcus Tran-Yoshida         | ✅ PASS               | PRD coverage: all 173 keys mapped to R1–R6 feature screens, no translation gaps                                                             |
-| `CDO-REVIEW-MEMO.md`                 | 9C    | CDO Yuki Tanaka-Chen            | ✅ PASS               | Brand voice + IDS: 14 filter labels, 5 non-translatable marks, Cartographic Luxe v2.0 voice                                                 |
-| `CTO-REVIEW-MEMO.md`                 | 9C    | CTO Dr. Kenji Nakamura          | ✅ PASS               | Key taxonomy + format specifiers: OI-9B-01 P2 non-blocking, all 15 format args positional                                                   |
+| `reviews/CPO-REVIEW-MEMO.md`         | 9C    | CPO Marcus Tran-Yoshida         | ✅ PASS               | PRD coverage: all 173 keys mapped to R1–R6 feature screens, no translation gaps                                                             |
+| `reviews/CDO-REVIEW-MEMO.md`         | 9C    | CDO Yuki Tanaka-Chen            | ✅ PASS               | Brand voice + IDS: 14 filter labels, 5 non-translatable marks, Cartographic Luxe v2.0 voice                                                 |
+| `reviews/CTO-REVIEW-MEMO.md`         | 9C    | CTO Dr. Kenji Nakamura          | ✅ PASS               | Key taxonomy + format specifiers: OI-9B-01 P2 non-blocking, all 15 format args positional                                                   |
 | `TRANSLATION-VERIFICATION-REPORT.md` | 9D    | CTO-L Dr. Amara Osei-Mensah     | ✅ PASS (LTM 1/3/4/5) | Language Translation Module: English source complete; Phase 2 waived per Q-LANG-1                                                           |
 | `I18N-RE-VERIFICATION-AUDIT.md`      | 9G    | CTO Dr. Kenji Nakamura · Kofi   | ✅ CONFIRMED PASS     | Client-requested live re-verification: GC1–GC4 all confirmed; AUD-001 (format-arg errata) + AUD-002 (17 unreferenced strings) P3 documented |
 
