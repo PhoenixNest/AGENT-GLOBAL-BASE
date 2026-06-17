@@ -2,7 +2,7 @@
 
 ## Current State
 
-- **Stage:** 9.5 (Internal Dogfood) — **⚪ PENDING** · Stage 9 gate ✅ APPROVED · HEAD pending commit
+- **Stage:** 9.5 (Internal Dogfood) — **⚪ PENDING** · Stage 9 gate ✅ APPROVED · HEAD `78a77c3`
 - **Stage Progress:** Stage 9 ALL PHASES COMPLETE — 9A Bootstrap ✅ · 9B String Audit ✅ (HC-1/HC-3 PASS) · 9C FORK_JOIN ✅ (CPO/CDO/CTO all PASS) · 9D CTO-L LTM ✅ (TVR issued) · 9E Gate ✅ (GC1/GC2/GC3/GC4 PASS) · 9F Post-Gate OI-9B-01 ✅ (ADR-005-ADD-01 filed). All Stage 9 tasks COMPLETE. Stage 9.5 Internal Dogfood awaiting VP Quality.
 - **Platform Strategy:** Android-only
 - **Status:** Stage 9 ✅ COMPLETE — all 8 deliverables archived · OI-9B-01 CLOSED (ADR-005-ADD-01) · OI-9B-02/03 deferred to v1.1+ · Stage 9.5 Internal Dogfood NEXT.
