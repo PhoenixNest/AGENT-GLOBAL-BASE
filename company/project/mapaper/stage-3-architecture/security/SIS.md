@@ -176,13 +176,13 @@ MAPAPER targets OWASP MASVS Level 1 (baseline) per SRD SR-010.
 
 ## 7. Open Items and Tracking
 
-| ID         | Description                                                                       | Priority | Owner                  | Target Stage           |
-| :--------- | :-------------------------------------------------------------------------------- | :------- | :--------------------- | :--------------------- |
-| SIS-OI-001 | MSTG-STORAGE-3: `allowBackup` + `dataExtractionRules` configuration               | P3       | CTO Dr. Kenji Nakamura | ✅ RESOLVED Phase 6D   |
-| SIS-OI-002 | ADR-004-addendum-01 ratification (6 extended fields)                              | P3       | CIO + CTO + User       | ✅ RESOLVED 2026-06-14 |
-| SIS-OI-003 | Release signing keystore not committed (intentional — security best practice)     | —        | Android Lead Kofi      | Pre-release            |
-| SIS-OI-004 | Certificate pinning implementation (ADR-009 §3.1 deferred to v1.1 — see §4.1)     | P2       | CTO + CSO              | v1.1                   |
-| SIS-OI-005 | Room DB encryption evaluation (SEC-P3-003): MAPAPER uses DataStore (not Room DB). | —        | CTO Dr. Kenji Nakamura | N/A — closed           |
+| ID         | Description                                                                                                                                                                                                                                                  | Priority | Owner                  | Target Stage                     |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------- | :--------------------- | :------------------------------- |
+| SIS-OI-001 | MSTG-STORAGE-3: `allowBackup` + `dataExtractionRules` configuration                                                                                                                                                                                          | P3       | CTO Dr. Kenji Nakamura | ✅ RESOLVED Phase 6D             |
+| SIS-OI-002 | ADR-004-addendum-01 ratification (6 extended fields)                                                                                                                                                                                                         | P3       | CIO + CTO + User       | ✅ RESOLVED 2026-06-14           |
+| SIS-OI-003 | Release signing keystore provisioned — RSA-2048 keystore generated, stored outside repo in `local.properties` only, `signingConfigs.release` wired in `app/build.gradle.kts`, AAB signed and verified (60.61 MB). `.jks` pattern pre-listed in `.gitignore`. | —        | CTO Dr. Kenji Nakamura | ✅ CLOSED Phase 10B (2026-06-17) |
+| SIS-OI-004 | Certificate pinning implementation (ADR-009 §3.1 deferred to v1.1 — see §4.1)                                                                                                                                                                                | P2       | CTO + CSO              | v1.1                             |
+| SIS-OI-005 | Room DB encryption evaluation (SEC-P3-003): MAPAPER uses DataStore (not Room DB).                                                                                                                                                                            | —        | CTO Dr. Kenji Nakamura | N/A — closed                     |
 
 **SIS-OI-005 rationale:** MAPAPER stores persistent settings in Jetpack DataStore (Preferences)
 only — no Room DB instance exists in the codebase. Room encryption via SQLCipher or the

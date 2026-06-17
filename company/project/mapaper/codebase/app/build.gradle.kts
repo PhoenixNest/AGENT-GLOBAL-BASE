@@ -44,8 +44,19 @@ android {
         )
     }
 
+    signingConfigs {
+        create("release") {
+            // Credentials injected from local.properties (B1.02). Never hardcode. Never commit.
+            storeFile = file(localProps.getProperty("MAPAPER_STORE_FILE") ?: "")
+            storePassword = localProps.getProperty("MAPAPER_STORE_PASSWORD")
+            keyAlias = localProps.getProperty("MAPAPER_KEY_ALIAS")
+            keyPassword = localProps.getProperty("MAPAPER_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             // R8 full-mode obfuscation and resource shrinking (ADR-006)
             isMinifyEnabled = true
             isShrinkResources = true
