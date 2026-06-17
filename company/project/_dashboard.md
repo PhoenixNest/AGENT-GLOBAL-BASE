@@ -6,7 +6,7 @@
 | **Status**       | Authoritative                                                                                                                       |
 | **Owners**       | CTO Dr. Kenji Nakamura + VP Platform David Okonkwo                                                                                  |
 | **Sourced From** | Per-project `progress.md` instances (Layer 1) + per-project `checkpoints/*.json` files (Layer 3).                                   |
-| **Refresh**      | Daily during active execution windows; weekly during steady-state. Auto-refresh sections marked. Last hand-refresh: **2026-05-29**. |
+| **Refresh**      | Daily during active execution windows; weekly during steady-state. Auto-refresh sections marked. Last hand-refresh: **2026-06-18**. |
 | **Effective**    | 2026-04-21 — open for cross-project read; no project may bypass this dashboard once it enters Stage 1+ (PRD authored).              |
 
 ---
@@ -41,11 +41,11 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 > **Scope:** projects that have entered **Stage 1 (Requirements → PRD + SRD)** or beyond on either the company 10-stage pipeline or the studio 10-stage pipeline. Stage 0 (Discovery / Problem Validation) projects appear here once the first PRD draft exists; pure pre-PRD ideation does not.
 
-| Project ID   | Project Name                                           | Pipeline         | Stage | Stage Entry Date | Days In Stage | Owner                    | P0/P1 Open | Risk |
-| :----------- | :----------------------------------------------------- | :--------------- | :---- | :--------------- | :------------ | :----------------------- | :--------- | :--- |
-| MAPAPER-001  | MAPAPER — Android 3D-Landmark Wallpaper (Mapbox Std)  | Mobile (Android) | 1     | 2026-05-29       | 0             | CPO + CSO                | 0 / 0      | 🟢   |
+| Project ID  | Project Name                                         | Pipeline         | Stage | Stage Entry Date | Days In Stage | Owner      | P0/P1 Open | Risk |
+| :---------- | :--------------------------------------------------- | :--------------- | :---- | :--------------- | :------------ | :--------- | :--------- | :--- |
+| MAPAPER-001 | MAPAPER — Android 3D-Landmark Wallpaper (Mapbox Std) | Mobile (Android) | 10    | 2026-06-17       | 1             | CTO + User | 0 / 0      | 🟢   |
 
-**Baseline note.** MAPAPER-001 is the first product project in flight. Stage 1 entry: 2026-05-29. Deliverables: PRD (CPO) + SRD (CSO) + SOW exhibit (CLO). See `company/project/mapaper/README.md` for full index.
+**Baseline note.** MAPAPER-001: Stage 1 entry 2026-05-29 · Stage 10 complete 2026-06-18. Release Readiness Check complete — all 12 items PASS; 7/7 C-suite unanimous; User Approval Gate open for Stage 11. See `company/project/mapaper/README.md` for full index.
 
 **When this section becomes non-empty:**
 
@@ -61,9 +61,9 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 > Operational P0/P1 defects from active product projects (per `progress.md` Layer 1) roll up here.
 
-| Project ID  | P0 Open | P1 Open | Oldest Open Defect | DRI                    | Notes                                            |
-| :---------- | :------ | :------ | :----------------- | :--------------------- | :----------------------------------------------- |
-| MAPAPER-001 | 0       | 0       | —                  | CTO Dr. Kenji Nakamura | Stage 1 — no defects tracked until Stage 6+      |
+| Project ID  | P0 Open | P1 Open | Oldest Open Defect | DRI                    | Notes                                                                    |
+| :---------- | :------ | :------ | :----------------- | :--------------------- | :----------------------------------------------------------------------- |
+| MAPAPER-001 | 0       | 0       | —                  | CTO Dr. Kenji Nakamura | Stage 10 complete — 0 P0/P1 at release; 1 P2 deferred (P2-DOG-001, v1.1) |
 
 **Burn-down rule (when the table has rows):** P0 defects open more than **5 business days** trigger automatic CTO + relevant VP escalation. P1 defects open more than **10 business days** trigger CTO notification. Neither rule is overridable; both are non-negotiable pipeline constraints.
 
@@ -73,9 +73,9 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 > Per-project pipeline cycle time once §3 has rows.
 
-| Project ID  | Stage 1 Entry | Stage 5 Entry | Stage 10 Entry | Total Cycle (days) | Per-Stage Median | Notes                                         |
-| :---------- | :------------ | :------------ | :------------- | :----------------- | :--------------- | :-------------------------------------------- |
-| MAPAPER-001 | 2026-05-29    | —             | —              | —                  | —                | First project; will seed baseline on completion |
+| Project ID  | Stage 1 Entry | Stage 5 Entry | Stage 10 Entry | Total Cycle (days) | Per-Stage Median | Notes                                       |
+| :---------- | :------------ | :------------ | :------------- | :----------------- | :--------------- | :------------------------------------------ |
+| MAPAPER-001 | 2026-05-29    | 2026-06-06    | 2026-06-17     | 19 days            | ~1.9 days/stage  | First full cycle complete — baseline seeded |
 
 **Calibration:** once a project completes its first full cycle, the per-stage median seeds a baseline against which subsequent projects are compared. A per-stage median > 1.5× the baseline triggers a CTO review of stage execution.
 
@@ -108,9 +108,10 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 ## 8. Document Version History
 
-| Version | Date           | Author                             | Changes                                                                                                                                                                                                                                                                                                                             |
-| :------ | :------------- | :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0     | April 21, 2026 | CTO Nakamura + VP Platform Okonkwo | Initial authoritative dashboard. §3 is empty by design (no product PRDs in flight); §4 + §5 are empty placeholders that activate on first PRD entering Stage 1. Four Open Items (OI-01…OI-04) routed. DRI: CTO Nakamura + VP Platform Okonkwo. Auto-refresh integration deferred until N ≥ 3 projects to avoid premature factoring. |
+| Version | Date           | Author                             | Changes                                                                                                                                                                                                                                                                                                                                                                |
+| :------ | :------------- | :--------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | April 21, 2026 | CTO Nakamura + VP Platform Okonkwo | Initial authoritative dashboard. §3 is empty by design (no product PRDs in flight); §4 + §5 are empty placeholders that activate on first PRD entering Stage 1. Four Open Items (OI-01…OI-04) routed. DRI: CTO Nakamura + VP Platform Okonkwo. Auto-refresh integration deferred until N ≥ 3 projects to avoid premature factoring.                                    |
+| 1.1     | June 18, 2026  | Claude Code (AI Executor)          | First live refresh. MAPAPER-001 advanced from Stage 1 to Stage 10 — Release Readiness Check complete, User Approval Gate open. §3 stage/entry/owner updated; §4 note updated (0 P0/P1 at release, 1 P2 deferred); §5 cycle-time seeded (Stage 1 entry 2026-05-29, Stage 5 entry 2026-06-06, Stage 10 entry 2026-06-17, total cycle 19 days, ~1.9 days/stage baseline). |
 
 ---
 

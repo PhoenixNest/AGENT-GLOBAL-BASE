@@ -4,7 +4,7 @@
 > **Package:** `io.dev.mapaper`  
 > **Branch:** `company/dev/mapaper`  
 > **Pipeline:** Mobile Development Pipeline — Track A FULL (Android-only)  
-> **Last Updated:** 2026-06-14
+> **Last Updated:** 2026-06-18
 
 This file is the Claude Code operating layer for the MAPAPER project. Read it in full before
 taking any action in `company/project/mapaper/`. For workspace-level rules that also apply here,
@@ -19,12 +19,12 @@ Style. Users browse 350 curated landmarks (300 country + 50 transportation), app
 photography filters in real time, and set any scene as their home/lock screen wallpaper in a
 single tap — with no ads, no accounts, and no PII collection.
 
-| Field              | Value                                                           |
-| :----------------- | :-------------------------------------------------------------- |
-| **Client**         | Party A (Client #1)                                             |
-| **Current Stage**  | Stage 5 — Software Development · **COMPLETE** · Stage 6 Pending |
-| **Stage 5 Exit**   | 2026-06-13 — HEAD `2776651` — all exit gates PASS               |
-| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`      |
+| Field              | Value                                                                           |
+| :----------------- | :------------------------------------------------------------------------------ |
+| **Client**         | Party A (Client #1)                                                             |
+| **Current Stage**  | Stage 10 — Release Readiness Check · **COMPLETE** · Awaiting User Approval Gate |
+| **Stage 5 Exit**   | 2026-06-13 — HEAD `2776651` — all exit gates PASS                               |
+| **Stage 0 Source** | `telescope/2026-05-28-mapaper-requirements-investigation/`                      |
 
 ---
 
@@ -53,16 +53,22 @@ company/project/mapaper/
 
 ## 3. Current Status (as of 2026-06-06)
 
-| Stage | Name                 | Status                                                                           |
-| ----- | -------------------- | -------------------------------------------------------------------------------- |
-| 0–3   | Through Architecture | ✅ All complete and CEO gate approved                                            |
-| 4     | Implementation Plan  | ✅ Complete — CEO (Peter Chen) gate approved 2026-06-06                          |
-| 5     | Development          | ✅ **COMPLETE** — HEAD `2776651` · all exit gates PASS · Party A issues resolved |
-| 6     | Arch. & Conformance  | ⚪ Pending — coordinator: Marcus Andersson (VP Mobile)                           |
-| 7–11  | Testing → Live Ops   | ⚪ Pending                                                                       |
+| Stage | Name                       | Status                                                                           |
+| ----- | -------------------------- | -------------------------------------------------------------------------------- |
+| 0–3   | Through Architecture       | ✅ All complete and CEO gate approved                                            |
+| 4     | Implementation Plan        | ✅ Complete — CEO (Peter Chen) gate approved 2026-06-06                          |
+| 5     | Development                | ✅ **COMPLETE** — HEAD `2776651` · all exit gates PASS · Party A issues resolved |
+| 6     | Arch. & Conformance Review | ✅ Complete — gate closed 2026-06-15 · client approved 2026-06-16                |
+| 7     | Automated Testing          | ✅ Complete — 169/169 tests PASS · CEO + Client approved 2026-06-16              |
+| 8     | Integrity Verification     | ✅ Complete — M1–M11 all PASS · 7-panel sign-off 2026-06-16                      |
+| 9     | Translation Production     | ✅ Complete — GC1–GC4 PASS · OI-9B-01 CLOSED · gate approved 2026-06-17          |
+| 9.5   | Internal Dogfood           | ✅ Complete — R1–R6 PASS · P2-DOG-001 deferred · client waiver approved          |
+| 10    | Release Readiness          | ✅ COMPLETE — 12/12 items PASS · **Awaiting User Approval Gate**                 |
+| 11    | Live Operations            | ⚪ Pending — Stage 10 User Approval required                                     |
 
-**Resume point:** Stage 5 is COMPLETE. The project is cleared for Stage 6 — Architecture &
-Conformance Review. Coordinator: Marcus Andersson (VP Mobile). Open items for Stage 6: see §6.
+**Resume point:** Stage 10 is COMPLETE. The project is at the Stage 10 User Approval Gate.
+Sign-off on `stage-10-release/RELEASE-READINESS-REPORT.md` is required to advance to Stage 11
+(Live Operations / Google Play submission).
 
 ---
 
@@ -120,15 +126,20 @@ These are binding across all remaining stages. Violating any one is a **P0 or P1
 
 ---
 
-## 6. Stage 6 Entry — Open Items
+## 6. Open Items at Release (v1.1 Targets)
 
-Stage 5 is COMPLETE. The following open items carry forward to Stage 6:
+Stage 10 is COMPLETE. The following items are open but do not block release (no P0/P1):
 
-| ID             | Item                                                                | Owner               | Status                                         |
-| :------------- | :------------------------------------------------------------------ | :------------------ | :--------------------------------------------- |
-| **SIS-OI-001** | `allowBackup` config review (MSTG-STORAGE-3)                        | CIO Dr. Priya Mehta | 🔵 P3 — review at Stage 6                      |
-| **SIS-OI-002** | ADR-004-addendum-01 formal sign-off (CIO + CTO + User ratification) | CIO + CTO + User    | 🔵 P3 — DRAFT unsigned, resolve before Stage 6 |
-| **SIS-OI-003** | Release signing keystore provisioning                               | CTO + CSO           | 🔵 Pre-release — not blocking Stage 6          |
+| ID              | Item                                                                | Owner               | Status                                                             |
+| :-------------- | :------------------------------------------------------------------ | :------------------ | :----------------------------------------------------------------- |
+| **SIS-OI-001**  | `allowBackup` config review (MSTG-STORAGE-3)                        | CIO Dr. Priya Mehta | ✅ CLOSED — Phase 6D (`allowBackup=false` + `dataExtractionRules`) |
+| **SIS-OI-002**  | ADR-004-addendum-01 formal sign-off (CIO + CTO + User ratification) | CIO + CTO + User    | ✅ CLOSED — Phase 6D (ADR-004-addendum-01 ACCEPTED)                |
+| **SIS-OI-003**  | Release signing keystore provisioning                               | CTO + CSO           | ✅ CLOSED — Phase 10B (RSA-2048 keystore generated)                |
+| **P2-DOG-001**  | System BACK from PreviewCropScreen exits app                        | VP Quality          | ⬜ P2 — deferred v1.1                                              |
+| **PERF-OI-001** | Real Pixel Fold hardware benchmarks (BM-02, BM-03)                  | CTO + VP Mobile     | ⬜ P3 — 90-day QBR                                                 |
+| **SIS-OI-004**  | Certificate pinning (MSTG-NETWORK-2 upgrade)                        | CSO                 | ⬜ P3 — deferred v1.1 per ADR-009                                  |
+| **OI-9B-02**    | Translation context screenshots for TMS                             | CTO-L               | ⬜ P3 — deferred v1.1+                                             |
+| **OI-9B-03**    | Chinese Simplified language support                                 | CTO-L               | ⬜ P3 — deferred v1.1+                                             |
 
 > **CTO-09:** ✅ RESOLVED — `mapView.attribution.getMapAttributionDelegate().telemetry().setUserTelemetryRequestState(false)` confirmed v11.24.3. Applied in session-20260611-010000.
 
