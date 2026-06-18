@@ -76,71 +76,182 @@ Gate record: `monitoring/checkpoints/stage10-gate-approved.json`
 
 ---
 
+## Stage 8 — Integrity Verification
+
+**Status: ✅ COMPLETE — M1–M11 all PASS · 7-panel sign-off 2026-06-16**
+
+Anti-trim gate confirming no features, security controls, or design elements were weakened during Stage 7.
+
+| Phase | Name                              | Status      | Key Output                                                                                        |
+| :---- | :-------------------------------- | :---------- | :------------------------------------------------------------------------------------------------ |
+| 8A    | Pre-Setup & Baseline Confirmation | ✅ COMPLETE | STAGE-8-IMPLEMENTATION-PLAN.md v1.1; CROSS-CHECK-REPORT.md; entry state confirmed (169/169 PASS)  |
+| 8B    | FORK_JOIN Parallel Review         | ✅ COMPLETE | 4-agent swarm (CPO, CDO, CTO+CIO, CSO); 0 new defects; integration HEAD `92a3aad`                 |
+| 8C    | Integration & Build Verification  | ✅ COMPLETE | Stage 7 delta (D1–D8) confirmed non-trimming; `assembleDebug` BUILD SUCCESSFUL                    |
+| 8D    | Panel Sign-Off & Gate Close       | ✅ COMPLETE | INTEGRITY-SIGNOFF.md; 7-panel sign-off; M1–M11 all PASS; 0 new defects; stage8-gate-approved.json |
+
+---
+
+## Stage 7 — Automated Testing
+
+**Status: ✅ COMPLETE — 169/169 PASS · CEO + Client approved 2026-06-16**
+
+4-phase test implementation. Suite expanded from 59 baseline tests to 169 (139 JVM unit + 30 instrumented).
+
+| Phase | Name                            | Status      | Key Output                                                                                        |
+| :---- | :------------------------------ | :---------- | :------------------------------------------------------------------------------------------------ |
+| 7A    | Deep Scan & Gap Confirmation    | ✅ COMPLETE | STAGE-7-IMPLEMENTATION-PLAN.md; 93 new test gaps identified; ARCH-P3-002 user action noted        |
+| 7B    | Test Implementation (FORK_JOIN) | ✅ COMPLETE | 4-agent parallel swarm; domain + data + SaveViewModel + Compose UI tests; 169/169 unit tests PASS |
+| 7C    | Integration, Build & Test Run   | ✅ COMPLETE | Full suite compiled and run; app logo assets created (logo_background.png + logo_foreground.png)  |
+| 7D    | Gate Close                      | ✅ COMPLETE | 8 build/runtime fixes (F1–F8); 169/169 PASS incl. 30 instrumented; stage7-gate-approved.json      |
+
+---
+
+## Stage 6 — Architecture & Conformance Review
+
+**Status: ✅ COMPLETE — gate closed 2026-06-15 · client approved 2026-06-16**
+
+Two-tier, 6-phase exhaustive review. 24 defects identified (2 P1 + 22 P2/P3); all remediated. Final result: 0 P0/P1 open.
+
+| Phase | Name                              | Status      | Key Output                                                                                                 |
+| :---- | :-------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------- |
+| 6A    | Pre-Review Setup                  | ✅ COMPLETE | `stage-6-code-review/` created; SIS-OI-001/002 CLOSED; baseline `stage6-review-baseline` at `e48f1cd`      |
+| 6B    | Parallel Review Swarm (FORK_JOIN) | ✅ COMPLETE | 4-agent swarm (Worker-SEC/ARCH/DESIGN/QA); 24 defects found (2 P1, 22 P2/P3); DEFECT-REPORT.md populated   |
+| 6C    | Defect Consolidation              | ✅ COMPLETE | RED-TEAM-REVIEW.md; DEFECT-REPORT.md §Appendix A/B/C finalized; Compose BOM reverted 2026.06→05            |
+| 6D    | Remediation Swarm                 | ✅ COMPLETE | 2 P1 + 20 P2/P3 defects remediated; ADR-004-addendum-02 (wikiUrl); BUILD SUCCESSFUL 2m 39s                 |
+| 6E    | CDO Live Demo                     | ✅ COMPLETE | D1–D13 all PASS; CDO-DEMO-001 resolved; filter-style-guide.md v1.2; 36 screenshots                         |
+| 6F    | Gate Close & Archive              | ✅ COMPLETE | 7 pre-fixed + 5 false-defects closed; IDS 100% (26/26); 5-person panel sign-off; stage6-gate-approved.json |
+
+---
+
+## Stage 5 — Software Development
+
+**Status: ✅ COMPLETE — HEAD `2776651` · 2026-06-13**
+
+5-phase development cycle, 47 tasks. Team: Kofi Asante-Mensah (Android Chapter Lead) + 6 engineers. Coordinator: Marcus Andersson (VP Mobile).
+
+| Phase                      | Status      | Commit    | Key Output                                                                                      |
+| :------------------------- | :---------- | :-------- | :---------------------------------------------------------------------------------------------- |
+| Phase 1: Foundation        | ✅ COMPLETE | `1842338` | Buildable skeleton; Kotlin 2.3.20; AGP 9.2.0; D8 OOM fix; MapboxOptions import resolved         |
+| Phase 2: Data + Domain     | ✅ COMPLETE | `17d6b0e` | 7 models; 12 use cases; 14 AGSL shaders; landmarks.json PRODUCTION; javax.inject fix            |
+| Phase 3: Presentation      | ✅ COMPLETE | `daf7827` | 25 Kotlin files; 33 tests PASS; APK deployed Pixel_Fold AVD; 2 P0 crashes fixed                 |
+| Phase 4: Save+Set          | ✅ COMPLETE | `5082fea` | WallpaperRepositoryImpl; SaveViewModel; PreviewCropScreen; OnboardingActivity                   |
+| Phase 5: Integration       | ✅ COMPLETE | `5aaf5bb` | BUILD SUCCESSFUL 1m 55s; SIS.md signed (CSO+CTO); smoke test R1–R6 PASS                         |
+| Post: Closing Verification | ✅ COMPLETE | `db82210` | F1–F6 (13 sub-findings) resolved; cold-start restore `808e5c9`; PixelCopy capture `7f28787`     |
+| Post: Party A Fixes        | ✅ COMPLETE | `2776651` | AGSL TextureView fix; Google Sans 8 TTF bundled; Mapbox ToS attribution; Stage 5 HEAD `2776651` |
+
+---
+
+## Stages 2–4 — Early Execution Summary
+
+> Stages 0 and 1 are single-session deliveries fully captured in the Stage Status table above.
+
+### Stage 2 — Prototype + IDS (Entry: 2026-06-02 · Gate: 2026-06-05)
+
+Three iterative Party A feedback rounds; web prototype (Cartographic Luxe v2.0) + IDS v1.0 delivered.
+
+| Round            | Status      | Key Output                                                                                     |
+| :--------------- | :---------- | :--------------------------------------------------------------------------------------------- |
+| Initial Delivery | ✅ COMPLETE | `prototype.html` (baseline); camera params corrected; Q-VP-1 sweep; landmarks.json integrated  |
+| Party A Round 1  | ✅ COMPLETE | Brief card redesign; DM Sans font; pointer-events fix                                          |
+| Party A Round 2  | ✅ COMPLETE | Brief panel map overlay; shadow gradient; detail sheet → left side-panel                       |
+| Party A Round 3  | ✅ COMPLETE | Radial shadow; Ambient Editorial brief; day-mode adaptive text; IDS v1.0 finalized             |
+| Data + Assets    | ✅ COMPLETE | 49 landmark images loaded; §2.3 extended data (7 fields × 350 entries); history panel expanded |
+| Gate Close       | ✅ COMPLETE | Stage 2 gate approved Party A + CEO 2026-06-05; `stage-2-prototype-ids/` archived              |
+
+### Stage 3 — Architecture (Entry: 2026-06-05 · Gate: 2026-06-06)
+
+2-agent parallel swarm (CTO + CIO) in one session. Technology Decision Lock activated on CEO gate approval.
+
+| Agent      | Status      | Key Output                                                                        |
+| :--------- | :---------- | :-------------------------------------------------------------------------------- |
+| CTO Agent  | ✅ COMPLETE | ADR-001 (Platform Strategy); ADR-002 (Architecture Pattern); 5 UML diagrams       |
+| CIO Agent  | ✅ COMPLETE | ADR-003–009 (Security Suite); TSD v1.0; STAGE-3-TRANSITION-SUMMARY.md             |
+| Gate Close | ✅ COMPLETE | CEO gate approved 2026-06-06; Technology Decision Lock ACTIVE; 17 artifacts total |
+
+### Stage 4 — Implementation Plan (Entry: 2026-06-06 · Gate: 2026-06-06)
+
+Single-session swarm. 4 deliverables produced in one day; CEO gate same day.
+
+| Deliverable                   | Owner                     | Status      | Notes                                           |
+| :---------------------------- | :------------------------ | :---------- | :---------------------------------------------- |
+| IMPLEMENTATION-PLAN.md        | CTO Dr. Kenji Nakamura    | ✅ COMPLETE | Phase 1–5 breakdown; 47 tasks total             |
+| GANTT.md                      | CTO + VP Mobile Andersson | ✅ COMPLETE | Full sprint schedule                            |
+| RTM.md                        | CTO + VP Quality Patel    | ✅ COMPLETE | 71 requirements (REQ-001–071)                   |
+| TEST-ARCHITECTURE-DOCUMENT.md | VP Quality Aisha Patel    | ✅ COMPLETE | Unit + integration + instrumented test strategy |
+| Gate Close                    | CEO (Peter Chen)          | ✅ COMPLETE | CEO gate approved 2026-06-06; Stage 5 initiated |
+
+---
+
 ## Session Index
 
 Full audit trails are in `monitoring/sessions/`. This index is a quick-reference by session.
 
-| Session ID              | Date       | Stage | Summary                                                                                          |
-| :---------------------- | :--------- | :---- | :----------------------------------------------------------------------------------------------- |
-| session-20260602-120000 | 2026-06-02 | 2     | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                  |
-| session-20260602-140000 | 2026-06-02 | 2     | Prototype verification: camera params corrected; Q-VP-1 sweep; landmarks.json integrated         |
-| session-20260602-160000 | 2026-06-02 | 2     | Party A feedback: control panel auto-hide, attribution chip removed, nameplate always-visible    |
-| session-20260602-180000 | 2026-06-02 | 2     | Fly animation 1.5s; landmark brief (350 entries); directory restructure                          |
-| session-20260603-000000 | 2026-06-03 | 2     | §2.3 extended data: 7 fields × 350 entries; fact line + row meta added to prototype              |
-| session-20260603-010000 | 2026-06-03 | 2     | Token validation fix; Party A S3-round-1: brief card redesign, DM Sans, pointer-events fix       |
-| session-20260603-020000 | 2026-06-03 | 2     | Party A S3-round-2: brief panel map overlay, shadow gradient, detail sheet → left side-panel     |
-| session-20260603-030000 | 2026-06-03 | 2     | Party A S3-round-3: radial shadow, Ambient Editorial brief, day-mode adaptive text               |
-| session-20260605-164600 | 2026-06-05 | 2     | 49 landmark images loaded into prototype; history panel expanded                                 |
-| session-20260605-000000 | 2026-06-05 | 2→3   | Stage 2 gate APPROVED (Party A + CEO); Stage 3 multi-agent swarm provisioned                     |
-| session-20260605-120000 | 2026-06-05 | 3     | Stage 3 complete: CTO ADR-001/002 + 5 UML; CIO ADR-003–009 + TSD                                 |
-| session-20260606-120000 | 2026-06-06 | 3→4   | CEO Stage 3 gate approved; Technology Decision Lock ACTIVE; Stage 4 monitoring initialized       |
-| session-20260606-140000 | 2026-06-06 | 3→4   | Client responses recorded; SR-007 runbook draft initiated; CTO-09 API verified                   |
-| session-20260606-160000 | 2026-06-06 | 4     | Stage 4 swarm: IMPLEMENTATION-PLAN, GANTT, RTM (71 reqs), TEST-ARCHITECTURE-DOCUMENT             |
-| session-20260606-220000 | 2026-06-06 | 4→5   | CEO Stage 4 gate approved; Phase 1 Foundation planning initiated                                 |
-| session-20260608-115700 | 2026-06-08 | 5     | Phase 1 plan authored: 4-agent swarm topology, 14 tasks, 19-item exit gate criteria              |
-| session-20260608-170000 | 2026-06-08 | 5     | Phase 1 Foundation EXECUTED: 4-agent worktree swarm; buildable skeleton committed                |
-| session-20260608-180000 | 2026-06-08 | 5     | CEO git audit directive: 4 stale branches deleted; :domain plugin post-integration fix recorded  |
-| session-20260608-190000 | 2026-06-08 | 5     | CEO compile check: ADR-001 version blocker found (Kotlin 2.4.0); launcher icons created          |
-| session-20260608-210000 | 2026-06-08 | 5     | Phase 1 BUILD SUCCESSFUL: Kotlin 2.3.20, D8 OOM fix, Compose BOM, MapboxOptions import fixed     |
-| session-20260608-220000 | 2026-06-08 | 5     | Phase 2 Data+Domain COMPLETE: 7 models, 12 use cases, 14 AGSL shaders, landmarks.json PRODUCTION |
-| session-20260608-230000 | 2026-06-08 | 5     | Phase 2 multi-agent branch topology established; 5 branches merged --no-ff + deleted             |
-| session-20260609-063000 | 2026-06-09 | 5     | Phase 2 compile verified: javax.inject added to :domain; BUILD SUCCESSFUL 3m 5s                  |
-| session-20260609-120000 | 2026-06-09 | 5     | Phase 3 plan authored: 16 tasks, 4-agent swarm, 25 Kotlin file specs                             |
-| session-20260609-180000 | 2026-06-09 | 5     | Phase 3 Presentation COMPLETE: 25 Kotlin files, 33 tests PASS; APK on Pixel_Fold AVD             |
-| session-20260609-200000 | 2026-06-09 | 5     | Design Fidelity Checkpoint W7: 24 discrepancies found; Phase 4 BLOCKED pending CDO sign-off      |
-| session-20260609-220000 | 2026-06-09 | 5     | DF W7 fixes: all 24 discrepancies resolved across 15 files                                       |
-| session-20260610-145200 | 2026-06-10 | 5     | W7 mid-term DF remediation: 17 findings fixed; offline BUILD VERIFIED                            |
-| session-20260610-160000 | 2026-06-10 | 5     | W7 UI-fidelity/foldable: bespoke components + responsive layout; Pixel Fold verified             |
-| session-20260610-180000 | 2026-06-10 | 5     | Phase 4 plan authored: 9 tasks, save+set+onboarding+tutorial, 4-agent swarm topology             |
-| session-20260610-230000 | 2026-06-10 | 5     | Phase 4 EXECUTED: WallpaperRepositoryImpl, SaveViewModel, PreviewCropScreen, OnboardingActivity  |
-| session-20260611-000000 | 2026-06-11 | 5     | Phase 5 plan authored: 13 tasks, accessibility+strings+performance+security-PII agents           |
-| session-20260611-010000 | 2026-06-11 | 5     | Phase 5A: CTO-09 telemetry fix; Q-LM-1 all 350 mapboxIconId populated                            |
-| session-20260611-131900 | 2026-06-11 | 5     | Phase 5B+5C COMPLETE: BUILD SUCCESSFUL 1m 55s; SIS signed; smoke test R1–R6 PASS — Stage 5 DONE  |
-| session-20260611-160000 | 2026-06-11 | 5     | Closing Verification: F1–F6 (13 sub-findings) resolved via 5 sequenced agent branches            |
-| session-20260612-000000 | 2026-06-12 | 5     | Landmark image generation: Batches CL-121–CL-135; onboarding grid curated                        |
-| session-20260613-000000 | 2026-06-13 | 5     | Party A fixes: AGSL TextureView, Mapbox attribution, Google Sans bundled (8 TTF) — HEAD 2776651  |
-| session-20260614-163000 | 2026-06-14 | 6     | Phase 6D pre-work: Compose BOM reverted 2026.06→05; 5 defect documents corrected                 |
-| session-20260614-200000 | 2026-06-14 | 6     | Phase 6D COMPLETE: 2 P1 + 20 P2/P3 defects remediated; BUILD SUCCESSFUL 2m 39s                   |
-| session-20260614-210000 | 2026-06-14 | 6     | Phase 6E Round 1: TabRow restored, Skip Tutorial added, tagline two-color                        |
-| session-20260614-232000 | 2026-06-14 | 6     | Phase 6E Round 2: TutorialOverlay Step 0, LandmarkPanelSheet header, sheet close animation       |
-| session-20260615-020000 | 2026-06-15 | 6     | Phase 6E Round 3: country chip scroll-to-section; Phase 6E COMPLETE                              |
-| session-20260615-030000 | 2026-06-15 | 6     | Phase 6E screenshot evidence: 10 PNGs captured to stage-6-code-review/screenshots/               |
-| session-20260615-090000 | 2026-06-15 | 6     | Defect validation: 7 pre-fixed in Stage 5; 5 false defects closed; IDS 88%→100% (26/26)          |
-| session-20260616-000000 | 2026-06-16 | 6→7   | Stage 6 client-approved; folder consolidated; stage6-gate-approved.json created                  |
-| session-20260616-120000 | 2026-06-16 | 7     | Stage 7 plan authored: 4-phase structure, 93 new tests, full gap analysis                        |
-| session-20260616-150000 | 2026-06-16 | 7     | Phase 7B FORK_JOIN: 4 agents; 169/169 unit tests PASS; BUILD SUCCESSFUL                          |
-| session-20260616-160000 | 2026-06-16 | 7     | App logo design: logo_background.png + logo_foreground.png generated                             |
-| session-20260616-180000 | 2026-06-16 | 7     | Phase 7D gate close: 8 build/runtime fixes; 169/169 all tests PASS incl. instrumented            |
-| session-20260616-200000 | 2026-06-16 | 8     | Stage 8 Phase 8A: CROSS-CHECK-REPORT.md; 7 discrepancy areas all resolved                        |
-| session-20260616-210000 | 2026-06-16 | 8     | Phase 8B FORK_JOIN: CPO/CDO/CTO-CIO/CSO — 0 new defects; integration HEAD `92a3aad`              |
-| session-20260616-220000 | 2026-06-16 | 8→9   | Phases 8C+8D COMPLETE: INTEGRITY-SIGNOFF.md; 7-panel sign-off; M1–M11 all PASS                   |
-| session-20260617-000000 | 2026-06-17 | 9     | Phase 9C FORK_JOIN COMPLETE: CPO/CDO/CTO review memos; §7B fully signed                          |
-| session-20260617-010000 | 2026-06-17 | 9     | Phase 9D+9E COMPLETE: CTO-L LTM PASS; stage9-gate-approved.json; gate APPROVED                   |
-| session-20260617-020000 | 2026-06-17 | 9     | Phase 9F COMPLETE: ADR-005-addendum-01 authored; OI-9B-01 CLOSED                                 |
-| session-20260617-030000 | 2026-06-17 | 9     | Phase 9G COMPLETE: I18N-RE-VERIFICATION-AUDIT.md; GC1–GC4 CONFIRMED                              |
-| session-20260617-040000 | 2026-06-17 | 10    | STAGE-10-IMPLEMENTATION-PLAN.md authored; 5 gate questions raised; awaiting approval             |
-| session-20260617-050000 | 2026-06-17 | 10    | Phase 10-PRE + 10A started: dogfood screenshots; Agent A design scan done; B+C launched          |
-| session-20260617-060000 | 2026-06-17 | 10    | Phases 10B–10E ALL COMPLETE: RELEASE-READINESS-REPORT.md; stage10-gate-approved.json             |
+| Session ID              | Date       | Stage | Summary                                                                                                           |
+| :---------------------- | :--------- | :---- | :---------------------------------------------------------------------------------------------------------------- |
+| session-20260602-120000 | 2026-06-02 | 2     | Bootstrapped Progress Monitoring & Recovery System (Layers 1–3)                                                   |
+| session-20260602-140000 | 2026-06-02 | 2     | Prototype verification: camera params corrected; Q-VP-1 sweep; landmarks.json integrated                          |
+| session-20260602-160000 | 2026-06-02 | 2     | Party A feedback: control panel auto-hide, attribution chip removed, nameplate always-visible                     |
+| session-20260602-180000 | 2026-06-02 | 2     | Fly animation 1.5s; landmark brief (350 entries); directory restructure                                           |
+| session-20260603-000000 | 2026-06-03 | 2     | §2.3 extended data: 7 fields × 350 entries; fact line + row meta added to prototype                               |
+| session-20260603-010000 | 2026-06-03 | 2     | Token validation fix; Party A S3-round-1: brief card redesign, DM Sans, pointer-events fix                        |
+| session-20260603-020000 | 2026-06-03 | 2     | Party A S3-round-2: brief panel map overlay, shadow gradient, detail sheet → left side-panel                      |
+| session-20260603-030000 | 2026-06-03 | 2     | Party A S3-round-3: radial shadow, Ambient Editorial brief, day-mode adaptive text                                |
+| session-20260605-164600 | 2026-06-05 | 2     | 49 landmark images loaded into prototype; history panel expanded                                                  |
+| session-20260605-000000 | 2026-06-05 | 2→3   | Stage 2 gate APPROVED (Party A + CEO); Stage 3 multi-agent swarm provisioned                                      |
+| session-20260605-120000 | 2026-06-05 | 3     | Stage 3 complete: CTO ADR-001/002 + 5 UML; CIO ADR-003–009 + TSD                                                  |
+| session-20260606-120000 | 2026-06-06 | 3→4   | CEO Stage 3 gate approved; Technology Decision Lock ACTIVE; Stage 4 monitoring initialized                        |
+| session-20260606-140000 | 2026-06-06 | 3→4   | Client responses recorded; SR-007 runbook draft initiated; CTO-09 API verified                                    |
+| session-20260606-160000 | 2026-06-06 | 4     | Stage 4 swarm: IMPLEMENTATION-PLAN, GANTT, RTM (71 reqs), TEST-ARCHITECTURE-DOCUMENT                              |
+| session-20260606-220000 | 2026-06-06 | 4→5   | CEO Stage 4 gate approved; Phase 1 Foundation planning initiated                                                  |
+| session-20260608-115700 | 2026-06-08 | 5     | Phase 1 plan authored: 4-agent swarm topology, 14 tasks, 19-item exit gate criteria                               |
+| session-20260608-170000 | 2026-06-08 | 5     | Phase 1 Foundation EXECUTED: 4-agent worktree swarm; buildable skeleton committed                                 |
+| session-20260608-180000 | 2026-06-08 | 5     | CEO git audit directive: 4 stale branches deleted; :domain plugin post-integration fix recorded                   |
+| session-20260608-190000 | 2026-06-08 | 5     | CEO compile check: ADR-001 version blocker found (Kotlin 2.4.0); launcher icons created                           |
+| session-20260608-210000 | 2026-06-08 | 5     | Phase 1 BUILD SUCCESSFUL: Kotlin 2.3.20, D8 OOM fix, Compose BOM, MapboxOptions import fixed                      |
+| session-20260608-220000 | 2026-06-08 | 5     | Phase 2 Data+Domain COMPLETE: 7 models, 12 use cases, 14 AGSL shaders, landmarks.json PRODUCTION                  |
+| session-20260608-230000 | 2026-06-08 | 5     | Phase 2 multi-agent branch topology established; 5 branches merged --no-ff + deleted                              |
+| session-20260609-063000 | 2026-06-09 | 5     | Phase 2 compile verified: javax.inject added to :domain; BUILD SUCCESSFUL 3m 5s                                   |
+| session-20260609-120000 | 2026-06-09 | 5     | Phase 3 plan authored: 16 tasks, 4-agent swarm, 25 Kotlin file specs                                              |
+| session-20260609-180000 | 2026-06-09 | 5     | Phase 3 Presentation COMPLETE: 25 Kotlin files, 33 tests PASS; APK on Pixel_Fold AVD                              |
+| session-20260609-190000 | 2026-06-09 | 5     | Post-Phase-3 runtime debug: 2 P0 crashes fixed (JSON BOM encoding; Mapbox token Gradle config)                    |
+| session-20260609-200000 | 2026-06-09 | 5     | Design Fidelity Checkpoint W7: 24 discrepancies found; Phase 4 BLOCKED pending CDO sign-off                       |
+| session-20260609-220000 | 2026-06-09 | 5     | DF W7 fixes: all 24 discrepancies resolved across 15 files                                                        |
+| session-20260610-145200 | 2026-06-10 | 5     | W7 mid-term DF remediation: 17 findings fixed; offline BUILD VERIFIED                                             |
+| session-20260610-160000 | 2026-06-10 | 5     | W7 UI-fidelity/foldable: bespoke components + responsive layout; Pixel Fold verified                              |
+| session-20260610-180000 | 2026-06-10 | 5     | Phase 4 plan authored: 9 tasks, save+set+onboarding+tutorial, 4-agent swarm topology                              |
+| session-20260610-230000 | 2026-06-10 | 5     | Phase 4 EXECUTED: WallpaperRepositoryImpl, SaveViewModel, PreviewCropScreen, OnboardingActivity                   |
+| session-20260611-000000 | 2026-06-11 | 5     | Phase 5 plan authored: 13 tasks, accessibility+strings+performance+security-PII agents                            |
+| session-20260611-010000 | 2026-06-11 | 5     | Phase 5A: CTO-09 telemetry fix; Q-LM-1 all 350 mapboxIconId populated                                             |
+| session-20260611-131900 | 2026-06-11 | 5     | Phase 5B+5C COMPLETE: BUILD SUCCESSFUL 1m 55s; SIS signed; smoke test R1–R6 PASS — Stage 5 DONE                   |
+| session-20260611-160000 | 2026-06-11 | 5     | Closing Verification: F1–F6 (13 sub-findings) resolved via 5 sequenced agent branches                             |
+| session-20260612-000000 | 2026-06-12 | 5     | Landmark image generation: Batches CL-121–CL-135; onboarding grid curated                                         |
+| session-20260613-000000 | 2026-06-13 | 5     | Party A fixes: AGSL TextureView, Mapbox attribution, Google Sans bundled (8 TTF) — HEAD 2776651                   |
+| session-20260614-140000 | 2026-06-14 | 6     | Phase 6A COMPLETE (all 8 tasks; SIS-OI-001/002 closed); Phase 6B FORK_JOIN swarm launched                         |
+| session-20260614-163000 | 2026-06-14 | 6     | Phase 6B/6C: review swarm results consolidated; DEFECT-REPORT.md; Phase 6D pre-work (BOM revert)                  |
+| session-20260614-200000 | 2026-06-14 | 6     | Phase 6D COMPLETE: 2 P1 + 20 P2/P3 defects remediated; BUILD SUCCESSFUL 2m 39s                                    |
+| session-20260614-210000 | 2026-06-14 | 6     | Phase 6E Round 1: TabRow restored, Skip Tutorial added, tagline two-color                                         |
+| session-20260614-232000 | 2026-06-14 | 6     | Phase 6E Round 2: TutorialOverlay Step 0, LandmarkPanelSheet header, sheet close animation                        |
+| session-20260615-020000 | 2026-06-15 | 6     | Phase 6E Round 3: country chip scroll-to-section; Phase 6E COMPLETE                                               |
+| session-20260615-030000 | 2026-06-15 | 6     | Phase 6E screenshot evidence: 10 PNGs captured to stage-6-code-review/screenshots/                                |
+| session-20260615-050000 | 2026-06-15 | 6     | Phase 6E CDO live demo continuation: D5–D13 all PASS; full CDO inspection report completed                        |
+| session-20260615-070000 | 2026-06-15 | 6     | Phase 6F Gate Close: CDO-DEMO-001 resolved; 22 P2/P3 defects dispositioned; 5-person panel sign-off; gate ✅ PASS |
+| session-20260615-090000 | 2026-06-15 | 6     | Defect validation: 7 pre-fixed in Stage 5; 5 false defects closed; IDS 88%→100% (26/26)                           |
+| session-20260616-000000 | 2026-06-16 | 6→7   | Stage 6 client-approved; folder consolidated; stage6-gate-approved.json created                                   |
+| session-20260616-120000 | 2026-06-16 | 7     | Stage 7 plan authored: 4-phase structure, 93 new tests, full gap analysis                                         |
+| session-20260616-150000 | 2026-06-16 | 7     | Phase 7B FORK_JOIN: 4 agents; 169/169 unit tests PASS; BUILD SUCCESSFUL                                           |
+| session-20260616-160000 | 2026-06-16 | 7     | App logo design: logo_background.png + logo_foreground.png generated                                              |
+| session-20260616-180000 | 2026-06-16 | 7     | Phase 7D gate close: 8 build/runtime fixes; 169/169 all tests PASS incl. instrumented                             |
+| session-20260616-190000 | 2026-06-16 | 8     | Stage 8 Phase 8A pre-setup: STAGE-8-IMPLEMENTATION-PLAN.md v1.1 authored; CEO + Client approved                   |
+| session-20260616-200000 | 2026-06-16 | 8     | Stage 8 Phase 8A: CROSS-CHECK-REPORT.md; 7 discrepancy areas all resolved                                         |
+| session-20260616-210000 | 2026-06-16 | 8     | Phase 8B FORK_JOIN: CPO/CDO/CTO-CIO/CSO — 0 new defects; integration HEAD `92a3aad`                               |
+| session-20260616-220000 | 2026-06-16 | 8→9   | Phases 8C+8D COMPLETE: INTEGRITY-SIGNOFF.md; 7-panel sign-off; M1–M11 all PASS                                    |
+| session-20260617-000000 | 2026-06-17 | 9     | Phase 9C FORK_JOIN COMPLETE: CPO/CDO/CTO review memos; §7B fully signed                                           |
+| session-20260617-010000 | 2026-06-17 | 9     | Phase 9D+9E COMPLETE: CTO-L LTM PASS; stage9-gate-approved.json; gate APPROVED                                    |
+| session-20260617-020000 | 2026-06-17 | 9     | Phase 9F COMPLETE: ADR-005-addendum-01 authored; OI-9B-01 CLOSED                                                  |
+| session-20260617-030000 | 2026-06-17 | 9     | Phase 9G COMPLETE: I18N-RE-VERIFICATION-AUDIT.md; GC1–GC4 CONFIRMED                                               |
+| session-20260617-040000 | 2026-06-17 | 10    | STAGE-10-IMPLEMENTATION-PLAN.md authored; 5 gate questions raised; awaiting approval                              |
+| session-20260617-050000 | 2026-06-17 | 10    | Phase 10-PRE + 10A started: dogfood screenshots; Agent A design scan done; B+C launched                           |
+| session-20260617-060000 | 2026-06-17 | 10    | Phases 10B–10E ALL COMPLETE: RELEASE-READINESS-REPORT.md; stage10-gate-approved.json                              |
 
 ---
 
