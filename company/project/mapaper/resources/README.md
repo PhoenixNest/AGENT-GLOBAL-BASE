@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 304    |
-| Images pending             | 46     |
-| Completion                 | 86.86% |
+| Images generated           | 322    |
+| Images pending             | 28     |
+| Completion                 | 92.00% |
 
 ### Generated Images
 
@@ -340,6 +340,16 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-285.png | Obelisco de Buenos Aires               | Buenos Aires      | Argentina            |
 | images/CL-286.png | Casa Rosada                            | Buenos Aires      | Argentina            |
 | images/CL-287.png | Teatro Colón                           | Buenos Aires      | Argentina            |
+| images/CL-288.png | Machu Picchu                           | Cusco             | Peru                 |
+| images/CL-289.png | Plaza Mayor of Lima                    | Lima              | Peru                 |
+| images/CL-290.png | Sky Costanera                          | Santiago          | Chile                |
+| images/CL-291.png | Great Pyramid of Giza                  | Giza              | Egypt                |
+| images/CL-292.png | Great Sphinx of Giza                   | Giza              | Egypt                |
+| images/CL-293.png | Karnak Temple                          | Luxor             | Egypt                |
+| images/CL-294.png | Abu Simbel                             | Abu Simbel        | Egypt                |
+| images/CL-295.png | Table Mountain                         | Cape Town         | South Africa         |
+| images/CL-296.png | Cape of Good Hope                      | Cape Town         | South Africa         |
+| images/CL-297.png | Robben Island                          | Cape Town         | South Africa         |
 | images/CL-298.png | Koutoubia Mosque                       | Marrakech         | Morocco              |
 | images/CL-299.png | Jardin Majorelle                       | Marrakech         | Morocco              |
 | images/CL-300.png | Kenyatta International Convention Centre | Nairobi          | Kenya                |
@@ -351,6 +361,14 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/TA-006.png | Singapore Changi Airport               | Singapore         | Singapore            |
 | images/TA-007.png | Harry Reid International Airport       | Las Vegas         | USA                  |
 | images/TA-008.png | Helsinki-Vantaa Airport                | Helsinki          | Finland              |
+| images/TA-009.png | Tokyo Narita International Airport     | Tokyo             | Japan                |
+| images/TA-010.png | Incheon International Airport          | Seoul             | South Korea          |
+| images/TA-011.png | Hong Kong International Airport        | Hong Kong         | Hong Kong            |
+| images/TA-012.png | Sydney Kingsford Smith International Airport | Sydney         | Australia            |
+| images/TA-013.png | Dubai International Airport            | Dubai             | United Arab Emirates |
+| images/TA-014.png | Cape Town International Airport        | Cape Town         | South Africa         |
+| images/TA-015.png | São Paulo/Guarulhos International Airport | São Paulo       | Brazil               |
+| images/TA-016.png | Frankfurt Airport                      | Frankfurt         | Germany              |
 | images/TS-001.png | Berlin Central Station                 | Berlin            | Germany              |
 | images/TS-002.png | Munich Central Station                 | Munich            | Germany              |
 | images/TS-003.png | Helsinki Central Railway Station       | Helsinki          | Finland              |
