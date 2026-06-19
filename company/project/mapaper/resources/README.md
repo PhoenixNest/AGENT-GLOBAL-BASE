@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 297    |
-| Images pending             | 53     |
-| Completion                 | 84.86% |
+| Images generated           | 304    |
+| Images pending             | 46     |
+| Completion                 | 86.86% |
 
 ### Generated Images
 
@@ -337,11 +337,18 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/CL-282.png | Sugarloaf Mountain                     | Rio de Janeiro    | Brazil               |
 | images/CL-283.png | Maracanã Stadium                       | Rio de Janeiro    | Brazil               |
 | images/CL-284.png | São Paulo Museum of Art                | São Paulo         | Brazil               |
+| images/CL-285.png | Obelisco de Buenos Aires               | Buenos Aires      | Argentina            |
+| images/CL-286.png | Casa Rosada                            | Buenos Aires      | Argentina            |
+| images/CL-287.png | Teatro Colón                           | Buenos Aires      | Argentina            |
+| images/CL-298.png | Koutoubia Mosque                       | Marrakech         | Morocco              |
+| images/CL-299.png | Jardin Majorelle                       | Marrakech         | Morocco              |
+| images/CL-300.png | Kenyatta International Convention Centre | Nairobi          | Kenya                |
 | images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA                  |
 | images/TA-002.png | San Francisco International Airport    | San Francisco     | USA                  |
 | images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan                |
 | images/TA-004.png | Berlin Brandenburg Airport             | Berlin            | Germany              |
 | images/TA-005.png | Munich Airport                         | Munich            | Germany              |
+| images/TA-006.png | Singapore Changi Airport               | Singapore         | Singapore            |
 | images/TA-007.png | Harry Reid International Airport       | Las Vegas         | USA                  |
 | images/TA-008.png | Helsinki-Vantaa Airport                | Helsinki          | Finland              |
 | images/TS-001.png | Berlin Central Station                 | Berlin            | Germany              |
