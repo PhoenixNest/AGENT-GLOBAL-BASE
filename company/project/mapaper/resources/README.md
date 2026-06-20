@@ -46,9 +46,9 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | Metric                     | Value  |
 | :------------------------- | :----- |
 | Total landmarks in dataset | 350    |
-| Images generated           | 322    |
-| Images pending             | 28     |
-| Completion                 | 92.00% |
+| Images generated           | 339    |
+| Images pending             | 11     |
+| Completion                 | 96.86% |
 
 ### Generated Images
 
@@ -369,11 +369,28 @@ Images are generated via the Gemini image generation model. Due to per-session g
 | images/TA-014.png | Cape Town International Airport        | Cape Town         | South Africa         |
 | images/TA-015.png | São Paulo/Guarulhos International Airport | São Paulo       | Brazil               |
 | images/TA-016.png | Frankfurt Airport                      | Frankfurt         | Germany              |
+| images/TA-017.png | Toronto Pearson International Airport  | Toronto           | Canada               |
+| images/TA-018.png | Mexico City International Airport      | Mexico City       | Mexico               |
+| images/TA-019.png | Taipei Taoyuan International Airport    | Taoyuan           | Taiwan               |
+| images/TA-020.png | Indira Gandhi International Airport    | Delhi             | India                |
+| images/TA-021.png | Hamad International Airport            | Doha              | Qatar                |
+| images/TA-022.png | Ben Gurion International Airport       | Tel Aviv          | Israel               |
+| images/TA-023.png | O. R. Tambo International Airport      | Johannesburg      | South Africa         |
+| images/TA-024.png | Comodoro Arturo Merino Benítez International Airport | Santiago | Chile            |
+| images/TA-025.png | Istanbul Airport                       | Istanbul          | Turkey               |
 | images/TS-001.png | Berlin Central Station                 | Berlin            | Germany              |
 | images/TS-002.png | Munich Central Station                 | Munich            | Germany              |
 | images/TS-003.png | Helsinki Central Railway Station       | Helsinki          | Finland              |
 | images/TS-004.png | Stuttgart Central Station              | Stuttgart         | Germany              |
+| images/TS-005.png | London St Pancras International        | London            | United Kingdom       |
+| images/TS-006.png | Antwerp Central Railway Station        | Antwerp           | Belgium              |
+| images/TS-007.png | Paris Gare du Nord                     | Paris             | France               |
 | images/TS-008.png | Tokyo Station                          | Tokyo             | Japan                |
+| images/TS-009.png | Milan Central Station                  | Milan             | Italy                |
+| images/TS-010.png | Rome Termini Station                   | Rome              | Italy                |
+| images/TS-011.png | Madrid Puerta de Atocha                | Madrid            | Spain                |
+| images/TS-012.png | Zürich Main Station                    | Zürich            | Switzerland          |
+| images/TS-013.png | Amsterdam Centraal                     | Amsterdam         | Netherlands          |
 | images/TS-024.png | Grand Central Terminal                 | New York City     | USA                  |
 | images/CL-143.png | Sagrada Família ★                      | Barcelona         | Spain                |
 
