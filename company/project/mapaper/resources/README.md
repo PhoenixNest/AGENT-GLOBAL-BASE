@@ -43,356 +43,367 @@ It was used as the visual anchor for all subsequent image generation: new images
 
 Images are generated via the Gemini image generation model. Due to per-session generation limits, the full set of 350 landmark images is not yet complete.
 
-| Metric                     | Value  |
-| :------------------------- | :----- |
-| Total landmarks in dataset | 350    |
-| Images generated           | 339    |
-| Images pending             | 11     |
-| Completion                 | 96.86% |
+| Metric                     | Value   |
+| :------------------------- | :------ |
+| Total landmarks in dataset | 350     |
+| Images generated           | 350     |
+| Images pending             | 0       |
+| Completion                 | 100.00% |
 
 ### Generated Images
 
-| File              | Landmark Name                          | City              | Country              |
-| :---------------- | :------------------------------------- | :---------------- | :------------------- |
-| images/CL-001.png | Statue of Liberty                      | New York City     | USA                  |
-| images/CL-002.png | Empire State Building                  | New York City     | USA                  |
-| images/CL-003.png | Brooklyn Bridge                        | New York City     | USA                  |
-| images/CL-004.png | One World Trade Center                 | New York City     | USA                  |
-| images/CL-005.png | Chrysler Building                      | New York City     | USA                  |
-| images/CL-006.png | Flatiron Building                      | New York City     | USA                  |
-| images/CL-007.png | Rockefeller Center                     | New York City     | USA                  |
-| images/CL-008.png | Times Square                           | New York City     | USA                  |
-| images/CL-009.png | The Vessel                             | New York City     | USA                  |
-| images/CL-010.png | Washington Square Arch                 | New York City     | USA                  |
-| images/CL-011.png | Solomon R. Guggenheim Museum           | New York City     | USA                  |
-| images/CL-012.png | St. Patrick's Cathedral                | New York City     | USA                  |
-| images/CL-013.png | Golden Gate Bridge                     | San Francisco     | USA                  |
-| images/CL-014.png | Transamerica Pyramid                   | San Francisco     | USA                  |
-| images/CL-015.png | Coit Tower                             | San Francisco     | USA                  |
-| images/CL-016.png | Painted Ladies                         | San Francisco     | USA                  |
-| images/CL-017.png | Alcatraz Island                        | San Francisco     | USA                  |
-| images/CL-018.png | Ferry Building                         | San Francisco     | USA                  |
-| images/CL-019.png | Salesforce Tower                       | San Francisco     | USA                  |
-| images/CL-020.png | Palace of Fine Arts                    | San Francisco     | USA                  |
-| images/CL-021.png | Bellagio                               | Las Vegas         | USA                  |
-| images/CL-022.png | The Venetian                           | Las Vegas         | USA                  |
-| images/CL-023.png | Luxor Hotel                            | Las Vegas         | USA                  |
-| images/CL-024.png | Caesars Palace                         | Las Vegas         | USA                  |
-| images/CL-025.png | The STRAT Tower                        | Las Vegas         | USA                  |
-| images/CL-026.png | Sphere                                 | Las Vegas         | USA                  |
-| images/CL-027.png | Hollywood Sign                         | Los Angeles       | USA                  |
-| images/CL-028.png | Griffith Observatory                   | Los Angeles       | USA                  |
-| images/CL-029.png | Walt Disney Concert Hall               | Los Angeles       | USA                  |
-| images/CL-030.png | Getty Center                           | Los Angeles       | USA                  |
-| images/CL-031.png | U.S. Bank Tower                        | Los Angeles       | USA                  |
-| images/CL-032.png | White House                            | Washington, D.C.  | USA                  |
-| images/CL-033.png | United States Capitol                  | Washington, D.C.  | USA                  |
-| images/CL-034.png | Washington Monument                    | Washington, D.C.  | USA                  |
-| images/CL-035.png | Lincoln Memorial                       | Washington, D.C.  | USA                  |
-| images/CL-036.png | Jefferson Memorial                     | Washington, D.C.  | USA                  |
-| images/CL-037.png | Willis Tower                           | Chicago           | USA                  |
-| images/CL-038.png | Cloud Gate                             | Chicago           | USA                  |
-| images/CL-039.png | Tribune Tower                          | Chicago           | USA                  |
-| images/CL-040.png | 875 North Michigan Avenue              | Chicago           | USA                  |
-| images/CL-041.png | CN Tower                               | Toronto           | CAN                  |
-| images/CL-042.png | Royal Ontario Museum                   | Toronto           | CAN                  |
-| images/CL-043.png | Casa Loma                              | Toronto           | CAN                  |
-| images/CL-044.png | Canada Place                           | Vancouver         | CAN                  |
-| images/CL-045.png | Capilano Suspension Bridge             | Vancouver         | CAN                  |
-| images/CL-046.png | Notre-Dame Basilica                    | Montreal          | CAN                  |
-| images/CL-047.png | Olympic Stadium                        | Montreal          | CAN                  |
-| images/CL-048.png | Parliament Hill                        | Ottawa            | CAN                  |
-| images/CL-049.png | Angel of Independence                  | Mexico City       | MEX                  |
-| images/CL-050.png | Palace of Fine Arts                    | Mexico City       | MEX                  |
-| images/CL-051.png | Mexico City Metropolitan Cathedral     | Mexico City       | MEX                  |
-| images/CL-052.png | Chapultepec Castle                     | Mexico City       | MEX                  |
-| images/CL-053.png | Pyramid of the Sun                     | Teotihuacan       | MEX                  |
-| images/CL-054.png | El Castillo, Chichén Itzá              | Chichén Itzá      | MEX                  |
-| images/CL-055.png | Brandenburg Gate                       | Berlin            | Germany              |
-| images/CL-056.png | Reichstag Building                     | Berlin            | Germany              |
-| images/CL-057.png | Berlin Cathedral                       | Berlin            | Germany              |
-| images/CL-058.png | Berlin Television Tower                | Berlin            | Germany              |
-| images/CL-059.png | Victory Column                         | Berlin            | Germany              |
-| images/CL-060.png | Checkpoint Charlie                     | Berlin            | Germany              |
-| images/CL-061.png | East Side Gallery                      | Berlin            | Germany              |
-| images/CL-062.png | Charlottenburg Palace                  | Berlin            | Germany              |
-| images/CL-063.png | Berlin Wall Memorial                   | Berlin            | Germany              |
-| images/CL-064.png | Marienplatz                            | Munich            | Germany              |
-| images/CL-065.png | Frauenkirche                           | Munich            | Germany              |
-| images/CL-066.png | Nymphenburg Palace                     | Munich            | Germany              |
-| images/CL-067.png | BMW Welt                               | Munich            | Germany              |
-| images/CL-068.png | Allianz Arena                          | Munich            | Germany              |
-| images/CL-069.png | English Garden (Chinese Tower)         | Munich            | Germany              |
-| images/CL-070.png | Olympic Tower                          | Munich            | Germany              |
-| images/CL-071.png | Hofbräuhaus                            | Munich            | Germany              |
-| images/CL-072.png | Mercedes-Benz Museum                   | Stuttgart         | Germany              |
-| images/CL-073.png | Porsche Museum                         | Stuttgart         | Germany              |
-| images/CL-074.png | Schlossplatz (New Palace)              | Stuttgart         | Germany              |
-| images/CL-075.png | Stuttgart TV Tower                     | Stuttgart         | Germany              |
-| images/CL-076.png | Wilhelma                               | Stuttgart         | Germany              |
-| images/CL-077.png | Cologne Cathedral                      | Cologne           | Germany              |
-| images/CL-078.png | Hohenzollern Bridge                    | Cologne           | Germany              |
-| images/CL-079.png | Neuschwanstein Castle                  | Schwangau         | Germany              |
-| images/CL-080.png | Römer                                  | Frankfurt         | Germany              |
-| images/CL-081.png | Elbphilharmonie                        | Hamburg           | Germany              |
-| images/CL-082.png | Dresden Frauenkirche                   | Dresden           | Germany              |
-| images/CL-083.png | Heidelberg Castle                      | Heidelberg        | Germany              |
-| images/CL-084.png | Holstentor                             | Lübeck            | Germany              |
-| images/CL-085.png | Eiffel Tower                           | Paris             | France               |
-| images/CL-086.png | Arc de Triomphe                        | Paris             | France               |
-| images/CL-087.png | Notre-Dame de Paris                    | Paris             | France               |
-| images/CL-088.png | Louvre Museum                          | Paris             | France               |
-| images/CL-089.png | Sacré-Cœur                             | Paris             | France               |
-| images/CL-090.png | Panthéon                               | Paris             | France               |
-| images/CL-091.png | Sainte-Chapelle                        | Paris             | France               |
-| images/CL-092.png | Palais Garnier                         | Paris             | France               |
-| images/CL-093.png | Centre Pompidou                        | Paris             | France               |
-| images/CL-094.png | Musée d'Orsay                          | Paris             | France               |
-| images/CL-095.png | Les Invalides                          | Paris             | France               |
-| images/CL-096.png | Place de la Concorde                   | Paris             | France               |
-| images/CL-097.png | Pont Alexandre III                     | Paris             | France               |
-| images/CL-098.png | Grand Palais                           | Paris             | France               |
-| images/CL-099.png | Moulin Rouge                           | Paris             | France               |
-| images/CL-100.png | Palace of Versailles                   | Versailles        | France               |
-| images/CL-101.png | Mont-Saint-Michel                      | Mont-Saint-Michel | France               |
-| images/CL-102.png | Basilica of Notre-Dame de Fourvière    | Lyon              | France               |
-| images/CL-103.png | Notre-Dame de la Garde                 | Marseille         | France               |
-| images/CL-104.png | Promenade des Anglais                  | Nice              | France               |
-| images/CL-105.png | Colosseum                              | Rome              | Italy                |
-| images/CL-106.png | Trevi Fountain                         | Rome              | Italy                |
-| images/CL-107.png | Pantheon                               | Rome              | Italy                |
-| images/CL-108.png | St. Peter's Basilica                   | Vatican City      | Italy                |
-| images/CL-109.png | Roman Forum                            | Rome              | Italy                |
-| images/CL-110.png | Spanish Steps                          | Rome              | Italy                |
-| images/CL-111.png | Castel Sant'Angelo                     | Rome              | Italy                |
-| images/CL-112.png | Sistine Chapel                         | Vatican City      | Italy                |
-| images/CL-113.png | Florence Cathedral                     | Florence          | Italy                |
-| images/CL-114.png | Ponte Vecchio                          | Florence          | Italy                |
-| images/CL-115.png | Palazzo Vecchio                        | Florence          | Italy                |
-| images/CL-116.png | Uffizi Gallery                         | Florence          | Italy                |
-| images/CL-117.png | St. Mark's Basilica                    | Venice            | Italy                |
-| images/CL-118.png | Doge's Palace                          | Venice            | Italy                |
-| images/CL-119.png | Rialto Bridge                          | Venice            | Italy                |
-| images/CL-120.png | Grand Canal                            | Venice            | Italy                |
-| images/CL-121.png | Milan Cathedral                        | Milan             | Italy                |
-| images/CL-122.png | Galleria Vittorio Emanuele II          | Milan             | Italy                |
-| images/CL-123.png | Leaning Tower of Pisa                  | Pisa              | Italy                |
-| images/CL-124.png | Pompeii                                | Pompeii           | Italy                |
-| images/CL-125.png | Big Ben                                | London            | United Kingdom       |
-| images/CL-126.png | Tower Bridge                           | London            | United Kingdom       |
-| images/CL-127.png | Buckingham Palace                      | London            | United Kingdom       |
-| images/CL-128.png | London Eye                             | London            | United Kingdom       |
-| images/CL-129.png | Tower of London                        | London            | United Kingdom       |
-| images/CL-130.png | St Paul's Cathedral                    | London            | United Kingdom       |
-| images/CL-131.png | Westminster Abbey                      | London            | United Kingdom       |
-| images/CL-132.png | The Shard                              | London            | United Kingdom       |
-| images/CL-133.png | Houses of Parliament                   | London            | United Kingdom       |
-| images/CL-134.png | Trafalgar Square                       | London            | United Kingdom       |
-| images/CL-135.png | Piccadilly Circus                      | London            | United Kingdom       |
-| images/CL-136.png | British Museum                         | London            | United Kingdom       |
-| images/CL-137.png | 30 St Mary Axe (The Gherkin)           | London            | United Kingdom       |
-| images/CL-138.png | Albert Memorial                        | London            | United Kingdom       |
-| images/CL-139.png | Edinburgh Castle                       | Edinburgh         | United Kingdom       |
-| images/CL-140.png | Scott Monument                         | Edinburgh         | United Kingdom       |
-| images/CL-141.png | Stonehenge                             | Amesbury          | United Kingdom       |
-| images/CL-142.png | Roman Baths                            | Bath              | United Kingdom       |
-| images/CL-144.png | Park Güell                             | Barcelona         | Spain                |
-| images/CL-145.png | Casa Batlló                            | Barcelona         | Spain                |
-| images/CL-146.png | Casa Milà (La Pedrera)                 | Barcelona         | Spain                |
-| images/CL-147.png | Camp Nou                               | Barcelona         | Spain                |
-| images/CL-148.png | Magic Fountain of Montjuïc             | Barcelona         | Spain                |
-| images/CL-149.png | Barcelona Cathedral                    | Barcelona         | Spain                |
-| images/CL-150.png | Royal Palace of Madrid                 | Madrid            | Spain                |
-| images/CL-151.png | Plaza Mayor                            | Madrid            | Spain                |
-| images/CL-152.png | Cibeles Palace                         | Madrid            | Spain                |
-| images/CL-153.png | Puerta de Alcalá                       | Madrid            | Spain                |
-| images/CL-154.png | Seville Cathedral                      | Seville           | Spain                |
-| images/CL-155.png | Plaza de España                        | Seville           | Spain                |
-| images/CL-156.png | Alhambra                               | Granada           | Spain                |
-| images/CL-157.png | Rijksmuseum                            | Amsterdam         | Netherlands          |
-| images/CL-158.png | Anne Frank House                       | Amsterdam         | Netherlands          |
-| images/CL-159.png | Royal Palace of Amsterdam              | Amsterdam         | Netherlands          |
-| images/CL-160.png | Erasmus Bridge                         | Rotterdam         | Netherlands          |
-| images/CL-161.png | Cube Houses                            | Rotterdam         | Netherlands          |
-| images/CL-162.png | Kinderdijk Windmills                   | Kinderdijk        | Netherlands          |
-| images/CL-163.png | Helsinki Cathedral                     | Helsinki          | Finland              |
-| images/CL-164.png | Temppeliaukio Church                   | Helsinki          | Finland              |
-| images/CL-165.png | Uspenski Cathedral                     | Helsinki          | Finland              |
-| images/CL-166.png | Suomenlinna                            | Helsinki          | Finland              |
-| images/CL-167.png | Sibelius Monument                      | Helsinki          | Finland              |
-| images/CL-168.png | Oodi Helsinki Central Library          | Helsinki          | Finland              |
-| images/CL-169.png | Senate Square                          | Helsinki          | Finland              |
-| images/CL-170.png | Kamppi Chapel                          | Helsinki          | Finland              |
-| images/CL-171.png | Grossmünster                           | Zürich            | Switzerland          |
-| images/CL-172.png | Zytglogge                              | Bern              | Switzerland          |
-| images/CL-173.png | Chapel Bridge                          | Lucerne           | Switzerland          |
-| images/CL-174.png | Matterhorn                             | Zermatt           | Switzerland          |
-| images/CL-175.png | Château de Chillon                     | Montreux          | Switzerland          |
-| images/CL-176.png | Schönbrunn Palace                      | Vienna            | Austria              |
-| images/CL-177.png | St. Stephen's Cathedral                | Vienna            | Austria              |
-| images/CL-178.png | Belvedere Palace                       | Vienna            | Austria              |
-| images/CL-179.png | Hofburg                                | Vienna            | Austria              |
-| images/CL-180.png | Hohensalzburg Fortress                 | Salzburg          | Austria              |
-| images/CL-181.png | Hallstatt                              | Hallstatt         | Austria              |
-| images/CL-182.png | Stockholm Royal Palace                 | Stockholm         | Sweden               |
-| images/CL-183.png | Vasa Museum                            | Stockholm         | Sweden               |
-| images/CL-184.png | Stockholm City Hall                    | Stockholm         | Sweden               |
-| images/CL-185.png | Gamla Stan                             | Stockholm         | Sweden               |
-| images/CL-186.png | Oslo Opera House                       | Oslo              | Norway               |
-| images/CL-187.png | Vigeland Park                          | Oslo              | Norway               |
-| images/CL-188.png | The Little Mermaid                     | Copenhagen        | Denmark              |
-| images/CL-189.png | Nyhavn                                 | Copenhagen        | Denmark              |
-| images/CL-190.png | Tivoli Gardens                         | Copenhagen        | Denmark              |
-| images/CL-191.png | Grand-Place                            | Brussels          | Belgium              |
-| images/CL-192.png | Atomium                                | Brussels          | Belgium              |
-| images/CL-193.png | Manneken Pis                           | Brussels          | Belgium              |
-| images/CL-194.png | Belfry of Bruges                       | Bruges            | Belgium              |
-| images/CL-195.png | Belém Tower                            | Lisbon            | Portugal             |
-| images/CL-196.png | Jerónimos Monastery                    | Lisbon            | Portugal             |
-| images/CL-197.png | São Jorge Castle                       | Lisbon            | Portugal             |
-| images/CL-198.png | Dom Luís I Bridge                      | Porto             | Portugal             |
-| images/CL-199.png | Pena Palace                            | Sintra            | Portugal             |
-| images/CL-200.png | Acropolis of Athens                    | Athens            | Greece               |
-| images/CL-201.png | Parthenon                              | Athens            | Greece               |
-| images/CL-202.png | Meteora                                | Kalabaka          | Greece               |
-| images/CL-203.png | Saint Basil's Cathedral                | Moscow            | Russia               |
-| images/CL-204.png | Red Square                             | Moscow            | Russia               |
-| images/CL-205.png | Moscow Kremlin                         | Moscow            | Russia               |
-| images/CL-206.png | Prague Castle                          | Prague            | Czech Republic       |
-| images/CL-207.png | Charles Bridge                         | Prague            | Czech Republic       |
-| images/CL-208.png | Old Town Square                        | Prague            | Czech Republic       |
-| images/CL-209.png | St. Vitus Cathedral                    | Prague            | Czech Republic       |
-| images/CL-210.png | Trinity College Dublin                 | Dublin            | Ireland              |
-| images/CL-211.png | Ha'penny Bridge                        | Dublin            | Ireland              |
-| images/CL-212.png | Cliffs of Moher                        | Liscannor         | Ireland              |
-| images/CL-213.png | Hungarian Parliament Building          | Budapest          | Hungary              |
-| images/CL-214.png | Fisherman's Bastion                    | Budapest          | Hungary              |
-| images/CL-215.png | Tokyo Tower                            | Tokyo             | Japan                |
-| images/CL-216.png | Tokyo Skytree                          | Tokyo             | Japan                |
-| images/CL-217.png | Sensō-ji                               | Tokyo             | Japan                |
-| images/CL-218.png | Meiji Shrine                           | Tokyo             | Japan                |
-| images/CL-219.png | Shibuya Crossing                       | Tokyo             | Japan                |
-| images/CL-220.png | Tokyo Imperial Palace                  | Tokyo             | Japan                |
-| images/CL-221.png | Rainbow Bridge                         | Tokyo             | Japan                |
-| images/CL-222.png | Tokyo Metropolitan Government Building | Tokyo             | Japan                |
-| images/CL-223.png | Zōjō-ji                                | Tokyo             | Japan                |
-| images/CL-224.png | Kaminarimon                            | Tokyo             | Japan                |
-| images/CL-225.png | Kinkaku-ji                             | Kyoto             | Japan                |
-| images/CL-226.png | Fushimi Inari Taisha                   | Kyoto             | Japan                |
-| images/CL-227.png | Kiyomizu-dera                          | Kyoto             | Japan                |
-| images/CL-228.png | Arashiyama Bamboo Grove                | Kyoto             | Japan                |
-| images/CL-229.png | Osaka Castle                           | Osaka             | Japan                |
-| images/CL-230.png | Dōtonbori                              | Osaka             | Japan                |
-| images/CL-231.png | Mount Fuji                             | Fujinomiya        | Japan                |
-| images/CL-232.png | Himeji Castle                          | Himeji            | Japan                |
-| images/CL-233.png | Victoria Peak                          | Hong Kong         | Hong Kong            |
-| images/CL-234.png | Tian Tan Buddha                        | Lantau Island     | Hong Kong            |
-| images/CL-235.png | Bank of China Tower                    | Hong Kong         | Hong Kong            |
-| images/CL-236.png | Ruins of St. Paul's                    | Macau             | Macau                |
-| images/CL-237.png | Macau Tower                            | Macau             | Macau                |
-| images/CL-238.png | Taipei 101                             | Taipei            | Taiwan               |
-| images/CL-239.png | Chiang Kai-shek Memorial Hall          | Taipei            | Taiwan               |
-| images/CL-240.png | Sun Moon Lake                          | Nantou            | Taiwan               |
-| images/CL-241.png | Gyeongbokgung Palace                   | Seoul             | South Korea          |
-| images/CL-242.png | N Seoul Tower                          | Seoul             | South Korea          |
-| images/CL-243.png | Bukchon Hanok Village                  | Seoul             | South Korea          |
-| images/CL-244.png | Lotte World Tower                      | Seoul             | South Korea          |
-| images/CL-245.png | Taj Mahal                              | Agra              | India                |
-| images/CL-246.png | India Gate                             | Delhi             | India                |
-| images/CL-247.png | Red Fort                               | Delhi             | India                |
-| images/CL-248.png | Qutub Minar                            | Delhi             | India                |
-| images/CL-249.png | Lotus Temple                           | Delhi             | India                |
-| images/CL-250.png | Hawa Mahal                             | Jaipur            | India                |
-| images/CL-251.png | Gateway of India                       | Mumbai            | India                |
-| images/CL-252.png | Grand Palace                           | Bangkok           | Thailand             |
-| images/CL-253.png | Wat Arun                               | Bangkok           | Thailand             |
-| images/CL-254.png | Wat Pho                                | Bangkok           | Thailand             |
-| images/CL-255.png | Borobudur                              | Magelang          | Indonesia            |
-| images/CL-256.png | Tanah Lot                              | Bali              | Indonesia            |
-| images/CL-257.png | Petronas Towers                        | Kuala Lumpur      | Malaysia             |
-| images/CL-258.png | Batu Caves                             | Kuala Lumpur      | Malaysia             |
-| images/CL-259.png | Taipei 101                             | Taipei            | Taiwan               |
-| images/CL-260.png | Chiang Kai-shek Memorial Hall          | Taipei            | Taiwan               |
-| images/CL-261.png | Marina Bay Sands                       | Singapore         | Singapore            |
-| images/CL-262.png | Gardens by the Bay                     | Singapore         | Singapore            |
-| images/CL-263.png | Merlion                                | Singapore         | Singapore            |
-| images/CL-264.png | Hagia Sophia                           | Istanbul          | Turkey               |
-| images/CL-265.png | Blue Mosque                            | Istanbul          | Turkey               |
-| images/CL-266.png | Topkapı Palace                         | Istanbul          | Turkey               |
-| images/CL-267.png | Galata Tower                           | Istanbul          | Turkey               |
-| images/CL-268.png | Burj Khalifa                           | Dubai             | United Arab Emirates |
-| images/CL-269.png | Burj Al Arab                           | Dubai             | United Arab Emirates |
-| images/CL-270.png | Dubai Frame                            | Dubai             | United Arab Emirates |
-| images/CL-271.png | Western Wall                           | Jerusalem         | Israel               |
-| images/CL-272.png | Dome of the Rock                       | Jerusalem         | Israel               |
-| images/CL-273.png | Sydney Opera House                     | Sydney            | Australia            |
-| images/CL-274.png | Sydney Harbour Bridge                  | Sydney            | Australia            |
-| images/CL-275.png | Bondi Beach                            | Sydney            | Australia            |
-| images/CL-276.png | Flinders Street Station                | Melbourne         | Australia            |
-| images/CL-277.png | Royal Exhibition Building              | Melbourne         | Australia            |
-| images/CL-278.png | Uluru                                  | Uluru             | Australia            |
-| images/CL-279.png | Sky Tower                              | Auckland          | New Zealand          |
-| images/CL-280.png | Milford Sound                          | Fiordland         | New Zealand          |
-| images/CL-281.png | Christ the Redeemer                    | Rio de Janeiro    | Brazil               |
-| images/CL-282.png | Sugarloaf Mountain                     | Rio de Janeiro    | Brazil               |
-| images/CL-283.png | Maracanã Stadium                       | Rio de Janeiro    | Brazil               |
-| images/CL-284.png | São Paulo Museum of Art                | São Paulo         | Brazil               |
-| images/CL-285.png | Obelisco de Buenos Aires               | Buenos Aires      | Argentina            |
-| images/CL-286.png | Casa Rosada                            | Buenos Aires      | Argentina            |
-| images/CL-287.png | Teatro Colón                           | Buenos Aires      | Argentina            |
-| images/CL-288.png | Machu Picchu                           | Cusco             | Peru                 |
-| images/CL-289.png | Plaza Mayor of Lima                    | Lima              | Peru                 |
-| images/CL-290.png | Sky Costanera                          | Santiago          | Chile                |
-| images/CL-291.png | Great Pyramid of Giza                  | Giza              | Egypt                |
-| images/CL-292.png | Great Sphinx of Giza                   | Giza              | Egypt                |
-| images/CL-293.png | Karnak Temple                          | Luxor             | Egypt                |
-| images/CL-294.png | Abu Simbel                             | Abu Simbel        | Egypt                |
-| images/CL-295.png | Table Mountain                         | Cape Town         | South Africa         |
-| images/CL-296.png | Cape of Good Hope                      | Cape Town         | South Africa         |
-| images/CL-297.png | Robben Island                          | Cape Town         | South Africa         |
-| images/CL-298.png | Koutoubia Mosque                       | Marrakech         | Morocco              |
-| images/CL-299.png | Jardin Majorelle                       | Marrakech         | Morocco              |
-| images/CL-300.png | Kenyatta International Convention Centre | Nairobi          | Kenya                |
-| images/TA-001.png | John F. Kennedy International Airport  | New York City     | USA                  |
-| images/TA-002.png | San Francisco International Airport    | San Francisco     | USA                  |
-| images/TA-003.png | Tokyo Haneda Airport                   | Tokyo             | Japan                |
-| images/TA-004.png | Berlin Brandenburg Airport             | Berlin            | Germany              |
-| images/TA-005.png | Munich Airport                         | Munich            | Germany              |
-| images/TA-006.png | Singapore Changi Airport               | Singapore         | Singapore            |
-| images/TA-007.png | Harry Reid International Airport       | Las Vegas         | USA                  |
-| images/TA-008.png | Helsinki-Vantaa Airport                | Helsinki          | Finland              |
-| images/TA-009.png | Tokyo Narita International Airport     | Tokyo             | Japan                |
-| images/TA-010.png | Incheon International Airport          | Seoul             | South Korea          |
-| images/TA-011.png | Hong Kong International Airport        | Hong Kong         | Hong Kong            |
-| images/TA-012.png | Sydney Kingsford Smith International Airport | Sydney         | Australia            |
-| images/TA-013.png | Dubai International Airport            | Dubai             | United Arab Emirates |
-| images/TA-014.png | Cape Town International Airport        | Cape Town         | South Africa         |
-| images/TA-015.png | São Paulo/Guarulhos International Airport | São Paulo       | Brazil               |
-| images/TA-016.png | Frankfurt Airport                      | Frankfurt         | Germany              |
-| images/TA-017.png | Toronto Pearson International Airport  | Toronto           | Canada               |
-| images/TA-018.png | Mexico City International Airport      | Mexico City       | Mexico               |
-| images/TA-019.png | Taipei Taoyuan International Airport    | Taoyuan           | Taiwan               |
-| images/TA-020.png | Indira Gandhi International Airport    | Delhi             | India                |
-| images/TA-021.png | Hamad International Airport            | Doha              | Qatar                |
-| images/TA-022.png | Ben Gurion International Airport       | Tel Aviv          | Israel               |
-| images/TA-023.png | O. R. Tambo International Airport      | Johannesburg      | South Africa         |
-| images/TA-024.png | Comodoro Arturo Merino Benítez International Airport | Santiago | Chile            |
-| images/TA-025.png | Istanbul Airport                       | Istanbul          | Turkey               |
-| images/TS-001.png | Berlin Central Station                 | Berlin            | Germany              |
-| images/TS-002.png | Munich Central Station                 | Munich            | Germany              |
-| images/TS-003.png | Helsinki Central Railway Station       | Helsinki          | Finland              |
-| images/TS-004.png | Stuttgart Central Station              | Stuttgart         | Germany              |
-| images/TS-005.png | London St Pancras International        | London            | United Kingdom       |
-| images/TS-006.png | Antwerp Central Railway Station        | Antwerp           | Belgium              |
-| images/TS-007.png | Paris Gare du Nord                     | Paris             | France               |
-| images/TS-008.png | Tokyo Station                          | Tokyo             | Japan                |
-| images/TS-009.png | Milan Central Station                  | Milan             | Italy                |
-| images/TS-010.png | Rome Termini Station                   | Rome              | Italy                |
-| images/TS-011.png | Madrid Puerta de Atocha                | Madrid            | Spain                |
-| images/TS-012.png | Zürich Main Station                    | Zürich            | Switzerland          |
-| images/TS-013.png | Amsterdam Centraal                     | Amsterdam         | Netherlands          |
-| images/TS-024.png | Grand Central Terminal                 | New York City     | USA                  |
-| images/CL-143.png | Sagrada Família ★                      | Barcelona         | Spain                |
+| File              | Landmark Name                                        | City              | Country              |
+| :---------------- | :--------------------------------------------------- | :---------------- | :------------------- |
+| images/CL-001.png | Statue of Liberty                                    | New York City     | USA                  |
+| images/CL-002.png | Empire State Building                                | New York City     | USA                  |
+| images/CL-003.png | Brooklyn Bridge                                      | New York City     | USA                  |
+| images/CL-004.png | One World Trade Center                               | New York City     | USA                  |
+| images/CL-005.png | Chrysler Building                                    | New York City     | USA                  |
+| images/CL-006.png | Flatiron Building                                    | New York City     | USA                  |
+| images/CL-007.png | Rockefeller Center                                   | New York City     | USA                  |
+| images/CL-008.png | Times Square                                         | New York City     | USA                  |
+| images/CL-009.png | The Vessel                                           | New York City     | USA                  |
+| images/CL-010.png | Washington Square Arch                               | New York City     | USA                  |
+| images/CL-011.png | Solomon R. Guggenheim Museum                         | New York City     | USA                  |
+| images/CL-012.png | St. Patrick's Cathedral                              | New York City     | USA                  |
+| images/CL-013.png | Golden Gate Bridge                                   | San Francisco     | USA                  |
+| images/CL-014.png | Transamerica Pyramid                                 | San Francisco     | USA                  |
+| images/CL-015.png | Coit Tower                                           | San Francisco     | USA                  |
+| images/CL-016.png | Painted Ladies                                       | San Francisco     | USA                  |
+| images/CL-017.png | Alcatraz Island                                      | San Francisco     | USA                  |
+| images/CL-018.png | Ferry Building                                       | San Francisco     | USA                  |
+| images/CL-019.png | Salesforce Tower                                     | San Francisco     | USA                  |
+| images/CL-020.png | Palace of Fine Arts                                  | San Francisco     | USA                  |
+| images/CL-021.png | Bellagio                                             | Las Vegas         | USA                  |
+| images/CL-022.png | The Venetian                                         | Las Vegas         | USA                  |
+| images/CL-023.png | Luxor Hotel                                          | Las Vegas         | USA                  |
+| images/CL-024.png | Caesars Palace                                       | Las Vegas         | USA                  |
+| images/CL-025.png | The STRAT Tower                                      | Las Vegas         | USA                  |
+| images/CL-026.png | Sphere                                               | Las Vegas         | USA                  |
+| images/CL-027.png | Hollywood Sign                                       | Los Angeles       | USA                  |
+| images/CL-028.png | Griffith Observatory                                 | Los Angeles       | USA                  |
+| images/CL-029.png | Walt Disney Concert Hall                             | Los Angeles       | USA                  |
+| images/CL-030.png | Getty Center                                         | Los Angeles       | USA                  |
+| images/CL-031.png | U.S. Bank Tower                                      | Los Angeles       | USA                  |
+| images/CL-032.png | White House                                          | Washington, D.C.  | USA                  |
+| images/CL-033.png | United States Capitol                                | Washington, D.C.  | USA                  |
+| images/CL-034.png | Washington Monument                                  | Washington, D.C.  | USA                  |
+| images/CL-035.png | Lincoln Memorial                                     | Washington, D.C.  | USA                  |
+| images/CL-036.png | Jefferson Memorial                                   | Washington, D.C.  | USA                  |
+| images/CL-037.png | Willis Tower                                         | Chicago           | USA                  |
+| images/CL-038.png | Cloud Gate                                           | Chicago           | USA                  |
+| images/CL-039.png | Tribune Tower                                        | Chicago           | USA                  |
+| images/CL-040.png | 875 North Michigan Avenue                            | Chicago           | USA                  |
+| images/CL-041.png | CN Tower                                             | Toronto           | CAN                  |
+| images/CL-042.png | Royal Ontario Museum                                 | Toronto           | CAN                  |
+| images/CL-043.png | Casa Loma                                            | Toronto           | CAN                  |
+| images/CL-044.png | Canada Place                                         | Vancouver         | CAN                  |
+| images/CL-045.png | Capilano Suspension Bridge                           | Vancouver         | CAN                  |
+| images/CL-046.png | Notre-Dame Basilica                                  | Montreal          | CAN                  |
+| images/CL-047.png | Olympic Stadium                                      | Montreal          | CAN                  |
+| images/CL-048.png | Parliament Hill                                      | Ottawa            | CAN                  |
+| images/CL-049.png | Angel of Independence                                | Mexico City       | MEX                  |
+| images/CL-050.png | Palace of Fine Arts                                  | Mexico City       | MEX                  |
+| images/CL-051.png | Mexico City Metropolitan Cathedral                   | Mexico City       | MEX                  |
+| images/CL-052.png | Chapultepec Castle                                   | Mexico City       | MEX                  |
+| images/CL-053.png | Pyramid of the Sun                                   | Teotihuacan       | MEX                  |
+| images/CL-054.png | El Castillo, Chichén Itzá                            | Chichén Itzá      | MEX                  |
+| images/CL-055.png | Brandenburg Gate                                     | Berlin            | Germany              |
+| images/CL-056.png | Reichstag Building                                   | Berlin            | Germany              |
+| images/CL-057.png | Berlin Cathedral                                     | Berlin            | Germany              |
+| images/CL-058.png | Berlin Television Tower                              | Berlin            | Germany              |
+| images/CL-059.png | Victory Column                                       | Berlin            | Germany              |
+| images/CL-060.png | Checkpoint Charlie                                   | Berlin            | Germany              |
+| images/CL-061.png | East Side Gallery                                    | Berlin            | Germany              |
+| images/CL-062.png | Charlottenburg Palace                                | Berlin            | Germany              |
+| images/CL-063.png | Berlin Wall Memorial                                 | Berlin            | Germany              |
+| images/CL-064.png | Marienplatz                                          | Munich            | Germany              |
+| images/CL-065.png | Frauenkirche                                         | Munich            | Germany              |
+| images/CL-066.png | Nymphenburg Palace                                   | Munich            | Germany              |
+| images/CL-067.png | BMW Welt                                             | Munich            | Germany              |
+| images/CL-068.png | Allianz Arena                                        | Munich            | Germany              |
+| images/CL-069.png | English Garden (Chinese Tower)                       | Munich            | Germany              |
+| images/CL-070.png | Olympic Tower                                        | Munich            | Germany              |
+| images/CL-071.png | Hofbräuhaus                                          | Munich            | Germany              |
+| images/CL-072.png | Mercedes-Benz Museum                                 | Stuttgart         | Germany              |
+| images/CL-073.png | Porsche Museum                                       | Stuttgart         | Germany              |
+| images/CL-074.png | Schlossplatz (New Palace)                            | Stuttgart         | Germany              |
+| images/CL-075.png | Stuttgart TV Tower                                   | Stuttgart         | Germany              |
+| images/CL-076.png | Wilhelma                                             | Stuttgart         | Germany              |
+| images/CL-077.png | Cologne Cathedral                                    | Cologne           | Germany              |
+| images/CL-078.png | Hohenzollern Bridge                                  | Cologne           | Germany              |
+| images/CL-079.png | Neuschwanstein Castle                                | Schwangau         | Germany              |
+| images/CL-080.png | Römer                                                | Frankfurt         | Germany              |
+| images/CL-081.png | Elbphilharmonie                                      | Hamburg           | Germany              |
+| images/CL-082.png | Dresden Frauenkirche                                 | Dresden           | Germany              |
+| images/CL-083.png | Heidelberg Castle                                    | Heidelberg        | Germany              |
+| images/CL-084.png | Holstentor                                           | Lübeck            | Germany              |
+| images/CL-085.png | Eiffel Tower                                         | Paris             | France               |
+| images/CL-086.png | Arc de Triomphe                                      | Paris             | France               |
+| images/CL-087.png | Notre-Dame de Paris                                  | Paris             | France               |
+| images/CL-088.png | Louvre Museum                                        | Paris             | France               |
+| images/CL-089.png | Sacré-Cœur                                           | Paris             | France               |
+| images/CL-090.png | Panthéon                                             | Paris             | France               |
+| images/CL-091.png | Sainte-Chapelle                                      | Paris             | France               |
+| images/CL-092.png | Palais Garnier                                       | Paris             | France               |
+| images/CL-093.png | Centre Pompidou                                      | Paris             | France               |
+| images/CL-094.png | Musée d'Orsay                                        | Paris             | France               |
+| images/CL-095.png | Les Invalides                                        | Paris             | France               |
+| images/CL-096.png | Place de la Concorde                                 | Paris             | France               |
+| images/CL-097.png | Pont Alexandre III                                   | Paris             | France               |
+| images/CL-098.png | Grand Palais                                         | Paris             | France               |
+| images/CL-099.png | Moulin Rouge                                         | Paris             | France               |
+| images/CL-100.png | Palace of Versailles                                 | Versailles        | France               |
+| images/CL-101.png | Mont-Saint-Michel                                    | Mont-Saint-Michel | France               |
+| images/CL-102.png | Basilica of Notre-Dame de Fourvière                  | Lyon              | France               |
+| images/CL-103.png | Notre-Dame de la Garde                               | Marseille         | France               |
+| images/CL-104.png | Promenade des Anglais                                | Nice              | France               |
+| images/CL-105.png | Colosseum                                            | Rome              | Italy                |
+| images/CL-106.png | Trevi Fountain                                       | Rome              | Italy                |
+| images/CL-107.png | Pantheon                                             | Rome              | Italy                |
+| images/CL-108.png | St. Peter's Basilica                                 | Vatican City      | Italy                |
+| images/CL-109.png | Roman Forum                                          | Rome              | Italy                |
+| images/CL-110.png | Spanish Steps                                        | Rome              | Italy                |
+| images/CL-111.png | Castel Sant'Angelo                                   | Rome              | Italy                |
+| images/CL-112.png | Sistine Chapel                                       | Vatican City      | Italy                |
+| images/CL-113.png | Florence Cathedral                                   | Florence          | Italy                |
+| images/CL-114.png | Ponte Vecchio                                        | Florence          | Italy                |
+| images/CL-115.png | Palazzo Vecchio                                      | Florence          | Italy                |
+| images/CL-116.png | Uffizi Gallery                                       | Florence          | Italy                |
+| images/CL-117.png | St. Mark's Basilica                                  | Venice            | Italy                |
+| images/CL-118.png | Doge's Palace                                        | Venice            | Italy                |
+| images/CL-119.png | Rialto Bridge                                        | Venice            | Italy                |
+| images/CL-120.png | Grand Canal                                          | Venice            | Italy                |
+| images/CL-121.png | Milan Cathedral                                      | Milan             | Italy                |
+| images/CL-122.png | Galleria Vittorio Emanuele II                        | Milan             | Italy                |
+| images/CL-123.png | Leaning Tower of Pisa                                | Pisa              | Italy                |
+| images/CL-124.png | Pompeii                                              | Pompeii           | Italy                |
+| images/CL-125.png | Big Ben                                              | London            | United Kingdom       |
+| images/CL-126.png | Tower Bridge                                         | London            | United Kingdom       |
+| images/CL-127.png | Buckingham Palace                                    | London            | United Kingdom       |
+| images/CL-128.png | London Eye                                           | London            | United Kingdom       |
+| images/CL-129.png | Tower of London                                      | London            | United Kingdom       |
+| images/CL-130.png | St Paul's Cathedral                                  | London            | United Kingdom       |
+| images/CL-131.png | Westminster Abbey                                    | London            | United Kingdom       |
+| images/CL-132.png | The Shard                                            | London            | United Kingdom       |
+| images/CL-133.png | Houses of Parliament                                 | London            | United Kingdom       |
+| images/CL-134.png | Trafalgar Square                                     | London            | United Kingdom       |
+| images/CL-135.png | Piccadilly Circus                                    | London            | United Kingdom       |
+| images/CL-136.png | British Museum                                       | London            | United Kingdom       |
+| images/CL-137.png | 30 St Mary Axe (The Gherkin)                         | London            | United Kingdom       |
+| images/CL-138.png | Albert Memorial                                      | London            | United Kingdom       |
+| images/CL-139.png | Edinburgh Castle                                     | Edinburgh         | United Kingdom       |
+| images/CL-140.png | Scott Monument                                       | Edinburgh         | United Kingdom       |
+| images/CL-141.png | Stonehenge                                           | Amesbury          | United Kingdom       |
+| images/CL-142.png | Roman Baths                                          | Bath              | United Kingdom       |
+| images/CL-144.png | Park Güell                                           | Barcelona         | Spain                |
+| images/CL-145.png | Casa Batlló                                          | Barcelona         | Spain                |
+| images/CL-146.png | Casa Milà (La Pedrera)                               | Barcelona         | Spain                |
+| images/CL-147.png | Camp Nou                                             | Barcelona         | Spain                |
+| images/CL-148.png | Magic Fountain of Montjuïc                           | Barcelona         | Spain                |
+| images/CL-149.png | Barcelona Cathedral                                  | Barcelona         | Spain                |
+| images/CL-150.png | Royal Palace of Madrid                               | Madrid            | Spain                |
+| images/CL-151.png | Plaza Mayor                                          | Madrid            | Spain                |
+| images/CL-152.png | Cibeles Palace                                       | Madrid            | Spain                |
+| images/CL-153.png | Puerta de Alcalá                                     | Madrid            | Spain                |
+| images/CL-154.png | Seville Cathedral                                    | Seville           | Spain                |
+| images/CL-155.png | Plaza de España                                      | Seville           | Spain                |
+| images/CL-156.png | Alhambra                                             | Granada           | Spain                |
+| images/CL-157.png | Rijksmuseum                                          | Amsterdam         | Netherlands          |
+| images/CL-158.png | Anne Frank House                                     | Amsterdam         | Netherlands          |
+| images/CL-159.png | Royal Palace of Amsterdam                            | Amsterdam         | Netherlands          |
+| images/CL-160.png | Erasmus Bridge                                       | Rotterdam         | Netherlands          |
+| images/CL-161.png | Cube Houses                                          | Rotterdam         | Netherlands          |
+| images/CL-162.png | Kinderdijk Windmills                                 | Kinderdijk        | Netherlands          |
+| images/CL-163.png | Helsinki Cathedral                                   | Helsinki          | Finland              |
+| images/CL-164.png | Temppeliaukio Church                                 | Helsinki          | Finland              |
+| images/CL-165.png | Uspenski Cathedral                                   | Helsinki          | Finland              |
+| images/CL-166.png | Suomenlinna                                          | Helsinki          | Finland              |
+| images/CL-167.png | Sibelius Monument                                    | Helsinki          | Finland              |
+| images/CL-168.png | Oodi Helsinki Central Library                        | Helsinki          | Finland              |
+| images/CL-169.png | Senate Square                                        | Helsinki          | Finland              |
+| images/CL-170.png | Kamppi Chapel                                        | Helsinki          | Finland              |
+| images/CL-171.png | Grossmünster                                         | Zürich            | Switzerland          |
+| images/CL-172.png | Zytglogge                                            | Bern              | Switzerland          |
+| images/CL-173.png | Chapel Bridge                                        | Lucerne           | Switzerland          |
+| images/CL-174.png | Matterhorn                                           | Zermatt           | Switzerland          |
+| images/CL-175.png | Château de Chillon                                   | Montreux          | Switzerland          |
+| images/CL-176.png | Schönbrunn Palace                                    | Vienna            | Austria              |
+| images/CL-177.png | St. Stephen's Cathedral                              | Vienna            | Austria              |
+| images/CL-178.png | Belvedere Palace                                     | Vienna            | Austria              |
+| images/CL-179.png | Hofburg                                              | Vienna            | Austria              |
+| images/CL-180.png | Hohensalzburg Fortress                               | Salzburg          | Austria              |
+| images/CL-181.png | Hallstatt                                            | Hallstatt         | Austria              |
+| images/CL-182.png | Stockholm Royal Palace                               | Stockholm         | Sweden               |
+| images/CL-183.png | Vasa Museum                                          | Stockholm         | Sweden               |
+| images/CL-184.png | Stockholm City Hall                                  | Stockholm         | Sweden               |
+| images/CL-185.png | Gamla Stan                                           | Stockholm         | Sweden               |
+| images/CL-186.png | Oslo Opera House                                     | Oslo              | Norway               |
+| images/CL-187.png | Vigeland Park                                        | Oslo              | Norway               |
+| images/CL-188.png | The Little Mermaid                                   | Copenhagen        | Denmark              |
+| images/CL-189.png | Nyhavn                                               | Copenhagen        | Denmark              |
+| images/CL-190.png | Tivoli Gardens                                       | Copenhagen        | Denmark              |
+| images/CL-191.png | Grand-Place                                          | Brussels          | Belgium              |
+| images/CL-192.png | Atomium                                              | Brussels          | Belgium              |
+| images/CL-193.png | Manneken Pis                                         | Brussels          | Belgium              |
+| images/CL-194.png | Belfry of Bruges                                     | Bruges            | Belgium              |
+| images/CL-195.png | Belém Tower                                          | Lisbon            | Portugal             |
+| images/CL-196.png | Jerónimos Monastery                                  | Lisbon            | Portugal             |
+| images/CL-197.png | São Jorge Castle                                     | Lisbon            | Portugal             |
+| images/CL-198.png | Dom Luís I Bridge                                    | Porto             | Portugal             |
+| images/CL-199.png | Pena Palace                                          | Sintra            | Portugal             |
+| images/CL-200.png | Acropolis of Athens                                  | Athens            | Greece               |
+| images/CL-201.png | Parthenon                                            | Athens            | Greece               |
+| images/CL-202.png | Meteora                                              | Kalabaka          | Greece               |
+| images/CL-203.png | Saint Basil's Cathedral                              | Moscow            | Russia               |
+| images/CL-204.png | Red Square                                           | Moscow            | Russia               |
+| images/CL-205.png | Moscow Kremlin                                       | Moscow            | Russia               |
+| images/CL-206.png | Prague Castle                                        | Prague            | Czech Republic       |
+| images/CL-207.png | Charles Bridge                                       | Prague            | Czech Republic       |
+| images/CL-208.png | Old Town Square                                      | Prague            | Czech Republic       |
+| images/CL-209.png | St. Vitus Cathedral                                  | Prague            | Czech Republic       |
+| images/CL-210.png | Trinity College Dublin                               | Dublin            | Ireland              |
+| images/CL-211.png | Ha'penny Bridge                                      | Dublin            | Ireland              |
+| images/CL-212.png | Cliffs of Moher                                      | Liscannor         | Ireland              |
+| images/CL-213.png | Hungarian Parliament Building                        | Budapest          | Hungary              |
+| images/CL-214.png | Fisherman's Bastion                                  | Budapest          | Hungary              |
+| images/CL-215.png | Tokyo Tower                                          | Tokyo             | Japan                |
+| images/CL-216.png | Tokyo Skytree                                        | Tokyo             | Japan                |
+| images/CL-217.png | Sensō-ji                                             | Tokyo             | Japan                |
+| images/CL-218.png | Meiji Shrine                                         | Tokyo             | Japan                |
+| images/CL-219.png | Shibuya Crossing                                     | Tokyo             | Japan                |
+| images/CL-220.png | Tokyo Imperial Palace                                | Tokyo             | Japan                |
+| images/CL-221.png | Rainbow Bridge                                       | Tokyo             | Japan                |
+| images/CL-222.png | Tokyo Metropolitan Government Building               | Tokyo             | Japan                |
+| images/CL-223.png | Zōjō-ji                                              | Tokyo             | Japan                |
+| images/CL-224.png | Kaminarimon                                          | Tokyo             | Japan                |
+| images/CL-225.png | Kinkaku-ji                                           | Kyoto             | Japan                |
+| images/CL-226.png | Fushimi Inari Taisha                                 | Kyoto             | Japan                |
+| images/CL-227.png | Kiyomizu-dera                                        | Kyoto             | Japan                |
+| images/CL-228.png | Arashiyama Bamboo Grove                              | Kyoto             | Japan                |
+| images/CL-229.png | Osaka Castle                                         | Osaka             | Japan                |
+| images/CL-230.png | Dōtonbori                                            | Osaka             | Japan                |
+| images/CL-231.png | Mount Fuji                                           | Fujinomiya        | Japan                |
+| images/CL-232.png | Himeji Castle                                        | Himeji            | Japan                |
+| images/CL-233.png | Victoria Peak                                        | Hong Kong         | Hong Kong            |
+| images/CL-234.png | Tian Tan Buddha                                      | Lantau Island     | Hong Kong            |
+| images/CL-235.png | Bank of China Tower                                  | Hong Kong         | Hong Kong            |
+| images/CL-236.png | Ruins of St. Paul's                                  | Macau             | Macau                |
+| images/CL-237.png | Macau Tower                                          | Macau             | Macau                |
+| images/CL-238.png | Taipei 101                                           | Taipei            | Taiwan               |
+| images/CL-239.png | Chiang Kai-shek Memorial Hall                        | Taipei            | Taiwan               |
+| images/CL-240.png | Sun Moon Lake                                        | Nantou            | Taiwan               |
+| images/CL-241.png | Gyeongbokgung Palace                                 | Seoul             | South Korea          |
+| images/CL-242.png | N Seoul Tower                                        | Seoul             | South Korea          |
+| images/CL-243.png | Bukchon Hanok Village                                | Seoul             | South Korea          |
+| images/CL-244.png | Lotte World Tower                                    | Seoul             | South Korea          |
+| images/CL-245.png | Taj Mahal                                            | Agra              | India                |
+| images/CL-246.png | India Gate                                           | Delhi             | India                |
+| images/CL-247.png | Red Fort                                             | Delhi             | India                |
+| images/CL-248.png | Qutub Minar                                          | Delhi             | India                |
+| images/CL-249.png | Lotus Temple                                         | Delhi             | India                |
+| images/CL-250.png | Hawa Mahal                                           | Jaipur            | India                |
+| images/CL-251.png | Gateway of India                                     | Mumbai            | India                |
+| images/CL-252.png | Grand Palace                                         | Bangkok           | Thailand             |
+| images/CL-253.png | Wat Arun                                             | Bangkok           | Thailand             |
+| images/CL-254.png | Wat Pho                                              | Bangkok           | Thailand             |
+| images/CL-255.png | Borobudur                                            | Magelang          | Indonesia            |
+| images/CL-256.png | Tanah Lot                                            | Bali              | Indonesia            |
+| images/CL-257.png | Petronas Towers                                      | Kuala Lumpur      | Malaysia             |
+| images/CL-258.png | Batu Caves                                           | Kuala Lumpur      | Malaysia             |
+| images/CL-259.png | Taipei 101                                           | Taipei            | Taiwan               |
+| images/CL-260.png | Chiang Kai-shek Memorial Hall                        | Taipei            | Taiwan               |
+| images/CL-261.png | Marina Bay Sands                                     | Singapore         | Singapore            |
+| images/CL-262.png | Gardens by the Bay                                   | Singapore         | Singapore            |
+| images/CL-263.png | Merlion                                              | Singapore         | Singapore            |
+| images/CL-264.png | Hagia Sophia                                         | Istanbul          | Turkey               |
+| images/CL-265.png | Blue Mosque                                          | Istanbul          | Turkey               |
+| images/CL-266.png | Topkapı Palace                                       | Istanbul          | Turkey               |
+| images/CL-267.png | Galata Tower                                         | Istanbul          | Turkey               |
+| images/CL-268.png | Burj Khalifa                                         | Dubai             | United Arab Emirates |
+| images/CL-269.png | Burj Al Arab                                         | Dubai             | United Arab Emirates |
+| images/CL-270.png | Dubai Frame                                          | Dubai             | United Arab Emirates |
+| images/CL-271.png | Western Wall                                         | Jerusalem         | Israel               |
+| images/CL-272.png | Dome of the Rock                                     | Jerusalem         | Israel               |
+| images/CL-273.png | Sydney Opera House                                   | Sydney            | Australia            |
+| images/CL-274.png | Sydney Harbour Bridge                                | Sydney            | Australia            |
+| images/CL-275.png | Bondi Beach                                          | Sydney            | Australia            |
+| images/CL-276.png | Flinders Street Station                              | Melbourne         | Australia            |
+| images/CL-277.png | Royal Exhibition Building                            | Melbourne         | Australia            |
+| images/CL-278.png | Uluru                                                | Uluru             | Australia            |
+| images/CL-279.png | Sky Tower                                            | Auckland          | New Zealand          |
+| images/CL-280.png | Milford Sound                                        | Fiordland         | New Zealand          |
+| images/CL-281.png | Christ the Redeemer                                  | Rio de Janeiro    | Brazil               |
+| images/CL-282.png | Sugarloaf Mountain                                   | Rio de Janeiro    | Brazil               |
+| images/CL-283.png | Maracanã Stadium                                     | Rio de Janeiro    | Brazil               |
+| images/CL-284.png | São Paulo Museum of Art                              | São Paulo         | Brazil               |
+| images/CL-285.png | Obelisco de Buenos Aires                             | Buenos Aires      | Argentina            |
+| images/CL-286.png | Casa Rosada                                          | Buenos Aires      | Argentina            |
+| images/CL-287.png | Teatro Colón                                         | Buenos Aires      | Argentina            |
+| images/CL-288.png | Machu Picchu                                         | Cusco             | Peru                 |
+| images/CL-289.png | Plaza Mayor of Lima                                  | Lima              | Peru                 |
+| images/CL-290.png | Sky Costanera                                        | Santiago          | Chile                |
+| images/CL-291.png | Great Pyramid of Giza                                | Giza              | Egypt                |
+| images/CL-292.png | Great Sphinx of Giza                                 | Giza              | Egypt                |
+| images/CL-293.png | Karnak Temple                                        | Luxor             | Egypt                |
+| images/CL-294.png | Abu Simbel                                           | Abu Simbel        | Egypt                |
+| images/CL-295.png | Table Mountain                                       | Cape Town         | South Africa         |
+| images/CL-296.png | Cape of Good Hope                                    | Cape Town         | South Africa         |
+| images/CL-297.png | Robben Island                                        | Cape Town         | South Africa         |
+| images/CL-298.png | Koutoubia Mosque                                     | Marrakech         | Morocco              |
+| images/CL-299.png | Jardin Majorelle                                     | Marrakech         | Morocco              |
+| images/CL-300.png | Kenyatta International Convention Centre             | Nairobi           | Kenya                |
+| images/TA-001.png | John F. Kennedy International Airport                | New York City     | USA                  |
+| images/TA-002.png | San Francisco International Airport                  | San Francisco     | USA                  |
+| images/TA-003.png | Tokyo Haneda Airport                                 | Tokyo             | Japan                |
+| images/TA-004.png | Berlin Brandenburg Airport                           | Berlin            | Germany              |
+| images/TA-005.png | Munich Airport                                       | Munich            | Germany              |
+| images/TA-006.png | Singapore Changi Airport                             | Singapore         | Singapore            |
+| images/TA-007.png | Harry Reid International Airport                     | Las Vegas         | USA                  |
+| images/TA-008.png | Helsinki-Vantaa Airport                              | Helsinki          | Finland              |
+| images/TA-009.png | Tokyo Narita International Airport                   | Tokyo             | Japan                |
+| images/TA-010.png | Incheon International Airport                        | Seoul             | South Korea          |
+| images/TA-011.png | Hong Kong International Airport                      | Hong Kong         | Hong Kong            |
+| images/TA-012.png | Sydney Kingsford Smith International Airport         | Sydney            | Australia            |
+| images/TA-013.png | Dubai International Airport                          | Dubai             | United Arab Emirates |
+| images/TA-014.png | Cape Town International Airport                      | Cape Town         | South Africa         |
+| images/TA-015.png | São Paulo/Guarulhos International Airport            | São Paulo         | Brazil               |
+| images/TA-016.png | Frankfurt Airport                                    | Frankfurt         | Germany              |
+| images/TA-017.png | Toronto Pearson International Airport                | Toronto           | Canada               |
+| images/TA-018.png | Mexico City International Airport                    | Mexico City       | Mexico               |
+| images/TA-019.png | Taipei Taoyuan International Airport                 | Taoyuan           | Taiwan               |
+| images/TA-020.png | Indira Gandhi International Airport                  | Delhi             | India                |
+| images/TA-021.png | Hamad International Airport                          | Doha              | Qatar                |
+| images/TA-022.png | Ben Gurion International Airport                     | Tel Aviv          | Israel               |
+| images/TA-023.png | O. R. Tambo International Airport                    | Johannesburg      | South Africa         |
+| images/TA-024.png | Comodoro Arturo Merino Benítez International Airport | Santiago          | Chile                |
+| images/TA-025.png | Istanbul Airport                                     | Istanbul          | Turkey               |
+| images/TS-001.png | Berlin Central Station                               | Berlin            | Germany              |
+| images/TS-002.png | Munich Central Station                               | Munich            | Germany              |
+| images/TS-003.png | Helsinki Central Railway Station                     | Helsinki          | Finland              |
+| images/TS-004.png | Stuttgart Central Station                            | Stuttgart         | Germany              |
+| images/TS-005.png | London St Pancras International                      | London            | United Kingdom       |
+| images/TS-006.png | Antwerp Central Railway Station                      | Antwerp           | Belgium              |
+| images/TS-007.png | Paris Gare du Nord                                   | Paris             | France               |
+| images/TS-008.png | Tokyo Station                                        | Tokyo             | Japan                |
+| images/TS-009.png | Milan Central Station                                | Milan             | Italy                |
+| images/TS-010.png | Rome Termini Station                                 | Rome              | Italy                |
+| images/TS-011.png | Madrid Puerta de Atocha                              | Madrid            | Spain                |
+| images/TS-012.png | Zürich Main Station                                  | Zürich            | Switzerland          |
+| images/TS-013.png | Amsterdam Centraal                                   | Amsterdam         | Netherlands          |
+| images/TS-014.png | Cologne Central Station                              | Cologne           | Germany              |
+| images/TS-015.png | Paris Gare de Lyon                                   | Paris             | France               |
+| images/TS-016.png | Vienna Central Station                               | Vienna            | Austria              |
+| images/TS-017.png | Budapest Eastern Railway Terminal                    | Budapest          | Hungary              |
+| images/TS-018.png | Liège-Guillemins                                     | Liège             | Belgium              |
+| images/TS-019.png | Kyoto Station                                        | Kyoto             | Japan                |
+| images/TS-020.png | Taipei Main Station                                  | Taipei            | Taiwan               |
+| images/TS-021.png | Rossio Station                                       | Lisbon            | Portugal             |
+| images/TS-022.png | Prague Main Station                                  | Prague            | Czech Republic       |
+| images/TS-023.png | Frankfurt Central Station                            | Frankfurt         | Germany              |
+| images/TS-024.png | Grand Central Terminal                               | New York City     | USA                  |
+| images/TS-025.png | Stockholm Central Station                            | Stockholm         | Sweden               |
+| images/CL-143.png | Sagrada Família ★                                    | Barcelona         | Spain                |
 
 ★ CL-143 is also the canonical style reference image (see above).
 
