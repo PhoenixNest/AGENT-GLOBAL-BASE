@@ -1,9 +1,9 @@
 * text=auto
-*.md text=crlf
-*.json text=crlf
-*.py text=crlf
-*.html text=crlf
-
+*.md   text eol=crlf
+*.json text eol=crlf
+*.py   text eol=crlf
+*.html text eol=crlf
+*.ps1  text eol=lf
 
 # Agent worktree isolation — always keep our version of harness config on merge
 .claude/settings.json merge=ours
