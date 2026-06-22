@@ -2,10 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>MAPAPER — Stage 2 Prototype (Cartographic Luxe)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,10 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Bonheur+Royale&family=Google+Sans+Flex:wght@100..900&family=Roboto+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.css"
-      rel="stylesheet"
-    />
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.css" rel="stylesheet" />
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.24.0/mapbox-gl.js"></script>
     <style>
       /* ═══════════════════════════════════════════════════
@@ -305,11 +299,7 @@
         position: absolute;
         inset: 0;
         background:
-          radial-gradient(
-            ellipse 80% 60% at 60% 30%,
-            rgba(232, 167, 75, 0.22) 0%,
-            transparent 60%
-          ),
+          radial-gradient(ellipse 80% 60% at 60% 30%, rgba(232, 167, 75, 0.22) 0%, transparent 60%),
           radial-gradient(
             ellipse 100% 80% at 20% 70%,
             rgba(126, 184, 212, 0.15) 0%,
@@ -634,16 +624,8 @@
         inset: 0;
         /* Fallback gradient when no Mapbox token */
         background:
-          radial-gradient(
-            ellipse 70% 50% at 50% 60%,
-            rgba(50, 40, 20, 0.7) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse 100% 80% at 30% 80%,
-            rgba(20, 35, 50, 0.6) 0%,
-            transparent 50%
-          ),
+          radial-gradient(ellipse 70% 50% at 50% 60%, rgba(50, 40, 20, 0.7) 0%, transparent 60%),
+          radial-gradient(ellipse 100% 80% at 30% 80%, rgba(20, 35, 50, 0.6) 0%, transparent 50%),
           linear-gradient(160deg, #1a1510 0%, #0d0d0f 40%, #0b0e14 100%);
         transition:
           background var(--t-xslow) var(--ease),
@@ -651,58 +633,26 @@
       }
       #map-canvas.preset-dawn {
         background:
-          radial-gradient(
-            ellipse 80% 60% at 70% 40%,
-            rgba(255, 160, 80, 0.25) 0%,
-            transparent 55%
-          ),
-          radial-gradient(
-            ellipse 60% 40% at 20% 60%,
-            rgba(100, 60, 30, 0.3) 0%,
-            transparent 50%
-          ),
+          radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255, 160, 80, 0.25) 0%, transparent 55%),
+          radial-gradient(ellipse 60% 40% at 20% 60%, rgba(100, 60, 30, 0.3) 0%, transparent 50%),
           linear-gradient(150deg, #1e1208 0%, #0f0c09 50%, #0b0b0d 100%);
       }
       #map-canvas.preset-day {
         background:
-          radial-gradient(
-            ellipse 100% 60% at 50% 0%,
-            rgba(200, 180, 120, 0.3) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            ellipse 70% 70% at 60% 50%,
-            rgba(140, 120, 70, 0.2) 0%,
-            transparent 55%
-          ),
+          radial-gradient(ellipse 100% 60% at 50% 0%, rgba(200, 180, 120, 0.3) 0%, transparent 50%),
+          radial-gradient(ellipse 70% 70% at 60% 50%, rgba(140, 120, 70, 0.2) 0%, transparent 55%),
           linear-gradient(180deg, #1a160d 0%, #12100a 50%, #0b0b0d 100%);
       }
       #map-canvas.preset-dusk {
         background:
-          radial-gradient(
-            ellipse 70% 50% at 80% 30%,
-            rgba(232, 120, 40, 0.3) 0%,
-            transparent 55%
-          ),
-          radial-gradient(
-            ellipse 80% 60% at 20% 70%,
-            rgba(60, 40, 80, 0.3) 0%,
-            transparent 50%
-          ),
+          radial-gradient(ellipse 70% 50% at 80% 30%, rgba(232, 120, 40, 0.3) 0%, transparent 55%),
+          radial-gradient(ellipse 80% 60% at 20% 70%, rgba(60, 40, 80, 0.3) 0%, transparent 50%),
           linear-gradient(150deg, #1c1005 0%, #0f0a09 45%, #0c0b0d 100%);
       }
       #map-canvas.preset-night {
         background:
-          radial-gradient(
-            ellipse 100% 70% at 50% 50%,
-            rgba(20, 30, 70, 0.5) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse 60% 50% at 70% 30%,
-            rgba(40, 50, 100, 0.3) 0%,
-            transparent 45%
-          ),
+          radial-gradient(ellipse 100% 70% at 50% 50%, rgba(20, 30, 70, 0.5) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 50% at 70% 30%, rgba(40, 50, 100, 0.3) 0%, transparent 45%),
           linear-gradient(160deg, #090b12 0%, #0a0b0d 50%, #080809 100%);
       }
       /* Filter overlays */
@@ -718,11 +668,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-          135deg,
-          rgba(0, 60, 80, 0.2),
-          rgba(200, 80, 0, 0.18)
-        );
+        background: linear-gradient(135deg, rgba(0, 60, 80, 0.2), rgba(200, 80, 0, 0.18));
         pointer-events: none;
       }
       #main-app.filter-cool #map-canvas::after {
@@ -824,11 +770,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(
-          ellipse at center,
-          transparent 38%,
-          rgba(0, 0, 0, 0.68) 100%
-        );
+        background: radial-gradient(ellipse at center, transparent 38%, rgba(0, 0, 0, 0.68) 100%);
         pointer-events: none;
       }
 
@@ -839,11 +781,7 @@
         inset: 0;
         background-image:
           linear-gradient(rgba(234, 232, 227, 0.025) 1px, transparent 1px),
-          linear-gradient(
-            90deg,
-            rgba(234, 232, 227, 0.025) 1px,
-            transparent 1px
-          );
+          linear-gradient(90deg, rgba(234, 232, 227, 0.025) 1px, transparent 1px);
         background-size: 48px 48px;
         pointer-events: none;
         transition: opacity var(--t-mid) var(--ease);
@@ -2853,9 +2791,7 @@
         </div>
         <h1 class="s0-headline">Connect your map.</h1>
         <div class="token-field">
-          <label class="token-field-label" for="token-input"
-            >Mapbox Access Token</label
-          >
+          <label class="token-field-label" for="token-input">Mapbox Access Token</label>
           <div class="token-field-wrap">
             <input
               class="token-input"
@@ -2865,17 +2801,11 @@
               autocomplete="off"
               spellcheck="false"
             />
-            <button
-              class="token-eye"
-              id="token-eye"
-              aria-label="Toggle token visibility"
-            >
+            <button class="token-eye" id="token-eye" aria-label="Toggle token visibility">
               👁
             </button>
           </div>
-          <p class="token-hint">
-            Prototype-phase only — not stored in production.
-          </p>
+          <p class="token-hint">Prototype-phase only — not stored in production.</p>
         </div>
         <button class="btn-primary" id="btn-continue" disabled>Continue</button>
         <button class="btn-ghost" id="btn-skip">Skip — use demo mode</button>
@@ -2896,12 +2826,10 @@
         </div>
       </div>
       <div class="s1-bottom">
-        <h1 class="s1-tagline">
-          The world's cities,<br /><em>on your screen.</em>
-        </h1>
+        <h1 class="s1-tagline">The world's cities,<br /><em>on your screen.</em></h1>
         <p class="s1-sub">
-          Photorealistic 3D landmarks. Four time-of-day moods.<br />Fourteen
-          cinematic filters. One tap to set.
+          Photorealistic 3D landmarks. Four time-of-day moods.<br />Fourteen cinematic filters. One
+          tap to set.
         </p>
         <button class="btn-primary" id="btn-get-started">Get Started</button>
       </div>
@@ -2923,8 +2851,8 @@
             <div class="feature-copy">
               <div class="feature-title">350 iconic landmarks</div>
               <div class="feature-desc">
-                Hand-curated views of the world's greatest cities — each framed
-                at its most cinematic angle.
+                Hand-curated views of the world's greatest cities — each framed at its most
+                cinematic angle.
               </div>
             </div>
           </div>
@@ -2933,8 +2861,8 @@
             <div class="feature-copy">
               <div class="feature-title">Live time-of-day lighting</div>
               <div class="feature-desc">
-                Dawn, day, dusk, or night — the scene adapts to your local time
-                automatically, every 60 seconds.
+                Dawn, day, dusk, or night — the scene adapts to your local time automatically, every
+                60 seconds.
               </div>
             </div>
           </div>
@@ -2943,15 +2871,13 @@
             <div class="feature-copy">
               <div class="feature-title">14 cinematic filters</div>
               <div class="feature-desc">
-                Studio-grade color filters from warm vintage to cool noir —
-                rendered in real-time via AGSL shaders.
+                Studio-grade color filters from warm vintage to cool noir — rendered in real-time
+                via AGSL shaders.
               </div>
             </div>
           </div>
         </div>
-        <button class="btn-primary" id="btn-to-pick">
-          Choose Your First Landmark
-        </button>
+        <button class="btn-primary" id="btn-to-pick">Choose Your First Landmark</button>
       </div>
     </div>
 
@@ -2968,9 +2894,7 @@
       </div>
       <div class="s3-footer">
         <p class="attribution-small">© Mapbox · © OpenStreetMap</p>
-        <button class="btn-primary" id="btn-start-exploring" disabled>
-          Start Exploring →
-        </button>
+        <button class="btn-primary" id="btn-start-exploring" disabled>Start Exploring →</button>
       </div>
     </div>
 
@@ -3004,12 +2928,8 @@
         <div class="full-nameplate">
           <div class="nameplate-name" id="nameplate-name">Frauenkirche</div>
           <div class="nameplate-meta">
-            <span class="nameplate-city" id="nameplate-city"
-              >Munich, Germany</span
-            >
-            <span class="nameplate-coords" id="nameplate-coords"
-              >48.1372° N, 11.5730° E</span
-            >
+            <span class="nameplate-city" id="nameplate-city">Munich, Germany</span>
+            <span class="nameplate-coords" id="nameplate-coords">48.1372° N, 11.5730° E</span>
             <span class="nameplate-preset-badge">
               <span id="nameplate-preset-icon">🌅</span>
               <span id="nameplate-preset-label">DUSK</span>
@@ -3017,11 +2937,7 @@
           </div>
           <!-- Landmark fact line: yearBuilt · UNESCO badge · details button -->
           <div class="nameplate-facts" id="nameplate-facts">
-            <button
-              class="nameplate-info-btn"
-              id="nameplate-info-btn"
-              style="display: none"
-            >
+            <button class="nameplate-info-btn" id="nameplate-info-btn" style="display: none">
               ⓘ Details
             </button>
           </div>
@@ -3050,35 +2966,19 @@
         <!-- 3. Action dock -->
         <div class="action-dock">
           <div class="dock-inner">
-            <button
-              class="dock-btn"
-              id="dock-random"
-              aria-label="Random landmark"
-            >
+            <button class="dock-btn" id="dock-random" aria-label="Random landmark">
               <span class="dock-icon">⟳</span>
               <span class="dock-label">Random</span>
             </button>
-            <button
-              class="dock-btn"
-              id="dock-search"
-              aria-label="Search landmarks"
-            >
+            <button class="dock-btn" id="dock-search" aria-label="Search landmarks">
               <span class="dock-icon">⌕</span>
               <span class="dock-label">Search</span>
             </button>
-            <button
-              class="dock-btn primary"
-              id="dock-save"
-              aria-label="Save and set wallpaper"
-            >
+            <button class="dock-btn primary" id="dock-save" aria-label="Save and set wallpaper">
               <span class="dock-icon">↑</span>
               <span class="dock-label">Save</span>
             </button>
-            <button
-              class="dock-btn"
-              id="dock-history"
-              aria-label="View history"
-            >
+            <button class="dock-btn" id="dock-history" aria-label="View history">
               <span class="dock-icon">⏱</span>
               <span class="dock-label">History</span>
             </button>
@@ -3092,9 +2992,7 @@
       <!-- /bottom-chrome -->
 
       <!-- Attribution chip (hidden per Party A) -->
-      <div class="attribution-chip" id="attribution-chip">
-        © Mapbox · © OpenStreetMap
-      </div>
+      <div class="attribution-chip" id="attribution-chip">© Mapbox · © OpenStreetMap</div>
 
       <!-- Landmark brief (visible when controls are hidden) -->
       <div class="landmark-brief" id="landmark-brief">
@@ -3102,9 +3000,7 @@
         <div class="brief-body">
           <div class="brief-tag">Landmark Brief</div>
           <p class="brief-text" id="brief-text"></p>
-          <button class="brief-details-btn" id="brief-details-btn">
-            Details ›
-          </button>
+          <button class="brief-details-btn" id="brief-details-btn">Details ›</button>
         </div>
       </div>
 
@@ -3112,9 +3008,7 @@
       <div class="bottom-sheet" id="landmark-detail">
         <div class="sheet-handle-bar"><div class="sheet-handle"></div></div>
         <div class="sheet-header">
-          <span class="sheet-title" id="detail-sheet-title"
-            >Landmark Details</span
-          >
+          <span class="sheet-title" id="detail-sheet-title">Landmark Details</span>
           <button class="sheet-close" data-close="landmark-detail">✕</button>
         </div>
         <div class="sheet-body">
@@ -3132,9 +3026,7 @@
               rel="noopener noreferrer"
               >🌐 Wikipedia</a
             >
-            <button class="detail-nav-btn" id="detail-nav-btn">
-              ▶ Navigate
-            </button>
+            <button class="detail-nav-btn" id="detail-nav-btn">▶ Navigate</button>
           </div>
         </div>
       </div>
@@ -3213,9 +3105,7 @@
             id="save-preview-canvas"
             style="width: 100%; height: 100%; background: inherit"
           ></div>
-          <div class="save-preview-label" id="save-preview-label">
-            Frauenkirche · Munich · dusk
-          </div>
+          <div class="save-preview-label" id="save-preview-label">Frauenkirche · Munich · dusk</div>
         </div>
         <div class="save-target-section">
           <div class="save-target-label">Set on</div>
@@ -3236,12 +3126,8 @@
           </div>
         </div>
         <div class="save-actions">
-          <button class="btn-primary" id="btn-set-wallpaper">
-            Set Wallpaper
-          </button>
-          <button class="btn-secondary" id="btn-save-gallery">
-            Save to Gallery
-          </button>
+          <button class="btn-primary" id="btn-set-wallpaper">Set Wallpaper</button>
+          <button class="btn-secondary" id="btn-save-gallery">Save to Gallery</button>
         </div>
       </div>
 
@@ -3260,8 +3146,7 @@
               <div class="settings-row-info">
                 <div class="settings-row-title">Auto Light Preset</div>
                 <div class="settings-row-desc">
-                  Automatically switch dawn / day / dusk / night based on your
-                  local time.
+                  Automatically switch dawn / day / dusk / night based on your local time.
                 </div>
               </div>
               <div
@@ -3310,8 +3195,7 @@
               <div class="settings-row-info">
                 <div class="settings-row-title">Auto-hide Controls</div>
                 <div class="settings-row-desc">
-                  Automatically hide the control panel after 5 seconds of
-                  inactivity.
+                  Automatically hide the control panel after 5 seconds of inactivity.
                 </div>
               </div>
               <div
@@ -3328,9 +3212,7 @@
             <div class="settings-row">
               <div class="settings-row-info">
                 <div class="settings-row-title">Place Labels</div>
-                <div class="settings-row-desc">
-                  Show city and neighbourhood names on the map.
-                </div>
+                <div class="settings-row-desc">Show city and neighbourhood names on the map.</div>
               </div>
               <div
                 class="md3-toggle"
@@ -3342,9 +3224,7 @@
             <div class="settings-row">
               <div class="settings-row-info">
                 <div class="settings-row-title">Road Labels</div>
-                <div class="settings-row-desc">
-                  Show street and road names on the map.
-                </div>
+                <div class="settings-row-desc">Show street and road names on the map.</div>
               </div>
               <div
                 class="md3-toggle"
@@ -3370,9 +3250,7 @@
             <div class="settings-row">
               <div class="settings-row-info">
                 <div class="settings-row-title">Transit Labels</div>
-                <div class="settings-row-desc">
-                  Show metro, bus and transit stop names.
-                </div>
+                <div class="settings-row-desc">Show metro, bus and transit stop names.</div>
               </div>
               <div
                 class="md3-toggle"
@@ -3389,8 +3267,7 @@
               <div class="settings-row-info">
                 <div class="settings-row-title">Mapbox Telemetry</div>
                 <div class="settings-row-desc">
-                  Allow Mapbox to collect anonymous usage data to improve map
-                  services.
+                  Allow Mapbox to collect anonymous usage data to improve map services.
                 </div>
               </div>
               <div
@@ -3400,22 +3277,15 @@
                 aria-checked="true"
               ></div>
             </div>
-            <a class="settings-link" href="#" id="privacy-link"
-              >Mapbox Privacy Policy ↗</a
-            >
+            <a class="settings-link" href="#" id="privacy-link">Mapbox Privacy Policy ↗</a>
           </div>
           <!-- Help settings -->
           <div class="settings-section-header">Help</div>
           <div class="settings-section">
-            <div
-              class="settings-row settings-row-action"
-              id="replay-tutorial-row"
-            >
+            <div class="settings-row settings-row-action" id="replay-tutorial-row">
               <div class="settings-row-info">
                 <div class="settings-row-title">Replay Tutorial</div>
-                <div class="settings-row-desc">
-                  Show the newcomer tutorial again.
-                </div>
+                <div class="settings-row-desc">Show the newcomer tutorial again.</div>
               </div>
               <div class="settings-row-chevron">›</div>
             </div>
@@ -3443,9 +3313,7 @@
             </div>
             <div class="settings-row">
               <div class="settings-row-info">
-                <div class="settings-row-title">
-                  © OpenStreetMap contributors
-                </div>
+                <div class="settings-row-title">© OpenStreetMap contributors</div>
                 <div class="settings-row-desc">
                   Map data © OpenStreetMap contributors under ODbL license.
                 </div>
@@ -3454,9 +3322,7 @@
             <div class="settings-row">
               <div class="settings-row-info">
                 <div class="settings-row-title">Landmark models</div>
-                <div class="settings-row-desc">
-                  3D landmark models © Mapbox.
-                </div>
+                <div class="settings-row-desc">3D landmark models © Mapbox.</div>
               </div>
             </div>
           </div>
@@ -3475,13 +3341,7 @@
     >
       <div class="tutorial-scrim" id="tutorial-scrim"></div>
       <div class="tutorial-dialog">
-        <button
-          class="tutorial-close"
-          id="tutorial-close"
-          aria-label="Close tutorial"
-        >
-          ✕
-        </button>
+        <button class="tutorial-close" id="tutorial-close" aria-label="Close tutorial">✕</button>
         <div class="tutorial-dots" id="tutorial-dots">
           <span class="tutorial-dot active"></span>
           <span class="tutorial-dot"></span>
@@ -3492,31 +3352,29 @@
             <div class="tutorial-icon">🎨</div>
             <div class="tutorial-title">Cinematic Filters</div>
             <div class="tutorial-body">
-              Swipe through 14 studio-grade color filters in the reel at the
-              bottom of the screen to transform your view.
+              Swipe through 14 studio-grade color filters in the reel at the bottom of the screen to
+              transform your view.
             </div>
           </div>
           <div class="tutorial-step" data-step="1">
             <div class="tutorial-icon">🗺️</div>
             <div class="tutorial-title">Explore Landmarks</div>
             <div class="tutorial-body">
-              Tap "Browse landmarks" to open the full panel, or hit Random for a
-              surprise destination across 350+ iconic locations.
+              Tap "Browse landmarks" to open the full panel, or hit Random for a surprise
+              destination across 350+ iconic locations.
             </div>
           </div>
           <div class="tutorial-step" data-step="2">
             <div class="tutorial-icon">📱</div>
             <div class="tutorial-title">Set as Wallpaper</div>
             <div class="tutorial-body">
-              Tap the amber Save button to capture the current view and set it
-              as your home screen or lock screen wallpaper.
+              Tap the amber Save button to capture the current view and set it as your home screen
+              or lock screen wallpaper.
             </div>
           </div>
         </div>
         <div class="tutorial-nav">
-          <button class="tutorial-btn-back" id="tutorial-back" hidden>
-            ← Back
-          </button>
+          <button class="tutorial-btn-back" id="tutorial-back" hidden>← Back</button>
           <button class="tutorial-btn-next" id="tutorial-next">Next →</button>
         </div>
         <button class="tutorial-skip" id="tutorial-skip">Skip Tutorial</button>
@@ -3960,15 +3818,11 @@
       function deriveGrad(raw) {
         if (raw.type === "airport") return TRANSPORT_GRAD.airport;
         if (raw.type === "train_station") return TRANSPORT_GRAD.train_station;
-        return (
-          COUNTRY_GRADS[raw.country] ||
-          "linear-gradient(135deg,#1A1010,#404030,#C0B870)"
-        );
+        return COUNTRY_GRADS[raw.country] || "linear-gradient(135deg,#1A1010,#404030,#C0B870)";
       }
 
       function derivePreset(raw, idx) {
-        if (raw.type === "airport" || raw.type === "train_station")
-          return "day";
+        if (raw.type === "airport" || raw.type === "train_station") return "day";
         if (raw.cameraMode === "indoor") return "day";
         return PRESET_CYCLE[idx % 4];
       }
@@ -3981,11 +3835,7 @@
 
       function adaptLandmark(raw, idx) {
         const typeNorm =
-          raw.type === "train_station"
-            ? "station"
-            : raw.type === "airport"
-              ? "airport"
-              : undefined;
+          raw.type === "train_station" ? "station" : raw.type === "airport" ? "airport" : undefined;
         return {
           id: raw.id,
           name: raw.name_en,
@@ -4029,37 +3879,28 @@
             rangeIssues.push({ id: lm.id, name: lm.name, problems });
           }
           if (!lm.type) {
-            if (lm.zoom < 16.0)
-              heroIssues.push(`${lm.id}: zoom ${lm.zoom} below hero min 16.0`);
-            if (lm.pitch < 55.0)
-              heroIssues.push(
-                `${lm.id}: pitch ${lm.pitch} below hero min 55.0`,
-              );
-            if (lm.pitch > 75.0)
-              heroIssues.push(
-                `${lm.id}: pitch ${lm.pitch} above hero max 75.0`,
-              );
+            if (lm.zoom < 16.0) heroIssues.push(`${lm.id}: zoom ${lm.zoom} below hero min 16.0`);
+            if (lm.pitch < 55.0) heroIssues.push(`${lm.id}: pitch ${lm.pitch} below hero min 55.0`);
+            if (lm.pitch > 75.0) heroIssues.push(`${lm.id}: pitch ${lm.pitch} above hero max 75.0`);
           }
         });
         if (rangeIssues.length > 0) {
           console.warn(
             `[MAPAPER Q-VP-1] Range check: ${rangePass}/${landmarks.length} passed.`,
-            rangeIssues,
+            rangeIssues
           );
         } else {
-          console.info(
-            `[MAPAPER Q-VP-1] Range check: all ${landmarks.length} entries passed. ✅`,
-          );
+          console.info(`[MAPAPER Q-VP-1] Range check: all ${landmarks.length} entries passed. ✅`);
         }
         const heroCount = landmarks.filter((l) => !l.type).length;
         if (heroIssues.length > 0) {
           console.warn(
             `[MAPAPER Q-VP-1] Hero-range check: ${heroIssues.length}/${heroCount} landmark entries outside hero range.`,
-            heroIssues,
+            heroIssues
           );
         } else {
           console.info(
-            `[MAPAPER Q-VP-1] Hero-range check: all ${heroCount} landmark entries within hero range. ✅`,
+            `[MAPAPER Q-VP-1] Hero-range check: all ${heroCount} landmark entries within hero range. ✅`
           );
         }
       }
@@ -4073,18 +3914,20 @@
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const raw = await resp.json();
           LANDMARKS = raw.map((entry, i) => adaptLandmark(entry, i));
+          // Populate GENERATED_IMAGE_IDS with all successfully loaded landmark IDs
+          LANDMARKS.forEach((lm) => {
+            if (lm.id.startsWith("CL-") || lm.id.startsWith("TA-") || lm.id.startsWith("TS-")) {
+              GENERATED_IMAGE_IDS.add(lm.id);
+            }
+          });
           runValidationSweep(LANDMARKS);
-          console.info(
-            "[MAPAPER] Loaded " +
-              LANDMARKS.length +
-              " landmarks from landmarks.json.",
-          );
+          console.info("[MAPAPER] Loaded " + LANDMARKS.length + " landmarks from landmarks.json.");
         } catch (e) {
           console.warn(
             "[MAPAPER] Could not load landmarks.json (" +
               e.message +
               "). Using 20-entry demo set." +
-              " Serve via a local HTTP server for full 350-landmark data.",
+              " Serve via a local HTTP server for full 350-landmark data."
           );
           LANDMARKS = DEMO_LANDMARKS;
           runValidationSweep(LANDMARKS);
@@ -4251,58 +4094,8 @@
       /* ══════════════════════════════════════
          SCREEN 3 — PICK LANDMARK
          ══════════════════════════════════════ */
-      // Set of landmark IDs with generated images
-      const GENERATED_IMAGE_IDS = new Set([
-        "CL-001",
-        "CL-002",
-        "CL-003",
-        "CL-004",
-        "CL-005",
-        "CL-006",
-        "CL-007",
-        "CL-008",
-        "CL-009",
-        "CL-010",
-        "CL-011",
-        "CL-012",
-        "CL-013",
-        "CL-014",
-        "CL-015",
-        "CL-016",
-        "CL-017",
-        "CL-018",
-        "CL-019",
-        "CL-020",
-        "CL-021",
-        "CL-022",
-        "CL-023",
-        "CL-024",
-        "CL-025",
-        "CL-026",
-        "CL-055",
-        "CL-056",
-        "CL-057",
-        "CL-058",
-        "CL-059",
-        "CL-060",
-        "CL-061",
-        "CL-062",
-        "CL-063",
-        "CL-064",
-        "CL-065",
-        "CL-066",
-        "CL-067",
-        "CL-068",
-        "CL-069",
-        "CL-070",
-        "CL-071",
-        "CL-072",
-        "CL-073",
-        "CL-074",
-        "CL-075",
-        "CL-076",
-        "CL-143",
-      ]);
+      // Set of landmark IDs with generated images (populated dynamically from landmarks.json)
+      const GENERATED_IMAGE_IDS = new Set();
 
       /* CDO/CPO-curated editorial list for the onboarding pick screen.
          Order: global recognition first, geographic diversity enforced. */
@@ -4323,9 +4116,7 @@
         if (grid.children.length > 0) return;
         // Use the fixed editorial list when the full dataset is loaded;
         // fall back to featured filter when running in DEMO_LANDMARKS mode.
-        let nine = ONBOARDING_IDS.map((id) =>
-          LANDMARKS.find((l) => l.id === id),
-        ).filter(Boolean);
+        let nine = ONBOARDING_IDS.map((id) => LANDMARKS.find((l) => l.id === id)).filter(Boolean);
         if (nine.length < 9) {
           nine = LANDMARKS.filter((l) => l.featured && !l.type).slice(0, 9);
         }
@@ -4387,11 +4178,7 @@
       /* ── Mapbox init ── */
       function initMap() {
         const canvas = $("map-canvas");
-        if (
-          state.token &&
-          state.token !== "demo" &&
-          state.token.startsWith("pk.")
-        ) {
+        if (state.token && state.token !== "demo" && state.token.startsWith("pk.")) {
           try {
             mapboxgl.accessToken = state.token;
             const map = new mapboxgl.Map({
@@ -4406,41 +4193,13 @@
             });
             window.__map = map;
             map.on("load", () => {
-              map.setConfigProperty(
-                "basemap",
-                "lightPreset",
-                state.activePreset,
-              );
-              map.setConfigProperty(
-                "basemap",
-                "show3dLandmarks",
-                state.show3dLandmarks,
-              );
-              map.setConfigProperty(
-                "basemap",
-                "show3dObjects",
-                state.show3dObjects,
-              );
-              map.setConfigProperty(
-                "basemap",
-                "showPlaceLabels",
-                state.showPlaceLabels,
-              );
-              map.setConfigProperty(
-                "basemap",
-                "showRoadLabels",
-                state.showRoadLabels,
-              );
-              map.setConfigProperty(
-                "basemap",
-                "showPointOfInterestLabels",
-                state.showPoiLabels,
-              );
-              map.setConfigProperty(
-                "basemap",
-                "showTransitLabels",
-                state.showTransitLabels,
-              );
+              map.setConfigProperty("basemap", "lightPreset", state.activePreset);
+              map.setConfigProperty("basemap", "show3dLandmarks", state.show3dLandmarks);
+              map.setConfigProperty("basemap", "show3dObjects", state.show3dObjects);
+              map.setConfigProperty("basemap", "showPlaceLabels", state.showPlaceLabels);
+              map.setConfigProperty("basemap", "showRoadLabels", state.showRoadLabels);
+              map.setConfigProperty("basemap", "showPointOfInterestLabels", state.showPoiLabels);
+              map.setConfigProperty("basemap", "showTransitLabels", state.showTransitLabels);
             });
             state.mapInstance = map;
             canvas.style.background = "none";
@@ -4459,16 +4218,13 @@
 
       function validateLandmarkParams(lm) {
         const issues = [];
-        if (lm.zoom < 14.0 || lm.zoom > 18.5)
-          issues.push(`zoom ${lm.zoom} outside [14.0, 18.5]`);
+        if (lm.zoom < 14.0 || lm.zoom > 18.5) issues.push(`zoom ${lm.zoom} outside [14.0, 18.5]`);
         if (lm.pitch < 40.0 || lm.pitch > 85.0)
           issues.push(`pitch ${lm.pitch} outside [40.0, 85.0]`);
         if (lm.bearing < 0.0 || lm.bearing >= 360.0)
           issues.push(`bearing ${lm.bearing} outside [0, 360)`);
-        if (lm.lat < -90.0 || lm.lat > 90.0)
-          issues.push(`lat ${lm.lat} outside [-90, 90]`);
-        if (lm.lng < -180.0 || lm.lng > 180.0)
-          issues.push(`lng ${lm.lng} outside [-180, 180]`);
+        if (lm.lat < -90.0 || lm.lat > 90.0) issues.push(`lat ${lm.lat} outside [-90, 90]`);
+        if (lm.lng < -180.0 || lm.lng > 180.0) issues.push(`lng ${lm.lng} outside [-180, 180]`);
         return issues;
       }
 
@@ -4488,11 +4244,7 @@
           });
           state.mapInstance.once("moveend", () => {
             if (state.mapInstance.isStyleLoaded()) {
-              state.mapInstance.setConfigProperty(
-                "basemap",
-                "lightPreset",
-                state.activePreset,
-              );
+              state.mapInstance.setConfigProperty("basemap", "lightPreset", state.activePreset);
             }
           });
         }
@@ -4546,8 +4298,7 @@
         const briefAccentEl = $("brief-accent");
         if (briefAccentEl) briefAccentEl.style.background = lm.grad;
         const briefDetailsBtn = $("brief-details-btn");
-        if (briefDetailsBtn)
-          briefDetailsBtn.onclick = () => openLandmarkDetail(lm);
+        if (briefDetailsBtn) briefDetailsBtn.onclick = () => openLandmarkDetail(lm);
         const briefCard = $("landmark-brief");
         if (briefCard) briefCard.style.display = lm.brief ? "" : "none";
 
@@ -4557,13 +4308,9 @@
         Array.from(factsEl.childNodes).forEach((n) => {
           if (n !== infoBtn) factsEl.removeChild(n);
         });
-        const hasExtended =
-          lm.yearBuilt !== null || lm.unescoSite || lm.architect !== null;
+        const hasExtended = lm.yearBuilt !== null || lm.unescoSite || lm.architect !== null;
         if (lm.yearBuilt !== null) {
-          const yr =
-            lm.yearBuilt < 0
-              ? `${Math.abs(lm.yearBuilt)} BC`
-              : String(lm.yearBuilt);
+          const yr = lm.yearBuilt < 0 ? `${Math.abs(lm.yearBuilt)} BC` : String(lm.yearBuilt);
           const span = document.createElement("span");
           span.textContent = `Est. ${yr}`;
           factsEl.insertBefore(span, infoBtn);
@@ -4582,11 +4329,9 @@
           nameEl.classList.remove("animating");
           void nameEl.offsetWidth; // force reflow
           nameEl.classList.add("animating");
-          nameEl.addEventListener(
-            "animationend",
-            () => nameEl.classList.remove("animating"),
-            { once: true },
-          );
+          nameEl.addEventListener("animationend", () => nameEl.classList.remove("animating"), {
+            once: true,
+          });
         }
       }
 
@@ -4598,8 +4343,7 @@
         track.innerHTML = "";
         FILTERS.forEach((f) => {
           const chip = document.createElement("button");
-          chip.className =
-            "filter-chip" + (f.id === state.activeFilter ? " active" : "");
+          chip.className = "filter-chip" + (f.id === state.activeFilter ? " active" : "");
           chip.dataset.id = f.id;
           chip.setAttribute("aria-label", f.label + " filter");
 
@@ -4672,7 +4416,7 @@
             state.isTouching = true;
             clearTimeout(state.autoHideTimer);
           },
-          { passive: true },
+          { passive: true }
         );
       });
       ["touchend", "touchcancel", "mouseup"].forEach((evt) => {
@@ -4682,7 +4426,7 @@
             state.isTouching = false;
             if (state.isRevealed && !state.openSheet) scheduleAutoHide();
           },
-          { passive: true },
+          { passive: true }
         );
       });
 
@@ -4735,11 +4479,7 @@
               ? `${Math.abs(lm.yearBuilt)} BC`
               : String(lm.yearBuilt)
             : null;
-        $("detail-location").textContent = [
-          lm.city,
-          lm.country,
-          yr ? `Est. ${yr}` : null,
-        ]
+        $("detail-location").textContent = [lm.city, lm.country, yr ? `Est. ${yr}` : null]
           .filter(Boolean)
           .join(" · ");
 
@@ -4752,12 +4492,9 @@
         grid.innerHTML = "";
         const facts = [];
         if (yr) facts.push({ label: "Built", value: yr });
-        if (lm.architect)
-          facts.push({ label: "Architect", value: lm.architect });
-        if (lm.height !== null)
-          facts.push({ label: "Height", value: `${lm.height} m` });
-        if (lm.area !== null)
-          facts.push({ label: "Area", value: `${lm.area} ha` });
+        if (lm.architect) facts.push({ label: "Architect", value: lm.architect });
+        if (lm.height !== null) facts.push({ label: "Height", value: `${lm.height} m` });
+        if (lm.area !== null) facts.push({ label: "Area", value: `${lm.area} ha` });
         if (lm.visitorsPerYear !== null) {
           const unit = lm.type ? "M pax/yr" : "M visitors/yr";
           facts.push({
@@ -4778,9 +4515,7 @@
           cell.innerHTML = `<div class="detail-fact-label">${label}</div><div class="detail-fact-value${highlight ? " highlight" : ""}">${value}</div>`;
           grid.appendChild(cell);
         });
-        $("detail-facts-grid").parentElement.style.display = facts.length
-          ? ""
-          : "none";
+        $("detail-facts-grid").parentElement.style.display = facts.length ? "" : "none";
 
         // Wiki link
         const wikiBtn = $("detail-wiki-btn");
@@ -4817,9 +4552,7 @@
          DOCK BUTTONS
          ══════════════════════════════════════ */
       $("dock-random").addEventListener("click", () => {
-        const pool = LANDMARKS.filter(
-          (l) => !l.type && l.id !== state.currentLandmark.id,
-        );
+        const pool = LANDMARKS.filter((l) => !l.type && l.id !== state.currentLandmark.id);
         const notSeen = pool.filter((l) => !state.randomWindow.includes(l.id));
         const candidates = notSeen.length > 0 ? notSeen : pool;
         const lm = candidates[Math.floor(Math.random() * candidates.length)];
@@ -4918,9 +4651,7 @@
             hdr.className = "section-header";
             hdr.textContent = "⭐ Featured";
             body.appendChild(hdr);
-            featured.forEach((lm) =>
-              body.appendChild(makeLandmarkRow(lm, true)),
-            );
+            featured.forEach((lm) => body.appendChild(makeLandmarkRow(lm, true)));
           }
 
           // Country groups
@@ -4941,15 +4672,11 @@
             ch.className = "country-header";
             ch.textContent = country;
             body.appendChild(ch);
-            countries[country].forEach((lm) =>
-              body.appendChild(makeLandmarkRow(lm, false)),
-            );
+            countries[country].forEach((lm) => body.appendChild(makeLandmarkRow(lm, false)));
           });
         } else {
           // Specific country view
-          const filtered = LANDMARKS.filter(
-            (l) => !l.type && l.country === state.selectedCountry,
-          );
+          const filtered = LANDMARKS.filter((l) => !l.type && l.country === state.selectedCountry);
 
           const hdr = document.createElement("div");
           hdr.className = "section-header";
@@ -4980,18 +4707,14 @@
           hdr.className = "section-header";
           hdr.textContent = "✈ Airports";
           body.appendChild(hdr);
-          airports.forEach((lm) =>
-            body.appendChild(makeLandmarkRow(lm, false)),
-          );
+          airports.forEach((lm) => body.appendChild(makeLandmarkRow(lm, false)));
         }
         if (stations.length) {
           const hdr = document.createElement("div");
           hdr.className = "section-header";
           hdr.textContent = "🚉 Train Stations";
           body.appendChild(hdr);
-          stations.forEach((lm) =>
-            body.appendChild(makeLandmarkRow(lm, false)),
-          );
+          stations.forEach((lm) => body.appendChild(makeLandmarkRow(lm, false)));
         }
       }
 
@@ -5009,8 +4732,7 @@
 
         // Create "All" chip
         const allChip = document.createElement("button");
-        allChip.className =
-          "country-chip" + (state.selectedCountry === "All" ? " active" : "");
+        allChip.className = "country-chip" + (state.selectedCountry === "All" ? " active" : "");
         allChip.textContent = "All";
         allChip.addEventListener("click", () => selectCountryFilter("All"));
         container.appendChild(allChip);
@@ -5018,8 +4740,7 @@
         // Create country chips
         sorted.forEach((c) => {
           const chip = document.createElement("button");
-          chip.className =
-            "country-chip" + (state.selectedCountry === c ? " active" : "");
+          chip.className = "country-chip" + (state.selectedCountry === c ? " active" : "");
           chip.textContent = c;
           chip.addEventListener("click", () => selectCountryFilter(c));
           container.appendChild(chip);
@@ -5043,11 +4764,7 @@
         row.className = "landmark-row";
         const metaParts = [];
         if (lm.yearBuilt !== null) {
-          metaParts.push(
-            lm.yearBuilt < 0
-              ? `${Math.abs(lm.yearBuilt)} BC`
-              : String(lm.yearBuilt),
-          );
+          metaParts.push(lm.yearBuilt < 0 ? `${Math.abs(lm.yearBuilt)} BC` : String(lm.yearBuilt));
         }
         if (lm.visitorsPerYear !== null) {
           const unit = lm.type ? "M pax/yr" : "M visitors/yr";
@@ -5094,7 +4811,7 @@
             l.name.toLowerCase().includes(q) ||
             (l.name_local && l.name_local.toLowerCase().includes(q)) ||
             l.city.toLowerCase().includes(q) ||
-            l.country.toLowerCase().includes(q),
+            l.country.toLowerCase().includes(q)
         );
         body.innerHTML = "";
         if (!results.length) {
@@ -5218,10 +4935,7 @@
       $("auto-light-toggle").addEventListener("click", () => {
         state.autoLightPreset = !state.autoLightPreset;
         $("auto-light-toggle").classList.toggle("on", state.autoLightPreset);
-        $("auto-light-toggle").setAttribute(
-          "aria-checked",
-          state.autoLightPreset,
-        );
+        $("auto-light-toggle").setAttribute("aria-checked", state.autoLightPreset);
         const row = $("manual-preset-row");
         if (state.autoLightPreset) {
           // Auto re-enabled: sync to time and hide manual selector
@@ -5231,10 +4945,7 @@
           // Auto disabled: show manual selector, highlight current preset
           row.classList.add("visible");
           $$(".preset-btn").forEach((b) => {
-            b.classList.toggle(
-              "active",
-              b.dataset.preset === state.activePreset,
-            );
+            b.classList.toggle("active", b.dataset.preset === state.activePreset);
           });
         }
       });
@@ -5303,10 +5014,7 @@
       $("autohide-toggle").addEventListener("click", () => {
         state.autoHideEnabled = !state.autoHideEnabled;
         $("autohide-toggle").classList.toggle("on", state.autoHideEnabled);
-        $("autohide-toggle").setAttribute(
-          "aria-checked",
-          state.autoHideEnabled,
-        );
+        $("autohide-toggle").setAttribute("aria-checked", state.autoHideEnabled);
         if (!state.autoHideEnabled) {
           // Cancel any pending hide and keep controls visible
           clearTimeout(state.autoHideTimer);
@@ -5341,10 +5049,8 @@
         const backBtn = $("tutorial-back");
         const nextBtn = $("tutorial-next");
         backBtn.hidden = step === 0;
-        nextBtn.textContent =
-          step === steps.length - 1 ? "Got it! ✓" : "Next →";
-        $("tutorial-skip").style.visibility =
-          step === steps.length - 1 ? "hidden" : "visible";
+        nextBtn.textContent = step === steps.length - 1 ? "Got it! ✓" : "Next →";
+        $("tutorial-skip").style.visibility = step === steps.length - 1 ? "hidden" : "visible";
       }
 
       $("tutorial-next").addEventListener("click", () => {
@@ -5410,8 +5116,7 @@
         // Reject any stored token that is not a valid Mapbox public token or "demo".
         // Guards against corrupted localStorage entries (e.g. a URL stored as the token).
         const tokenValid =
-          savedToken === "demo" ||
-          (typeof savedToken === "string" && savedToken.startsWith("pk."));
+          savedToken === "demo" || (typeof savedToken === "string" && savedToken.startsWith("pk."));
         if (savedToken && !tokenValid) {
           store("token", "");
         }
@@ -5419,10 +5124,8 @@
         if (tokenValid) {
           state.token = savedToken;
           if (onboarded) {
-            const defaultLm =
-              LANDMARKS.find((l) => l.featured && !l.type) || LANDMARKS[0];
-            const lm =
-              (lastId && LANDMARKS.find((l) => l.id === lastId)) || defaultLm;
+            const defaultLm = LANDMARKS.find((l) => l.featured && !l.type) || LANDMARKS[0];
+            const lm = (lastId && LANDMARKS.find((l) => l.id === lastId)) || defaultLm;
             state.currentLandmark = lm;
             launchMainApp();
             return;
@@ -5487,18 +5190,10 @@
             document.getElementById("vp-name").textContent = lm.name_en;
             document.getElementById("vp-meta").textContent =
               lm.id + " · " + lm.city + ", " + lm.country;
-            document.getElementById("vp-zoom").value = saved
-              ? saved.zoom
-              : lm.zoom;
-            document.getElementById("vp-pitch").value = saved
-              ? saved.pitch
-              : lm.pitch;
-            document.getElementById("vp-bearing").value = saved
-              ? saved.bearing
-              : lm.bearing;
-            document.getElementById("vp-notes").value = saved
-              ? saved.notes || ""
-              : "";
+            document.getElementById("vp-zoom").value = saved ? saved.zoom : lm.zoom;
+            document.getElementById("vp-pitch").value = saved ? saved.pitch : lm.pitch;
+            document.getElementById("vp-bearing").value = saved ? saved.bearing : lm.bearing;
+            document.getElementById("vp-notes").value = saved ? saved.notes || "" : "";
 
             ["verified", "adjust", "disproven"].forEach(function (v) {
               document
@@ -5540,20 +5235,13 @@
             var lm = vpLandmarks[vpIndex];
             vpResults[lm.id] = {
               verdict: verdict,
-              zoom:
-                parseFloat(document.getElementById("vp-zoom").value) || lm.zoom,
-              pitch:
-                parseFloat(document.getElementById("vp-pitch").value) ||
-                lm.pitch,
-              bearing:
-                parseFloat(document.getElementById("vp-bearing").value) ||
-                lm.bearing,
+              zoom: parseFloat(document.getElementById("vp-zoom").value) || lm.zoom,
+              pitch: parseFloat(document.getElementById("vp-pitch").value) || lm.pitch,
+              bearing: parseFloat(document.getElementById("vp-bearing").value) || lm.bearing,
               notes: document.getElementById("vp-notes").value.trim(),
             };
             ["verified", "adjust", "disproven"].forEach(function (v) {
-              document
-                .getElementById("vp-btn-" + v)
-                .classList.toggle("selected", v === verdict);
+              document.getElementById("vp-btn-" + v).classList.toggle("selected", v === verdict);
             });
             var counts = { verified: 0, adjust: 0, disproven: 0 };
             Object.values(vpResults).forEach(function (r) {
@@ -5572,104 +5260,76 @@
               counts.disproven;
           }
 
-          document
-            .getElementById("vp-prev")
-            .addEventListener("click", function () {
-              vpNavigateTo(vpIndex - 1);
-            });
-          document
-            .getElementById("vp-next")
-            .addEventListener("click", function () {
-              vpNavigateTo(vpIndex + 1);
-            });
-          document
-            .getElementById("vp-fly")
-            .addEventListener("click", function () {
-              if (!vpLandmarks.length) return;
-              var lm = vpLandmarks[vpIndex];
-              var _vpMapFly =
-                typeof map !== "undefined" && map ? map : window.__map;
-              if (_vpMapFly) {
-                _vpMapFly.flyTo({
-                  center: [lm.lng, lm.lat],
-                  zoom:
-                    parseFloat(document.getElementById("vp-zoom").value) ||
-                    lm.zoom,
-                  pitch:
-                    parseFloat(document.getElementById("vp-pitch").value) ||
-                    lm.pitch,
-                  bearing:
-                    parseFloat(document.getElementById("vp-bearing").value) ||
-                    lm.bearing,
-                  duration: 1500,
-                  essential: true,
-                });
-              }
-            });
-
-          document
-            .getElementById("vp-btn-verified")
-            .addEventListener("click", function () {
-              vpSaveVerdict("verified");
-            });
-          document
-            .getElementById("vp-btn-adjust")
-            .addEventListener("click", function () {
-              vpSaveVerdict("adjust");
-            });
-          document
-            .getElementById("vp-btn-disproven")
-            .addEventListener("click", function () {
-              vpSaveVerdict("disproven");
-            });
-
-          document
-            .getElementById("vp-export")
-            .addEventListener("click", function () {
-              if (!vpLandmarks.length) {
-                alert("No landmarks loaded.");
-                return;
-              }
-              var counts = { verified: 0, adjust: 0, disproven: 0 };
-              var results = vpLandmarks.map(function (lm) {
-                var r = vpResults[lm.id];
-                var verdict = r ? r.verdict : "pending";
-                if (counts[verdict] !== undefined) counts[verdict]++;
-                return {
-                  id: lm.id,
-                  verdict: verdict,
-                  zoom: r ? r.zoom : lm.zoom,
-                  pitch: r ? r.pitch : lm.pitch,
-                  bearing: r ? r.bearing : lm.bearing,
-                  notes: r ? r.notes || "" : "",
-                };
+          document.getElementById("vp-prev").addEventListener("click", function () {
+            vpNavigateTo(vpIndex - 1);
+          });
+          document.getElementById("vp-next").addEventListener("click", function () {
+            vpNavigateTo(vpIndex + 1);
+          });
+          document.getElementById("vp-fly").addEventListener("click", function () {
+            if (!vpLandmarks.length) return;
+            var lm = vpLandmarks[vpIndex];
+            var _vpMapFly = typeof map !== "undefined" && map ? map : window.__map;
+            if (_vpMapFly) {
+              _vpMapFly.flyTo({
+                center: [lm.lng, lm.lat],
+                zoom: parseFloat(document.getElementById("vp-zoom").value) || lm.zoom,
+                pitch: parseFloat(document.getElementById("vp-pitch").value) || lm.pitch,
+                bearing: parseFloat(document.getElementById("vp-bearing").value) || lm.bearing,
+                duration: 1500,
+                essential: true,
               });
-              var output = {
-                exportDate: new Date().toISOString(),
-                totalLandmarks: vpLandmarks.length,
-                totalVerified: counts.verified,
-                totalAdjusted: counts.adjust,
-                totalDisproven: counts.disproven,
-                totalPending:
-                  vpLandmarks.length -
-                  counts.verified -
-                  counts.adjust -
-                  counts.disproven,
-                results: results,
+            }
+          });
+
+          document.getElementById("vp-btn-verified").addEventListener("click", function () {
+            vpSaveVerdict("verified");
+          });
+          document.getElementById("vp-btn-adjust").addEventListener("click", function () {
+            vpSaveVerdict("adjust");
+          });
+          document.getElementById("vp-btn-disproven").addEventListener("click", function () {
+            vpSaveVerdict("disproven");
+          });
+
+          document.getElementById("vp-export").addEventListener("click", function () {
+            if (!vpLandmarks.length) {
+              alert("No landmarks loaded.");
+              return;
+            }
+            var counts = { verified: 0, adjust: 0, disproven: 0 };
+            var results = vpLandmarks.map(function (lm) {
+              var r = vpResults[lm.id];
+              var verdict = r ? r.verdict : "pending";
+              if (counts[verdict] !== undefined) counts[verdict]++;
+              return {
+                id: lm.id,
+                verdict: verdict,
+                zoom: r ? r.zoom : lm.zoom,
+                pitch: r ? r.pitch : lm.pitch,
+                bearing: r ? r.bearing : lm.bearing,
+                notes: r ? r.notes || "" : "",
               };
-              var blob = new Blob([JSON.stringify(output, null, 2)], {
-                type: "application/json",
-              });
-              var url = URL.createObjectURL(blob);
-              var a = document.createElement("a");
-              a.href = url;
-              a.download =
-                "verification-results-" +
-                new Date().toISOString().slice(0, 10) +
-                ".json";
-              a.click();
-              URL.revokeObjectURL(url);
-            }); // vp-export click
+            });
+            var output = {
+              exportDate: new Date().toISOString(),
+              totalLandmarks: vpLandmarks.length,
+              totalVerified: counts.verified,
+              totalAdjusted: counts.adjust,
+              totalDisproven: counts.disproven,
+              totalPending: vpLandmarks.length - counts.verified - counts.adjust - counts.disproven,
+              results: results,
+            };
+            var blob = new Blob([JSON.stringify(output, null, 2)], {
+              type: "application/json",
+            });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "verification-results-" + new Date().toISOString().slice(0, 10) + ".json";
+            a.click();
+            URL.revokeObjectURL(url);
+          }); // vp-export click
         }); // DOMContentLoaded
       })();
       // ============================================================
@@ -5699,11 +5359,7 @@
         >
         <span
           id="vp-counter"
-          style="
-            font-size: 11px;
-            color: #888;
-            font-family: &quot;Roboto Mono&quot;, monospace;
-          "
+          style="font-size: 11px; color: #888; font-family: &quot;Roboto Mono&quot;, monospace"
           >—</span
         >
       </div>
@@ -5713,11 +5369,7 @@
         <p>
           Load
           <code
-            style="
-              font-family: &quot;Roboto Mono&quot;, monospace;
-              font-size: 12px;
-              color: #e8a74b;
-            "
+            style="font-family: &quot;Roboto Mono&quot;, monospace; font-size: 12px; color: #e8a74b"
             >landmarks.json</code
           >
           to begin
@@ -5730,12 +5382,7 @@
       <div id="vp-main" style="display: none">
         <div
           id="vp-name"
-          style="
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 2px;
-            line-height: 1.3;
-          "
+          style="font-size: 15px; font-weight: 600; margin-bottom: 2px; line-height: 1.3"
         ></div>
         <div
           id="vp-meta"
@@ -5748,43 +5395,24 @@
         ></div>
 
         <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-          "
+          style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px"
         >
           <div>
-            <label>Zoom</label
-            ><input id="vp-zoom" type="number" step="0.5" min="10" max="22" />
+            <label>Zoom</label><input id="vp-zoom" type="number" step="0.5" min="10" max="22" />
           </div>
           <div>
-            <label>Pitch</label
-            ><input id="vp-pitch" type="number" step="5" min="0" max="85" />
+            <label>Pitch</label><input id="vp-pitch" type="number" step="5" min="0" max="85" />
           </div>
           <div>
             <label>Bearing</label
-            ><input
-              id="vp-bearing"
-              type="number"
-              step="15"
-              min="-180"
-              max="180"
-            />
+            ><input id="vp-bearing" type="number" step="15" min="-180" max="180" />
           </div>
         </div>
 
         <div class="vp-btn-group">
-          <button class="vp-verdict-verified" id="vp-btn-verified">
-            &#x2705; Verified
-          </button>
-          <button class="vp-verdict-adjust" id="vp-btn-adjust">
-            &#x2699;&#xfe0f; Adjust
-          </button>
-          <button class="vp-verdict-disproven" id="vp-btn-disproven">
-            &#x274c; Disproven
-          </button>
+          <button class="vp-verdict-verified" id="vp-btn-verified">&#x2705; Verified</button>
+          <button class="vp-verdict-adjust" id="vp-btn-adjust">&#x2699;&#xfe0f; Adjust</button>
+          <button class="vp-verdict-disproven" id="vp-btn-disproven">&#x274c; Disproven</button>
         </div>
 
         <div style="margin-bottom: 10px">
