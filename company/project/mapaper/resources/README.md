@@ -439,9 +439,9 @@ Validation spike: `stage-2-prototype-ids/spikes/spike-qvp1-landmark-params.md`
 
 The app logo assets are located in the `logo/` directory and follow the **Android Adaptive Icon guidelines** and the **Cartographic Luxe v2.0** design language:
 
-- **Background Layer (`logo/logo_background.png`):** A deep dark charcoal gray background (`#0B0B0D`) featuring a very subtle golden-amber (`#E8A74B`) cartographic grid and coordinate blueprint lines.
-- **Foreground Layer (`logo/logo_foreground.png`):** An elegant, minimalist golden-amber (`#E8A74B`) vector line art silhouette representing "MAPAPER" — a stylized combination of an architectural landmark tower, a map pin, and origami paper folds. It is centered and fits perfectly within the Android safe circular zone (66dp safe zone inside the 108dp x 108dp canvas).
-- **Combined Standard Icon (`logo/logo_combined.png`):** A high-resolution combined preview of the foreground and background layers as a unified launcher icon or standard branding asset.
+- **Background Layer (`logo/logo_background.png`):** A deep dark charcoal gray background (`#0B0B0D`) featuring a smooth charcoal-to-bronze radial vignette gradient with no grid lines, circles, or patterns.
+- **Foreground Layer (`logo/logo_foreground.png`):** An elegant, minimalist golden-amber (`#E8A74B`) vector-style silhouette representing "MAPAPER" — a stylized geometric letterform "M" constructed from overlapping origami folds that evoke the silhouette of modern landmark towers (completely removing the map-pin motif). It is centered and fits perfectly within the Android safe circular zone (66dp safe zone inside the 108dp x 108dp canvas) with clean transparent anti-aliased edges.
+- **Foreground Backup Layer (`logo/logo_foreground_backup.png`):** The original foreground layer with its solid black background before transparency processing.
 
 ### Android Project Integration
 

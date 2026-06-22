@@ -76,13 +76,11 @@ _(Max 4000 characters)_
 
 ## Graphic Assets
 
-| Asset                      | Spec                      | Status    |
-| :------------------------- | :------------------------ | :-------- |
-| App icon (512×512)         | PNG, no alpha             | 📝 Needed |
-| Feature graphic (1024×500) | JPG or PNG                | 📝 Needed |
-| Phone screenshots          | Min 2, max 8 (320–3840px) | 📝 Needed |
-| 7-inch tablet screenshots  | Optional                  | 📝 Needed |
-| 10-inch tablet screenshots | Optional                  | 📝 Needed |
+| App icon (512×512) | PNG, no alpha | ✅ Generated |
+| Feature graphic (1024×500) | JPG or PNG | 📝 Needed |
+| Phone screenshots | Min 2, max 8 (320–3840px) | 📝 Needed |
+| 7-inch tablet screenshots | Optional | 📝 Needed |
+| 10-inch tablet screenshots | Optional | 📝 Needed |
 
 > See `SCREENSHOT-MANIFEST.md` for the full screenshot plan.
 

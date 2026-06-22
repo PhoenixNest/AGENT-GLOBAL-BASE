@@ -67,9 +67,9 @@ cursive, tagline "Your world. Your wallpaper." on AmberBronze background.
 
 ## App Icon (512×512 px)
 
-Content: Map pin / globe icon on DeepInk `#0B0B0F` background with AmberBronze accent.
+Content: Origami-folded geometric "M" letterform on radial DeepInk/Bronze gradient background.
 
-**Status:** Launcher icon exists in app (`ic_launcher`). Needs 512×512 export for Play Store.
+**Status:** ✅ Generated. Dev team has imported adaptive icon assets (`logo_background.png` and `logo_foreground.png`) via Android Studio's built-in Image Asset Studio.
 
 ---
 
