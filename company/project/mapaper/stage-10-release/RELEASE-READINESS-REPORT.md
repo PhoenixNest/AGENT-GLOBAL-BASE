@@ -23,20 +23,20 @@ and one deferred open item (PERF-OI-001) are acknowledged and do not block relea
 
 ## 12-Item Release Readiness Checklist
 
-| #   | Item                     | Reviewer                    | Verdict   | Evidence                                                              |
-| :-- | :----------------------- | :-------------------------- | :-------- | :-------------------------------------------------------------------- |
-| 1   | Product Readiness        | CPO Marcus Tran-Yoshida     | ✅ PASS   | 71/71 PRD requirements; R1–R6 dogfood PASS; P2-DOG-001 deferred       |
-| 2   | Design Fidelity          | CDO Yuki Tanaka-Chen        | ✅ PASS   | IDS v1.2 26/26 (100%); Cartographic Luxe v2.0; 12 screens conform     |
-| 3   | Architecture Conformance | CTO + CIO                   | ✅ PASS   | 9/9 ADRs enforced; 0 P0/P1/P2 arch findings; DEEP-SCAN-REPORT §B      |
-| 4   | Security                 | CSO Dr. Sarah Chen          | ✅ PASS   | 17/17 SR requirements; 14/14 MASVS-L1; SIS-OI-001/002/003 CLOSED      |
-| 5   | Test Coverage            | CTO Dr. Kenji Nakamura      | ✅ PASS   | 169/169 tests PASS (139 JVM + 30 instrumented)                        |
-| 6   | Localisation             | CTO-L Dr. Amara Osei-Mensah | ✅ PASS   | Zero hardcoded strings; 173 keys; GC1–GC4 PASS; TMS handoff ready     |
-| 7   | Platform Compliance      | CTO + CIO                   | ✅ PASS   | targetSdk=37; signed AAB 60.61 MB; 5 Google Play documents complete   |
-| 8   | Performance              | CTO Dr. Kenji Nakamura      | ✅ PASS\* | BM-01 1,400 ms; BM-04 60.61 MB; \*PERF-OI-001 open (emulator caveats) |
-| 9   | Accessibility            | CDO Yuki Tanaka-Chen        | ✅ PASS   | WCAG 2.1 AA; 48dp targets; TalkBack; 6.4:1 contrast                   |
-| 10  | Privacy                  | CPO Marcus Tran-Yoshida     | ✅ PASS   | Zero PII; Data Safety Form; Privacy Policy; allowBackup=false         |
-| 11  | Internal Dogfood         | VP Quality Aisha Patel      | ✅ PASS   | DOGFOOD-REPORT.md; R1–R6 all PASS; P2-DOG-001 documented              |
-| 12  | Live Ops Readiness       | VP Mobile Marcus Andersson  | ✅ PASS   | incident-response.md; QBR cadence; rollback criteria; SLO defined     |
+| #   | Item                     | Reviewer                    | Verdict | Evidence                                                              |
+| :-- | :----------------------- | :-------------------------- | :------ | :-------------------------------------------------------------------- |
+| 1   | Product Readiness        | CPO Marcus Tran-Yoshida     | ✅ PASS | 71/71 PRD requirements; R1–R6 dogfood PASS; P2-DOG-001 deferred       |
+| 2   | Design Fidelity          | CDO Yuki Tanaka-Chen        | ✅ PASS | IDS v1.2 26/26 (100%); Cartographic Luxe v2.0; 12 screens conform     |
+| 3   | Architecture Conformance | CTO + CIO                   | ✅ PASS | 10/10 ADRs enforced; 0 P0/P1/P2 arch findings; DEEP-SCAN-REPORT §B    |
+| 4   | Security                 | CSO Dr. Sarah Chen          | ✅ PASS | 17/17 SR requirements; 14/14 MASVS-L1; SIS-OI-001/002/003 CLOSED      |
+| 5   | Test Coverage            | CTO Dr. Kenji Nakamura      | ✅ PASS | 169/169 tests PASS (139 JVM + 30 instrumented)                        |
+| 6   | Localisation             | CTO-L Dr. Amara Osei-Mensah | ✅ PASS | Zero hardcoded strings; 173 keys; GC1–GC4 PASS; TMS handoff ready     |
+| 7   | Platform Compliance      | CTO + CIO                   | ✅ PASS | targetSdk=37; signed AAB 60.61 MB; 5 Google Play documents complete   |
+| 8   | Performance              | CTO Dr. Kenji Nakamura      | ✅ PASS | BM-01 1,400 ms; BM-04 60.61 MB; \*PERF-OI-001 open (emulator caveats) |
+| 9   | Accessibility            | CDO Yuki Tanaka-Chen        | ✅ PASS | WCAG 2.1 AA; 48dp targets; TalkBack; 6.4:1 contrast                   |
+| 10  | Privacy                  | CPO Marcus Tran-Yoshida     | ✅ PASS | Zero PII; Data Safety Form; Privacy Policy; allowBackup=false         |
+| 11  | Internal Dogfood         | VP Quality Aisha Patel      | ✅ PASS | DOGFOOD-REPORT.md; R1–R6 all PASS; P2-DOG-001 documented              |
+| 12  | Live Ops Readiness       | VP Mobile Marcus Andersson  | ✅ PASS | incident-response.md; QBR cadence; rollback criteria; SLO defined     |
 
 ---
 

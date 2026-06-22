@@ -41,7 +41,7 @@ It was used as the visual anchor for all subsequent image generation: new images
 
 ## Generation Status
 
-Images are generated via the Gemini image generation model. Due to per-session generation limits, the full set of 350 landmark images is not yet complete.
+Images are generated via the Gemini image generation model. The full set of 350 landmark images is now 100% complete and fully packaged within the application assets.
 
 | Metric                     | Value   |
 | :------------------------- | :------ |

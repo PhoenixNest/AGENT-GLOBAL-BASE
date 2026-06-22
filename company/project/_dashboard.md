@@ -6,7 +6,7 @@
 | **Status**       | Authoritative                                                                                                                       |
 | **Owners**       | CTO Dr. Kenji Nakamura + VP Platform David Okonkwo                                                                                  |
 | **Sourced From** | Per-project `progress.md` instances (Layer 1) + per-project `checkpoints/*.json` files (Layer 3).                                   |
-| **Refresh**      | Daily during active execution windows; weekly during steady-state. Auto-refresh sections marked. Last hand-refresh: **2026-06-18**. |
+| **Refresh**      | Daily during active execution windows; weekly during steady-state. Auto-refresh sections marked. Last hand-refresh: **2026-06-22**. |
 | **Effective**    | 2026-04-21 — open for cross-project read; no project may bypass this dashboard once it enters Stage 1+ (PRD authored).              |
 
 ---
@@ -43,7 +43,7 @@ This dashboard **aggregates** that upstream source. If the dashboard disagrees w
 
 | Project ID  | Project Name                                         | Pipeline         | Stage | Stage Entry Date | Days In Stage | Owner      | P0/P1 Open | Risk |
 | :---------- | :--------------------------------------------------- | :--------------- | :---- | :--------------- | :------------ | :--------- | :--------- | :--- |
-| MAPAPER-001 | MAPAPER — Android 3D-Landmark Wallpaper (Mapbox Std) | Mobile (Android) | 10    | 2026-06-17       | 1             | CTO + User | 0 / 0      | 🟢   |
+| MAPAPER-001 | MAPAPER — Android 3D-Landmark Wallpaper (Mapbox Std) | Mobile (Android) | 10    | 2026-06-17       | 5             | CTO + User | 0 / 0      | 🟢   |
 
 **Baseline note.** MAPAPER-001: Stage 1 entry 2026-05-29 · Stage 10 complete 2026-06-18. Release Readiness Check complete — all 12 items PASS; 7/7 C-suite unanimous; User Approval Gate open for Stage 11. See `company/project/mapaper/README.md` for full index.
 

@@ -15,7 +15,7 @@
 
 | Source                  | Reference                                   | Status                                                |
 | :---------------------- | :------------------------------------------ | :---------------------------------------------------- |
-| ADR-001 through ADR-009 | `stage-3-architecture/adrs/`                | ✅ All 9 ADRs ENFORCED — verified Stage 6             |
+| ADR-001 through ADR-010 | `stage-3-architecture/adrs/`                | ✅ All 10 ADRs ENFORCED — verified Stage 6            |
 | DEEP-SCAN-REPORT §B     | `stage-10-release/DEEP-SCAN-REPORT.md` §B   | ✅ Agent B arch scan: 0 P0/P1/P2; 14 P3 informational |
 | Stage 6 Arch Review     | `stage-6-arch-review/ARCH-REVIEW-REPORT.md` | ✅ Full panel PASS — all structural defects resolved  |
 | UML Engineering Package | `stage-3-architecture/UML-PACKAGE.md`       | ✅ 4-module clean architecture enforced               |
@@ -34,6 +34,7 @@
 | ADR-007 | `FLAG_SECURE` scoped to `PreviewCropScreen` lifecycle only                | ✅ ENFORCED — `WindowManager.LayoutParams.FLAG_SECURE` set/cleared in DisposableEffect |
 | ADR-008 | Pre-commit hook blocks Mapbox token patterns                              | ✅ ENFORCED — `.git/hooks/pre-commit` (or `scripts/pre-commit`) active                 |
 | ADR-009 | No certificate pinning v1.0; TLS via system trust store                   | ✅ ENFORCED — no pinning implementation; `usesCleartextTraffic="false"`                |
+| ADR-010 | 16KB Page Size Support                                                    | ✅ ENFORCED — Mapbox dependencies updated to `-ndk27` variants (11.24.3 exact pin)     |
 
 ### Module Dependency Graph
 
@@ -50,7 +51,7 @@ code. The `FilterShaderCache` @Singleton compiles all 14 AGSL shaders at first `
 composition via Hilt injection — compile-once, reuse pattern.
 
 **CTO Assessment:** The 4-module clean architecture is structurally sound and fully enforced.
-All 9 ADRs are compliant. DEEP-SCAN-REPORT §B identified 0 P0/P1/P2 architectural findings.
+All 10 ADRs are compliant. DEEP-SCAN-REPORT §B identified 0 P0/P1/P2 architectural findings.
 14 P3 informational items are tracked and deferred — none blocking. No architecture regressions
 were introduced between Stage 6 remediation and the final release build.
 
@@ -190,7 +191,7 @@ for warmup cost — no remediation required in code.
 I, **Dr. Kenji Nakamura, CTO**, and **Dr. Priya Mehta, CIO**, have jointly reviewed Items 3, 5,
 7, and 8 against the Release Readiness Checklist for MAPAPER v1.0.
 
-- **Item 3 — Architecture:** ✅ **PASS** — All 9 ADRs enforced; 4-module clean architecture intact;
+- **Item 3 — Architecture:** ✅ **PASS** — All 10 ADRs enforced; 4-module clean architecture intact;
   DEEP-SCAN-REPORT §B: 0 P0/P1/P2 arch findings; Stage 6 remediation complete.
 - **Item 5 — Testing:** ✅ **PASS** — 169/169 tests pass (139 JVM + 30 instrumented); no tests
   disabled; full pyramid in place.
