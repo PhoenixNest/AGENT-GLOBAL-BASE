@@ -86,7 +86,7 @@ class LandmarkPanelViewModel @Inject constructor(
                     HistoryEntryEnriched(
                         entry = entry,
                         landmark = landmark,
-                        landmarkName = landmark?.name ?: entry.landmarkId,
+                        landmarkName = landmark?.nameEn ?: entry.landmarkId,
                         landmarkCity = landmark?.city ?: "",
                         landmarkCountry = landmark?.country ?: "",
                         filterLabel = filterType.displayLabel(),

@@ -82,15 +82,15 @@ fun LandmarkDetailSheet(
     }
 
     ResponsiveSheet(
-        title = landmark.name,
+        title = landmark.nameEn,
         closeContentDescription = stringResource(R.string.panel_landmark_detail_close),
         onDismiss = onDismiss,
     ) {
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-            // English-name subtitle — shown only when it differs from the localized title
-            if (landmark.nameEn.isNotBlank() && landmark.nameEn != landmark.name) {
+            // Native-name subtitle — shown only when it differs from the English title
+            if (landmark.name.isNotBlank() && landmark.name != landmark.nameEn) {
                 Text(
-                    text = landmark.nameEn.uppercase(),
+                    text = landmark.name.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     color = ContentSecondary,
                     letterSpacing = 1.5.sp,

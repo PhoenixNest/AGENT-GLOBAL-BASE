@@ -83,7 +83,7 @@ fun LandmarkNameplate(
         exit = fadeOut(),
         modifier = modifier,
     ) {
-        val nameplateCD = "${landmark.name}, ${countryDisplayName(landmark.country)}"
+        val nameplateCD = "${landmark.nameEn}, ${countryDisplayName(landmark.country)}"
         Column(
             // `endInset` bounds the nameplate's width so it clears the right control rail on the
             // foldable inner screen (384px end inset @840dp, 424px @1200dp).
@@ -96,7 +96,7 @@ fun LandmarkNameplate(
                 .clickable(onClick = onTap),
         ) {
             Text(
-                text = landmark.name,
+                text = landmark.nameEn,
                 style = MaterialTheme.typography.displayLarge.copy(shadow = nameShadow),
                 color = MaterialTheme.colorScheme.onSurface,
             )

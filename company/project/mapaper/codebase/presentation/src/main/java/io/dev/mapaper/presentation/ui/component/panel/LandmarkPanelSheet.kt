@@ -67,6 +67,7 @@ import io.dev.mapaper.presentation.theme.SurfaceS2
 import io.dev.mapaper.presentation.ui.component.common.MapaperChip
 import io.dev.mapaper.presentation.ui.component.common.ResponsiveSheet
 import io.dev.mapaper.presentation.ui.util.countryDisplayName
+import io.dev.mapaper.presentation.ui.util.countryFlagEmoji
 import io.dev.mapaper.presentation.ui.util.formatMillions
 import io.dev.mapaper.presentation.ui.util.landmarkGradient
 import io.dev.mapaper.presentation.ui.viewmodel.LandmarkPanelViewModel
@@ -120,11 +121,27 @@ fun LandmarkPanelSheet(
     // Transport hubs belong exclusively in the Transport tab; filter them from the Featured list
     // shown in the Landmarks tab so the two tabs have strictly non-overlapping content.
     val featuredInLandmarksTab = remember(panelState.featured) {
-        panelState.featured.filter { it.type != LandmarkType.transportation }
+        val nonTransportFeatured = panelState.featured.filter { it.type != LandmarkType.transportation }
+        val seenCities = mutableSetOf<String>()
+        nonTransportFeatured.filter { landmark ->
+            if (landmark.city in PremiumBadgeCities && landmark.city !in seenCities) {
+                seenCities.add(landmark.city)
+                true
+            } else {
+                false
+            }
+        }
     }
 
     val groupedLandmarks = remember(filteredCountryLandmarks) {
-        filteredCountryLandmarks.groupBy { it.country }.entries.sortedBy { it.key }
+        filteredCountryLandmarks.groupBy { it.country }.entries.sortedBy { countryDisplayName(it.key) }
+    }
+
+    val airports = remember(transportLandmarks) {
+        transportLandmarks.filter { it.mapboxIconId == "airport" }
+    }
+    val trainStations = remember(transportLandmarks) {
+        transportLandmarks.filter { it.mapboxIconId == "train-station" }
     }
 
     val listState = rememberLazyListState()
@@ -254,7 +271,9 @@ fun LandmarkPanelSheet(
                 }
                 groupedLandmarks.forEach { (country, landmarks) ->
                     stickyHeader(key = "header_$country") {
-                        SectionHeaderAmber(text = countryDisplayName(country))
+                        val flag = countryFlagEmoji(country)
+                        val displayName = countryDisplayName(country)
+                        SectionHeaderAmber(text = "$flag $displayName")
                     }
                     items(landmarks, key = { it.id }) { landmark ->
                         LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
@@ -262,8 +281,26 @@ fun LandmarkPanelSheet(
                 }
             } else {
                 // ── Transport tab ──────────────────────────────────────────────
-                items(transportLandmarks, key = { "transport_${it.id}" }) { landmark ->
-                    LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
+                item(key = "transportation_heading") {
+                    SectionHeaderAmber(text = stringResource(R.string.panel_landmark_transport_heading))
+                }
+
+                if (airports.isNotEmpty()) {
+                    item(key = "airports_heading") {
+                        SectionHeaderAmber(text = stringResource(R.string.panel_landmark_airports_heading))
+                    }
+                    items(airports, key = { "airport_${it.id}" }) { landmark ->
+                        LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
+                    }
+                }
+
+                if (trainStations.isNotEmpty()) {
+                    item(key = "train_stations_heading") {
+                        SectionHeaderAmber(text = stringResource(R.string.panel_landmark_stations_heading))
+                    }
+                    items(trainStations, key = { "station_${it.id}" }) { landmark ->
+                        LandmarkRow(landmark = landmark, onClick = { onLandmarkSelected(landmark) })
+                    }
                 }
             }
         }
@@ -311,7 +348,7 @@ private fun LandmarkCard(
         }
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
             Text(
-                text = landmark.name,
+                text = landmark.nameEn,
                 style = MaterialTheme.typography.bodySmall,
                 color = ContentPrimary,
                 maxLines = 2,
@@ -374,7 +411,7 @@ internal fun LandmarkRow(
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = landmark.name,
+                text = landmark.nameEn,
                 style = MaterialTheme.typography.bodyLarge,
                 color = ContentPrimary,
             )

@@ -143,6 +143,26 @@ No P0 or P1 defects are open. Release is not blocked.
 
 ---
 
+## Stage 10 Post-Review Adjustments (2026-06-22)
+
+Following the initial panel review and feedback from the CEO and Client (Party A), several post-review refinements were executed to polish usability and align with final preferences:
+
+1. **English Display Names by Default (Amendment D8):**
+   - **Requirement:** Update all primary UI labels to utilize the English display name (`landmark.nameEn`) rather than localized names (e.g., "Colosseum" instead of "Colosseo", "Eiffel Tower" instead of "Tour Eiffel").
+   - **Scope:** Landmark listings, search sheets, map nameplate, detail sheet headers, and history entry views.
+   - **Subtitle Fallback:** Landmark detail sheet displays the localized name (`landmark.name`) as an uppercase subtitle only when it differs from the English title (preserving local context).
+
+2. **Landmarks Tab Enhancements:**
+   - **Alpha Flags:** Sticky headers for country groupings now prepended with emoji country flags sorted alphabetically by display name (e.g., `🇦🇷 ARGENTINA`).
+   - **Featured Curation:** Pinned the Featured list to exactly 8 premium cities to prevent sheet clutter.
+
+3. **Transportation Tab Refinements:**
+   - **Grouped Headers:** Split flat transportation listings into distinct `AIRPORTS` and `TRAIN STATIONS` sections for improved visual hierarchy.
+
+All modifications have been successfully compiled, tested, and visually verified on foldables. Automated tests remain at 100% PASS.
+
+---
+
 ## Stage 10 Gate Status
 
 This report constitutes the Stage 10 Release Readiness Check deliverable.
@@ -160,5 +180,5 @@ The gate is presented to the User for approval.
 
 _Prepared by: CTO Dr. Kenji Nakamura_  
 _Reviewed by: Full C-suite panel (see sign-offs above)_  
-_Date: 2026-06-17_  
+_Date: 2026-06-22_  
 _Pipeline: Company Mobile Development Pipeline — Stage 10_

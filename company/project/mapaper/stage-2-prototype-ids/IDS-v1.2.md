@@ -31,6 +31,7 @@ All amendments were identified during the Phase 10A CDO Design Fidelity Scan con
 | **D2**    | P3       | §2.2 Typography      | Monospace font for coordinates  | **Accepted — GoogleSans confirmed as production variant**          |
 | **D4**    | P3       | §3.5 Sheet handle    | Handle dimensions and color     | **Accepted — 36×4dp AmberBronze@60% confirmed as premium variant** |
 | **D7**    | P3       | §8.1 Filter order    | Canonical filter strip ordering | **IDS §8.1 table updated to match FSG v1.2 canonical order**       |
+| **D8**    | P3       | §6.1 & §6.2 Sheets   | English names by default        | **Accepted — English name primary title; native name subtitle**    |
 | **D-TUT** | P3       | §5.9 TutorialOverlay | Dialog corner radius            | **Accepted — 24dp confirmed as production spec**                   |
 
 ---
@@ -176,6 +177,25 @@ was a prototype-era estimate predating the M3 shape scale alignment.
 
 ---
 
+## D8 — English Primary Titles & Local Subtitles
+
+### IDS v1.1 §6.1 & §6.2 (original)
+
+Landmarks panel and detail sheets utilized localized/native titles as primary headers and English names as subtitles/metadata.
+
+### Amendment D8
+
+**Production implementation:**
+
+- Primary display titles across all UI screens (Landmark card, row list, map nameplate, history, and search results) use the English name (`landmark.nameEn`).
+- The landmark detail sheet uses `landmark.nameEn` as the primary title. The native language name (`landmark.name`) is displayed as an uppercase subtitle (e.g. **TOUR EIFFEL**, **COLOSSEO**) only when it differs from the English name.
+
+**Rationale:** Based on client and CEO feedback during the Stage 10 Release Readiness Check, displaying English names as the primary identifier across all lists and maps ensures consistent usability for English-language targets, while displaying native names as subtitles preserves cultural context and visual cartographic immersion.
+
+**CDO Decision:** Accepted. Primary display title spec updated to English (`nameEn`) with native name (`name`) as detail subtitle.
+
+---
+
 ## Non-Amended Items
 
 The following items were flagged during the audit review but were confirmed correct against the
@@ -193,9 +213,9 @@ FSG v1.2 or prototype.md v1.1 and are **not amendments**:
 
 **Yuki Tanaka-Chen, CDO:** This amendment sheet is approved and effective immediately.
 
-All five amendments (D1, D2, D4, D7, D-TUT) are **permanent production specifications** for
+All six amendments (D1, D2, D4, D7, D8, D-TUT) are **permanent production specifications** for
 MAPAPER v1.0. They shall not be treated as regressions or defects in any Stage 10 gate evaluation.
 IDS v1.1 continues to govern all non-amended sections.
 
-**Date:** 2026-06-17
+**Date:** 2026-06-22
 **Amendment Source:** Phase 10A Design Fidelity Scan

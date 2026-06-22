@@ -43,6 +43,8 @@
     <string name="panel_landmark_featured_heading">Featured</string>
     <string name="panel_landmark_country_heading">Country Landmarks</string>
     <string name="panel_landmark_transport_heading">Transportation Hubs</string>
+    <string name="panel_landmark_airports_heading">Airports</string>
+    <string name="panel_landmark_stations_heading">Train Stations</string>
     <string name="panel_landmark_tabs_landmarks">Landmarks</string>
     <string name="panel_landmark_tabs_transport">Transport</string>
     <string name="panel_landmark_all_countries_chip">All</string>

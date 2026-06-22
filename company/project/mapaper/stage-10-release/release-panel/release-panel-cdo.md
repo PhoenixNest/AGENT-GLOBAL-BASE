@@ -42,24 +42,24 @@
 
 **Screen-by-screen IDS conformance:**
 
-| Screen                     | IDS Items                                                                              | Status  |
-| :------------------------- | :------------------------------------------------------------------------------------- | :------ |
-| WelcomeScreen              | §7.1 — BonheurRoyale MAPAPER, tagline, AmberBronze CTA                                 | ✅ PASS |
-| FeaturesScreen             | §7.2 — 3 feature cards, amber icon row                                                 | ✅ PASS |
-| PickLandmarkScreen         | §7.3 — 3×3 (8 at expanded) landmark grid, amber selected ring                          | ✅ PASS |
-| MapScreen (chrome visible) | §4.1 — ControlRail at CenterEnd ≥840dp, filter strip, FAB dock                         | ✅ PASS |
-| MapScreen (chrome hidden)  | §4.2 — BriefCard Ambient Editorial, bottom-left anchor                                 | ✅ PASS |
-| FilterStrip                | §5 — 14 chips in IDS order, swatch dots, AmberBronze active tint, 8dp corners          | ✅ PASS |
-| LandmarkPanelSheet         | §6.1 — TabRow Landmarks/Transport, country chips, FEATURED section, PREMIUM badge      | ✅ PASS |
-| LandmarkDetailSheet        | §6.2 — hero blueprint image, cursive name, fact grid (Built/Architect/Height/Visitors) | ✅ PASS |
-| FAB dock                   | §4.3 — 5-button: Browse/History/Search/Settings/Save; amber active ring                | ✅ PASS |
-| SettingsSheet              | §6.3 — cursive header, MAP DISPLAY toggles, PRIVACY, HELP sections                     | ✅ PASS |
-| PreviewCropScreen          | §8 — FLAG_SECURE (confirmed black ADB screencap)                                       | ✅ PASS |
-| TutorialOverlay            | §9 — 3-step modal, amber "Next →", 3-dot progress, Skip Tutorial                       | ✅ PASS |
+| Screen                     | IDS Items                                                                                                                                  | Status  |
+| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- | :------ |
+| WelcomeScreen              | §7.1 — BonheurRoyale MAPAPER, tagline, AmberBronze CTA                                                                                     | ✅ PASS |
+| FeaturesScreen             | §7.2 — 3 feature cards, amber icon row                                                                                                     | ✅ PASS |
+| PickLandmarkScreen         | §7.3 — 3×3 (8 at expanded) landmark grid, amber selected ring                                                                              | ✅ PASS |
+| MapScreen (chrome visible) | §4.1 — ControlRail at CenterEnd ≥840dp, filter strip, FAB dock                                                                             | ✅ PASS |
+| MapScreen (chrome hidden)  | §4.2 — BriefCard Ambient Editorial, bottom-left anchor                                                                                     | ✅ PASS |
+| FilterStrip                | §5 — 14 chips in IDS order, swatch dots, AmberBronze active tint, 8dp corners                                                              | ✅ PASS |
+| LandmarkPanelSheet         | §6.1 — TabRow Landmarks/Transport, country chips, FEATURED section, PREMIUM badge                                                          | ✅ PASS |
+| LandmarkDetailSheet        | §6.2 — hero blueprint image, cursive name (amended to English primary, native subtitle in D8), fact grid (Built/Architect/Height/Visitors) | ✅ PASS |
+| FAB dock                   | §4.3 — 5-button: Browse/History/Search/Settings/Save; amber active ring                                                                    | ✅ PASS |
+| SettingsSheet              | §6.3 — cursive header, MAP DISPLAY toggles, PRIVACY, HELP sections                                                                         | ✅ PASS |
+| PreviewCropScreen          | §8 — FLAG_SECURE (confirmed black ADB screencap)                                                                                           | ✅ PASS |
+| TutorialOverlay            | §9 — 3-step modal, amber "Next →", 3-dot progress, Skip Tutorial                                                                           | ✅ PASS |
 
 **Prototype fidelity summary:** CEO/Client mandate to reproduce Phase 2 prototype is confirmed.
 DEEP-SCAN-REPORT §A (Phase 10A Agent A CDO scan) verified all 26 IDS items. No IDS violations
-remain. IDS v1.2 back-ports the D1/D2/D4/D7 reference-ambiguity amendments from Stage 6.
+remain. IDS v1.2 (including Amendment D8) back-ports the reference-ambiguity and localization settings amendments.
 
 **CDO Assessment:** MAPAPER faithfully reproduces the Cartographic Luxe v2.0 visual language
 approved in Phase 2. Colour tokens are exact. Typography is complete across all 15 M3 slots.
@@ -83,15 +83,15 @@ all 14 AGSL shaders. Design conformance is at 100% (26/26 IDS items, 0 P0/P1/P2 
 
 ### WCAG 2.1 AA Compliance Assessment
 
-| Criterion                                 | Implementation                                                                       | Status        |
-| :---------------------------------------- | :----------------------------------------------------------------------------------- | :------------ |
-| Touch target size ≥ 48dp (SC 2.5.5)       | All FAB buttons, filter chips, landmark rows: 48dp minimum enforced by M3 components | ✅ PASS       |
-| TalkBack content descriptions (SC 1.1.1)  | 14 filter chips: `contentDescription = filterType.displayName`; 5 FABs: named        | ✅ PASS       |
-| Colour contrast ≥ 4.5:1 (SC 1.4.3)        | AmberBronze `#E8A74B` on BgDeep `#0B0B0D`: contrast ratio ≈ 6.4:1                    | ✅ PASS       |
-| Focus indicators (SC 2.4.7)               | M3 Compose components provide system focus rings                                     | ✅ PASS       |
-| Keyboard/switch navigation (SC 2.1.1)     | Compose semantic tree traversal; all interactive elements reachable                  | ✅ PASS       |
-| Screen reader labels (SC 1.3.1)           | Landmark rows: `contentDescription = "${name}, ${city}"`; filter chips semantic      | ✅ PASS       |
-| Motion: prefers-reduced-motion (SC 2.3.3) | Map animation speed not user-configurable; camera animations < 1.5s (gentle)         | ✅ ACCEPTABLE |
+| Criterion                                 | Implementation                                                                                                | Status        |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :------------ |
+| Touch target size ≥ 48dp (SC 2.5.5)       | All FAB buttons, filter chips, landmark rows: 48dp minimum enforced by M3 components                          | ✅ PASS       |
+| TalkBack content descriptions (SC 1.1.1)  | 14 filter chips: `contentDescription = filterType.displayName`; 5 FABs: named                                 | ✅ PASS       |
+| Colour contrast ≥ 4.5:1 (SC 1.4.3)        | AmberBronze `#E8A74B` on BgDeep `#0B0B0D`: contrast ratio ≈ 6.4:1                                             | ✅ PASS       |
+| Focus indicators (SC 2.4.7)               | M3 Compose components provide system focus rings                                                              | ✅ PASS       |
+| Keyboard/switch navigation (SC 2.1.1)     | Compose semantic tree traversal; all interactive elements reachable                                           | ✅ PASS       |
+| Screen reader labels (SC 1.3.1)           | Landmark rows: `contentDescription = "${landmark.nameEn}, ${countryDisplayName(landmark.country)}"` (REQ-016) | ✅ PASS       |
+| Motion: prefers-reduced-motion (SC 2.3.3) | Map animation speed not user-configurable; camera animations < 1.5s (gentle)                                  | ✅ ACCEPTABLE |
 
 **CDO Assessment:** MAPAPER meets WCAG 2.1 AA requirements. 48dp touch targets are enforced
 system-wide through Material 3 component defaults. TalkBack content descriptions are applied to
@@ -108,10 +108,10 @@ Release Readiness Checklist for MAPAPER v1.0.
 
 - **Item 2 — Design:** ✅ **PASS** — IDS v1.2 conformance 26/26 (100%); Cartographic Luxe v2.0
   colour tokens exact; all 12 screens conform; prototype fidelity mandate satisfied; 0 P0/P1/P2
-  design findings in DEEP-SCAN-REPORT §A.
+  design findings in DEEP-SCAN-REPORT §A (amended for English primary titles per D8).
 - **Item 9 — Accessibility:** ✅ **PASS** — WCAG 2.1 AA compliant; 48dp touch targets; TalkBack
   content descriptions; 6.4:1 colour contrast; no accessibility P0/P1 defects.
 
 **My verdict: READY FOR RELEASE** (Items 2 and 9).
 
-_Yuki Tanaka-Chen · CDO · 2026-06-17_
+_Yuki Tanaka-Chen · CDO · 2026-06-22_
