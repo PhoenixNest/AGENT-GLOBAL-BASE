@@ -22,16 +22,18 @@ class HistoryRepositoryImpl @Inject constructor(
     override fun getHistory(): Flow<List<HistoryEntry>> =
         dataStore.data.map { prefs ->
             prefs[HISTORY_JSON]?.let { json.decodeFromString<List<HistoryEntry>>(it) }
+                ?.distinctBy { it.landmarkId }
                 ?: emptyList()
         }
 
-    // FIFO cap: newest first, evict tail at 200
+    // FIFO cap: newest first, evict duplicates, limit to 200
     override suspend fun addEntry(entry: HistoryEntry) {
         dataStore.edit { prefs ->
             val current = prefs[HISTORY_JSON]
                 ?.let { json.decodeFromString<List<HistoryEntry>>(it) }
                 ?: emptyList()
-            val updated = (listOf(entry) + current).take(200)
+            val filtered = current.filter { it.landmarkId != entry.landmarkId }
+            val updated = (listOf(entry) + filtered).take(200)
             prefs[HISTORY_JSON] = json.encodeToString(updated)
         }
     }
