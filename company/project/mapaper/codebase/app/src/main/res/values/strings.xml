@@ -6,5 +6,5 @@
 -->
 <resources>
     <!-- Brand name — must never be translated (ADR-005, NFR-LOC-01) -->
-    <string name="app_name" translatable="false">Mapaper</string>
+    <string name="app_name" translatable="false">MAPAPER</string>
 </resources>
