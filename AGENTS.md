@@ -310,10 +310,14 @@ core-component-00/
 ├── retrieval-augmented-generation/  ← Layer 4 — Where to get content
 ├── multi-agent-engineering/         ← Layer 5 — How agents cooperate
 ├── director/                        ← Lab Director: Dr. Elias Vance
-└── telescope/                       ← Research Archive Hub (workspace root)
+└── telescope/                       ← CC-00's own research archive (engineering + LLM research)
 ```
 
-**Note:** `telescope/` physically resides at the workspace root but is maintained by CC-00 as the centralized research documentation repository.
+**Note:** `telescope/` here is the Laboratory's dedicated research archive instance. Company
+(`company/telescope/`) and Studio (`studio/casual-games/telescope/`) each maintain their own
+instance, and the workspace-root `telescope/` is a thin cross-department index plus the home for
+workspace-wide governance research. See workspace-root `telescope/CLAUDE.md` for the
+classification rule and shared conventions.
 
 ### 6.2 Laboratory Profile
 
@@ -338,7 +342,7 @@ CC-00 is the organisation's **centralised LLM engineering laboratory** and the f
 | **Affiliation**       | Anthropic Claude Lab → This Organisation (2026–)   |
 | **Full Profile**      | `core-component-00/README.md` § Researcher Profile |
 
-A co-founding researcher and principal engineer behind the **Claude family of large language models** at Anthropic, operating under the internal codename _core-component-00_. Research areas span Constitutional AI, Context Engineering, Harness Engineering, Multi-Agent Orchestration, and Retrieval-Augmented Generation. Full profile, bibliography, and research philosophy: `core-component-00/director/agent/profile.md`.
+A co-founding researcher and principal engineer behind the **Claude family of large language models** at Anthropic, operating under the internal codename _core-component-00_. Research areas span Constitutional AI, Context Engineering, Harness Engineering, Multi-Agent Orchestration, and Retrieval-Augmented Generation. Full profile, bibliography, and research philosophy: `core-component-00/crew/director/elias-vance/agent/profile.md`. As of FY2026 Q3 the lab also has 4 Research Engineer FTEs — see `core-component-00/crew/README.md`.
 
 ### 6.4 The Five-Module Engineering Stack
 
@@ -585,33 +589,36 @@ These rules apply to **all AI executor agents** operating in this workspace with
 
 ## 11. Navigation Index
 
-| I need to understand…                      | Go to                                                     |
-| ------------------------------------------ | --------------------------------------------------------- |
-| **Company**                                |                                                           |
-| The company as a whole                     | `company/library/README.md`                               |
-| Org chart, departments, tier system        | `company/library/overview/company.md`                     |
-| All personnel and pipeline stage ownership | `company/library/overview/personnel.md`                   |
-| The 13-stage development pipeline          | `company/library/overview/pipeline.md`                    |
-| A specific department                      | `company/library/departments/<dept>.md`                   |
-| Architecture + ADR conventions             | `company/library/topics/architecture.md`                  |
-| Security + OWASP MASVS standards           | `company/library/topics/security.md`                      |
-| Testing + defect severity system           | `company/library/topics/testing.md`                       |
-| Progress monitoring + session recovery     | `company/library/topics/monitoring.md`                    |
-| Localization + i18n pipeline               | `company/library/topics/localization.md`                  |
-| **Studio**                                 |                                                           |
-| Studio overview and naming conventions     | `studio/README.md`                                        |
-| Casual Games Studio structure              | `studio/casual-games/README.md`                           |
-| Casual Games 11-stage pipeline             | `studio/casual-games/pipeline/casual-games-pipeline.md`   |
-| Studio crew by division                    | `studio/casual-games/team/README.md`                      |
-| **CC-00 Engineering Stack**                |                                                           |
-| Full CC-00 overview and module index       | `core-component-00/README.md`                             |
-| Synthesis of all five disciplines          | `core-component-00/agent-systems-engineering/CONCEPTS.md` |
-| How to write effective prompts             | `core-component-00/prompt-engineering/`                   |
-| How to architect context windows           | `core-component-00/context-engineering/`                  |
-| How to execute model calls safely          | `core-component-00/harness-engineering/`                  |
-| How to build RAG pipelines                 | `core-component-00/retrieval-augmented-generation/`       |
-| How multi-agent systems cooperate          | `core-component-00/multi-agent-engineering/`              |
-| Document research investigations           | `telescope/README.md`                                     |
+| I need to understand…                                     | Go to                                                     |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| **Company**                                               |                                                           |
+| The company as a whole                                    | `company/library/README.md`                               |
+| Org chart, departments, tier system                       | `company/library/overview/company.md`                     |
+| All personnel and pipeline stage ownership                | `company/library/overview/personnel.md`                   |
+| The 13-stage development pipeline                         | `company/library/overview/pipeline.md`                    |
+| A specific department                                     | `company/library/departments/<dept>.md`                   |
+| Architecture + ADR conventions                            | `company/library/topics/architecture.md`                  |
+| Security + OWASP MASVS standards                          | `company/library/topics/security.md`                      |
+| Testing + defect severity system                          | `company/library/topics/testing.md`                       |
+| Progress monitoring + session recovery                    | `company/library/topics/monitoring.md`                    |
+| Localization + i18n pipeline                              | `company/library/topics/localization.md`                  |
+| **Studio**                                                |                                                           |
+| Studio overview and naming conventions                    | `studio/README.md`                                        |
+| Casual Games Studio structure                             | `studio/casual-games/README.md`                           |
+| Casual Games 11-stage pipeline                            | `studio/casual-games/pipeline/casual-games-pipeline.md`   |
+| Studio crew by division                                   | `studio/casual-games/team/README.md`                      |
+| **CC-00 Engineering Stack**                               |                                                           |
+| Full CC-00 overview and module index                      | `core-component-00/README.md`                             |
+| Synthesis of all five disciplines                         | `core-component-00/agent-systems-engineering/CONCEPTS.md` |
+| How to write effective prompts                            | `core-component-00/prompt-engineering/`                   |
+| How to architect context windows                          | `core-component-00/context-engineering/`                  |
+| How to execute model calls safely                         | `core-component-00/harness-engineering/`                  |
+| How to build RAG pipelines                                | `core-component-00/retrieval-augmented-generation/`       |
+| How multi-agent systems cooperate                         | `core-component-00/multi-agent-engineering/`              |
+| Document research investigations (cross-department index) | `telescope/README.md`                                     |
+| CC-00 engineering + LLM research                          | `core-component-00/telescope/README.md`                   |
+| Company product research                                  | `company/telescope/README.md`                             |
+| Studio game/market research                               | `studio/casual-games/telescope/README.md`                 |
 
 ---
 
@@ -643,15 +650,26 @@ These rules apply to **all AI executor agents** operating in this workspace with
 
 ### CC-00 Laboratory — Director
 
-| Name            | Role                | Scope                                                                        |
-| --------------- | ------------------- | ---------------------------------------------------------------------------- |
-| Dr. Elias Vance | Laboratory Director | Full LLM engineering stack — all five modules and active research programmes |
+| Name                 | Role                               | Scope                                                                        |
+| -------------------- | ---------------------------------- | ---------------------------------------------------------------------------- |
+| Dr. Elias Vance      | Laboratory Director                | Full LLM engineering stack — all five modules and active research programmes |
+| Dr. Idris Farouk     | Staff Research Engineer, MAE Lead  | `multi-agent-engineering/` (lead)                                            |
+| Mei-Ling Zhao        | Senior Research Engineer           | `context-engineering/` (lead)                                                |
+| Kwame Asante         | Senior Research Engineer           | `harness-engineering/` (lead)                                                |
+| Sofia Almeida        | Senior Research Engineer           | `retrieval-augmented-generation/` (lead)                                     |
+| Dr. Amara Nwosu-Chen | Staff Research Scientist           | Cross-cutting — independent research origination                             |
+| Dr. Tomasz Wieczorek | Staff Safety & Evaluation Engineer | Cross-cutting — independent adversarial evaluation                           |
+| Ravi Deshmukh        | Infrastructure Engineer            | Cross-cutting — dev environment/dependencies                                 |
+| Amina Yusuf          | Senior Research Engineer II        | `multi-agent-engineering/` (reports to Farouk)                               |
+| Diego Fontán         | Senior Research Engineer II        | `retrieval-augmented-generation/` (reports to Almeida)                       |
+| Hana Kobayashi       | Senior Research Engineer II        | `context-engineering/` (reports to Zhao)                                     |
+| Connor O'Malley      | Senior Research Engineer II        | `harness-engineering/` (reports to Asante)                                   |
 
 For complete rosters and full profiles, see:
 
 - **Company:** `company/library/overview/personnel.md`
 - **Studio:** `studio/casual-games/team/README.md`
-- **CC-00:** `core-component-00/director/agent/profile.md`
+- **CC-00:** `core-component-00/crew/README.md`
 
 ---
 

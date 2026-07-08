@@ -28,17 +28,19 @@ description: CC-00 Laboratory overview and behavior rules — active when workin
 
 ## Key Production Implementations
 
-| File                                                              | Module | Purpose                                        |
-| ----------------------------------------------------------------- | ------ | ---------------------------------------------- |
-| `context-engineering/implementations/context_assembler.py`        | CE     | Four-slot context window assembly              |
-| `context-engineering/implementations/memory_store.py`             | CE     | Episodic, semantic, procedural, working memory |
-| `context-engineering/implementations/context_compressor.py`       | CE     | Long-session compression                       |
-| `harness-engineering/implementations/error_boundary.py`           | HE     | Timeout, rate-limit, validation recovery       |
-| `harness-engineering/implementations/context_monitor.py`          | HE     | Token budget enforcement                       |
-| `harness-engineering/implementations/tool_registry.py`            | HE     | Tool whitelists, call limits                   |
-| `multi-agent-engineering/implementations/swarm_orchestrator.py`   | MAE    | Swarm topology orchestration                   |
-| `multi-agent-engineering/implementations/git_worktree_manager.py` | MAE    | Git worktree isolation                         |
-| `multi-agent-engineering/implementations/handoff_packet.py`       | MAE    | Context Handoff Protocol                       |
+| File                                                            | Module | Purpose                                        |
+| --------------------------------------------------------------- | ------ | ---------------------------------------------- |
+| `context-engineering/implementations/context_assembler.py`      | CE     | Four-slot context window assembly              |
+| `context-engineering/implementations/memory_store.py`           | CE     | Episodic, semantic, procedural, working memory |
+| `context-engineering/implementations/context_compressor.py`     | CE     | Long-session compression                       |
+| `harness-engineering/implementations/error_boundary.py`         | HE     | Timeout, rate-limit, validation recovery       |
+| `harness-engineering/implementations/context_monitor.py`        | HE     | Token budget enforcement                       |
+| `harness-engineering/implementations/tool_registry.py`          | HE     | Tool whitelists, call limits                   |
+| `retrieval-augmented-generation/implementations/chunker.py`     | RAG    | Fixed-size, semantic, hybrid chunking          |
+| `retrieval-augmented-generation/implementations/retrieval.py`   | RAG    | BM25 scoring, RRF fusion, ACL filtering        |
+| `retrieval-augmented-generation/implementations/pipeline.py`    | RAG    | End-to-end RAG pipeline (injectable deps)      |
+| `multi-agent-engineering/implementations/swarm_orchestrator.py` | MAE    | Swarm topology orchestration                   |
+| `multi-agent-engineering/implementations/handoff_packet.py`     | MAE    | Context Handoff Protocol                       |
 
 ---
 
@@ -48,7 +50,8 @@ description: CC-00 Laboratory overview and behavior rules — active when workin
 2. **Check implementations first** — Before writing new code, check if it exists in `implementations/`
 3. **Follow module hierarchy** — Respect layer boundaries and integration contracts
 4. **Maintain production readiness** — All Python must import cleanly and pass test suites
-5. **Document research decisions** — Update research status and archive findings in `telescope/`
+5. **Document research decisions** — Update research status and archive findings in
+   `core-component-00/telescope/`
 
 ---
 
@@ -62,4 +65,4 @@ description: CC-00 Laboratory overview and behavior rules — active when workin
 | Implement error boundaries      | `core-component-00/harness-engineering/implementations/`         |
 | Build RAG pipelines             | `core-component-00/retrieval-augmented-generation/architecture/` |
 | Orchestrate multi-agent systems | `core-component-00/multi-agent-engineering/fundamentals/`        |
-| Document research findings      | `telescope/README.md`                                            |
+| Document research findings      | `core-component-00/telescope/README.md`                          |

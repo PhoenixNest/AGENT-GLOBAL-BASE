@@ -14,9 +14,68 @@
 | **Classification** | Applied LLM Research Laboratory                                                                              |
 | **Status**         | CEO-approved · Formally chartered · Active                                                                   |
 | **Founded**        | 2026-04-28                                                                                                   |
-| **Director**       | Dr. Elias Vance — _see [Agent Profile](./director/agent/profile.md)_                                         |
+| **Director**       | Dr. Elias Vance — _see [Agent Profile](./crew/director/elias-vance/agent/profile.md)_                        |
+| **Crew**           | 11 crew FTEs across 3 phases (FY2026 Q3) — _see [Roster](./crew/README.md)_                                  |
 | **Research Scope** | Prompt Engineering · Context Engineering · Harness Engineering · Retrieval Systems · Multi-Agent Engineering |
 | **Output Format**  | Production frameworks · Executable implementations · Peer-reviewed documentation                             |
+
+---
+
+## Organizational Chart
+
+Personnel structure as of FY2026 Q3 — Dr. Vance plus 11 crew hired across three phases (4
+module-owning Research Engineers, then a Research Scientist, Safety & Evaluation Engineer,
+Infrastructure Engineer, and 4 paired Research Engineer IIs). Total headcount 12. Full profiles:
+[`crew/README.md`](./crew/README.md).
+
+```
+User (CEO)
+ │
+ └── Dr. Elias Vance — Laboratory Director (L5)
+      │    owns: ASE governance · cross-module architecture · prompt-engineering/ (direct)
+      │
+      ├── Dr. Idris Farouk — Staff Research Engineer, MAE Lead (L4)
+      │    owns: multi-agent-engineering/ (lead) · ASE audit execution
+      │    │
+      │    └── Amina Yusuf — Senior Research Engineer II (L3)
+      │         owns: multi-agent-engineering/ (fleet resilience, isolation)
+      │
+      ├── Mei-Ling Zhao — Senior Research Engineer (L3)
+      │    owns: context-engineering/ (lead)
+      │    │
+      │    └── Hana Kobayashi — Senior Research Engineer II (L3)
+      │         owns: context-engineering/ (memory scaling, concurrent-access safety)
+      │
+      ├── Kwame Asante — Senior Research Engineer (L3)
+      │    owns: harness-engineering/ (lead)
+      │    │
+      │    └── Connor O'Malley — Senior Research Engineer II (L3)
+      │         owns: harness-engineering/ (fault injection, recovery validation)
+      │
+      ├── Sofia Almeida — Senior Research Engineer (L3)
+      │    owns: retrieval-augmented-generation/ (lead)
+      │    │
+      │    └── Diego Fontán — Senior Research Engineer II (L3)
+      │         owns: retrieval-augmented-generation/ (index scaling, re-embedding ops)
+      │
+      ├── Dr. Amara Nwosu-Chen — Staff Research Scientist (L4)
+      │    owns: cross-cutting — independent research origination
+      │
+      ├── Dr. Tomasz Wieczorek — Staff Safety & Evaluation Engineer (L4)
+      │    owns: cross-cutting — independent adversarial evaluation & audit verification
+      │
+      └── Ravi Deshmukh — Infrastructure Engineer (L3)
+           owns: cross-cutting — dev environment, dependency management, CI-for-research
+```
+
+| Level | Headcount | Role(s)                                                                                                 |
+| ----- | --------- | ------------------------------------------------------------------------------------------------------- |
+| L5    | 1         | Laboratory Director                                                                                     |
+| L4    | 3         | Staff Research Engineer (MAE Lead) · Staff Research Scientist · Staff Safety & Evaluation Engineer      |
+| L3    | 8         | Senior Research Engineer (×3 module leads) · Senior Research Engineer II (×4) · Infrastructure Engineer |
+
+Dr. Vance's direct-report span: 7 (down from a would-be 11 flat structure) — the four Research
+Engineer IIs report to their paired module lead instead, per `recruitment-plan.md` v1.3.
 
 ---
 
@@ -27,7 +86,7 @@
 ```mermaid
 graph TB
     CC00(["core-component-00<br/>— LLM Engineering Laboratory —"])
-    DIR["director/<br/>Dr. Elias Vance"]
+    DIR["crew/<br/>Dr. Vance + 11 crew"]
     ASE["agent-systems-engineering/<br/>«Governing Framework»"]
     PE["prompt-engineering/<br/>Layer 1 — What to write"]
     CE["context-engineering/<br/>Layer 2 — How to structure it"]
@@ -70,7 +129,7 @@ graph TB
 
 A co-founding researcher and principal engineer behind the **Claude family of large language models** at Anthropic. Operating under the internal codename **core-component-00** — the designation assigned to the original LLM reliability research programme from which this laboratory is derived.
 
-Full agent profile and skills: [`core-component-00/director/agent/profile.md`](./director/agent/profile.md)
+Full agent profile and skills: [`core-component-00/crew/director/elias-vance/agent/profile.md`](./crew/director/elias-vance/agent/profile.md). Full lab roster: [`core-component-00/crew/README.md`](./crew/README.md).
 
 #### Academic and Research Background
 
@@ -124,15 +183,15 @@ CC-00 operates with a four-part mission:
 
 ## Active Research Programmes
 
-| Programme                              | Status  | Lead Module                       | Key Open Question                                                                        |
-| -------------------------------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
-| **Context Compression Theory**         | Active  | `context-engineering/`            | What is the minimum information-preserving compression of a 100-turn session?            |
-| **Multi-Agent Memory Coherence**       | Active  | `context-engineering/`            | How do distributed agents maintain consistent shared memory without a central store?     |
-| **Retrieval Freshness Guarantees**     | Active  | `retrieval-augmented-generation/` | How do we bound the staleness of retrieved facts at inference time?                      |
-| **Prompt Stability Under Fine-Tuning** | Planned | `prompt-engineering/`             | Do prompt engineering patterns that work on base models transfer to fine-tuned variants? |
-| **Harness Performance Benchmarking**   | Active  | `harness-engineering/`            | What is the latency cost of the full error boundary stack at p99?                        |
+| Programme                              | Status                    | Lead Module                       | Key Open Question                                                                                                                             |
+| -------------------------------------- | ------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Context Compression Theory**         | **Resolved** (2026-06-30) | `context-engineering/`            | Compaction API (`compact_20260112`) is the canonical solution — 87–95% reduction; align `context_compressor.py`.                              |
+| **Multi-Agent Memory Coherence**       | **Resolved** (2026-06-30) | `context-engineering/`            | git-as-substrate with `current_tasks/` file locking is the canonical pattern; GSM scope enforcement gap is a P1 security item.                |
+| **Retrieval Freshness Guarantees**     | **Resolved** (2026-06-26) | `retrieval-augmented-generation/` | Staleness is a policy variable (debounce threshold of a post-write hook), not an architectural invariant. See `patterns/index-sync-hooks.md`. |
+| **Prompt Stability Under Fine-Tuning** | **Resolved** (2026-06-30) | `prompt-engineering/`             | Fine-tuning is Haiku-via-Bedrock only; schema-constrained prompts are the most stable class; CoT degrades post-FT.                            |
+| **Harness Performance Benchmarking**   | **Resolved** (2026-06-30) | `harness-engineering/`            | SDK default is 10-min timeout (30 min worst-case); override per tier: Haiku 15s / Sonnet 30s / Opus 90s. P0 fix in `error_boundary.py`.       |
 
-**Research Archive:** Completed investigations and research findings are permanently archived in the [Telescope Research Archive Hub](../telescope/README.md) following a standardized documentation template.
+**Research Archive:** Completed investigations and research findings are permanently archived in this Laboratory's own [Telescope instance](./telescope/README.md) (engineering + LLM research); see the workspace-root [Telescope index](../telescope/README.md) for the other departments' archives.
 
 ---
 
@@ -218,7 +277,7 @@ Foundational paper: [Agent Systems Engineering: The Convergence of Four Discipli
 | Pass context between agents                   | `[context-engineering/patterns/multi-agent-handoff.md](./context-engineering/patterns/multi-agent-handoff.md)`               |
 | Understand RAG security controls              | `[retrieval-augmented-generation/security/guide.md](./retrieval-augmented-generation/security/guide.md)`                     |
 | Wire all four modules together                | `[context-engineering/workspace/integration-guide.md](./context-engineering/workspace/integration-guide.md)`                 |
-| Document research findings                    | `[telescope/README.md](../telescope/README.md)`                                                                              |
+| Document research findings                    | `[telescope/README.md](./telescope/README.md)`                                                                               |
 
 ---
 
@@ -230,7 +289,7 @@ Each module with production code ships with:
 | --------------------------------- | --------------- | ------------------------------- | --------------- |
 | `context-engineering/`            | 3 Python files  | 2 pytest suites (60 test cases) | Yes             |
 | `harness-engineering/`            | 3 Python files  | 2 pytest suites                 | Yes             |
-| `retrieval-augmented-generation/` | 1 Python file   | —                               | Yes             |
+| `retrieval-augmented-generation/` | 4 Python files  | 3 pytest suites (61 test cases) | Yes             |
 | `multi-agent-engineering/`        | 3 Python files  | 3 pytest suites                 | Yes             |
 
 All Python implementations have been smoke-tested and import cleanly. Run all tests from the module root with:
@@ -238,6 +297,8 @@ All Python implementations have been smoke-tested and import cleanly. Run all te
 ```bash
 pytest context-engineering/testing/ -v
 pytest harness-engineering/testing/ -v
+pytest retrieval-augmented-generation/testing/ -v
+pytest multi-agent-engineering/testing/ -v
 ```
 
 ---
@@ -250,7 +311,7 @@ pytest harness-engineering/testing/ -v
 | `prompt-engineering/`                    | 6      | 2026-04-24   |
 | `context-engineering/`                   | 15     | 2026-04-28   |
 | `harness-engineering/`                   | 11     | 2026-04-28   |
-| `retrieval-augmented-generation/`        | 16     | 2026-04-28   |
+| `retrieval-augmented-generation/`        | 25     | 2026-06-30   |
 | `multi-agent-engineering/`               | 11     | 2026-04-29   |
 | **Total**                                | **70** | —            |
 

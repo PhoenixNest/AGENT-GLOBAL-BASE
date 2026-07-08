@@ -4,6 +4,7 @@
 *.py   text eol=crlf
 *.html text eol=crlf
 *.ps1  text eol=lf
+*.sh   text eol=lf
 
 # Agent worktree isolation — always keep our version of harness config on merge
 .claude/settings.json merge=ours
