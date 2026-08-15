@@ -28,7 +28,6 @@ workspace-knowledge/
 ├── uv.lock                ← Dependency lock file
 ├── README.md              ← This file
 ├── .gitignore             ← Excludes embedding/, .venv/, __pycache__, *.pyc
-├── .venv/                 ← Virtual environment (gitignored)
 ├── embedding/             ← FAISS index artifacts (gitignored — rebuilt on demand)
 └── rag-system/            ← RAG subsystem utilities and runtime state
     ├── build_faiss.py     ← Builds FAISS index from scratch (run manually if index is missing)
@@ -40,16 +39,47 @@ workspace-knowledge/
 
 ## Installation
 
-```powershell
-# Install dependencies with uv (from this directory)
-uv pip install -e .
+Dependencies install into the **shared** environment at `core-component-00/mcp-servers/.venv/`,
+which this server, `agent-memory`, and `embedder-service` all run from. Do not create a per-server
+`.venv/` here — `server.py` no longer looks for one, and `.mcp.json` launches this server directly
+with the shared interpreter. See `mcp-servers/CLAUDE.md` § Python Environment for why.
+
+```
+# from the repo root — uv picks the CUDA torch index from pyproject.toml automatically, on any OS
+uv pip install -e core-component-00/mcp-servers/workspace-knowledge
 ```
 
-Requires Docker Desktop (WSL2 backend) for Qdrant. Start the container before launching:
+pip equivalent (must pin the local version tag explicitly, or torch stays CPU-only) — the venv
+interpreter path differs by OS, everything else is identical:
+
+```bash
+# Linux/macOS
+core-component-00/mcp-servers/.venv/bin/python -m pip install -e core-component-00/mcp-servers/workspace-knowledge
+core-component-00/mcp-servers/.venv/bin/python -m pip install "torch==2.13.0+cu130" --index-url https://download.pytorch.org/whl/cu130
+```
 
 ```powershell
+# Windows
+core-component-00\mcp-servers\.venv\Scripts\python.exe -m pip install -e core-component-00\mcp-servers\workspace-knowledge
+core-component-00\mcp-servers\.venv\Scripts\python.exe -m pip install "torch==2.13.0+cu130" --index-url https://download.pytorch.org/whl/cu130
+```
+
+Requires Docker Desktop (WSL2 backend on Windows) for Qdrant. Start the container before launching:
+
+```
 docker start qdrant-workspace
-# Or first-time setup:
+```
+
+First-time setup — the line continuation differs by shell (`\` in bash/zsh, `` ` `` in PowerShell):
+
+```bash
+# Linux/macOS
+docker run -d --name qdrant-workspace -p 6333:6333 -p 6334:6334 \
+  -v qdrant_workspace_knowledge:/qdrant/storage qdrant/qdrant
+```
+
+```powershell
+# Windows
 docker run -d --name qdrant-workspace -p 6333:6333 -p 6334:6334 `
   -v qdrant_workspace_knowledge:/qdrant/storage qdrant/qdrant
 ```
@@ -64,7 +94,7 @@ Registered in the project-root `.mcp.json`:
 {
   "mcpServers": {
     "workspace-knowledge": {
-      "command": "python",
+      "command": "${CLAUDE_PROJECT_DIR:-.}/core-component-00/mcp-servers/.venv/Scripts/python.exe",
       "args": [
         "${CLAUDE_PROJECT_DIR:-.}/core-component-00/mcp-servers/workspace-knowledge/server.py"
       ],
@@ -77,6 +107,16 @@ Registered in the project-root `.mcp.json`:
   }
 }
 ```
+
+`command` is a direct, absolute path to the shared venv's interpreter — not a bare command name
+resolved via `PATH`. A 2026-08-13 attempt to make this resolve automatically per-OS via
+`uv run` + `UV_PROJECT_ENVIRONMENT` broke live `/mcp reconnect` in production (the Claude Code host
+process resolves `PATH` from its own long-lived environment, which didn't include a `uv` installed
+after the host started) and was reverted — see
+`core-component-00/maintenance-records/2026-08-13-mcp-server-powershell-cross-platform/maintenance-record.md`. **A
+Linux/macOS deployment must manually change this path's `Scripts/python.exe` to `bin/python`** —
+this is a documented one-line edit, not automatic; see
+`core-component-00/maintenance-records/2026-08-13-mcp-server-powershell-cross-platform/maintenance-record.md`.
 
 Tool permissions are granted in `.claude/settings.json` under `permissions.allow`.
 
@@ -114,7 +154,7 @@ back to its private in-process model automatically — no manual intervention ne
 | Tool                 | Description                                                                                                                                   |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `rebuild_index`      | Full FAISS rebuild from corpus. Use for DR recovery or when FAISS index is missing. Blocks until the Qdrant re-seed fully completes.          |
-| `rebuild_status`     | Poll live progress (phase, files scanned, chunks embedded) of the most recently started `rebuild_index` call from a separate call.           |
+| `rebuild_status`     | Poll live progress (phase, files scanned, chunks embedded) of the most recently started `rebuild_index` call from a separate call.            |
 | `upsert_document`    | Re-chunk, re-embed, and upsert a single file into the Qdrant collection. Faster than a full rebuild; use after editing an indexed `.md` file. |
 | `list_indexed_files` | List all files currently in the search index.                                                                                                 |
 
@@ -153,7 +193,7 @@ reporting which tier actually served the request — omitted below for brevity.
       "file": "core-component-00/mcp-servers/workspace-knowledge/README.md",
       "section": "H-RAG02 Hook Integration",
       "score": 0.87,
-      "snippet": "The PostToolUse hook at .claude/hooks/rag-index-sync.ps1 auto-syncs..."
+      "snippet": "The PostToolUse hook at .claude/hooks/rag-index-sync.py auto-syncs..."
     }
   ],
   "_meta": { "search_tier": "hybrid_qdrant", "...": "..." }
@@ -229,15 +269,18 @@ core-component-00/
 telescope/
 ```
 
-H-RAG02 (`rag-index-sync.ps1`) fires after any `.md` write to these directories and instructs
-`upsert_document` (Phase 3 — Qdrant mode) to keep the index current within the session.
+H-RAG02 (`rag-index-sync.py`, invoked via `uv run` — a single cross-platform Python
+implementation since the Phase 3 hook-migration cutover) fires after any `.md` write to these
+directories and instructs `upsert_document` (Phase 3 — Qdrant mode) to keep the index current
+within the session.
 
 ---
 
 ## H-RAG02 Hook Integration
 
-The `PostToolUse` hook at `.claude/hooks/rag-index-sync.ps1` auto-syncs the RAG index after
-qualifying `.md` edits. Runtime state is stored in `rag-system/rag-sync-state.json`.
+The `PostToolUse` hook at `.claude/hooks/rag-index-sync.py` (invoked via `uv run
+${CLAUDE_PROJECT_DIR}/.claude/hooks/rag-index-sync.py` in `settings.json`) auto-syncs the RAG
+index after qualifying `.md` edits. Runtime state is stored in `rag-system/rag-sync-state.json`.
 
 Control the hook with the `/rag-sync` custom command:
 
@@ -253,7 +296,7 @@ Control the hook with the `/rag-sync` custom command:
 
 ## Disaster Recovery
 
-```powershell
+```
 # Switch to FAISS warm standby immediately (no rebuild needed if index is on disk)
 # Set SEARCH_BACKEND=faiss in .mcp.json env block, then restart Claude Code
 
