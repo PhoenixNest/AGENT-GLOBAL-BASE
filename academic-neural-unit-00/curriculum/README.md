@@ -78,10 +78,12 @@ an ANU-00 finding.
 ```
 curriculum/
 ├── README.md                           ← this file — canonical conventions and module index
-├── introductory/                       ← 8 modules — zero prior background assumed
-├── intermediate/                       ← 8 modules — builds strictly on introductory/
-├── advanced/                           ← 10 modules — 8 original + 2 post-training (S2, Amendment 5)
-├── practicum/                          ← 6 hands-on coding modules (S2, Amendment 5) — see practicum/README.md
+├── books/                              ← the readable content, numbered for reading order (Amendment 6)
+│   ├── 01-introductory/                ← 8 modules — zero prior background assumed
+│   ├── 02-intermediate/                ← 8 modules — builds strictly on introductory/
+│   ├── 03-practicum/                   ← 6 hands-on coding modules (S2, Amendment 5) — see books/03-practicum/README.md;
+│   │                                     numbered third: pairs only with introductory/intermediate concepts, none with advanced
+│   └── 04-advanced/                    ← 10 modules — 8 original + 2 post-training (S2, Amendment 5)
 └── reviews/
     ├── README.md                            ← the dated-round filing convention (read before adding a new round)
     ├── 2026-08-18-first-review-cycle/       ← Pass 1 (internal/), Pass 2 (external/), Pass 3 (comprehensive-review.md)
@@ -278,7 +280,7 @@ Binding details:
 
 ### 4.4 Section Citation & Academic Range Notation (§ vs §§)
 
-In accordance with international academic publishing standards (Chicago Manual of Style §10.42, Bluebook Rule 3.3) and CEO ratification (2026-08-24, Entry 14):
+In accordance with international academic publishing standards (Chicago Manual of Style §10.42, Bluebook Rule 3.3):
 
 - **Singular Section Citations:** Reference a single section using the singular section sign `§X` in English (e.g., `[§4](#...)` or `Section 4`) and `[第 X 节](#...)` in Chinese.
 - **Plural Section & Range Citations:** Reference a range or multiple sections using the academic plural double section sign `§§X–Y` in English (e.g., `[§§2–5](#...)` representing _"Sections 2 through 5"_) and `[第 X–Y 节](#...)` in Chinese.
@@ -305,16 +307,12 @@ CITATIONS (mandatory):
 - If you cannot verify a claim you were about to make, do not state it as fact — soften it, remove
   it, or find a verifiable source instead.
 - Internal Cross-References lists other curriculum modules this document builds on or connects to,
-  as a real, resolvable `https://anu00.dev/curriculum/<tier>/<filename>.md[#anchor]` URL —
-  **not** a relative markdown link. Per the CEO's distribution-target ruling (2026-08-26,
-  `plans/2026-08-26-curriculum-external-audience-remediation/external-audience-remediation-plan.md`
-  §4), the curriculum is published as a single hosted public site, so every internal
-  cross-reference must resolve the same way for internal and external readers alike.
-  `anu00.dev` is an explicit placeholder domain pending real hosting provisioning — swap it for
-  the real domain once hosting exists, but do not revert to a relative path in the meantime.
-  (This line previously read "as relative markdown links" — that was the pre-2026-08-26
-  convention and is now stale; corrected 2026-08-27 after the stale text caused this exact
-  regression during the S2 extension's Phase 3 review and remediation.)
+  as a real, resolvable `https://anu00.dev/curriculum/books/<NN-tier>/<filename>.md[#anchor]` URL —
+  **not** a relative markdown link. The curriculum is published as a single hosted public site, so
+  every internal cross-reference must resolve the same way for internal and external readers
+  alike. `anu00.dev` is an explicit placeholder domain pending real hosting provisioning — swap it
+  for the real domain once hosting exists, but do not revert to a relative path in the meantime.
+  See Amendment 6 below for the plan reference governing this rule.
 - Audience: the reader has NO prior background in ML, AI, or agent development. Introductory-level
   docs must define every term before using it. Intermediate/advanced docs may assume only what
   earlier curriculum modules already taught — name which module, don't assume outside coursework.
@@ -411,13 +409,11 @@ deliverable rather than a research programme, and it is not delegable.
 | advanced     | 09  | Reinforcement Learning from Human Feedback                                | Dr. Samuel Okonkwo      | Post-Training (S2, Amendment 5)      |
 | advanced     | 10  | Modern Post-Training Methods: DPO, GRPO & Reward Modeling                 | Dr. Aditi Bhandari      | Post-Training (S2, Amendment 5)      |
 
-Modules `advanced/09` — Reinforcement Learning from Human Feedback and `advanced/10` — Modern Post-Training Methods: DPO, GRPO & Reward Modeling were ratified at charter (2026-08-27, Amendment 5) and
-have since been fully authored, internally reviewed (Phase 3) and remediated, externally
-blind-reviewed (Phase 4, technical-accuracy + interview-readiness) and remediated, and
-citation-format polished — the S2 plan's §4 production workflow is complete and closed under this
-ratification. See Amendment 5 below for the governing plan reference. The 6 hands-on practicum
-modules that are the other half of the S2 extension are a separate sibling category, not part of
-this table — see `practicum/README.md`.
+Modules `advanced/09` — Reinforcement Learning from Human Feedback and `advanced/10` — Modern
+Post-Training Methods: DPO, GRPO & Reward Modeling are complete — authored, internally and
+externally reviewed and remediated, and citation-format polished. See Amendment 5 below for the
+governing plan reference. The 6 hands-on practicum modules that are the other half of the S2
+extension are a separate sibling category, not part of this table — see `practicum/README.md`.
 
 ### 7.1 Filenames
 
@@ -525,3 +521,17 @@ code boundary, and its module→author table are ratified in `practicum/README.m
 duplicated here, the same separation `reviews/README.md` already uses for review-round filing
 conventions. None of the existing 24 modules are edited by this amendment. Authoring (Phase 2 of
 the S2 plan) has not started under this ratification.
+
+**Amendment 6 — 2026-08-31, Dr. Naledi Mokoena, ANU-00 Lead, under CEO approval.** Groups the four
+content folders (`introductory/`, `intermediate/`, `practicum/`, `advanced/`) under a new
+`curriculum/books/` subfolder, and assigns each a two-digit reading-order prefix:
+`01-introductory/`, `02-intermediate/`, `03-practicum/`, `04-advanced/`. Practicum is placed third
+rather than last: `practicum/README.md` §5's module→prerequisite table pairs every practicum
+module with an introductory or intermediate concept and none with advanced, so the reading order
+consolidates hands-on practice before the reader proceeds to advanced theory. `reviews/` and the
+authorizing plan (`plans/README.md`) are unaffected — this amendment reorganizes reading content
+only. Every citation URL under §5 was corrected corpus-wide in the same pass that ratified this
+amendment (`plans/2026-08-31-curriculum-books-restructure/curriculum-books-restructure-plan.md`),
+not left as a follow-up. Inline shorthand citation labels (e.g. `introductory/01`) are unchanged —
+they identify a level and module number, not a filesystem path, and were never tied to the
+physical folder name.

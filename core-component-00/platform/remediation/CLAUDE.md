@@ -23,11 +23,9 @@ every other CC-00 record type:
 - `crew/director/elias-vance/skills/asgf-compliance-audit.md` — internal compliance audit
   against our own ASGF standard, a different question than "is this benchmark finding fixed."
 
-Established 2026-08-17 at CEO direction, following the same "created at CEO direction" precedent
-as `benchmarks/` (2026-08-16) and `maintenance-records/` (2026-07). The CEO's 2026-08-17 sign-off
-authorizes creating this archive and its five layer plans (**Gate 1** — see `pipeline.md`). It
-does **not** authorize any code change to `.claude/hooks/*.py` — that requires a separate,
-explicit User sign-off (**Gate 2**), not yet granted as of this folder's creation.
+The CEO's sign-off authorizes creating this archive and its five layer plans (**Gate 1** — see
+`pipeline.md`). It does **not** authorize any code change to `.claude/hooks/*.py` — that requires
+a separate, explicit User sign-off (**Gate 2**).
 
 ---
 
@@ -64,7 +62,11 @@ core-component-00/platform/remediation/
 │   ├── context-engineering/
 │   ├── harness-engineering/
 │   └── multi-agent-engineering/
-└── retrieval-augmented-generation/        ← Layer 4 — PARALLEL to engineering/, not inside it
+├── retrieval-augmented-generation/        ← Layer 4 — PARALLEL to engineering/, not inside it
+│   └── <YYYY-MM-DD-slug>/
+│       ├── implementation-plan.md
+│       └── log/
+└── model-context-protocol-servers/        ← Platform domain — PARALLEL to engineering/, mirrors benchmarks/model-context-protocol-servers/
     └── <YYYY-MM-DD-slug>/
         ├── implementation-plan.md
         └── log/
@@ -108,6 +110,9 @@ Per `crew/CLAUDE.md` § Authority Scope, same mapping as `benchmarks/`:
 - Dr. Tomasz Wieczorek (Safety & Evaluation) — Reviewer role on any plan, and Owner on any item
   that is a Safety-scoped finding rather than a module-design finding (e.g. Prompt R4)
 - Research Engineer IIs may own an individual item within a plan but do not own the plan itself
+- Ravi Deshmukh (Infrastructure Engineer) — Owner on any `model-context-protocol-servers/` plan,
+  the platform domain's operational owner per `maintenance-records/CLAUDE.md` § Who Can Write
+  Here, mirroring a module lead's role for that domain's own plans
 
 **A module lead cannot own a plan item whose fix lands outside their module's own code or docs.**
 This is why Context Engineering's R1 (a fix to a Harness-owned hook) sits in the Harness

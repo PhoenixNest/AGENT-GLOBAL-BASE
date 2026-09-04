@@ -3,6 +3,10 @@
 __pycache__/
 *.py[cod]
 
+# DR-backup snapshots (backup_memory_log.py output) — machine-local runtime
+# artifacts, not source; may contain real memory-log content.
+backups/
+
 # Local evaluation harness — test scripts and generated outputs stay local,
 # except permanent regression tests explicitly excepted below. Mirrors
 # workspace-knowledge/.gitignore's pattern exactly, including the `tests/*`
@@ -27,3 +31,6 @@ tests/*
 !tests/test_write_path_adversarial_evaluation.py
 !tests/test_embedder_reliability_fixes.py
 !tests/test_tier3_keyword_search.py
+!tests/test_pii_redaction.py
+!tests/test_tool_conformance.py
+!tests/test_structured_logging.py
