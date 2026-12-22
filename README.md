@@ -1,5 +1,21 @@
 # AGENT-GLOBAL-BASE
 
+## Decommissioning Notice
+
+> **Status: Decommissioned** — effective 2026-12-21
+>
+> This workspace is formally decommissioned and is no longer under active development or
+> maintenance. Its contents, including agent profiles, skill specifications, pipeline definitions
+> and reference implementations, are provided for historical reference only and should not be used
+> as the basis for new work.
+>
+> A new agent-based usage model will be introduced in the future. The remainder of this document
+> describes the workspace as it stood at decommissioning.
+
+---
+
+## Overview
+
 A **Markdown-first, agent-native knowledge base** — an organizational simulation and LLM
 engineering laboratory running under one governance framework. There is no root build system, no
 entry point, and no startup script. The primary artifacts are documents: agent profiles, skill
